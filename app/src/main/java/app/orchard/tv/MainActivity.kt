@@ -75,6 +75,7 @@ import app.orchard.tv.ui.theme.canvasDensity
 import app.orchard.tv.ui.components.UhdCanvas
 import app.orchard.tv.settings.AerialSettings
 import app.orchard.tv.settings.Restricted
+import app.orchard.tv.study.Study
 import app.orchard.tv.guard.KidsWatch
 import app.orchard.tv.apps.SOURCE_KEY_PREFIX
 import app.orchard.tv.wallpaper.PhoneServer
@@ -1236,6 +1237,12 @@ class MainActivity : ComponentActivity() {
         // Kids and Elders mode shows only its own tiles, and none while locked; this is the last word.
         if (Restricted.active && (app.key !in Restricted.allowed || Restricted.lock != null)) {
             DiagLog.i("kids: ${app.key} not opened")
+            return
+        }
+        // Study gate (fork addition): once the minutes are spent, the questions come before the app.
+        // The app then opens by itself when the round is done (ui/study/StudyActivity).
+        if (Study.needsStudy(this, app.packageName)) {
+            Study.start(this, app.packageName, app.label)
             return
         }
         // The TV's settings app behind the parental PIN as well, not only Control Center's button.

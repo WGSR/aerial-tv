@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "grade": 2,
+    "subject": "math",
+    "subjectName": "数学",
+    "textbook": "人教版",
+    "count": 25,
+    "note": "样张，用于确认题型/难度/字段口径；全量将扩到 400 题"
+  },
+  "questions": [
+    { "id": "g2-ma-0001", "grade": 2, "subject": "math", "unit": "表内乘法", "knowledge": "7 的乘法口诀", "difficulty": 1, "stem": "7 × 8 = ？", "options": ["56", "54", "48", "63"], "answer": 0, "explain": "七八五十六。" },
+    { "id": "g2-ma-0002", "grade": 2, "subject": "math", "unit": "100 以内加法", "knowledge": "两位数进位加", "difficulty": 2, "stem": "45 + 27 = ？", "options": ["72", "62", "73", "71"], "answer": 0, "explain": "个位 5+7=12 进 1，十位 4+2+1=7。" },
+    { "id": "g2-ma-0003", "grade": 2, "subject": "math", "unit": "100 以内减法", "knowledge": "两位数退位减", "difficulty": 2, "stem": "81 - 36 = ？", "options": ["45", "55", "44", "46"], "answer": 0, "explain": "个位 1 不够减，向十位借 1。" },
+    { "id": "g2-ma-0004", "grade": 2, "subject": "math", "unit": "表内乘法", "knowledge": "9 的乘法口诀", "difficulty": 1, "stem": "6 × 9 = ？", "options": ["54", "45", "56", "63"], "answer": 0, "explain": "六九五十四。" },
+    { "id": "g2-ma-0005", "grade": 2, "subject": "math", "unit": "长度单位", "knowledge": "单位选择", "difficulty": 1, "stem": "一支铅笔长约 18（　），括号里填哪个单位？", "options": ["厘米", "米", "分米", "千米"], "answer": 0, "explain": "铅笔大约 18 厘米。" },
+    { "id": "g2-ma-0006", "grade": 2, "subject": "math", "unit": "时间单位", "knowledge": "单位选择", "difficulty": 1, "stem": "一节课大约 40（　），括号里填哪个单位？", "options": ["分钟", "小时", "秒", "天"], "answer": 0, "explain": "一节课 40 分钟。" },
+    { "id": "g2-ma-0007", "grade": 2, "subject": "math", "unit": "认识时间", "knowledge": "时间推算", "difficulty": 2, "stem": "现在是 8:30，再过 30 分钟是几点？", "options": ["9:00", "8:60", "9:30", "8:00"], "answer": 0, "explain": "30 分钟是半小时。" },
+    { "id": "g2-ma-0008", "grade": 2, "subject": "math", "unit": "人民币", "knowledge": "元角换算", "difficulty": 2, "stem": "3 元 5 角 = 多少角？", "options": ["35 角", "30 角", "53 角", "350 角"], "answer": 0, "explain": "1 元 = 10 角，30+5=35。" },
+    { "id": "g2-ma-0009", "grade": 2, "subject": "math", "unit": "表内乘法", "knowledge": "乘加比较", "difficulty": 2, "stem": "5 × 6 和 4 × 8 哪个大？", "options": ["4 × 8 大", "5 × 6 大", "一样大", "无法比较"], "answer": 0, "explain": "30 与 32，32 大。" },
+    { "id": "g2-ma-0010", "grade": 2, "subject": "math", "unit": "认识图形", "knowledge": "长方形特征", "difficulty": 1, "stem": "长方形有几条边？", "options": ["4 条", "3 条", "5 条", "6 条"], "answer": 0, "explain": "长方形是四边形。" },
+    { "id": "g2-ma-0011", "grade": 2, "subject": "math", "unit": "认识图形", "knowledge": "正方形特征", "difficulty": 1, "stem": "正方形的四条边有什么特点？", "options": ["都相等", "都不一样长", "只有两条相等", "无法确定"], "answer": 0, "explain": "正方形四条边一样长。" },
+    { "id": "g2-ma-0012", "grade": 2, "subject": "math", "unit": "找规律", "knowledge": "等差数列", "difficulty": 2, "stem": "2、4、6、8、（　），括号里应填几？", "options": ["10", "9", "12", "11"], "answer": 0, "explain": "每次加 2。" },
+    { "id": "g2-ma-0013", "grade": 2, "subject": "math", "unit": "找规律", "knowledge": "三角形数", "difficulty": 3, "stem": "1、3、6、10、（　），括号里应填几？", "options": ["15", "13", "14", "16"], "answer": 0, "explain": "依次加 2、3、4、5。" },
+    { "id": "g2-ma-0014", "grade": 2, "subject": "math", "unit": "解决问题", "knowledge": "乘法应用", "difficulty": 2, "stem": "每盒 6 个鸡蛋，4 盒一共有多少个？", "options": ["24 个", "10 个", "18 个", "20 个"], "answer": 0, "explain": "6 × 4 = 24。" },
+    { "id": "g2-ma-0015", "grade": 2, "subject": "math", "unit": "解决问题", "knowledge": "除法应用", "difficulty": 2, "stem": "有 35 人，每条船坐 5 人，需要几条船？", "options": ["7 条", "6 条", "8 条", "5 条"], "answer": 0, "explain": "35 ÷ 5 = 7。" },
+    { "id": "g2-ma-0016", "grade": 2, "subject": "math", "unit": "表内除法", "knowledge": "除法口算", "difficulty": 1, "stem": "48 ÷ 6 = ？", "options": ["8", "6", "7", "9"], "answer": 0, "explain": "六八四十八。" },
+    { "id": "g2-ma-0017", "grade": 2, "subject": "math", "unit": "有余数除法", "knowledge": "余数", "difficulty": 2, "stem": "17 ÷ 5 的余数是几？", "options": ["2", "3", "1", "0"], "answer": 0, "explain": "5 × 3 = 15，17 - 15 = 2。" },
+    { "id": "g2-ma-0018", "grade": 2, "subject": "math", "unit": "长度单位", "knowledge": "单位换算", "difficulty": 1, "stem": "1 米 = 多少厘米？", "options": ["100 厘米", "10 厘米", "1000 厘米", "60 厘米"], "answer": 0, "explain": "1 米 = 100 厘米。" },
+    { "id": "g2-ma-0019", "grade": 2, "subject": "math", "unit": "万以内数的认识", "knowledge": "数位", "difficulty": 2, "stem": "365 中的“6”在什么数位上？", "options": ["十位", "个位", "百位", "千位"], "answer": 0, "explain": "从右起个位 5、十位 6。" },
+    { "id": "g2-ma-0020", "grade": 2, "subject": "math", "unit": "数的比较", "knowledge": "最大两位数", "difficulty": 1, "stem": "最大的两位数是多少？", "options": ["99", "100", "90", "98"], "answer": 0, "explain": "两位数是 10 到 99。" },
+    { "id": "g2-ma-0021", "grade": 2, "subject": "math", "unit": "认识时间", "knowledge": "时针走格", "difficulty": 2, "stem": "时针走一大格是多长时间？", "options": ["1 小时", "1 分钟", "5 分钟", "半小时"], "answer": 0, "explain": "时针走一大格是 1 小时。" },
+    { "id": "g2-ma-0022", "grade": 2, "subject": "math", "unit": "认识角", "knowledge": "直角", "difficulty": 2, "stem": "一块三角尺上有几个直角？", "options": ["1 个", "2 个", "3 个", "0 个"], "answer": 0, "explain": "三角尺只有一个直角。" },
+    { "id": "g2-ma-0023", "grade": 2, "subject": "math", "unit": "解决问题", "knowledge": "减法应用", "difficulty": 1, "stem": "妈妈买了 28 个苹果，吃掉 9 个，还剩几个？", "options": ["19 个", "17 个", "21 个", "18 个"], "answer": 0, "explain": "28 - 9 = 19。" },
+    { "id": "g2-ma-0024", "grade": 2, "subject": "math", "unit": "倍的认识", "knowledge": "求几倍", "difficulty": 2, "stem": "8 的 3 倍是多少？", "options": ["24", "11", "16", "32"], "answer": 0, "explain": "8 × 3 = 24。" },
+    { "id": "g2-ma-0025", "grade": 2, "subject": "math", "unit": "100 以内减法", "knowledge": "整十计算", "difficulty": 2, "stem": "100 - 46 = ？", "options": ["54", "64", "44", "56"], "answer": 0, "explain": "100 - 46 = 54。" }
+  ]
+}

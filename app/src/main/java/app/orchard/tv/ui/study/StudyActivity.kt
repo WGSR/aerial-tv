@@ -1,0 +1,490 @@
+package app.orchard.tv.ui.study
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.view.WindowManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import app.orchard.tv.R
+import app.orchard.tv.study.Game
+import app.orchard.tv.study.Games
+import app.orchard.tv.study.Questions
+import app.orchard.tv.study.Study
+import app.orchard.tv.ui.components.Pressable
+import app.orchard.tv.ui.theme.Palette
+import app.orchard.tv.ui.theme.Type
+import app.orchard.tv.ui.theme.canvasDensity
+
+/**
+ * The questions a child answers before watching (fork addition): who is answering, which subject,
+ * which game, then the round itself and what it won. Opening the app that was asked for closes it,
+ * so the gate is never a dead end.
+ */
+class StudyActivity : ComponentActivity() {
+    companion object {
+        const val EXTRA_PKG = "app.orchard.tv.study.PKG"
+        const val EXTRA_LABEL = "app.orchard.tv.study.LABEL"
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Study.init(this)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        // MainActivity hides the bars itself; without this the questions would sit under them.
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            hide(WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+        val pkg = intent.getStringExtra(EXTRA_PKG)
+        val label = intent.getStringExtra(EXTRA_LABEL) ?: ""
+        setContent {
+            val metrics = resources.displayMetrics
+            val canvas = Density(canvasDensity(metrics), LocalDensity.current.fontScale)
+            androidx.compose.runtime.CompositionLocalProvider(LocalDensity provides canvas) {
+                StudyFlow(pkg, label)
+            }
+        }
+    }
+}
+
+private enum class Step { Who, Subject, Game, Round, Done }
+
+private enum class Picked { None, Right, Wrong }
+
+@Composable
+private fun StudyFlow(pkg: String?, label: String) {
+    val context = LocalContext.current
+    var step by remember { mutableStateOf(Step.Who) }
+    var kid by remember { mutableStateOf<Study.Kid?>(null) }
+    var subject by remember { mutableStateOf<String?>(null) }
+    var game by remember { mutableStateOf(Games.all.first()) }
+    var won by remember { mutableStateOf(0) }
+    var added by remember { mutableStateOf(0) }
+
+    Column(
+        Modifier.fillMaxSize().background(Palette.Background).padding(horizontal = 40.dp, vertical = 28.dp),
+    ) {
+        when (step) {
+            Step.Who -> WhoScreen(
+                onPick = { kid = it; step = Step.Subject },
+                onCancel = { (context as? Activity)?.finish() },
+            )
+            Step.Subject -> SubjectScreen(
+                kid = kid,
+                onPick = { subject = it; step = Step.Game },
+                onBack = { step = Step.Who },
+            )
+            Step.Game -> GameScreen(
+                subject = subject,
+                onPick = { game = it; step = Step.Round },
+                onBack = { step = Step.Subject },
+            )
+            Step.Round -> RoundScreen(
+                kid = kid,
+                subject = subject,
+                game = game,
+                onRoundDone = { correct ->
+                    won = correct * Study.MINUTES_PER_RIGHT + (correct / Study.STREAK_EVERY) * Study.STREAK_BONUS
+                    added = kid?.let { Study.grant(it.id, won) } ?: 0
+                    step = Step.Done
+                },
+                onBack = { step = Step.Game },
+            )
+            Step.Done -> DoneScreen(
+                kid = kid,
+                added = added,
+                wanted = won,
+                appLabel = label,
+                onWatch = {
+                    val a = context as? Activity
+                    openTarget(context, pkg)
+                    a?.finish()
+                },
+                onHome = { (context as? Activity)?.finish() },
+            )
+        }
+    }
+}
+
+/** Opens the app that was waiting for the questions, through the same intents a tile uses. */
+private fun openTarget(context: Context, pkg: String?) {
+    if (pkg == null) return
+    runCatching {
+        val pm = context.packageManager
+        val intent = pm.getLeanbackLaunchIntentForPackage(pkg) ?: pm.getLaunchIntentForPackage(pkg)
+        if (intent != null) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+        }
+    }
+}
+
+@Composable
+private fun Heading(title: String, subtitle: String? = null) {
+    BasicText(title, style = Type.LargeTitle)
+    if (subtitle != null) {
+        Spacer(Modifier.height(6.dp))
+        BasicText(subtitle, style = Type.Callout)
+    }
+    Spacer(Modifier.height(22.dp))
+}
+
+@Composable
+private fun WhoScreen(onPick: (Study.Kid) -> Unit, onCancel: () -> Unit) {
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
+    Heading(stringResource(R.string.study_who), stringResource(R.string.study_who_hint))
+    Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+        Study.kids.forEachIndexed { i, kid ->
+            Pressable(
+                onClick = { onPick(kid) },
+                modifier = Modifier.width(260.dp).height(150.dp),
+                focusRequester = if (i == 0) first else null,
+            ) { ps ->
+                Column(
+                    Modifier.fillMaxSize()
+                        .background(if (ps.focused) Palette.Focus else Palette.Glass, RoundedCornerShape(18.dp))
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    BasicText(kid.name, style = Type.LargeTitle.copy(color = if (ps.focused) Palette.OnFocus else Palette.Label))
+                    Spacer(Modifier.height(8.dp))
+                    BasicText(
+                        stringResource(R.string.study_left, Study.minutesLeft(kid.id)),
+                        style = Type.Callout.copy(color = if (ps.focused) Palette.OnFocus else Palette.SecondaryLabel),
+                    )
+                }
+            }
+        }
+    }
+    Spacer(Modifier.height(24.dp))
+    TextButton(stringResource(R.string.study_cancel), onCancel)
+}
+
+@Composable
+private fun SubjectScreen(kid: Study.Kid?, onPick: (String) -> Unit, onBack: () -> Unit) {
+    val context = LocalContext.current
+    val subjects = remember(kid) { kid?.let { Questions.available(context, it.grade) } ?: emptyList() }
+    val first = remember { FocusRequester() }
+    LaunchedEffect(subjects) { runCatching { first.requestFocus() } }
+    Heading(stringResource(R.string.study_subject), kid?.let { stringResource(R.string.study_answering, it.name) })
+    if (subjects.isEmpty()) {
+        BasicText(stringResource(R.string.study_no_bank), style = Type.Body)
+    } else {
+        Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+            subjects.forEachIndexed { i, key ->
+                val games = Games.forSubject(key)
+                Pressable(
+                    onClick = { if (games.isNotEmpty()) onPick(key) },
+                    enabled = games.isNotEmpty(),
+                    modifier = Modifier.width(160.dp).height(120.dp),
+                    focusRequester = if (i == 0) first else null,
+                ) { ps ->
+                    Column(
+                        Modifier.fillMaxSize()
+                            .background(if (ps.focused) Palette.Focus else Palette.Glass, RoundedCornerShape(18.dp))
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        BasicText(
+                            subjectName(key),
+                            style = Type.Title.copy(color = if (ps.focused) Palette.OnFocus else Palette.Label),
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        BasicText(
+                            if (games.isEmpty()) stringResource(R.string.study_coming) else stringResource(R.string.study_question_count, Questions.bank(context, kid?.grade ?: 2, key).size),
+                            style = Type.Caption.copy(color = if (ps.focused) Palette.OnFocus else Palette.SecondaryLabel),
+                        )
+                    }
+                }
+            }
+        }
+    }
+    Spacer(Modifier.height(24.dp))
+    TextButton(stringResource(R.string.study_back), onBack)
+}
+
+@Composable
+private fun GameScreen(subject: String?, onPick: (Game) -> Unit, onBack: () -> Unit) {
+    val games = remember(subject) { subject?.let { Games.forSubject(it) } ?: emptyList() }
+    val first = remember { FocusRequester() }
+    LaunchedEffect(games) { runCatching { first.requestFocus() } }
+    Heading(stringResource(R.string.study_pick_game))
+    Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+        games.forEachIndexed { i, g ->
+            Pressable(
+                onClick = { onPick(g) },
+                modifier = Modifier.width(200.dp).height(110.dp),
+                focusRequester = if (i == 0) first else null,
+            ) { ps ->
+                Column(
+                    Modifier.fillMaxSize()
+                        .background(if (ps.focused) Palette.Focus else Palette.Glass, RoundedCornerShape(18.dp))
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    BasicText(subjectName(subject ?: ""), style = Type.Caption.copy(color = if (ps.focused) Palette.OnFocus else Palette.SecondaryLabel))
+                    Spacer(Modifier.height(6.dp))
+                    BasicText(g.name, style = Type.Title.copy(color = if (ps.focused) Palette.OnFocus else Palette.Label))
+                }
+            }
+        }
+    }
+    Spacer(Modifier.height(24.dp))
+    TextButton(stringResource(R.string.study_back), onBack)
+}
+
+/**
+ * The round: a board game's track, a question at a time. A right answer moves the token one step,
+ * a wrong one stops there until the next question, and both show the explanation.
+ */
+@Composable
+private fun RoundScreen(
+    kid: Study.Kid?,
+    subject: String?,
+    game: Game,
+    onRoundDone: (Int) -> Unit,
+    onBack: () -> Unit,
+) {
+    val context = LocalContext.current
+    val grade = kid?.grade ?: 2
+    val questions = remember(kid, subject) {
+        val bank = subject?.let { Questions.bank(context, grade, it) } ?: emptyList()
+        bank.shuffled().take(Study.ROUND)
+    }
+    var index by remember { mutableStateOf(0) }
+    var correct by remember { mutableStateOf(0) }
+    var picked by remember { mutableStateOf(Picked.None) }
+    var chosen by remember { mutableStateOf(-1) }
+    if (questions.isEmpty()) {
+        Heading(stringResource(R.string.study_no_bank))
+        TextButton(stringResource(R.string.study_back), onBack)
+        return
+    }
+    val q = questions[index.coerceIn(0, questions.lastIndex)]
+    // The sample banks put the right answer first; the order on screen is drawn fresh each time.
+    val order = remember(q.id) { q.options.indices.shuffled() }
+
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        BasicText(
+            stringResource(R.string.study_progress, index + 1, questions.size),
+            style = Type.Headline,
+        )
+        Spacer(Modifier.width(16.dp))
+        BasicText(game.name, style = Type.Caption)
+        Spacer(Modifier.weight(1f))
+        BasicText(
+            stringResource(R.string.study_score, kid?.name ?: "", correct),
+            style = Type.Caption,
+        )
+    }
+    Spacer(Modifier.height(12.dp))
+    Track(steps = questions.size, done = correct)
+    Spacer(Modifier.height(18.dp))
+    BasicText(q.stem, style = Type.LargeTitle)
+    Spacer(Modifier.height(18.dp))
+    val letters = listOf("A", "B", "C", "D")
+    val first = remember(q.id) { FocusRequester() }
+    LaunchedEffect(q.id) { runCatching { first.requestFocus() } }
+    // Once an answer is in, the four options stop taking focus: without this the remote would
+    // have nowhere to go and the round could not be continued.
+    val nextFocus = remember { FocusRequester() }
+    LaunchedEffect(picked != Picked.None) {
+        if (picked != Picked.None) runCatching { nextFocus.requestFocus() }
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        for (row in 0 until 2) {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                for (col in 0 until 2) {
+                    val at = row * 2 + col
+                    if (at >= order.size) continue
+                    val original = order[at]
+                    val state = when {
+                        picked == Picked.None -> Picked.None
+                        original == q.answer -> Picked.Right
+                        original == chosen -> Picked.Wrong
+                        else -> Picked.None
+                    }
+                    OptionCard(
+                        label = letters.getOrElse(at) { "" },
+                        text = q.options[original],
+                        state = state,
+                        enabled = picked == Picked.None,
+                        requester = if (at == 0) first else null,
+                        onClick = {
+                            if (picked != Picked.None) return@OptionCard
+                            chosen = original
+                            picked = if (original == q.answer) Picked.Right else Picked.Wrong
+                            if (original == q.answer) correct += 1
+                        },
+                    )
+                }
+            }
+        }
+    }
+    Spacer(Modifier.height(16.dp))
+    Box(Modifier.fillMaxWidth().height(60.dp)) {
+        if (picked != Picked.None) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    BasicText(
+                        if (picked == Picked.Right) stringResource(R.string.study_right) else stringResource(R.string.study_wrong, q.options[q.answer]),
+                        style = Type.Headline.copy(color = if (picked == Picked.Right) Palette.Green else Palette.Orange),
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    BasicText(q.explain, style = Type.Callout)
+                }
+                Spacer(Modifier.width(16.dp))
+                TextButton(
+                    if (index == questions.lastIndex) stringResource(R.string.study_finish) else stringResource(R.string.study_next),
+                    onClick = {
+                        picked = Picked.None
+                        chosen = -1
+                        if (index == questions.lastIndex) onRoundDone(correct) else index += 1
+                    },
+                    requester = nextFocus,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun Track(steps: Int, done: Int) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        for (i in 0 until steps) {
+            val filled = i < done
+            Box(
+                Modifier.size(if (filled) 18.dp else 14.dp)
+                    .background(if (filled) Palette.Orange else Palette.FillStrong, RoundedCornerShape(50)),
+            )
+        }
+    }
+}
+
+@Composable
+private fun OptionCard(
+    label: String,
+    text: String,
+    state: Picked,
+    enabled: Boolean,
+    requester: FocusRequester?,
+    onClick: () -> Unit,
+) {
+    Pressable(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = Modifier.width(420.dp).height(58.dp),
+        focusRequester = requester,
+    ) { ps ->
+        val background = when {
+            state == Picked.Right -> Palette.Green
+            state == Picked.Wrong -> Palette.Red
+            ps.focused -> Palette.Focus
+            else -> Palette.Glass
+        }
+        val ink = if (ps.focused && state == Picked.None) Palette.OnFocus else Palette.Label
+        Row(
+            Modifier.fillMaxSize().background(background, RoundedCornerShape(14.dp)).padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BasicText(label, style = Type.Headline.copy(color = ink))
+            Spacer(Modifier.width(12.dp))
+            BasicText(text, style = Type.Body.copy(color = ink), maxLines = 2)
+        }
+    }
+}
+
+@Composable
+private fun DoneScreen(
+    kid: Study.Kid?,
+    added: Int,
+    wanted: Int,
+    appLabel: String,
+    onWatch: () -> Unit,
+    onHome: () -> Unit,
+) {
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
+    Heading(stringResource(R.string.study_done_title), kid?.let { stringResource(R.string.study_answering, it.name) })
+    BasicText(stringResource(R.string.study_done_earned, added), style = Type.LargeTitle.copy(color = Palette.Orange))
+    Spacer(Modifier.height(8.dp))
+    if (added < wanted) {
+        BasicText(stringResource(R.string.study_done_capped), style = Type.Callout)
+        Spacer(Modifier.height(4.dp))
+    }
+    BasicText(
+        stringResource(R.string.study_left, kid?.let { Study.minutesLeft(it.id) } ?: 0),
+        style = Type.Callout,
+    )
+    Spacer(Modifier.height(26.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        TextButton(
+            if (appLabel.isEmpty()) stringResource(R.string.study_watch) else stringResource(R.string.study_watch_app, appLabel),
+            onWatch,
+            requester = first,
+        )
+        TextButton(stringResource(R.string.study_home), onHome)
+    }
+}
+
+@Composable
+private fun TextButton(label: String, onClick: () -> Unit, requester: FocusRequester? = null) {
+    Pressable(
+        onClick = onClick,
+        modifier = Modifier.height(52.dp).width(220.dp),
+        focusRequester = requester,
+    ) { ps ->
+        Box(
+            Modifier.fillMaxSize()
+                .background(if (ps.focused) Palette.Focus else Palette.Fill, RoundedCornerShape(12.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            BasicText(label, style = Type.Headline.copy(color = if (ps.focused) Palette.OnFocus else Palette.Label))
+        }
+    }
+}
+
+/** Subject names are part of the questions, which are Chinese whatever the TV's language. */
+private fun subjectName(key: String): String = when (key) {
+    "chinese" -> "语文"
+    "math" -> "数学"
+    "english" -> "英语"
+    "morality" -> "道德与法治"
+    "science" -> "科学"
+    else -> key
+}

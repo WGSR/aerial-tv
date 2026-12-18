@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Study gate (fork addition): the questions a child answers before an app opens. -->
+<resources>
+    <string name="study_who">Who is answering?</string>
+    <string name="study_who_hint">Each child keeps their own minutes and questions.</string>
+    <string name="study_left">%1$d min left today</string>
+    <string name="study_cancel">Cancel</string>
+    <string name="study_subject">Pick a subject</string>
+    <string name="study_answering">Answering: %1$s</string>
+    <string name="study_no_bank">No questions for this subject yet.</string>
+    <string name="study_coming">Coming soon</string>
+    <string name="study_question_count">%1$d questions</string>
+    <string name="study_back">Back</string>
+    <string name="study_pick_game">Pick a game</string>
+    <string name="study_progress">Question %1$d of %2$d</string>
+    <string name="study_score">%1$s · %2$d right</string>
+    <string name="study_right">Right</string>
+    <string name="study_wrong">The answer is %1$s</string>
+    <string name="study_next">Next</string>
+    <string name="study_finish">See the result</string>
+    <string name="study_done_title">Round done</string>
+    <string name="study_done_earned">You won %1$d minutes</string>
+    <string name="study_done_capped">Today\'s minutes are full.</string>
+    <string name="study_watch">Start watching</string>
+    <string name="study_watch_app">Watch %1$s</string>
+    <string name="study_home">Back to Home</string>
+</resources>

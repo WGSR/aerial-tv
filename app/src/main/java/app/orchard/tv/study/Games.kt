@@ -1,0 +1,26 @@
+package app.orchard.tv.study
+
+/**
+ * A way to turn questions into minutes (fork addition). [subjects] is the matrix the owner agreed
+ * on: a subject is played best by these games, and the child picks among them.
+ */
+class Game(val id: String, val name: String, val subjects: Set<String>)
+
+object Games {
+    val all = listOf(
+        Game("monopoly", "大富翁", setOf("math", "chinese", "morality")),
+        Game("tower", "塔防答题", setOf("math", "science")),
+        Game("match", "消消乐配对", setOf("chinese", "english")),
+        Game("memory", "记忆翻牌", setOf("chinese", "english")),
+        Game("cards", "抽卡集卡", setOf("science", "math")),
+        Game("pet", "宠物养成", setOf("science", "morality")),
+    )
+
+    /** Games that are written and can be played now; the rest are added one at a time. */
+    val playable = setOf("monopoly")
+
+    fun forSubject(subject: String): List<Game> =
+        all.filter { subject in it.subjects && it.id in playable }
+
+    fun named(id: String): Game = all.firstOrNull { it.id == id } ?: all.first()
+}

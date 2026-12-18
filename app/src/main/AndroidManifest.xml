@@ -121,6 +121,16 @@
             </intent-filter>
         </activity>
 
+        <!-- Study gate (fork addition): the questions a child answers before an app opens. Not
+             exported and not in Recents: only Aerial itself starts it. -->
+        <activity
+            android:name=".ui.study.StudyActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 学习门禁（本分支新加）：看电视前先答题。 -->
+<resources>
+    <string name="study_who">谁在答题？</string>
+    <string name="study_who_hint">两个孩子的分钟和题目分开记，互不影响。</string>
+    <string name="study_left">今天还剩 %1$d 分钟</string>
+    <string name="study_cancel">取消</string>
+    <string name="study_subject">选一门学科</string>
+    <string name="study_answering">答题人：%1$s</string>
+    <string name="study_no_bank">这门学科还没有题库。</string>
+    <string name="study_coming">即将开放</string>
+    <string name="study_question_count">%1$d 道题</string>
+    <string name="study_back">返回</string>
+    <string name="study_pick_game">选一个游戏</string>
+    <string name="study_progress">第 %1$d / %2$d 题</string>
+    <string name="study_score">%1$s · 答对 %2$d 题</string>
+    <string name="study_right">答对了</string>
+    <string name="study_wrong">正确答案是 %1$s</string>
+    <string name="study_next">下一题</string>
+    <string name="study_finish">看结果</string>
+    <string name="study_done_title">本轮结束</string>
+    <string name="study_done_earned">赢得 %1$d 分钟</string>
+    <string name="study_done_capped">今天的分钟已经攒满。</string>
+    <string name="study_watch">开始看电视</string>
+    <string name="study_watch_app">去看 %1$s</string>
+    <string name="study_home">回到桌面</string>
+</resources>

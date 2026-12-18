@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "grade": 2,
+    "subject": "chinese",
+    "subjectName": "语文",
+    "textbook": "人教版（统编）",
+    "count": 25,
+    "note": "样张，用于确认题型/难度/字段口径；全量将扩到 400 题"
+  },
+  "questions": [
+    { "id": "g2-cn-0001", "grade": 2, "subject": "chinese", "unit": "识字与拼音", "knowledge": "声母韵母", "difficulty": 1, "stem": "“蒲公英”的“蒲”正确读音是哪个？", "options": ["pú", "bú", "pǔ", "fú"], "answer": 0, "explain": "“蒲”读 pú，第二声。" },
+    { "id": "g2-cn-0002", "grade": 2, "subject": "chinese", "unit": "识字与拼音", "knowledge": "多音字", "difficulty": 2, "stem": "“长大”的“长”应该读什么？", "options": ["zhǎng", "cháng", "zhàng", "chǎng"], "answer": 0, "explain": "表示生长、长大时读 zhǎng。" },
+    { "id": "g2-cn-0003", "grade": 2, "subject": "chinese", "unit": "识字与写字", "knowledge": "形近字辨析", "difficulty": 2, "stem": "“自己”的“己”是下面哪一个字？", "options": ["己", "已", "巳", "也"], "answer": 0, "explain": "“己”不出头，“已”半出头，“巳”全出头。" },
+    { "id": "g2-cn-0004", "grade": 2, "subject": "chinese", "unit": "词语积累", "knowledge": "量词", "difficulty": 1, "stem": "一（　）铅笔，括号里填哪个词最合适？", "options": ["支", "只", "条", "张"], "answer": 0, "explain": "细长的笔类用“支”。" },
+    { "id": "g2-cn-0005", "grade": 2, "subject": "chinese", "unit": "词语积累", "knowledge": "量词", "difficulty": 2, "stem": "一（　）马，括号里填哪个词最合适？", "options": ["匹", "头", "只", "条"], "answer": 0, "explain": "马用“匹”，牛用“头”。" },
+    { "id": "g2-cn-0006", "grade": 2, "subject": "chinese", "unit": "词语积累", "knowledge": "反义词", "difficulty": 1, "stem": "“寒冷”的反义词是哪个？", "options": ["温暖", "凉快", "冰冷", "炎热"], "answer": 0, "explain": "寒冷对温暖。" },
+    { "id": "g2-cn-0007", "grade": 2, "subject": "chinese", "unit": "词语积累", "knowledge": "近义词", "difficulty": 1, "stem": "“高兴”的近义词是哪个？", "options": ["快乐", "伤心", "生气", "着急"], "answer": 0, "explain": "高兴和快乐意思相近。" },
+    { "id": "g2-cn-0008", "grade": 2, "subject": "chinese", "unit": "词语搭配", "knowledge": "形容词搭配", "difficulty": 1, "stem": "（　）的春天，括号里填哪个词最合适？", "options": ["美丽", "香甜", "响亮", "圆圆的"], "answer": 0, "explain": "“美丽的春天”搭配最自然。" },
+    { "id": "g2-cn-0009", "grade": 2, "subject": "chinese", "unit": "句子", "knowledge": "标点符号", "difficulty": 1, "stem": "“你吃饭了吗（　）”句末应该用什么标点？", "options": ["？", "。", "，", "！"], "answer": 0, "explain": "疑问句句末用问号。" },
+    { "id": "g2-cn-0010", "grade": 2, "subject": "chinese", "unit": "古诗", "knowledge": "诗句接续", "difficulty": 1, "stem": "“床前明月光”的下一句是什么？", "options": ["疑是地上霜", "低头思故乡", "举头望明月", "日照香炉生紫烟"], "answer": 0, "explain": "出自李白《静夜思》。" },
+    { "id": "g2-cn-0011", "grade": 2, "subject": "chinese", "unit": "古诗", "knowledge": "诗句接续", "difficulty": 1, "stem": "“春眠不觉晓”的下一句是什么？", "options": ["处处闻啼鸟", "夜来风雨声", "花落知多少", "草长莺飞二月天"], "answer": 0, "explain": "出自孟浩然《春晓》。" },
+    { "id": "g2-cn-0012", "grade": 2, "subject": "chinese", "unit": "古诗", "knowledge": "词语理解", "difficulty": 2, "stem": "《村居》中“忙趁东风放纸鸢”的“纸鸢”指的是什么？", "options": ["风筝", "纸船", "灯笼", "风车"], "answer": 0, "explain": "纸鸢就是风筝的古称。" },
+    { "id": "g2-cn-0013", "grade": 2, "subject": "chinese", "unit": "识字与写字", "knowledge": "汉字结构", "difficulty": 1, "stem": "“明”字是什么结构？", "options": ["左右结构", "上下结构", "半包围结构", "独体字"], "answer": 0, "explain": "日 + 月，左右结构。" },
+    { "id": "g2-cn-0014", "grade": 2, "subject": "chinese", "unit": "识字与写字", "knowledge": "笔画数", "difficulty": 2, "stem": "“田”字一共有几笔？", "options": ["5 笔", "4 笔", "6 笔", "7 笔"], "answer": 0, "explain": "竖、横折、横、竖、横，共 5 笔。" },
+    { "id": "g2-cn-0015", "grade": 2, "subject": "chinese", "unit": "词语理解", "knowledge": "词义理解", "difficulty": 2, "stem": "“四面八方”中的“方”是什么意思？", "options": ["方向", "方形", "方法", "地方"], "answer": 0, "explain": "指各个方向。" },
+    { "id": "g2-cn-0016", "grade": 2, "subject": "chinese", "unit": "词语积累", "knowledge": "成语辨析", "difficulty": 2, "stem": "下面哪个词语是描写春天景色的？", "options": ["春暖花开", "秋高气爽", "大雪纷飞", "烈日炎炎"], "answer": 0, "explain": "其余三个分别写秋、冬、夏。" },
+    { "id": "g2-cn-0017", "grade": 2, "subject": "chinese", "unit": "句子", "knowledge": "句子完整性", "difficulty": 2, "stem": "下面哪一句是完整的句子？", "options": ["小鸟在树上唱歌。", "在树上唱歌的小鸟", "小鸟在树上", "唱歌的小鸟在"], "answer": 0, "explain": "有主语有谓语，意思完整。" },
+    { "id": "g2-cn-0018", "grade": 2, "subject": "chinese", "unit": "句子", "knowledge": "句子排序", "difficulty": 3, "stem": "把“①我背上书包 ②我走进教室 ③我起床”排成通顺的顺序，应该是？", "options": ["③①②", "①②③", "②①③", "③②①"], "answer": 0, "explain": "先起床，再背书包，最后进教室。" },
+    { "id": "g2-cn-0019", "grade": 2, "subject": "chinese", "unit": "课文", "knowledge": "课文内容", "difficulty": 2, "stem": "《小蝌蚪找妈妈》中，小蝌蚪先长出的是哪两条腿？", "options": ["后腿", "前腿", "同时长出", "一直不长"], "answer": 0, "explain": "先长后腿，再长前腿。" },
+    { "id": "g2-cn-0020", "grade": 2, "subject": "chinese", "unit": "词语积累", "knowledge": "词语归类", "difficulty": 1, "stem": "下面哪个词语不属于水果？", "options": ["萝卜", "苹果", "香蕉", "葡萄"], "answer": 0, "explain": "萝卜是蔬菜。" },
+    { "id": "g2-cn-0021", "grade": 2, "subject": "chinese", "unit": "识字与拼音", "knowledge": "声调", "difficulty": 1, "stem": "“妈妈”中第一个“妈”读第几声？", "options": ["第一声", "第二声", "第三声", "第四声"], "answer": 0, "explain": "mā 是第一声。" },
+    { "id": "g2-cn-0022", "grade": 2, "subject": "chinese", "unit": "词语积累", "knowledge": "反义词", "difficulty": 2, "stem": "“仔细”的反义词是哪个？", "options": ["马虎", "认真", "细心", "用心"], "answer": 0, "explain": "仔细对马虎。" },
+    { "id": "g2-cn-0023", "grade": 2, "subject": "chinese", "unit": "识字与写字", "knowledge": "部首", "difficulty": 2, "stem": "“碧”字的部首是哪个？", "options": ["石", "王", "白", "皮"], "answer": 0, "explain": "“碧”部首是“石”。" },
+    { "id": "g2-cn-0024", "grade": 2, "subject": "chinese", "unit": "句子", "knowledge": "句意理解", "difficulty": 2, "stem": "“他跑得像风一样快”这句话说明什么？", "options": ["他跑得很快", "风很大", "他跑得很慢", "他在追风"], "answer": 0, "explain": "比喻手法，突出速度快。" },
+    { "id": "g2-cn-0025", "grade": 2, "subject": "chinese", "unit": "词语积累", "knowledge": "量词", "difficulty": 2, "stem": "一（　）信，括号里填哪个词最合适？", "options": ["封", "张", "条", "只"], "answer": 0, "explain": "信件用“封”。" }
+  ]
+}
