@@ -23,4 +23,25 @@
     <string name="study_watch">Начать просмотр</string>
     <string name="study_watch_app">Смотреть %1$s</string>
     <string name="study_home">На главный экран</string>
+
+    <string name="study_set_title">Учебный допуск</string>
+    <string name="study_set_hint">Когда минуты кончились, приложение откроется после вопросов. Верные ответы дают минуты.</string>
+    <string name="study_set_scope">Охват</string>
+    <string name="study_set_scope_all">Все приложения</string>
+    <string name="study_set_scope_picked">Только выбранные</string>
+    <string name="study_set_scope_hint">Все приложения, кроме настроек и самого Aerial, ждут минуты.</string>
+    <string name="study_set_scope_picked_hint">Ограничены только отмеченные справа приложения.</string>
+    <string name="study_set_quota">Минуты на сегодня</string>
+    <string name="study_set_quota_hint">Каждая минута просмотра списывает минуту из запаса; на нуле Aerial вернётся сам.</string>
+    <string name="study_set_kid_stat">%1$s · осталось %2$d мин · набрано %3$d/%4$d</string>
+    <string name="study_set_reset">Очистить день</string>
+    <string name="study_set_reset_hint">Обнуляет у обоих детей оставшиеся и набранные сегодня минуты.</string>
+    <string name="study_set_reset_done">Минуты на сегодня очищены.</string>
+    <string name="study_set_apps">Ограниченные приложения (%1$d)</string>
+    <string name="study_set_apps_hint">При охвате «Только выбранные» ограничены лишь отмеченные приложения.</string>
+    <string name="study_set_not_picked">Без ограничения</string>
+    <string name="study_set_entry_count">Приложений: %1$d</string>
+    <string name="study_guard_channel">Учебный допуск</string>
+    <string name="study_guard_title">Учебный допуск считает время</string>
+    <string name="study_guard_text">Ограниченные приложения расходуют минуты, набранные на вопросах.</string>
 </resources>

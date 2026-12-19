@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.SystemClock
 import app.orchard.tv.MainActivity
 import app.orchard.tv.system.DiagLog
+import app.orchard.tv.study.StudyKeeper
 import kotlin.concurrent.thread
 
 /**
@@ -37,7 +38,10 @@ class BootReceiver : BroadcastReceiver() {
     }
 
     private fun onBoot(context: Context, action: String) {
+        // The study counter is held by Home Guard when it is bound, else by its own service; arm
+        // whichever once the guard has been put back.
         GuardSetup.ensureEnabled(context)
+        runCatching { StudyKeeper.start(context) }
         if (action == Intent.ACTION_LOCKED_BOOT_COMPLETED) return
         GuardSetup.rescanIfMissing(context)
         // Also when Aerial is the default Home: some firmwares start their own launcher at boot

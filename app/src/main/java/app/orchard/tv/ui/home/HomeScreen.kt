@@ -107,6 +107,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import app.orchard.tv.ui.study.StudySetupSheet
 
 /** The plate's distance from the bottom edge with no second row peeking: as from the sides. */
 private val PlateMarginBottom = 30.dp
@@ -1119,6 +1120,14 @@ fun HomeScreen(
             onLeave = { Restricted.suspend(); KidsWatch.poke() },
         )
 
+        StudySetupSheet(
+            visible = overlay is Overlay.Study,
+            candidates = remember(vm.apps, vm.hiddenApps) {
+                (vm.apps + vm.hiddenApps).filter { it.source == null && it.folder == null }.distinctBy { it.packageName }
+            },
+            onDismiss = { vm.overlay = Overlay.Wallpaper() },
+        )
+
         HiddenAppsSheet(
             visible = overlay is Overlay.HiddenApps,
             apps = vm.hiddenApps,
@@ -1145,6 +1154,7 @@ fun HomeScreen(
                 else vm.whenUnlocked { AerialSettings.chooseHomeLocked(false); vm.overlay = Overlay.Wallpaper() }
             },
             onKids = vm::setUpKidsMode,
+            onStudy = vm::setUpStudy,
             homeStatus = vm.homeStatus,
             onUpdate = { vm.overlay = Overlay.ControlCenter(CcPage.Update) },
             onStartScreensaver = {

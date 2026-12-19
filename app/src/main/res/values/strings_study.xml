@@ -24,4 +24,26 @@
     <string name="study_watch">Start watching</string>
     <string name="study_watch_app">Watch %1$s</string>
     <string name="study_home">Back to Home</string>
+
+    <!-- Study gate settings for a parent, and the service that keeps the counter alive. -->
+    <string name="study_set_title">Study gate</string>
+    <string name="study_set_hint">Apps wait for questions once the minutes run out. Right answers earn more.</string>
+    <string name="study_set_scope">Covered apps</string>
+    <string name="study_set_scope_all">All apps</string>
+    <string name="study_set_scope_picked">Only picked</string>
+    <string name="study_set_scope_hint">Every app except Settings and Aerial itself waits for the minutes.</string>
+    <string name="study_set_scope_picked_hint">Only the apps ticked on the right are gated.</string>
+    <string name="study_set_quota">Today\'s minutes</string>
+    <string name="study_set_quota_hint">Watching takes a minute off the pool for every minute on screen; at zero Aerial comes back.</string>
+    <string name="study_set_kid_stat">%1$s · %2$d min left · earned %3$d/%4$d</string>
+    <string name="study_set_reset">Clear today</string>
+    <string name="study_set_reset_hint">Sets both children\'s minutes left and earned today back to zero.</string>
+    <string name="study_set_reset_done">Today\'s minutes are cleared.</string>
+    <string name="study_set_apps">Gated apps (%1$d)</string>
+    <string name="study_set_apps_hint">When the scope is Only picked, only the ticked apps are gated.</string>
+    <string name="study_set_not_picked">Not gated</string>
+    <string name="study_set_entry_count">%1$d apps</string>
+    <string name="study_guard_channel">Study gate</string>
+    <string name="study_guard_title">Study gate is counting</string>
+    <string name="study_guard_text">Gated apps use up the minutes earned by answering questions.</string>
 </resources>

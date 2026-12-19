@@ -1122,6 +1122,8 @@ class HomeGuardService : AccessibilityService() {
     override fun onServiceConnected() {
         instance = this
         connectedAt = SystemClock.elapsedRealtime()
+        // The study gate counts in this process: a guard bound again after a kill carries it on.
+        runCatching { app.orchard.tv.study.StudyKeeper.kick(this) }
         unlockPending = !GuardSetup.isUserUnlocked(this)
         if (GuardSetup.isUserUnlocked(this)) restoreStockVisit(this)
         // Both read credential storage: bound before unlock, the guard crashed here twice and the

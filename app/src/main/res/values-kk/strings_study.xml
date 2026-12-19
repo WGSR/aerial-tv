@@ -23,4 +23,25 @@
     <string name="study_watch">Көруді бастау</string>
     <string name="study_watch_app">%1$s көру</string>
     <string name="study_home">Басты экранға</string>
+
+    <string name="study_set_title">Оқу рұқсаты</string>
+    <string name="study_set_hint">Минуттар біткенде қосымша сұрақтардан кейін ашылады. Дұрыс жауаптар минут береді.</string>
+    <string name="study_set_scope">Қамту</string>
+    <string name="study_set_scope_all">Барлық қосымша</string>
+    <string name="study_set_scope_picked">Тек таңдалғандар</string>
+    <string name="study_set_scope_hint">Параметрлер мен Aerial-дың өзінен басқа барлық қосымша минуттарды күтеді.</string>
+    <string name="study_set_scope_picked_hint">Тек оң жақта белгіленген қосымшалар шектеледі.</string>
+    <string name="study_set_quota">Бүгінгі минуттар</string>
+    <string name="study_set_quota_hint">Әр көру минуты қордан бір минут алады; нөл болса Aerial өзі қайтады.</string>
+    <string name="study_set_kid_stat">%1$s · %2$d мин қалды · жиналғаны %3$d/%4$d</string>
+    <string name="study_set_reset">Күнді тазалау</string>
+    <string name="study_set_reset_hint">Екі баланың да бүгінгі қалған және жиналған минуттарын нөлге түсіреді.</string>
+    <string name="study_set_reset_done">Бүгінгі минуттар тазаланды.</string>
+    <string name="study_set_apps">Шектелген қосымшалар (%1$d)</string>
+    <string name="study_set_apps_hint">«Тек таңдалғандар» болғанда тек белгіленген қосымшалар шектеледі.</string>
+    <string name="study_set_not_picked">Шектелмеген</string>
+    <string name="study_set_entry_count">Қосымша: %1$d</string>
+    <string name="study_guard_channel">Оқу рұқсаты</string>
+    <string name="study_guard_title">Оқу рұқсаты уақыт санап жатыр</string>
+    <string name="study_guard_text">Шектелген қосымшалар сұрақтармен жиналған минуттарды жұмсайды.</string>
 </resources>

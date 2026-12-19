@@ -37,6 +37,7 @@ import app.orchard.tv.system.SystemProbe
 import app.orchard.tv.system.TvSource
 import app.orchard.tv.system.VolumeStatus
 import app.orchard.tv.ui.home.PinMode
+import app.orchard.tv.study.Study
 import app.orchard.tv.ui.home.ScreensaverSkips
 import app.orchard.tv.ui.home.TileFaces
 import app.orchard.tv.ui.theme.Glyph
@@ -70,6 +71,8 @@ sealed interface Overlay {
     data class Pin(val mode: PinMode, val onDone: () -> Unit) : Overlay
     /** Setting up Kids and Elders mode (Restricted), from Personalize. */
     data object Kids : Overlay
+    /** The study gate's settings for a parent: covered apps and today's minutes. */
+    data object Study : Overlay
 }
 
 enum class CcPage { Main, Inputs, InputSettings, Update, Setup }
@@ -457,6 +460,13 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     fun setUpKidsMode() {
         if (!AerialSettings.pinSet) overlay = Overlay.Pin(PinMode.Create) { overlay = Overlay.Kids }
         else whenUnlocked { overlay = Overlay.Kids }
+    }
+
+    /** Opens the study gate's settings for a parent: behind the PIN, or choosing one first. */
+    fun setUpStudy() {
+        Study.init(context)
+        if (!AerialSettings.pinSet) overlay = Overlay.Pin(PinMode.Create) { overlay = Overlay.Study }
+        else whenUnlocked { overlay = Overlay.Study }
     }
 
     /** An app or folder on Home, or an app inside a folder. */

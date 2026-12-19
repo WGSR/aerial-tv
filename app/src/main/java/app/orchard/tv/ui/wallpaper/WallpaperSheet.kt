@@ -79,6 +79,7 @@ import app.orchard.tv.guard.HomeGuardService
 import app.orchard.tv.settings.AerialSettings
 import app.orchard.tv.settings.ClockHours
 import app.orchard.tv.settings.Restricted
+import app.orchard.tv.study.Study
 import app.orchard.tv.settings.RestrictedKind
 import app.orchard.tv.settings.FocusStyle
 import app.orchard.tv.settings.UiSounds
@@ -131,6 +132,8 @@ fun WallpaperSheet(
     onPin: (on: Boolean) -> Unit,
     /** Kids and Elders mode's setup (behind the PIN). */
     onKids: () -> Unit,
+    /** The study gate's settings for a parent (behind the PIN). */
+    onStudy: () -> Unit = {},
     /** Whether Aerial is the home screen or guarded, for the About group. */
     homeStatus: HomeStatus,
     /** Control Center's update page, for a new version. */
@@ -425,6 +428,14 @@ fun WallpaperSheet(
                             },
                             Glyph.ChevronRight,
                             onKids,
+                        )
+                    }
+                    SettingRow(R.string.study_set_title, stringResource(R.string.study_set_hint), note) {
+                        ActionChip(
+                            if (Study.gateAll) stringResource(R.string.study_set_scope_all)
+                            else stringResource(R.string.study_set_entry_count, Study.listed.size),
+                            Glyph.ChevronRight,
+                            onStudy,
                         )
                     }
                 }

@@ -63,10 +63,11 @@ object StudyWatch {
     fun start(context: Context) {
         val ctx = context.applicationContext
         Study.init(ctx)
-        if (app == null) {
-            app = ctx
-            if (ctx is Application) registerActivities(ctx)
-        }
+        // Started again by the watchdog every minute and by Home on resume: keep the running loop
+        // and its tick interval, only a fresh counter starts one.
+        if (app != null) return
+        app = ctx
+        if (ctx is Application) registerActivities(ctx)
         poke()
     }
 

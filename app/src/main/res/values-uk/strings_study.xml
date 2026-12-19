@@ -23,4 +23,25 @@
     <string name="study_watch">Почати перегляд</string>
     <string name="study_watch_app">Дивитися %1$s</string>
     <string name="study_home">На головний екран</string>
+
+    <string name="study_set_title">Навчальний допуск</string>
+    <string name="study_set_hint">Коли хвилини закінчилися, застосунок відкриється після запитань. Правильні відповіді дають хвилини.</string>
+    <string name="study_set_scope">Обсяг</string>
+    <string name="study_set_scope_all">Усі застосунки</string>
+    <string name="study_set_scope_picked">Лише вибрані</string>
+    <string name="study_set_scope_hint">Усі застосунки, крім налаштувань і самого Aerial, чекають хвилини.</string>
+    <string name="study_set_scope_picked_hint">Обмежено лише позначені праворуч застосунки.</string>
+    <string name="study_set_quota">Хвилини на сьогодні</string>
+    <string name="study_set_quota_hint">Кожна хвилина перегляду знімає хвилину із запасу; на нулі Aerial повернеться сам.</string>
+    <string name="study_set_kid_stat">%1$s · залишилось %2$d хв · набрано %3$d/%4$d</string>
+    <string name="study_set_reset">Очистити день</string>
+    <string name="study_set_reset_hint">Обнуляє в обох дітей залишок і набрані сьогодні хвилини.</string>
+    <string name="study_set_reset_done">Хвилини на сьогодні очищено.</string>
+    <string name="study_set_apps">Обмежені застосунки (%1$d)</string>
+    <string name="study_set_apps_hint">За обсягу «Лише вибрані» обмежено лише позначені застосунки.</string>
+    <string name="study_set_not_picked">Без обмежень</string>
+    <string name="study_set_entry_count">Застосунків: %1$d</string>
+    <string name="study_guard_channel">Навчальний допуск</string>
+    <string name="study_guard_title">Навчальний допуск рахує час</string>
+    <string name="study_guard_text">Обмежені застосунки витрачають хвилини, набрані на запитаннях.</string>
 </resources>

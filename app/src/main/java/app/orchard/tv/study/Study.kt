@@ -150,6 +150,31 @@ object Study {
         return gated(pkg)
     }
 
+    /** A parent's choice: gate every app, or only the ones ticked in the study settings. */
+    fun chooseGateAll(on: Boolean) {
+        if (!::app.isInitialized) return
+        gateAll = on
+        save()
+    }
+
+    /** Ticks or unticks [pkg] in the list used when the gate is not set to every app. */
+    fun toggleListed(pkg: String) {
+        if (!::app.isInitialized) return
+        listed = if (pkg in listed) listed - pkg else listed + pkg
+        save()
+    }
+
+    /** A parent's reset: today's minutes, earned and left alike, start from zero again. */
+    fun resetToday() {
+        if (!::app.isInitialized) return
+        rollDay()
+        for (kid in kids) {
+            left[kid.id] = 0
+            earned[kid.id] = 0
+        }
+        save()
+    }
+
     private fun gated(pkg: String): Boolean = if (gateAll) true else pkg in listed
 
     /**

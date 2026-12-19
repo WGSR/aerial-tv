@@ -24,4 +24,26 @@
     <string name="study_watch">开始看电视</string>
     <string name="study_watch_app">去看 %1$s</string>
     <string name="study_home">回到桌面</string>
+
+    <!-- 学习门禁家长设置，以及守护计时器的常驻服务。 -->
+    <string name="study_set_title">学习门禁</string>
+    <string name="study_set_hint">配额用完才拦：孩子答对题目赚分钟，没分钟了先答题再开 App。</string>
+    <string name="study_set_scope">受控范围</string>
+    <string name="study_set_scope_all">全部应用</string>
+    <string name="study_set_scope_picked">仅所选应用</string>
+    <string name="study_set_scope_hint">除系统设置和 Aerial 自己，其余 App 都要先看配额。</string>
+    <string name="study_set_scope_picked_hint">只有右侧勾选的 App 受学习门禁限制。</string>
+    <string name="study_set_quota">今日配额</string>
+    <string name="study_set_quota_hint">观看时每满 1 分钟从配额池扣 1 分钟，扣完自动拉回桌面。</string>
+    <string name="study_set_kid_stat">%1$s · 剩 %2$d 分钟 · 已得 %3$d/%4$d</string>
+    <string name="study_set_reset">清空今日配额</string>
+    <string name="study_set_reset_hint">把两个孩子今天的剩余分钟和已赚分钟都清零。</string>
+    <string name="study_set_reset_done">今天的配额已清零。</string>
+    <string name="study_set_apps">受控应用（%1$d）</string>
+    <string name="study_set_apps_hint">范围为「仅所选应用」时，只有勾选的 App 会被拦。</string>
+    <string name="study_set_not_picked">未选</string>
+    <string name="study_set_entry_count">%1$d 个 App</string>
+    <string name="study_guard_channel">学习门禁</string>
+    <string name="study_guard_title">学习门禁计时中</string>
+    <string name="study_guard_text">被拦的 App 会消耗答题攒下的分钟。</string>
 </resources>
