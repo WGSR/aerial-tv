@@ -58,4 +58,10 @@
     <string name="study_set_kid_last">Кемінде бір профиль қалуы керек.</string>
     <string name="study_set_kids_max">Ең көбі 3 профиль</string>
     <string name="study_set_kid_grade">Профильдің сұрақ қоры ауыстырылды.</string>
+
+    <!-- Semester picker on the subject screen. -->
+    <string name="study_term">Тоқсан</string>
+    <string name="study_term_all">Барлығы</string>
+    <string name="study_term_first">I жартыж.</string>
+    <string name="study_term_second">II жартыж.</string>
 </resources>

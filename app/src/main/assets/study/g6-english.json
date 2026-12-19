@@ -15,7 +15,8 @@
         "在……对面"
       ],
       "answer": 2,
-      "explain": "next to 紧挨着、在……旁边；behind 在……后面。"
+      "explain": "next to 紧挨着、在……旁边；behind 在……后面。",
+      "term": "上"
     },
     {
       "id": "g6-en-0002",
@@ -32,7 +33,8 @@
         "在……下面"
       ],
       "answer": 2,
-      "explain": "near the cinema 在电影院附近。"
+      "explain": "near the cinema 在电影院附近。",
+      "term": "上"
     },
     {
       "id": "g6-en-0003",
@@ -49,7 +51,8 @@
         "直走"
       ],
       "answer": 2,
-      "explain": "turn left 向左转，turn right 向右转。"
+      "explain": "turn left 向左转，turn right 向右转。",
+      "term": "上"
     },
     {
       "id": "g6-en-0004",
@@ -66,7 +69,8 @@
         "停下"
       ],
       "answer": 2,
-      "explain": "Go straight. 直走。"
+      "explain": "Go straight. 直走。",
+      "term": "上"
     },
     {
       "id": "g6-en-0005",
@@ -83,7 +87,8 @@
         "电影院"
       ],
       "answer": 0,
-      "explain": "at the crossing 在十字路口。"
+      "explain": "at the crossing 在十字路口。",
+      "term": "上"
     },
     {
       "id": "g6-en-0006",
@@ -100,7 +105,8 @@
         "在……后面"
       ],
       "answer": 3,
-      "explain": "behind 在……后面，next to 在……旁边。"
+      "explain": "behind 在……后面，next to 在……旁边。",
+      "term": "上"
     },
     {
       "id": "g6-en-0007",
@@ -117,7 +123,8 @@
         "医院"
       ],
       "answer": 0,
-      "explain": "post office 邮局；bookstore 书店；hospital 医院。"
+      "explain": "post office 邮局；bookstore 书店；hospital 医院。",
+      "term": "上"
     },
     {
       "id": "g6-en-0008",
@@ -134,7 +141,8 @@
         "乘公交车"
       ],
       "answer": 2,
-      "explain": "by subway 乘地铁；by bus 乘公交车；by bike 骑自行车。"
+      "explain": "by subway 乘地铁；by bus 乘公交车；by bike 骑自行车。",
+      "term": "上"
     },
     {
       "id": "g6-en-0009",
@@ -151,7 +159,8 @@
         "步行"
       ],
       "answer": 3,
-      "explain": "on foot 步行，注意用介词 on。"
+      "explain": "on foot 步行，注意用介词 on。",
+      "term": "上"
     },
     {
       "id": "g6-en-0010",
@@ -168,7 +177,8 @@
         "in"
       ],
       "answer": 1,
-      "explain": "步行是 on foot，固定搭配用 on。"
+      "explain": "步行是 on foot，固定搭配用 on。",
+      "term": "上"
     },
     {
       "id": "g6-en-0011",
@@ -185,7 +195,8 @@
         "went"
       ],
       "answer": 1,
-      "explain": "主语 He 是第三人称单数，一般现在时动词加 -es，用 goes。"
+      "explain": "主语 He 是第三人称单数，一般现在时动词加 -es，用 goes。",
+      "term": "上"
     },
     {
       "id": "g6-en-0012",
@@ -202,7 +213,8 @@
         "公交站"
       ],
       "answer": 1,
-      "explain": "traffic lights 交通信号灯；traffic rules 交通规则。"
+      "explain": "traffic lights 交通信号灯；traffic rules 交通规则。",
+      "term": "上"
     },
     {
       "id": "g6-en-0013",
@@ -219,7 +231,8 @@
         "Run at a yellow light."
       ],
       "answer": 2,
-      "explain": "红灯停：Stop at a red light. 绿灯行：Go at a green light."
+      "explain": "红灯停：Stop at a red light. 绿灯行：Go at a green light.",
+      "term": "上"
     },
     {
       "id": "g6-en-0014",
@@ -236,7 +249,8 @@
         "看望我的祖父母"
       ],
       "answer": 3,
-      "explain": "visit my grandparents 看望祖父母。"
+      "explain": "visit my grandparents 看望祖父母。",
+      "term": "上"
     },
     {
       "id": "g6-en-0015",
@@ -253,7 +267,8 @@
         "看比赛"
       ],
       "answer": 0,
-      "explain": "see a film 看电影，等于 watch a movie。"
+      "explain": "see a film 看电影，等于 watch a movie。",
+      "term": "上"
     },
     {
       "id": "g6-en-0016",
@@ -270,7 +285,8 @@
         "去游泳"
       ],
       "answer": 1,
-      "explain": "take a trip 去旅行。"
+      "explain": "take a trip 去旅行。",
+      "term": "上"
     },
     {
       "id": "g6-en-0017",
@@ -287,7 +303,8 @@
         "图书馆"
       ],
       "answer": 0,
-      "explain": "supermarket 超市；hospital 医院；library 图书馆。"
+      "explain": "supermarket 超市；hospital 医院；library 图书馆。",
+      "term": "上"
     },
     {
       "id": "g6-en-0018",
@@ -304,7 +321,8 @@
         "明信片"
       ],
       "answer": 1,
-      "explain": "dictionary 字典；comic book 漫画书。"
+      "explain": "dictionary 字典；comic book 漫画书。",
+      "term": "上"
     },
     {
       "id": "g6-en-0019",
@@ -321,7 +339,8 @@
         "课本"
       ],
       "answer": 0,
-      "explain": "comic book 漫画书；word book 单词书。"
+      "explain": "comic book 漫画书；word book 单词书。",
+      "term": "上"
     },
     {
       "id": "g6-en-0020",
@@ -338,7 +357,8 @@
         "书店"
       ],
       "answer": 2,
-      "explain": "post office 邮局。"
+      "explain": "post office 邮局。",
+      "term": "上"
     },
     {
       "id": "g6-en-0021",
@@ -355,7 +375,8 @@
         "我正在看一本单词书。"
       ],
       "answer": 1,
-      "explain": "be going to 表示打算、将要；word book 单词书。"
+      "explain": "be going to 表示打算、将要；word book 单词书。",
+      "term": "上"
     },
     {
       "id": "g6-en-0022",
@@ -372,7 +393,8 @@
         "过去常常"
       ],
       "answer": 1,
-      "explain": "be going to 表示计划、打算做某事。"
+      "explain": "be going to 表示计划、打算做某事。",
+      "term": "上"
     },
     {
       "id": "g6-en-0023",
@@ -389,7 +411,8 @@
         "draws pictures"
       ],
       "answer": 1,
-      "explain": "be going to 后面接动词原形，用 draw pictures。"
+      "explain": "be going to 后面接动词原形，用 draw pictures。",
+      "term": "上"
     },
     {
       "id": "g6-en-0024",
@@ -406,7 +429,8 @@
         "sining"
       ],
       "answer": 2,
-      "explain": "sing 直接加 -ing 变成 singing。"
+      "explain": "sing 直接加 -ing 变成 singing。",
+      "term": "上"
     },
     {
       "id": "g6-en-0025",
@@ -423,7 +447,8 @@
         "runnin"
       ],
       "answer": 2,
-      "explain": "run 是重读闭音节，双写 n 再加 -ing，变成 running。"
+      "explain": "run 是重读闭音节，双写 n 再加 -ing，变成 running。",
+      "term": "上"
     },
     {
       "id": "g6-en-0026",
@@ -440,7 +465,8 @@
         "stopping"
       ],
       "answer": 3,
-      "explain": "stop 要双写 p 再加 -ing，变成 stopping。"
+      "explain": "stop 要双写 p 再加 -ing，变成 stopping。",
+      "term": "上"
     },
     {
       "id": "g6-en-0027",
@@ -457,7 +483,8 @@
         "drawed"
       ],
       "answer": 2,
-      "explain": "draw 直接加 -ing 变成 drawing。"
+      "explain": "draw 直接加 -ing 变成 drawing。",
+      "term": "上"
     },
     {
       "id": "g6-en-0028",
@@ -474,7 +501,8 @@
         "living"
       ],
       "answer": 1,
-      "explain": "主语 He 是第三人称单数，动词 live 加 -s 变成 lives。"
+      "explain": "主语 He 是第三人称单数，动词 live 加 -s 变成 lives。",
+      "term": "上"
     },
     {
       "id": "g6-en-0029",
@@ -491,7 +519,8 @@
         "Yes, he do."
       ],
       "answer": 2,
-      "explain": "Does 提问用 does 回答：Yes, he does."
+      "explain": "Does 提问用 does 回答：Yes, he does.",
+      "term": "上"
     },
     {
       "id": "g6-en-0030",
@@ -508,7 +537,8 @@
         "写故事"
       ],
       "answer": 1,
-      "explain": "read stories 读故事；tell stories 讲故事。"
+      "explain": "read stories 读故事；tell stories 讲故事。",
+      "term": "上"
     },
     {
       "id": "g6-en-0031",
@@ -525,7 +555,8 @@
         "表示正在踢或喜欢踢时"
       ],
       "answer": 3,
-      "explain": "like playing football 喜欢踢足球；be playing football 正在踢足球。"
+      "explain": "like playing football 喜欢踢足球；be playing football 正在踢足球。",
+      "term": "上"
     },
     {
       "id": "g6-en-0032",
@@ -542,7 +573,8 @@
         "司机"
       ],
       "answer": 2,
-      "explain": "factory worker 工厂工人；farmer 农民；doctor 医生。"
+      "explain": "factory worker 工厂工人；farmer 农民；doctor 医生。",
+      "term": "上"
     },
     {
       "id": "g6-en-0033",
@@ -559,7 +591,8 @@
         "科学家"
       ],
       "answer": 2,
-      "explain": "police officer 警察；firefighter 消防员。"
+      "explain": "police officer 警察；firefighter 消防员。",
+      "term": "上"
     },
     {
       "id": "g6-en-0034",
@@ -576,7 +609,8 @@
         "护士"
       ],
       "answer": 1,
-      "explain": "postman 邮递员；cook 厨师；nurse 护士。"
+      "explain": "postman 邮递员；cook 厨师；nurse 护士。",
+      "term": "上"
     },
     {
       "id": "g6-en-0035",
@@ -593,7 +627,8 @@
         "你爸爸多大了"
       ],
       "answer": 0,
-      "explain": "What does he do? 用来询问职业。"
+      "explain": "What does he do? 用来询问职业。",
+      "term": "上"
     },
     {
       "id": "g6-en-0036",
@@ -610,7 +645,8 @@
         "害怕的"
       ],
       "answer": 1,
-      "explain": "angry 生气的；happy 高兴的；sad 伤心的。"
+      "explain": "angry 生气的；happy 高兴的；sad 伤心的。",
+      "term": "上"
     },
     {
       "id": "g6-en-0037",
@@ -627,7 +663,8 @@
         "疲倦的"
       ],
       "answer": 2,
-      "explain": "worried 担心的；excited 兴奋的；tired 疲倦的。"
+      "explain": "worried 担心的；excited 兴奋的；tired 疲倦的。",
+      "term": "上"
     },
     {
       "id": "g6-en-0038",
@@ -644,7 +681,8 @@
         "happy"
       ],
       "answer": 3,
-      "explain": "feel 后面接形容词，I feel happy. 我感到很开心。"
+      "explain": "feel 后面接形容词，I feel happy. 我感到很开心。",
+      "term": "上"
     },
     {
       "id": "g6-en-0039",
@@ -661,7 +699,8 @@
         "more tall"
       ],
       "answer": 1,
-      "explain": "tall 是单音节词，直接加 -er 变成 taller。"
+      "explain": "tall 是单音节词，直接加 -er 变成 taller。",
+      "term": "下"
     },
     {
       "id": "g6-en-0040",
@@ -678,7 +717,8 @@
         "more heavy"
       ],
       "answer": 2,
-      "explain": "以辅音字母加 y 结尾的双音节词，变 y 为 i 再加 -er：heavier。"
+      "explain": "以辅音字母加 y 结尾的双音节词，变 y 为 i 再加 -er：heavier。",
+      "term": "下"
     },
     {
       "id": "g6-en-0041",
@@ -695,7 +735,8 @@
         "biggest"
       ],
       "answer": 0,
-      "explain": "big 是重读闭音节，双写 g 再加 -er：bigger。"
+      "explain": "big 是重读闭音节，双写 g 再加 -er：bigger。",
+      "term": "下"
     },
     {
       "id": "g6-en-0042",
@@ -712,7 +753,8 @@
         "shortest"
       ],
       "answer": 2,
-      "explain": "short 直接加 -er 变成 shorter。"
+      "explain": "short 直接加 -er 变成 shorter。",
+      "term": "下"
     },
     {
       "id": "g6-en-0043",
@@ -729,7 +771,8 @@
         "千克"
       ],
       "answer": 1,
-      "explain": "metre 米；kilogram 千克；centimetre 厘米。"
+      "explain": "metre 米；kilogram 千克；centimetre 厘米。",
+      "term": "下"
     },
     {
       "id": "g6-en-0044",
@@ -746,7 +789,8 @@
         "米"
       ],
       "answer": 0,
-      "explain": "kilogram 千克，缩写 kg。"
+      "explain": "kilogram 千克，缩写 kg。",
+      "term": "下"
     },
     {
       "id": "g6-en-0045",
@@ -763,7 +807,8 @@
         "你穿多大号鞋"
       ],
       "answer": 2,
-      "explain": "How heavy are you? 问你有多重；How tall are you? 问你有多高。"
+      "explain": "How heavy are you? 问你有多重；How tall are you? 问你有多高。",
+      "term": "下"
     },
     {
       "id": "g6-en-0046",
@@ -780,7 +825,8 @@
         "went"
       ],
       "answer": 3,
-      "explain": "go 的过去式是 went。"
+      "explain": "go 的过去式是 went。",
+      "term": "下"
     },
     {
       "id": "g6-en-0047",
@@ -797,7 +843,8 @@
         "seeing"
       ],
       "answer": 1,
-      "explain": "see 的过去式是 saw。"
+      "explain": "see 的过去式是 saw。",
+      "term": "下"
     },
     {
       "id": "g6-en-0048",
@@ -814,7 +861,8 @@
         "eating"
       ],
       "answer": 1,
-      "explain": "eat 的过去式是 ate。"
+      "explain": "eat 的过去式是 ate。",
+      "term": "下"
     },
     {
       "id": "g6-en-0049",
@@ -831,7 +879,8 @@
         "buyed"
       ],
       "answer": 2,
-      "explain": "buy 的过去式是 bought。"
+      "explain": "buy 的过去式是 bought。",
+      "term": "下"
     },
     {
       "id": "g6-en-0050",
@@ -848,7 +897,8 @@
         "going"
       ],
       "answer": 1,
-      "explain": "went 是 go 的过去式。"
+      "explain": "went 是 go 的过去式。",
+      "term": "下"
     },
     {
       "id": "g6-en-0051",
@@ -865,7 +915,8 @@
         "Yes, I do."
       ],
       "answer": 2,
-      "explain": "Did 提问用 did 回答：Yes, I did."
+      "explain": "Did 提问用 did 回答：Yes, I did.",
+      "term": "下"
     },
     {
       "id": "g6-en-0052",
@@ -882,7 +933,8 @@
         "going"
       ],
       "answer": 2,
-      "explain": "last Sunday 表示过去，动词用过去式 went。"
+      "explain": "last Sunday 表示过去，动词用过去式 went。",
+      "term": "下"
     },
     {
       "id": "g6-en-0053",
@@ -899,7 +951,8 @@
         "打电话"
       ],
       "answer": 1,
-      "explain": "take photos 拍照。"
+      "explain": "take photos 拍照。",
+      "term": "下"
     },
     {
       "id": "g6-en-0054",
@@ -916,7 +969,8 @@
         "去钓鱼"
       ],
       "answer": 2,
-      "explain": "go swimming 去游泳；go fishing 去钓鱼。"
+      "explain": "go swimming 去游泳；go fishing 去钓鱼。",
+      "term": "下"
     },
     {
       "id": "g6-en-0055",
@@ -933,7 +987,8 @@
         "rode"
       ],
       "answer": 3,
-      "explain": "ride 的过去式是 rode，如 rode a horse 骑了马。"
+      "explain": "ride 的过去式是 rode，如 rode a horse 骑了马。",
+      "term": "下"
     },
     {
       "id": "g6-en-0056",
@@ -950,7 +1005,8 @@
         "road"
       ],
       "answer": 0,
-      "explain": "rode 是 ride 的过去式。"
+      "explain": "rode 是 ride 的过去式。",
+      "term": "下"
     },
     {
       "id": "g6-en-0057",
@@ -967,7 +1023,8 @@
         "was"
       ],
       "answer": 3,
-      "explain": "I 的过去式 be 动词用 was；you/we/they 用 were。"
+      "explain": "I 的过去式 be 动词用 was；you/we/they 用 were。",
+      "term": "下"
     },
     {
       "id": "g6-en-0058",
@@ -984,7 +1041,8 @@
         "is"
       ],
       "answer": 0,
-      "explain": "were 是 are 的过去式。"
+      "explain": "were 是 are 的过去式。",
+      "term": "下"
     },
     {
       "id": "g6-en-0059",
@@ -1001,7 +1059,8 @@
         "can 的过去式"
       ],
       "answer": 3,
-      "explain": "could 是 can 的过去式，表示“能、会”。"
+      "explain": "could 是 can 的过去式，表示“能、会”。",
+      "term": "下"
     },
     {
       "id": "g6-en-0060",
@@ -1018,7 +1077,8 @@
         "这里有很多高楼吗？"
       ],
       "answer": 2,
-      "explain": "more and more 越来越多的；buildings 楼房。"
+      "explain": "more and more 越来越多的；buildings 楼房。",
+      "term": "下"
     }
   ],
   "meta": {
@@ -1027,6 +1087,10 @@
     "subjectName": "英语",
     "textbook": "人教版（PEP）",
     "count": 60,
-    "note": "人工编写覆盖 PEP 六年级上、下册（Unit 1–6 上下册）词汇、短语、时态与句型。"
+    "note": "人工编写覆盖 PEP 六年级上、下册（Unit 1–6 上下册）词汇、短语、时态与句型。 每题带 term 字段（上/下）标明所在册。",
+    "terms": {
+      "上": 38,
+      "下": 22
+    }
   }
 }

@@ -15,7 +15,9 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.orchard.tv"
+        // Fork build (study): lives beside the official Aerial, so installing or updating one never
+        // touches the other. The Kotlin package/namespace stays app.orchard.tv for easy upstream merges.
+        applicationId = "app.orchard.tv.study"
         // Android 5.0. Compose 1.10 and later need 6.0, so the Compose BOM below stays on 1.9.
         minSdk = 21
         targetSdk = 34

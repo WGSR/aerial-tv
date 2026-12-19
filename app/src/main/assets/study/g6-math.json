@@ -15,7 +15,8 @@
       "explain": "分子相乘 4×1=4，分母相乘 6×3=18，约分得 2/9。",
       "id": "g6-ma-0001",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -32,7 +33,8 @@
       "explain": "分子相乘 1×2=2，分母相乘 2×4=8，约分得 1/4。",
       "id": "g6-ma-0002",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -49,7 +51,8 @@
       "explain": "分子相乘 4×4=16，分母相乘 6×5=30，约分得 8/15。",
       "id": "g6-ma-0003",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -66,7 +69,8 @@
       "explain": "分子相乘 2×4=8，分母相乘 3×5=15，约分得 8/15。",
       "id": "g6-ma-0004",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -83,7 +87,8 @@
       "explain": "分子相乘 3×1=3，分母相乘 7×3=21，约分得 1/7。",
       "id": "g6-ma-0005",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -100,7 +105,8 @@
       "explain": "分子相乘 3×1=3，分母相乘 4×4=16，约分得 3/16。",
       "id": "g6-ma-0006",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -117,7 +123,8 @@
       "explain": "分子相乘 2×3=6，分母相乘 5×6=30，约分得 1/5。",
       "id": "g6-ma-0007",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -134,7 +141,8 @@
       "explain": "分子相乘 2×1=2，分母相乘 4×6=24，约分得 1/12。",
       "id": "g6-ma-0008",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -151,7 +159,8 @@
       "explain": "分子相乘 1×2=2，分母相乘 2×3=6，约分得 1/3。",
       "id": "g6-ma-0009",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -168,7 +177,8 @@
       "explain": "分子相乘 3×3=9，分母相乘 7×4=28，约分得 9/28。",
       "id": "g6-ma-0010",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -185,7 +195,8 @@
       "explain": "分子相乘 1×1=1，分母相乘 2×4=8，约分得 1/8。",
       "id": "g6-ma-0011",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -202,7 +213,8 @@
       "explain": "分子相乘 1×2=2，分母相乘 6×4=24，约分得 1/12。",
       "id": "g6-ma-0012",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -219,7 +231,8 @@
       "explain": "分子相乘 3×2=6，分母相乘 5×6=30，约分得 1/5。",
       "id": "g6-ma-0013",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -236,7 +249,8 @@
       "explain": "分子相乘 1×3=3，分母相乘 6×5=30，约分得 1/10。",
       "id": "g6-ma-0014",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数乘法",
@@ -253,7 +267,8 @@
       "explain": "分子相乘 3×3=9，分母相乘 6×6=36，约分得 1/4。",
       "id": "g6-ma-0015",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数除法",
@@ -270,7 +285,8 @@
       "explain": "除以一个分数等于乘它的倒数：2/4×5/2=5/4。",
       "id": "g6-ma-0016",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数除法",
@@ -287,7 +303,8 @@
       "explain": "除以一个分数等于乘它的倒数：3/7×5/1=15/7。",
       "id": "g6-ma-0017",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数除法",
@@ -304,7 +321,8 @@
       "explain": "除以一个分数等于乘它的倒数：2/3×5/1=10/3。",
       "id": "g6-ma-0018",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数除法",
@@ -321,7 +339,8 @@
       "explain": "除以一个分数等于乘它的倒数：1/2×3/2=3/4。",
       "id": "g6-ma-0019",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数除法",
@@ -338,7 +357,8 @@
       "explain": "除以一个分数等于乘它的倒数：3/7×4/2=6/7。",
       "id": "g6-ma-0020",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数除法",
@@ -355,7 +375,8 @@
       "explain": "除以一个分数等于乘它的倒数：1/3×5/3=5/9。",
       "id": "g6-ma-0021",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数除法",
@@ -372,7 +393,8 @@
       "explain": "除以一个分数等于乘它的倒数：5/6×4/3=10/9。",
       "id": "g6-ma-0022",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数除法",
@@ -389,7 +411,8 @@
       "explain": "除以一个分数等于乘它的倒数：2/7×3/2=3/7。",
       "id": "g6-ma-0023",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数除法",
@@ -406,7 +429,8 @@
       "explain": "除以一个分数等于乘它的倒数：1/5×2/1=2/5。",
       "id": "g6-ma-0024",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数除法",
@@ -423,7 +447,8 @@
       "explain": "除以一个分数等于乘它的倒数：1/2×5/2=5/4。",
       "id": "g6-ma-0025",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数除法",
@@ -440,7 +465,8 @@
       "explain": "除以一个分数等于乘它的倒数：4/5×4/2=8/5。",
       "id": "g6-ma-0026",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数除法",
@@ -457,7 +483,8 @@
       "explain": "除以一个分数等于乘它的倒数：2/5×4/3=8/15。",
       "id": "g6-ma-0027",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "倒数",
@@ -474,7 +501,8 @@
       "explain": "分子分母交换位置，3/4 的倒数是 4/3。",
       "id": "g6-ma-0028",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "倒数",
@@ -491,7 +519,8 @@
       "explain": "分子分母交换位置，2/5 的倒数是 5/2。",
       "id": "g6-ma-0029",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "倒数",
@@ -508,7 +537,8 @@
       "explain": "分子分母交换位置，7/3 的倒数是 3/7。",
       "id": "g6-ma-0030",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "倒数",
@@ -525,7 +555,8 @@
       "explain": "分子分母交换位置，4/9 的倒数是 9/4。",
       "id": "g6-ma-0031",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "倒数",
@@ -542,7 +573,8 @@
       "explain": "分子分母交换位置，5/6 的倒数是 6/5。",
       "id": "g6-ma-0032",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "倒数",
@@ -559,7 +591,8 @@
       "explain": "分子分母交换位置，8/3 的倒数是 3/8。",
       "id": "g6-ma-0033",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "百分数",
@@ -576,7 +609,8 @@
       "explain": "百分数化小数去掉百分号并除以 100；小数化百分数乘 100 再加百分号，答案 0.25。",
       "id": "g6-ma-0034",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "百分数",
@@ -593,7 +627,8 @@
       "explain": "百分数化小数去掉百分号并除以 100；小数化百分数乘 100 再加百分号，答案 0.4。",
       "id": "g6-ma-0035",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "百分数",
@@ -610,7 +645,8 @@
       "explain": "百分数化小数去掉百分号并除以 100；小数化百分数乘 100 再加百分号，答案 0.08。",
       "id": "g6-ma-0036",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "百分数",
@@ -627,7 +663,8 @@
       "explain": "百分数化小数去掉百分号并除以 100；小数化百分数乘 100 再加百分号，答案 1.2。",
       "id": "g6-ma-0037",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "百分数",
@@ -644,7 +681,8 @@
       "explain": "百分数化小数去掉百分号并除以 100；小数化百分数乘 100 再加百分号，答案 75%。",
       "id": "g6-ma-0038",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "百分数",
@@ -661,7 +699,8 @@
       "explain": "百分数化小数去掉百分号并除以 100；小数化百分数乘 100 再加百分号，答案 6%。",
       "id": "g6-ma-0039",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "百分数",
@@ -678,7 +717,8 @@
       "explain": "80×25%=80×0.25=20。",
       "id": "g6-ma-0040",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "百分数",
@@ -695,7 +735,8 @@
       "explain": "120×50%=120×0.5=60。",
       "id": "g6-ma-0041",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "百分数",
@@ -712,7 +753,8 @@
       "explain": "60×20%=60×0.2=12。",
       "id": "g6-ma-0042",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "百分数",
@@ -729,7 +771,8 @@
       "explain": "200×15%=200×0.15=30。",
       "id": "g6-ma-0043",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "百分数",
@@ -746,7 +789,8 @@
       "explain": "40×30%=40×0.3=12。",
       "id": "g6-ma-0044",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "百分数",
@@ -763,7 +807,8 @@
       "explain": "150×40%=150×0.4=60。",
       "id": "g6-ma-0045",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "比",
@@ -780,7 +825,8 @@
       "explain": "12 和 18 的最大公因数是 6，同时除以它得 2:3。",
       "id": "g6-ma-0046",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "比",
@@ -797,7 +843,8 @@
       "explain": "15 和 25 的最大公因数是 5，同时除以它得 3:5。",
       "id": "g6-ma-0047",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "比",
@@ -814,7 +861,8 @@
       "explain": "24 和 36 的最大公因数是 12，同时除以它得 2:3。",
       "id": "g6-ma-0048",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "比",
@@ -831,7 +879,8 @@
       "explain": "18 和 27 的最大公因数是 9，同时除以它得 2:3。",
       "id": "g6-ma-0049",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "比",
@@ -848,7 +897,8 @@
       "explain": "16 和 20 的最大公因数是 4，同时除以它得 4:5。",
       "id": "g6-ma-0050",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "比",
@@ -865,7 +915,8 @@
       "explain": "比值 = 前项 ÷ 后项 = 36÷24 = 3/2。",
       "id": "g6-ma-0051",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "比",
@@ -882,7 +933,8 @@
       "explain": "比值 = 前项 ÷ 后项 = 10÷25 = 2/5。",
       "id": "g6-ma-0052",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "比",
@@ -899,7 +951,8 @@
       "explain": "比值 = 前项 ÷ 后项 = 28÷42 = 2/3。",
       "id": "g6-ma-0053",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "圆",
@@ -916,7 +969,8 @@
       "explain": "C=2πr=2×3.14×2=12.56（厘米）。",
       "id": "g6-ma-0054",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "圆",
@@ -933,7 +987,8 @@
       "explain": "S=πr²=3.14×2×2=12.56（平方分米）。",
       "id": "g6-ma-0055",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "圆",
@@ -950,7 +1005,8 @@
       "explain": "C=2πr=2×3.14×3=18.84（厘米）。",
       "id": "g6-ma-0056",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "圆",
@@ -967,7 +1023,8 @@
       "explain": "S=πr²=3.14×3×3=28.26（平方分米）。",
       "id": "g6-ma-0057",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "圆",
@@ -984,7 +1041,8 @@
       "explain": "C=2πr=2×3.14×4=25.12（厘米）。",
       "id": "g6-ma-0058",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "圆",
@@ -1001,7 +1059,8 @@
       "explain": "S=πr²=3.14×4×4=50.24（平方分米）。",
       "id": "g6-ma-0059",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "圆",
@@ -1018,7 +1077,8 @@
       "explain": "C=2πr=2×3.14×5=31.4（厘米）。",
       "id": "g6-ma-0060",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "圆",
@@ -1035,7 +1095,8 @@
       "explain": "S=πr²=3.14×5×5=78.5（平方分米）。",
       "id": "g6-ma-0061",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "圆",
@@ -1052,7 +1113,8 @@
       "explain": "C=2πr=2×3.14×6=37.68（厘米）。",
       "id": "g6-ma-0062",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "圆",
@@ -1069,7 +1131,8 @@
       "explain": "S=πr²=3.14×6×6=113.04（平方分米）。",
       "id": "g6-ma-0063",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "圆柱",
@@ -1086,7 +1149,8 @@
       "explain": "V=Sh=12×5=60（立方厘米）。",
       "id": "g6-ma-0064",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "圆柱",
@@ -1103,7 +1167,8 @@
       "explain": "V=Sh=20×6=120（立方厘米）。",
       "id": "g6-ma-0065",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "圆柱",
@@ -1120,7 +1185,8 @@
       "explain": "V=Sh=9×10=90（立方厘米）。",
       "id": "g6-ma-0066",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "圆锥",
@@ -1137,7 +1203,8 @@
       "explain": "V=（1/3）Sh=（1/3）×18×4=24（立方厘米）。",
       "id": "g6-ma-0067",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "圆锥",
@@ -1154,7 +1221,8 @@
       "explain": "V=（1/3）Sh=（1/3）×24×5=40（立方厘米）。",
       "id": "g6-ma-0068",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "圆锥",
@@ -1171,7 +1239,8 @@
       "explain": "V=（1/3）Sh=（1/3）×30×6=60（立方厘米）。",
       "id": "g6-ma-0069",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "负数",
@@ -1188,7 +1257,8 @@
       "explain": "在数轴上，右边的数总比左边的大；负数都小于 0，越靠近 0 越大。",
       "id": "g6-ma-0070",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "负数",
@@ -1205,7 +1275,8 @@
       "explain": "在数轴上，右边的数总比左边的大；负数都小于 0，越靠近 0 越大。",
       "id": "g6-ma-0071",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "负数",
@@ -1222,7 +1293,8 @@
       "explain": "在数轴上，右边的数总比左边的大；负数都小于 0，越靠近 0 越大。",
       "id": "g6-ma-0072",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "负数",
@@ -1239,7 +1311,8 @@
       "explain": "在数轴上，右边的数总比左边的大；负数都小于 0，越靠近 0 越大。",
       "id": "g6-ma-0073",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "比例",
@@ -1256,7 +1329,8 @@
       "explain": "由比例的基本性质，6x=3×4，解得 x=2。",
       "id": "g6-ma-0074",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "比例",
@@ -1273,7 +1347,8 @@
       "explain": "由比例的基本性质，5x=2×8，解得 x=20。",
       "id": "g6-ma-0075",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "比例",
@@ -1290,7 +1365,8 @@
       "explain": "由比例的基本性质，4x=5×15，解得 x=12。",
       "id": "g6-ma-0076",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "比例",
@@ -1307,7 +1383,8 @@
       "explain": "由比例的基本性质，3x=7×14，解得 x=6。",
       "id": "g6-ma-0077",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "比例",
@@ -1324,7 +1401,8 @@
       "explain": "由比例的基本性质，2x=9×18，解得 x=4。",
       "id": "g6-ma-0078",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "下"
     },
     {
       "unit": "分数四则混合运算",
@@ -1341,7 +1419,8 @@
       "explain": "乘法分配律：1/2×6+1/3×6=3+2=5。",
       "id": "g6-ma-0079",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数四则混合运算",
@@ -1358,7 +1437,8 @@
       "explain": "互为倒数的两个数相乘积是 1。",
       "id": "g6-ma-0080",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数四则混合运算",
@@ -1375,7 +1455,8 @@
       "explain": "2/7+5/7=1，所以 1-1=0。",
       "id": "g6-ma-0081",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数四则混合运算",
@@ -1392,7 +1473,8 @@
       "explain": "4/9÷4 = 4/9×1/4 = 1/9。",
       "id": "g6-ma-0082",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     },
     {
       "unit": "分数四则混合运算",
@@ -1409,7 +1491,8 @@
       "explain": "1 时 = 60 分，60×2/3 = 40（分）。",
       "id": "g6-ma-0083",
       "grade": 6,
-      "subject": "math"
+      "subject": "math",
+      "term": "上"
     }
   ],
   "meta": {
@@ -1418,6 +1501,10 @@
     "subjectName": "数学",
     "textbook": "人教版",
     "count": 83,
-    "note": "脚本生成 83 题（答案由脚本计算，选项固定种子乱序）；后续继续扩充。"
+    "note": "脚本生成 83 题（答案由脚本计算，选项固定种子乱序）；后续继续扩充。 每题带 term 字段（上/下）标明所在册。",
+    "terms": {
+      "上": 68,
+      "下": 15
+    }
   }
 }

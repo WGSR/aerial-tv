@@ -58,4 +58,10 @@
     <string name="study_set_kid_last">Должен остаться хотя бы один профиль.</string>
     <string name="study_set_kids_max">Максимум 3 профиля</string>
     <string name="study_set_kid_grade">Банк вопросов профиля переключён.</string>
+
+    <!-- Semester picker on the subject screen. -->
+    <string name="study_term">Четверть</string>
+    <string name="study_term_all">Все</string>
+    <string name="study_term_first">I полуг.</string>
+    <string name="study_term_second">II полуг.</string>
 </resources>

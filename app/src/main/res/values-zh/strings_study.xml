@@ -60,4 +60,10 @@
     <string name="study_set_kid_last">至少要保留一个档案。</string>
     <string name="study_set_kids_max">已满 3 个</string>
     <string name="study_set_kid_grade">已切换该档案的年级题库。</string>
+
+    <!-- Semester picker on the subject screen. -->
+    <string name="study_term">学期</string>
+    <string name="study_term_all">全部</string>
+    <string name="study_term_first">上册</string>
+    <string name="study_term_second">下册</string>
 </resources>

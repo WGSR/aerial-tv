@@ -92,6 +92,7 @@ private fun StudyFlow(pkg: String?, label: String) {
     var step by remember { mutableStateOf(Step.Who) }
     var kid by remember { mutableStateOf<Study.Kid?>(null) }
     var subject by remember { mutableStateOf<String?>(null) }
+    var term by remember { mutableStateOf(Questions.TERM_ALL) }
     var game by remember { mutableStateOf(Games.all.first()) }
     var won by remember { mutableStateOf(0) }
     var added by remember { mutableStateOf(0) }
@@ -106,6 +107,8 @@ private fun StudyFlow(pkg: String?, label: String) {
             )
             Step.Subject -> SubjectScreen(
                 kid = kid,
+                term = term,
+                onTerm = { term = it },
                 onPick = { subject = it; step = Step.Game },
                 onBack = { step = Step.Who },
             )
@@ -117,6 +120,7 @@ private fun StudyFlow(pkg: String?, label: String) {
             Step.Round -> RoundScreen(
                 kid = kid,
                 subject = subject,
+                term = term,
                 game = game,
                 onRoundDone = { correct ->
                     won = correct * Study.MINUTES_PER_RIGHT + (correct / Study.STREAK_EVERY) * Study.STREAK_BONUS
@@ -205,23 +209,48 @@ private fun WhoScreen(onPick: (Study.Kid) -> Unit, onCancel: () -> Unit) {
 }
 
 @Composable
-private fun SubjectScreen(kid: Study.Kid?, onPick: (String) -> Unit, onBack: () -> Unit) {
+private fun SubjectScreen(
+    kid: Study.Kid?,
+    term: String,
+    onTerm: (String) -> Unit,
+    onPick: (String) -> Unit,
+    onBack: () -> Unit,
+) {
     val context = LocalContext.current
     val subjects = remember(kid) { kid?.let { Questions.available(context, it.grade) } ?: emptyList() }
     val first = remember { FocusRequester() }
-    LaunchedEffect(subjects) { runCatching { first.requestFocus() } }
+    LaunchedEffect(kid) { runCatching { first.requestFocus() } }
     Heading(stringResource(R.string.study_subject), kid?.let { stringResource(R.string.study_answering, it.name) })
+    // Semester filter: every question carries a term ("上" / "下"); All is the default.
+    val options = listOf(
+        Questions.TERM_ALL to R.string.study_term_all,
+        Questions.terms[0] to R.string.study_term_first,
+        Questions.terms[1] to R.string.study_term_second,
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        BasicText(stringResource(R.string.study_term), style = Type.Caption.copy(color = Palette.SecondaryLabel))
+        Spacer(Modifier.width(4.dp))
+        options.forEachIndexed { i, (value, label) ->
+            TermChip(
+                label = stringResource(label),
+                selected = term == value,
+                onClick = { onTerm(value) },
+                requester = if (i == 0) first else null,
+            )
+        }
+    }
+    Spacer(Modifier.height(16.dp))
     if (subjects.isEmpty()) {
         BasicText(stringResource(R.string.study_no_bank), style = Type.Body)
     } else {
         Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
             subjects.forEachIndexed { i, key ->
                 val games = Games.forSubject(key)
+                val count = remember(kid, term, key) { Questions.bank(context, kid?.grade ?: 2, key, term).size }
                 Pressable(
-                    onClick = { if (games.isNotEmpty()) onPick(key) },
-                    enabled = games.isNotEmpty(),
+                    onClick = { if (games.isNotEmpty() && count > 0) onPick(key) },
+                    enabled = games.isNotEmpty() && count > 0,
                     modifier = Modifier.width(160.dp).height(120.dp),
-                    focusRequester = if (i == 0) first else null,
                 ) { ps ->
                     Column(
                         Modifier.fillMaxSize()
@@ -235,7 +264,7 @@ private fun SubjectScreen(kid: Study.Kid?, onPick: (String) -> Unit, onBack: () 
                         )
                         Spacer(Modifier.height(6.dp))
                         BasicText(
-                            if (games.isEmpty()) stringResource(R.string.study_coming) else stringResource(R.string.study_question_count, Questions.bank(context, kid?.grade ?: 2, key).size),
+                            if (games.isEmpty()) stringResource(R.string.study_coming) else stringResource(R.string.study_question_count, count),
                             style = Type.Caption.copy(color = if (ps.focused) Palette.OnFocus else Palette.SecondaryLabel),
                         )
                     }
@@ -286,6 +315,7 @@ private fun GameScreen(subject: String?, onPick: (Game) -> Unit, onBack: () -> U
 private fun RoundScreen(
     kid: Study.Kid?,
     subject: String?,
+    term: String,
     game: Game,
     onRoundDone: (Int) -> Unit,
     onBack: () -> Unit,
@@ -295,8 +325,8 @@ private fun RoundScreen(
     val kidId = kid?.id ?: Study.kids.first().id
     // Spaced repetition: questions whose review is due come first, then unseen ones, then the
     // ones scheduled furthest out; the order is drawn when the round starts.
-    val questions = remember(kid, subject) {
-        val bank = subject?.let { Questions.bank(context, grade, it) } ?: emptyList()
+    val questions = remember(kid, subject, term) {
+        val bank = subject?.let { Questions.bank(context, grade, it, term) } ?: emptyList()
         Cards.order(context, kidId, bank, System.currentTimeMillis(), Study.ROUND)
     }
     var index by remember { mutableStateOf(0) }
@@ -465,6 +495,29 @@ private fun DoneScreen(
             requester = first,
         )
         TextButton(stringResource(R.string.study_home), onHome)
+    }
+}
+
+@Composable
+private fun TermChip(label: String, selected: Boolean, onClick: () -> Unit, requester: FocusRequester? = null) {
+    Pressable(
+        onClick = onClick,
+        modifier = Modifier.height(44.dp).width(140.dp),
+        focusRequester = requester,
+    ) { ps ->
+        Box(
+            Modifier.fillMaxSize().background(
+                when {
+                    ps.focused -> Palette.Focus
+                    selected -> Palette.Blue
+                    else -> Palette.Fill
+                },
+                RoundedCornerShape(12.dp),
+            ),
+            contentAlignment = Alignment.Center,
+        ) {
+            BasicText(label, style = Type.Headline.copy(color = if (ps.focused) Palette.OnFocus else Palette.Label))
+        }
     }
 }
 

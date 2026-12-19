@@ -12,6 +12,8 @@ class Question(
     val grade: Int,
     val subject: String,
     val unit: String,
+    /** The semester the question belongs to: "上" or "下". */
+    val term: String,
     val knowledge: String,
     val difficulty: Int,
     val stem: String,
@@ -32,9 +34,18 @@ object Questions {
         6 to listOf("chinese", "math", "english", "morality", "science"),
     )
 
+    /** Semester filter values used by the screen; empty means every semester. */
+    const val TERM_ALL = ""
+    val terms: List<String> = listOf("上", "下")
+
     private val cache = HashMap<String, List<Question>>()
 
-    fun bank(context: Context, grade: Int, subject: String): List<Question> {
+    fun bank(context: Context, grade: Int, subject: String, term: String? = null): List<Question> {
+        val all = fullBank(context, grade, subject)
+        return if (term.isNullOrEmpty()) all else all.filter { it.term == term }
+    }
+
+    private fun fullBank(context: Context, grade: Int, subject: String): List<Question> {
         val key = "g$grade-$subject"
         cache[key]?.let { return it }
         val loaded = runCatching {
@@ -50,6 +61,7 @@ object Questions {
                         grade = o.optInt("grade", grade),
                         subject = o.optString("subject", subject),
                         unit = o.optString("unit", ""),
+                        term = o.optString("term", ""),
                         knowledge = o.optString("knowledge", ""),
                         difficulty = o.optInt("difficulty", 1),
                         stem = o.getString("stem"),
@@ -64,9 +76,10 @@ object Questions {
         return loaded
     }
 
-    fun has(context: Context, grade: Int, subject: String) = bank(context, grade, subject).isNotEmpty()
+    fun has(context: Context, grade: Int, subject: String, term: String? = null) =
+        bank(context, grade, subject, term).isNotEmpty()
 
-    /** The subjects of [grade] that have questions on this TV. */
-    fun available(context: Context, grade: Int): List<String> =
-        subjects[grade].orEmpty().filter { has(context, grade, it) }
+    /** The subjects of [grade] that have questions on this TV (for [term], or all terms). */
+    fun available(context: Context, grade: Int, term: String? = null): List<String> =
+        subjects[grade].orEmpty().filter { has(context, grade, it, term) }
 }

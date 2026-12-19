@@ -58,4 +58,10 @@
     <string name="study_set_kid_last">Має залишитися принаймні один профіль.</string>
     <string name="study_set_kids_max">Максимум 3 профілі</string>
     <string name="study_set_kid_grade">Банк питань профілю змінено.</string>
+
+    <!-- Semester picker on the subject screen. -->
+    <string name="study_term">Семестр</string>
+    <string name="study_term_all">Усі</string>
+    <string name="study_term_first">I півр.</string>
+    <string name="study_term_second">II півр.</string>
 </resources>

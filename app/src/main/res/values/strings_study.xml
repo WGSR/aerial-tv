@@ -60,4 +60,10 @@
     <string name="study_set_kid_last">At least one profile must stay.</string>
     <string name="study_set_kids_max">3 profiles is the limit</string>
     <string name="study_set_kid_grade">Question bank switched for this profile.</string>
+
+    <!-- Semester picker on the subject screen. -->
+    <string name="study_term">Term</string>
+    <string name="study_term_all">All</string>
+    <string name="study_term_first">Term 1</string>
+    <string name="study_term_second">Term 2</string>
 </resources>

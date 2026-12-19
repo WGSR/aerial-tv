@@ -39,8 +39,34 @@ jobs:
             "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools" > /dev/null || true
           fi
 
+      - name: Decode release signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.STUDY_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.STUDY_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.STUDY_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.STUDY_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            mkdir -p local
+            printf '%s' "$KEYSTORE_B64" | base64 -d > local/study-release.jks
+            cat > local/signing.properties <<EOF
+          storeFile=study-release.jks
+          storePassword=$STORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          EOF
+          else
+            echo "::warning::STUDY_KEYSTORE_B64 is not set; falling back to the debug key"
+          fi
+
       - name: Build standard release
         run: ./gradlew :app:assembleStandardRelease --no-daemon --stacktrace
+
+      - name: Verify APK identity and signer
+        run: |
+          APK=app/build/outputs/apk/standard/release/app-standard-release.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK" | grep -E "^package:|^application-label:" || true
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK" | head -4
 
       - name: Collect artifacts
         run: |

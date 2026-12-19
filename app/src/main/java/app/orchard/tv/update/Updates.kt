@@ -91,6 +91,12 @@ object Updates {
         started = true
         appContext = context.applicationContext
         prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        // A renamed fork (app.orchard.tv.study) sits beside the official Aerial: upstream releases carry
+        // the other package id and key, so never offer or download them. canInstall also stays false.
+        if (appContext.packageName != PACKAGE) {
+            Log.i(TAG, "renamed build ${appContext.packageName}: self-update from upstream is off")
+            return
+        }
         available = prefs.getString("latest", null)?.takeIf { newer(it, current) }
         checker = UpdateCheck(
             scope = scope,
