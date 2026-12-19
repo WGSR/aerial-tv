@@ -19,10 +19,15 @@ object Study {
     private var started = false
     private lateinit var app: Context
 
-    /** One child: minutes, right answers and questions stay apart from the other child's. */
+    /** One child's profile: minutes, right answers and question cards stay apart per profile. */
     data class Kid(val id: String, val name: String, val grade: Int)
 
-    val kids = listOf(Kid("g2", "二年级", 2), Kid("g6", "六年级", 6))
+    /** Profiles the parent has kept; the two defaults are there until a parent edits them. */
+    var kids: List<Kid> = listOf(Kid("g2", "二年级", 2), Kid("g6", "六年级", 6))
+        private set
+
+    /** More cards than this do not fit the "who is answering" row on the TV. */
+    const val MAX_KIDS = 3
 
     /** Questions in a round. */
     const val ROUND = 10
@@ -69,6 +74,16 @@ object Study {
         started = true
         app = context.applicationContext
         val p = prefs()
+        p.getString("kids", null)?.let { saved ->
+            val parsed = saved.split('\n').mapNotNull { line ->
+                val parts = line.split('|')
+                if (parts.size != 3) return@mapNotNull null
+                val grade = parts[2].toIntOrNull() ?: return@mapNotNull null
+                if (parts[0].isEmpty() || parts[1].isEmpty() || grade !in listOf(2, 6)) return@mapNotNull null
+                Kid(parts[0], parts[1], grade)
+            }.distinctBy { it.id }.take(MAX_KIDS)
+            if (parsed.isNotEmpty()) kids = parsed
+        }
         gateAll = p.getBoolean("gate_all", true)
         listed = p.getString("listed", null)?.split('\n')?.filter { it.isNotEmpty() }?.toSet() ?: emptySet()
         day = p.getString("day", null) ?: ""
@@ -94,6 +109,7 @@ object Study {
         prefs().edit()
             .putBoolean("gate_all", gateAll)
             .putString("listed", listed.joinToString("\n"))
+            .putString("kids", kids.joinToString("\n") { "${it.id}|${it.name}|${it.grade}" })
             .putString("day", day)
             .putLong("session_ms", sessionMs)
             .putLong("rest_left_ms", restLeftMs)
@@ -187,6 +203,53 @@ object Study {
         init(context)
         if (pkg == context.packageName) return false
         return gated(pkg)
+    }
+
+    /** The grade names shown on the TV, for the grades that have question banks. */
+    fun gradeLabel(grade: Int): String = when (grade) {
+        2 -> "二年级"
+        6 -> "六年级"
+        else -> "$grade 年级"
+    }
+
+    /** Adds a profile for another child (up to [MAX_KIDS]); null when the list is full. */
+    fun addKid(grade: Int = 2): Kid? {
+        if (!::app.isInitialized) return null
+        if (kids.size >= MAX_KIDS) return null
+        var n = 1
+        while (kids.any { it.id == "k$n" }) n++
+        val kid = Kid("k$n", "档案$n", grade)
+        kids = kids + kid
+        left[kid.id] = 0
+        earned[kid.id] = 0
+        save()
+        return kid
+    }
+
+    /** Moves a profile to another grade; a default grade name follows the grade, a custom name stays. */
+    fun setKidGrade(id: String, grade: Int) {
+        if (!::app.isInitialized || grade !in listOf(2, 6)) return
+        kids = kids.map { k ->
+            if (k.id != id) k
+            else k.copy(grade = grade, name = if (k.name == gradeLabel(k.grade)) gradeLabel(grade) else k.name)
+        }
+        save()
+    }
+
+    /**
+     * Removes a profile, its minutes and its question cards. The last profile cannot be removed:
+     * the gate needs someone to answer. Returns whether it was removed.
+     */
+    fun removeKid(context: Context, id: String): Boolean {
+        if (!::app.isInitialized) return false
+        if (kids.size <= 1 || kids.none { it.id == id }) return false
+        kids = kids.filterNot { it.id == id }
+        left.remove(id)
+        earned.remove(id)
+        prefs().edit().remove("left_$id").remove("earned_$id").apply()
+        save()
+        Cards.forget(context, id)
+        return true
     }
 
     /** A parent's choice: gate every app, or only the ones ticked in the study settings. */

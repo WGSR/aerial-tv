@@ -50,4 +50,14 @@
     <!-- Forced break after twenty minutes of continuous watching. -->
     <string name="study_rest_title">休息一下眼睛</string>
     <string name="study_rest_hint">已经连续看了 20 分钟，倒计时结束后才能继续看。</string>
+
+    <!-- Child profiles in the study settings. -->
+    <string name="study_set_kids">孩子档案</string>
+    <string name="study_set_kids_hint">每个档案独立记分钟和答题进度；点年级可切换题库，最多 3 个档案。</string>
+    <string name="study_set_add_kid">添加档案</string>
+    <string name="study_set_kid_added">已添加新档案（默认二年级），点年级可切换。</string>
+    <string name="study_set_kid_removed">已删除该档案及其分钟和答题进度。</string>
+    <string name="study_set_kid_last">至少要保留一个档案。</string>
+    <string name="study_set_kids_max">已满 3 个</string>
+    <string name="study_set_kid_grade">已切换该档案的年级题库。</string>
 </resources>

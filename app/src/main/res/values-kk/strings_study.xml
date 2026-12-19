@@ -48,4 +48,14 @@
     <!-- Forced break after twenty minutes of continuous watching. -->
     <string name="study_rest_title">Көзге демалыс</string>
     <string name="study_rest_hint">Сіз 20 минут бойы көріп отырсыз. Кері санақ аяқталғанда экран қайтады.</string>
+
+    <!-- Child profiles in the study settings. -->
+    <string name="study_set_kids">Бала профильдері</string>
+    <string name="study_set_kids_hint">Әр профильдің минуттары мен прогресі бөлек. Сыныпты басып сұрақ қорын ауыстырыңыз; 3 профильге дейін.</string>
+    <string name="study_set_add_kid">Профиль қосу</string>
+    <string name="study_set_kid_added">Профиль қосылды (2 сынып); сыныпты басып өзгертуге болады.</string>
+    <string name="study_set_kid_removed">Профиль минуттарымен және прогресімен жойылды.</string>
+    <string name="study_set_kid_last">Кемінде бір профиль қалуы керек.</string>
+    <string name="study_set_kids_max">Ең көбі 3 профиль</string>
+    <string name="study_set_kid_grade">Профильдің сұрақ қоры ауыстырылды.</string>
 </resources>

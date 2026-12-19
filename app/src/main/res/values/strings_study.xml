@@ -50,4 +50,14 @@
     <!-- Forced break after twenty minutes of continuous watching. -->
     <string name="study_rest_title">Eye break</string>
     <string name="study_rest_hint">You have been watching for 20 minutes. The screen comes back when the countdown ends.</string>
+
+    <!-- Child profiles in the study settings. -->
+    <string name="study_set_kids">Child profiles</string>
+    <string name="study_set_kids_hint">Each profile keeps its own minutes and question progress. Tap a grade to switch its question bank; up to 3 profiles.</string>
+    <string name="study_set_add_kid">Add profile</string>
+    <string name="study_set_kid_added">Profile added at grade 2; tap a grade to change it.</string>
+    <string name="study_set_kid_removed">Profile removed with its minutes and question progress.</string>
+    <string name="study_set_kid_last">At least one profile must stay.</string>
+    <string name="study_set_kids_max">3 profiles is the limit</string>
+    <string name="study_set_kid_grade">Question bank switched for this profile.</string>
 </resources>

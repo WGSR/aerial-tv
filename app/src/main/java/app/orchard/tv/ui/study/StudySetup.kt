@@ -101,6 +101,13 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
     var tick by remember { mutableStateOf(0) }
     var note by remember { mutableStateOf<String?>(null) }
     val cleared = stringResource(R.string.study_set_reset_done)
+    val kidsHint = stringResource(R.string.study_set_kids_hint)
+    val added = stringResource(R.string.study_set_kid_added)
+    val removed = stringResource(R.string.study_set_kid_removed)
+    val lastKid = stringResource(R.string.study_set_kid_last)
+    val gradeChanged = stringResource(R.string.study_set_kid_grade)
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var kids by remember { mutableStateOf(Study.kids) }
     Column(modifier.verticalScroll(rememberScrollState())) {
         BasicText(stringResource(R.string.study_set_title), style = Type.LargeTitle)
         BasicText(stringResource(R.string.study_set_hint), style = Type.Callout, modifier = Modifier.padding(top = 4.dp, bottom = 14.dp))
@@ -119,7 +126,7 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
                 }
             }
             // Read out, tick by tick: the minutes are plain memory and not Compose state.
-            for (kid in Study.kids) {
+            for (kid in kids) {
                 val left = remember(tick) { Study.minutesLeft(kid.id) }
                 val earned = remember(tick) { Study.earnedToday(kid.id) }
                 SetupRow(R.string.study_set_quota, stringResource(R.string.study_set_quota_hint), { note = it }) {
@@ -128,6 +135,57 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
                         style = Type.Callout.copy(color = Palette.Label),
                         maxLines = 1,
                     )
+                }
+            }
+            // Profiles: add one (up to the row's fit), switch a profile's grade, remove one.
+            Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(1.dp).background(Palette.Hairline))
+            Row(
+                Modifier.fillMaxWidth().height(50.dp).padding(start = 16.dp, end = 8.dp)
+                    .onFocusChanged { if (it.hasFocus) note = kidsHint },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                BasicText(stringResource(R.string.study_set_kids), style = Type.Body, modifier = Modifier.weight(1f), maxLines = 1)
+                if (kids.size < Study.MAX_KIDS) {
+                    SmallChip(stringResource(R.string.study_set_add_kid), false) {
+                        if (Study.addKid() != null) {
+                            kids = Study.kids; tick++; StudyWatch.poke(); note = added
+                        }
+                    }
+                } else {
+                    BasicText(stringResource(R.string.study_set_kids_max), style = Type.Caption)
+                }
+            }
+            for (kid in kids) {
+                Row(
+                    Modifier.fillMaxWidth().height(46.dp).padding(start = 16.dp, end = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    BasicText(kid.name, style = Type.Body, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        SmallChip(Study.gradeLabel(2), kid.grade == 2) {
+                            Study.setKidGrade(kid.id, 2); kids = Study.kids; tick++; note = gradeChanged
+                        }
+                        SmallChip(Study.gradeLabel(6), kid.grade == 6) {
+                            Study.setKidGrade(kid.id, 6); kids = Study.kids; tick++; note = gradeChanged
+                        }
+                        Pressable(
+                            onClick = {
+                                if (Study.removeKid(context, kid.id)) {
+                                    kids = Study.kids; tick++; StudyWatch.poke(); note = removed
+                                } else note = lastKid
+                            },
+                            enabled = kids.size > 1,
+                            focusedScale = 1.06f,
+                        ) { state ->
+                            Box(
+                                Modifier.size(36.dp).clip(RoundedCornerShape(50))
+                                    .background(if (state.focused) Palette.Focus else Palette.Fill),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                GlyphIcon(Glyph.Trash, if (state.focused) Palette.OnFocus else Palette.TertiaryLabel, 16.dp)
+                            }
+                        }
+                    }
                 }
             }
             SetupRow(R.string.study_set_reset, stringResource(R.string.study_set_reset_hint), { note = it }) {

@@ -183,7 +183,15 @@ private fun WhoScreen(onPick: (Study.Kid) -> Unit, onCancel: () -> Unit) {
                     verticalArrangement = Arrangement.Center,
                 ) {
                     BasicText(kid.name, style = Type.LargeTitle.copy(color = if (ps.focused) Palette.OnFocus else Palette.Label))
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(4.dp))
+                    // A parent-added profile keeps its own name, so the grade it answers is shown too.
+                    if (kid.name != Study.gradeLabel(kid.grade)) {
+                        BasicText(
+                            Study.gradeLabel(kid.grade),
+                            style = Type.Caption.copy(color = if (ps.focused) Palette.OnFocus else Palette.SecondaryLabel),
+                        )
+                    }
+                    Spacer(Modifier.height(6.dp))
                     BasicText(
                         stringResource(R.string.study_left, Study.minutesLeft(kid.id)),
                         style = Type.Callout.copy(color = if (ps.focused) Palette.OnFocus else Palette.SecondaryLabel),

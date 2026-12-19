@@ -103,6 +103,18 @@ object Cards {
             ?.apply()
     }
 
+    /** Drops every card of a removed profile, in memory and on disk. */
+    fun forget(context: Context, kid: String) {
+        ensure(context)
+        val prefix = "$kid|"
+        val gone = cards.keys.filter { it.startsWith(prefix) }
+        if (gone.isEmpty()) return
+        for (k in gone) cards.remove(k)
+        val edit = app?.getSharedPreferences(PREFS, Context.MODE_PRIVATE)?.edit() ?: return
+        for (k in gone) edit.remove(k)
+        edit.apply()
+    }
+
     /** How many of [bank] are waiting for review right now. */
     fun dueCount(context: Context, kid: String, bank: List<Question>, nowMs: Long): Int {
         ensure(context)

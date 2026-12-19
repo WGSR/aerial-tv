@@ -48,4 +48,14 @@
     <!-- Forced break after twenty minutes of continuous watching. -->
     <string name="study_rest_title">Перерва для очей</string>
     <string name="study_rest_hint">Ви дивитеся вже 20 хвилин. Екран повернеться, коли завершиться відлік.</string>
+
+    <!-- Child profiles in the study settings. -->
+    <string name="study_set_kids">Профілі дітей</string>
+    <string name="study_set_kids_hint">Кожен профіль має свої хвилини й прогрес. Натисніть клас, щоб змінити банк питань; до 3 профілів.</string>
+    <string name="study_set_add_kid">Додати профіль</string>
+    <string name="study_set_kid_added">Профіль додано (2 клас); натисніть клас, щоб змінити.</string>
+    <string name="study_set_kid_removed">Профіль видалено разом із хвилинами й прогресом.</string>
+    <string name="study_set_kid_last">Має залишитися принаймні один профіль.</string>
+    <string name="study_set_kids_max">Максимум 3 профілі</string>
+    <string name="study_set_kid_grade">Банк питань профілю змінено.</string>
 </resources>
