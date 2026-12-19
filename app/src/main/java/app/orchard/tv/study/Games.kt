@@ -8,8 +8,8 @@ class Game(val id: String, val name: String, val subjects: Set<String>)
 
 object Games {
     val all = listOf(
-        Game("monopoly", "大富翁", setOf("math", "chinese", "english", "morality")),
-        Game("tower", "塔防答题", setOf("math", "science")),
+        Game("monopoly", "大富翁", setOf("math", "chinese", "english", "science", "morality")),
+        Game("tower", "塔防答题", setOf("math", "chinese", "english", "science", "morality")),
         Game("match", "消消乐配对", setOf("chinese", "english")),
         Game("cards", "抽卡集卡", setOf("science", "math")),
         Game("pet", "宠物养成", setOf("science", "morality")),
