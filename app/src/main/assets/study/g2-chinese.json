@@ -4,11 +4,11 @@
     "subject": "chinese",
     "subjectName": "语文",
     "textbook": "人教版（统编）",
-    "count": 63,
-    "note": "第 1 批为样张 25 题，第 2 批人工编写覆盖识字、词语、句子、古诗与课文；持续扩充中。 每题带 term 字段（上/下）标明所在册。",
+    "count": 90,
+    "note": "第 1 批为样张 25 题，第 2 批人工编写覆盖识字、词语、句子、古诗与课文；持续扩充中。 每题带 term 字段（上/下）标明所在册。 第 3 批扩充 27 题（按单元补拼音、字词、古诗与课文）。",
     "terms": {
-      "上": 41,
-      "下": 22
+      "上": 56,
+      "下": 34
     }
   },
   "questions": [
@@ -1145,6 +1145,492 @@
       "answer": 0,
       "explain": "叶子被蚜虫吃掉，葫芦就得不到养料，种葫芦的人不懂得事物之间是有联系的。",
       "term": "上"
+    },
+    {
+      "id": "g2-cn-0064",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "识字与拼音",
+      "knowledge": "多音字",
+      "difficulty": 1,
+      "stem": "“银行”的“行”应该读什么？",
+      "options": [
+        "hàng",
+        "xìng",
+        "xíng",
+        "háng"
+      ],
+      "answer": 3,
+      "explain": "“银行”读 yín háng，“行走”才读 xíng。",
+      "term": "下"
+    },
+    {
+      "id": "g2-cn-0065",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "识字与拼音",
+      "knowledge": "多音字",
+      "difficulty": 1,
+      "stem": "“快乐”的“乐”应该读什么？",
+      "options": [
+        "yuè",
+        "lè",
+        "lē",
+        "liè"
+      ],
+      "answer": 1,
+      "explain": "“快乐”读 kuài lè；“音乐”读 yīn yuè。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0066",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "识字与拼音",
+      "knowledge": "多音字",
+      "difficulty": 1,
+      "stem": "“种树”的“种”应该读什么？",
+      "options": [
+        "chóng",
+        "zhǒng",
+        "zhōng",
+        "zhòng"
+      ],
+      "answer": 3,
+      "explain": "表示种植时读 zhòng，表示种子、种类时读 zhǒng。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0067",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "识字与拼音",
+      "knowledge": "多音字",
+      "difficulty": 1,
+      "stem": "“睡觉”的“觉”应该读什么？",
+      "options": [
+        "jiǎo",
+        "jué",
+        "jiào",
+        "jiao"
+      ],
+      "answer": 2,
+      "explain": "“睡觉”读 shuì jiào；“觉得”读 jué de。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0068",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "识字与拼音",
+      "knowledge": "多音字",
+      "difficulty": 1,
+      "stem": "“头发”的“发”应该读什么？",
+      "options": [
+        "fà",
+        "fāi",
+        "fā",
+        "fǎ"
+      ],
+      "answer": 0,
+      "explain": "“头发”读 tóu fa（fà）；“发现”读 fā xiàn。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0069",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "识字与写字",
+      "knowledge": "汉字结构",
+      "difficulty": 1,
+      "stem": "“安”字是什么结构？",
+      "options": [
+        "上下结构",
+        "左右结构",
+        "全包围结构",
+        "半包围结构"
+      ],
+      "answer": 0,
+      "explain": "“安”上面是宝盖头，下面是“女”，是上下结构。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0070",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "识字与写字",
+      "knowledge": "偏旁部首",
+      "difficulty": 1,
+      "stem": "“休”字的偏旁是什么？",
+      "options": [
+        "木字旁",
+        "单人旁",
+        "提手旁",
+        "双人旁"
+      ],
+      "answer": 1,
+      "explain": "“休”左边是单人旁，右边是“木”。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0071",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "识字与写字",
+      "knowledge": "汉字结构",
+      "difficulty": 1,
+      "stem": "“林”字是什么结构？",
+      "options": [
+        "品字结构",
+        "左右结构",
+        "上下结构",
+        "全包围结构"
+      ],
+      "answer": 1,
+      "explain": "两个“木”左右并排，是左右结构。",
+      "term": "下"
+    },
+    {
+      "id": "g2-cn-0072",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "识字与写字",
+      "knowledge": "偏旁部首",
+      "difficulty": 1,
+      "stem": "“河”字的偏旁是什么？",
+      "options": [
+        "三点水",
+        "口字旁",
+        "单人旁",
+        "土字旁"
+      ],
+      "answer": 0,
+      "explain": "“河”与水有关，偏旁是三点水。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0073",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "识字与写字",
+      "knowledge": "汉字结构",
+      "difficulty": 1,
+      "stem": "“晶”字由几个“日”组成？",
+      "options": [
+        "4 个",
+        "1 个",
+        "3 个",
+        "2 个"
+      ],
+      "answer": 2,
+      "explain": "“晶”是品字结构，由三个“日”组成。",
+      "term": "下"
+    },
+    {
+      "id": "g2-cn-0074",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "词语积累",
+      "knowledge": "量词",
+      "difficulty": 1,
+      "stem": "一（　）伞，括号里填哪个词最合适？",
+      "options": [
+        "座",
+        "把",
+        "条",
+        "朵"
+      ],
+      "answer": 1,
+      "explain": "伞用“把”作量词：一把伞。",
+      "term": "下"
+    },
+    {
+      "id": "g2-cn-0075",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "词语积累",
+      "knowledge": "量词",
+      "difficulty": 1,
+      "stem": "一（　）大树，括号里填哪个词最合适？",
+      "options": [
+        "朵",
+        "匹",
+        "棵",
+        "条"
+      ],
+      "answer": 2,
+      "explain": "树用“棵”作量词：一棵大树。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0076",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "词语积累",
+      "knowledge": "反义词",
+      "difficulty": 1,
+      "stem": "“粗”的反义词是哪个？",
+      "options": [
+        "重",
+        "细",
+        "大",
+        "长"
+      ],
+      "answer": 1,
+      "explain": "粗和细是一对反义词。",
+      "term": "下"
+    },
+    {
+      "id": "g2-cn-0077",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "词语积累",
+      "knowledge": "反义词",
+      "difficulty": 1,
+      "stem": "“深”的反义词是哪个？",
+      "options": [
+        "远",
+        "浅",
+        "多",
+        "高"
+      ],
+      "answer": 1,
+      "explain": "深和浅是一对反义词。",
+      "term": "下"
+    },
+    {
+      "id": "g2-cn-0078",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "词语积累",
+      "knowledge": "近义词",
+      "difficulty": 1,
+      "stem": "“美丽”的近义词是哪个？",
+      "options": [
+        "高大",
+        "难看",
+        "漂亮",
+        "整齐"
+      ],
+      "answer": 2,
+      "explain": "美丽和漂亮意思相近。",
+      "term": "下"
+    },
+    {
+      "id": "g2-cn-0079",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "词语积累",
+      "knowledge": "近义词",
+      "difficulty": 1,
+      "stem": "“认真”的近义词是哪个？",
+      "options": [
+        "马虎",
+        "仔细",
+        "高兴",
+        "慢慢"
+      ],
+      "answer": 1,
+      "explain": "认真和仔细意思相近。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0080",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "词语积累",
+      "knowledge": "近义词",
+      "difficulty": 1,
+      "stem": "“著名”的近义词是哪个？",
+      "options": [
+        "普通",
+        "无名",
+        "有名",
+        "奇怪"
+      ],
+      "answer": 2,
+      "explain": "著名就是有名。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0081",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "句子",
+      "knowledge": "标点符号",
+      "difficulty": 1,
+      "stem": "“今天天气真冷啊（　）”句末应该用什么标点？",
+      "options": [
+        "。",
+        "？",
+        "，",
+        "！"
+      ],
+      "answer": 3,
+      "explain": "表示强烈感叹语气用感叹号。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0082",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "句子",
+      "knowledge": "标点符号",
+      "difficulty": 1,
+      "stem": "“你几岁了（　）”句末应该用什么标点？",
+      "options": [
+        "。",
+        "！",
+        "、",
+        "？"
+      ],
+      "answer": 3,
+      "explain": "表示疑问用问号。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0083",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "句子",
+      "knowledge": "标点符号",
+      "difficulty": 1,
+      "stem": "“我喜欢苹果、香蕉（　）梨。”括号里应该用什么标点？",
+      "options": [
+        "，",
+        "、",
+        "。",
+        "？"
+      ],
+      "answer": 1,
+      "explain": "句子中并列的词语之间用顿号。",
+      "term": "下"
+    },
+    {
+      "id": "g2-cn-0084",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "古诗",
+      "knowledge": "古诗默写",
+      "difficulty": 1,
+      "stem": "《赠汪伦》中“桃花潭水深千尺”的下一句是什么？",
+      "options": [
+        "疑是银河落九天",
+        "不及汪伦送我情",
+        "低头思故乡",
+        "处处闻啼鸟"
+      ],
+      "answer": 1,
+      "explain": "李白《赠汪伦》：桃花潭水深千尺，不及汪伦送我情。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0085",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "古诗",
+      "knowledge": "古诗默写",
+      "difficulty": 1,
+      "stem": "《村居》中“草长莺飞二月天”的下一句是什么？",
+      "options": [
+        "拂堤杨柳醉春烟",
+        "碧玉妆成一树高",
+        "春风吹又生",
+        "忙趁东风放纸鸢"
+      ],
+      "answer": 0,
+      "explain": "高鼎《村居》：草长莺飞二月天，拂堤杨柳醉春烟。",
+      "term": "下"
+    },
+    {
+      "id": "g2-cn-0086",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "古诗",
+      "knowledge": "古诗默写",
+      "difficulty": 1,
+      "stem": "《悯农》中“锄禾日当午”的下一句是什么？",
+      "options": [
+        "秋收万颗子",
+        "粒粒皆辛苦",
+        "谁知盘中餐",
+        "汗滴禾下土"
+      ],
+      "answer": 3,
+      "explain": "李绅《悯农》：锄禾日当午，汗滴禾下土。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0087",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "古诗",
+      "knowledge": "古诗理解",
+      "difficulty": 1,
+      "stem": "《赋得古原草送别》中“离离原上草”的下一句是什么？",
+      "options": [
+        "野火烧不尽",
+        "春风吹又生",
+        "远芳侵古道",
+        "一岁一枯荣"
+      ],
+      "answer": 3,
+      "explain": "白居易诗句：离离原上草，一岁一枯荣。",
+      "term": "下"
+    },
+    {
+      "id": "g2-cn-0088",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "课文",
+      "knowledge": "课文内容",
+      "difficulty": 1,
+      "stem": "《坐井观天》中，青蛙认为天有多大？",
+      "options": [
+        "像大海一样大",
+        "无边无际",
+        "像屋顶那么大",
+        "只有井口那么大"
+      ],
+      "answer": 3,
+      "explain": "青蛙坐在井里，只看到井口那么大的一块天。",
+      "term": "上"
+    },
+    {
+      "id": "g2-cn-0089",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "课文",
+      "knowledge": "课文内容",
+      "difficulty": 1,
+      "stem": "《小马过河》中，小马最后明白了一个什么道理？",
+      "options": [
+        "河水很深不能过",
+        "听别人说就行了",
+        "河水很浅随便过",
+        "遇到事情要自己动脑筋、去试一试"
+      ],
+      "answer": 3,
+      "explain": "小马亲自下水才知道河水既不深也不浅，遇事要动脑、亲身尝试。",
+      "term": "下"
+    },
+    {
+      "id": "g2-cn-0090",
+      "grade": 2,
+      "subject": "chinese",
+      "unit": "词语理解",
+      "knowledge": "成语理解",
+      "difficulty": 1,
+      "stem": "“守株待兔”这个成语告诉我们什么？",
+      "options": [
+        "种树很重要",
+        "不能心存侥幸，要靠自己的努力",
+        "兔子跑得很快",
+        "要耐心等待机会"
+      ],
+      "answer": 1,
+      "explain": "守株待兔比喻不主动努力，妄想不劳而获。",
+      "term": "下"
     }
   ]
 }

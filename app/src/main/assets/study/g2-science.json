@@ -503,6 +503,294 @@
       "answer": 1,
       "explain": "良好的用眼习惯能保护视力，看书姿势要端正，注意休息。",
       "term": "下"
+    },
+    {
+      "id": "g2-sc-0029",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们的地球家园",
+      "knowledge": "太阳与影子",
+      "difficulty": 1,
+      "stem": "一天中，什么时候物体的影子最短？",
+      "options": [
+        "傍晚",
+        "中午",
+        "早晨",
+        "半夜"
+      ],
+      "answer": 1,
+      "explain": "中午太阳位置最高，影子最短。",
+      "term": "上"
+    },
+    {
+      "id": "g2-sc-0030",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们的地球家园",
+      "knowledge": "月相",
+      "difficulty": 1,
+      "stem": "晴朗的夜晚，有时能看到月亮弯弯像小船，这是因为？",
+      "options": [
+        "月亮被云遮住了",
+        "月亮自己会发光",
+        "月亮变少了",
+        "我们看到的月亮被太阳照亮的部分不同"
+      ],
+      "answer": 3,
+      "explain": "月亮不发光，它反射太阳光，从地球上看被照亮部分的形状不同。",
+      "term": "上"
+    },
+    {
+      "id": "g2-sc-0031",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们的地球家园",
+      "knowledge": "天气",
+      "difficulty": 1,
+      "stem": "下面哪种不是天气现象？",
+      "options": [
+        "刮风",
+        "下雨",
+        "高山",
+        "下雪"
+      ],
+      "answer": 2,
+      "explain": "高山是地形，不是天气现象。",
+      "term": "上"
+    },
+    {
+      "id": "g2-sc-0032",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们的地球家园",
+      "knowledge": "季节",
+      "difficulty": 1,
+      "stem": "秋天很多树叶会变黄、落下，这主要与什么有关？",
+      "options": [
+        "风变大了",
+        "白天变长了",
+        "雨水变多了",
+        "气温降低"
+      ],
+      "answer": 3,
+      "explain": "秋天天气转凉、气温降低，树叶变黄落下。",
+      "term": "上"
+    },
+    {
+      "id": "g2-sc-0033",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们的地球家园",
+      "knowledge": "太阳的位置",
+      "difficulty": 1,
+      "stem": "傍晚太阳落山的方向是？",
+      "options": [
+        "北边",
+        "西边",
+        "东边",
+        "南边"
+      ],
+      "answer": 1,
+      "explain": "太阳东升西落，傍晚在西边落下。",
+      "term": "上"
+    },
+    {
+      "id": "g2-sc-0034",
+      "grade": 2,
+      "subject": "science",
+      "unit": "材料",
+      "knowledge": "材料的特性",
+      "difficulty": 1,
+      "stem": "下面哪种材料是透明的？",
+      "options": [
+        "纸板",
+        "玻璃",
+        "木头",
+        "铁"
+      ],
+      "answer": 1,
+      "explain": "玻璃透明，透过它能看见物体。",
+      "term": "上"
+    },
+    {
+      "id": "g2-sc-0035",
+      "grade": 2,
+      "subject": "science",
+      "unit": "材料",
+      "knowledge": "材料的特性",
+      "difficulty": 1,
+      "stem": "下面哪种材料最容易被水浸湿？",
+      "options": [
+        "塑料",
+        "玻璃",
+        "纸",
+        "金属"
+      ],
+      "answer": 2,
+      "explain": "纸吸水，容易被水浸湿。",
+      "term": "上"
+    },
+    {
+      "id": "g2-sc-0036",
+      "grade": 2,
+      "subject": "science",
+      "unit": "材料",
+      "knowledge": "材料的特性",
+      "difficulty": 1,
+      "stem": "下面哪种材料可以反复使用、不容易破碎？",
+      "options": [
+        "陶瓷盆",
+        "塑料袋",
+        "玻璃杯",
+        "瓷碗"
+      ],
+      "answer": 1,
+      "explain": "塑料袋结实、不易碎。",
+      "term": "上"
+    },
+    {
+      "id": "g2-sc-0037",
+      "grade": 2,
+      "subject": "science",
+      "unit": "磁铁",
+      "knowledge": "磁铁的性质",
+      "difficulty": 1,
+      "stem": "用磁铁隔着纸能吸起铁钉吗？",
+      "options": [
+        "不能",
+        "只能吸木屑",
+        "只能吸纸",
+        "能"
+      ],
+      "answer": 3,
+      "explain": "磁力可以穿过纸，隔着纸也能吸起铁钉。",
+      "term": "下"
+    },
+    {
+      "id": "g2-sc-0038",
+      "grade": 2,
+      "subject": "science",
+      "unit": "磁铁",
+      "knowledge": "磁极",
+      "difficulty": 1,
+      "stem": "两个磁铁的南极（S 极）相互靠近时，会怎样？",
+      "options": [
+        "互相吸引",
+        "没有变化",
+        "粘在一起",
+        "互相排斥"
+      ],
+      "answer": 3,
+      "explain": "同名磁极相斥，异名磁极相吸。",
+      "term": "下"
+    },
+    {
+      "id": "g2-sc-0039",
+      "grade": 2,
+      "subject": "science",
+      "unit": "磁铁",
+      "knowledge": "磁铁的应用",
+      "difficulty": 1,
+      "stem": "下面哪个物品利用了磁铁？",
+      "options": [
+        "冰箱门上的磁贴",
+        "玻璃杯",
+        "棉布手套",
+        "木头椅子"
+      ],
+      "answer": 0,
+      "explain": "冰箱磁贴利用了磁铁能吸引铁的性质。",
+      "term": "下"
+    },
+    {
+      "id": "g2-sc-0040",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "人体",
+      "difficulty": 1,
+      "stem": "我们呼吸时，空气主要通过哪个器官进入身体？",
+      "options": [
+        "耳朵",
+        "鼻子",
+        "嘴巴",
+        "眼睛"
+      ],
+      "answer": 1,
+      "explain": "呼吸时空气主要通过鼻子进入身体。",
+      "term": "下"
+    },
+    {
+      "id": "g2-sc-0041",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "人体",
+      "difficulty": 1,
+      "stem": "下面哪一种做法能保护牙齿？",
+      "options": [
+        "不刷牙就睡觉",
+        "早晚刷牙、少吃糖",
+        "常常咬硬物",
+        "多吃糖果"
+      ],
+      "answer": 1,
+      "explain": "早晚刷牙、少吃甜食可以保护牙齿。",
+      "term": "下"
+    },
+    {
+      "id": "g2-sc-0042",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "骨骼与运动",
+      "difficulty": 1,
+      "stem": "我们能跑、能跳，主要靠身体里的什么？",
+      "options": [
+        "眼睛和耳朵",
+        "牙齿和舌头",
+        "骨骼和肌肉",
+        "头发和皮肤"
+      ],
+      "answer": 2,
+      "explain": "骨骼支撑身体，肌肉牵动骨骼，我们才能运动。",
+      "term": "下"
+    },
+    {
+      "id": "g2-sc-0043",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "感官",
+      "difficulty": 1,
+      "stem": "闭上眼睛，我们还能知道食物是酸还是甜吗？",
+      "options": [
+        "能，用耳朵听",
+        "不能，什么都感觉不到",
+        "能，用手看",
+        "能，用舌头尝"
+      ],
+      "answer": 3,
+      "explain": "舌头上有味蕾，是味觉器官。",
+      "term": "下"
+    },
+    {
+      "id": "g2-sc-0044",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "植物生长",
+      "difficulty": 1,
+      "stem": "把绿豆种子放在完全没有水的地方，它会发芽吗？",
+      "options": [
+        "会",
+        "先发芽再枯",
+        "不会",
+        "长得更快"
+      ],
+      "answer": 2,
+      "explain": "种子发芽需要水、空气和适宜的温度，没有水不会发芽。",
+      "term": "下"
     }
   ],
   "meta": {
@@ -510,11 +798,11 @@
     "subject": "science",
     "subjectName": "科学",
     "textbook": "教科版",
-    "count": 28,
-    "note": "人工编写覆盖教科版二年级上、下册主要单元（地球家园、材料、磁铁、我们自己）。 每题带 term 字段（上/下）标明所在册。",
+    "count": 44,
+    "note": "人工编写覆盖教科版二年级上、下册主要单元（地球家园、材料、磁铁、我们自己）。 每题带 term 字段（上/下）标明所在册。 第 3 批扩充 16 题（按单元补科学常识）。",
     "terms": {
-      "上": 11,
-      "下": 17
+      "上": 19,
+      "下": 25
     }
   }
 }

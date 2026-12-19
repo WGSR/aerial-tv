@@ -503,6 +503,330 @@
       "answer": 3,
       "explain": "玩游戏要守规则，排队轮流、注意安全。",
       "term": "下"
+    },
+    {
+      "id": "g2-mo-0029",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的节假日",
+      "knowledge": "节日常识",
+      "difficulty": 1,
+      "stem": "儿童的节日是几月几日？",
+      "options": [
+        "10 月 1 日",
+        "5 月 1 日",
+        "9 月 10 日",
+        "6 月 1 日"
+      ],
+      "answer": 3,
+      "explain": "6 月 1 日是国际儿童节。",
+      "term": "上"
+    },
+    {
+      "id": "g2-mo-0030",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的节假日",
+      "knowledge": "节日常识",
+      "difficulty": 1,
+      "stem": "教师节是几月几日？",
+      "options": [
+        "9 月 10 日",
+        "10 月 1 日",
+        "5 月 1 日",
+        "6 月 1 日"
+      ],
+      "answer": 0,
+      "explain": "9 月 10 日是我国的教师节。",
+      "term": "上"
+    },
+    {
+      "id": "g2-mo-0031",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的节假日",
+      "knowledge": "节日常识",
+      "difficulty": 1,
+      "stem": "春节是农历的哪一天？",
+      "options": [
+        "五月初五",
+        "正月初一",
+        "九月初九",
+        "八月十五"
+      ],
+      "answer": 1,
+      "explain": "春节是农历正月初一。",
+      "term": "上"
+    },
+    {
+      "id": "g2-mo-0032",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的国家",
+      "knowledge": "国家象征",
+      "difficulty": 1,
+      "stem": "我们国家的国歌是？",
+      "options": [
+        "《歌唱祖国》",
+        "《义勇军进行曲》",
+        "《我和我的祖国》",
+        "《黄河大合唱》"
+      ],
+      "answer": 1,
+      "explain": "《义勇军进行曲》是我们的国歌。",
+      "term": "上"
+    },
+    {
+      "id": "g2-mo-0033",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的班级",
+      "knowledge": "班级生活",
+      "difficulty": 1,
+      "stem": "下面的班级值日工作中，最能体现责任心的是？",
+      "options": [
+        "忘记值日也不管",
+        "随便扫两下就走",
+        "认真完成自己的值日任务",
+        "把工作都推给别人"
+      ],
+      "answer": 2,
+      "explain": "值日时认真做好自己的事，是有责任心的表现。",
+      "term": "上"
+    },
+    {
+      "id": "g2-mo-0034",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的班级",
+      "knowledge": "合作",
+      "difficulty": 1,
+      "stem": "小组合作完成任务时，遇到不同意见应该怎么做？",
+      "options": [
+        "谁声音大听谁的",
+        "生气不干了",
+        "认真倾听，商量出好办法",
+        "各干各的不管别人"
+      ],
+      "answer": 2,
+      "explain": "合作时要倾听、商量，共同找到解决办法。",
+      "term": "上"
+    },
+    {
+      "id": "g2-mo-0035",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们在公共场所",
+      "knowledge": "公共场所规则",
+      "difficulty": 1,
+      "stem": "在公共场所等候上车时，我们应该怎么做？",
+      "options": [
+        "自觉排队，先下后上",
+        "堵在车门口",
+        "插队",
+        "抢着往前挤"
+      ],
+      "answer": 0,
+      "explain": "公共场所要排队守秩序，先下后上。",
+      "term": "上"
+    },
+    {
+      "id": "g2-mo-0036",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们在公共场所",
+      "knowledge": "公共场所规则",
+      "difficulty": 1,
+      "stem": "在图书馆看书时，下面哪种做法是正确的？",
+      "options": [
+        "把书带回家不还",
+        "保持安静，看完把书放回原处",
+        "大声说话",
+        "在书上乱画"
+      ],
+      "answer": 1,
+      "explain": "图书馆要保持安静、爱护图书。",
+      "term": "上"
+    },
+    {
+      "id": "g2-mo-0037",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们在公共场所",
+      "knowledge": "公共场所规则",
+      "difficulty": 1,
+      "stem": "在公园里看到美丽的花，我们应该怎么做？",
+      "options": [
+        "摘下来带回家",
+        "摇树枝让花掉落",
+        "踩进花坛拍照",
+        "只欣赏不采摘"
+      ],
+      "answer": 3,
+      "explain": "公共场所要爱护花草树木。",
+      "term": "上"
+    },
+    {
+      "id": "g2-mo-0038",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们生活的地方",
+      "knowledge": "家乡",
+      "difficulty": 1,
+      "stem": "我们的家乡在变化，下面哪种变化是好的？",
+      "options": [
+        "环境变整洁，交通更方便",
+        "河水被污染",
+        "垃圾越堆越多",
+        "绿地越来越少"
+      ],
+      "answer": 0,
+      "explain": "家乡变美、生活变方便是好的变化。",
+      "term": "上"
+    },
+    {
+      "id": "g2-mo-0039",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们生活的地方",
+      "knowledge": "邻里相处",
+      "difficulty": 1,
+      "stem": "邻居阿姨提着很多东西上楼，你会怎么做？",
+      "options": [
+        "装作没看见",
+        "把门关上",
+        "主动帮忙提一些",
+        "笑她拿不动"
+      ],
+      "answer": 2,
+      "explain": "邻里之间要互相帮助。",
+      "term": "上"
+    },
+    {
+      "id": "g2-mo-0040",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我会保护自己",
+      "knowledge": "安全自护",
+      "difficulty": 1,
+      "stem": "发现着火时，应该拨打哪个电话？",
+      "options": [
+        "122",
+        "119",
+        "120",
+        "110"
+      ],
+      "answer": 1,
+      "explain": "火警电话是 119。",
+      "term": "下"
+    },
+    {
+      "id": "g2-mo-0041",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我会保护自己",
+      "knowledge": "安全自护",
+      "difficulty": 1,
+      "stem": "有人受伤生病需要急救，应该拨打哪个电话？",
+      "options": [
+        "119",
+        "110",
+        "122",
+        "120"
+      ],
+      "answer": 3,
+      "explain": "医疗急救电话是 120。",
+      "term": "下"
+    },
+    {
+      "id": "g2-mo-0042",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我会保护自己",
+      "knowledge": "安全自护",
+      "difficulty": 1,
+      "stem": "夏天想游泳，下面哪种做法是安全的？",
+      "options": [
+        "在大人陪同下去正规游泳池",
+        "和同学去水库游",
+        "跳进陌生水塘",
+        "独自去河里游"
+      ],
+      "answer": 0,
+      "explain": "游泳要有大人陪同，去安全的正规场所，不能私自下水。",
+      "term": "下"
+    },
+    {
+      "id": "g2-mo-0043",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我会保护自己",
+      "knowledge": "安全自护",
+      "difficulty": 1,
+      "stem": "在商场和家人走散了，正确的做法是？",
+      "options": [
+        "跟着陌生人走",
+        "自己乱跑找",
+        "大哭着跑出商场",
+        "找工作人员帮忙或留在原地等"
+      ],
+      "answer": 3,
+      "explain": "走散后不要跟陌生人走，应找工作人员或留在原地。",
+      "term": "下"
+    },
+    {
+      "id": "g2-mo-0044",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "绿色小卫士",
+      "knowledge": "环保",
+      "difficulty": 1,
+      "stem": "下面哪种做法是节约用电？",
+      "options": [
+        "离开房间随手关灯",
+        "白天也开着所有的灯",
+        "空调开到最冷盖棉被",
+        "电视没人看也开着"
+      ],
+      "answer": 0,
+      "explain": "随手关灯、少开不必要的电器是节约用电。",
+      "term": "下"
+    },
+    {
+      "id": "g2-mo-0045",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "绿色小卫士",
+      "knowledge": "垃圾分类",
+      "difficulty": 1,
+      "stem": "吃剩的果皮、菜叶属于哪一类垃圾？",
+      "options": [
+        "有害垃圾",
+        "厨余垃圾",
+        "其他垃圾",
+        "可回收物"
+      ],
+      "answer": 1,
+      "explain": "果皮菜叶是易腐烂的厨余垃圾。",
+      "term": "下"
+    },
+    {
+      "id": "g2-mo-0046",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们好好玩",
+      "knowledge": "游戏安全",
+      "difficulty": 1,
+      "stem": "课间在走廊里，下面哪种玩法最安全？",
+      "options": [
+        "推同学玩",
+        "慢步走，不追逐推挤",
+        "在走廊赛跑",
+        "趴在栏杆上滑"
+      ],
+      "answer": 1,
+      "explain": "走廊里慢步走、不推挤，才安全。",
+      "term": "下"
     }
   ],
   "meta": {
@@ -510,11 +834,11 @@
     "subject": "morality",
     "subjectName": "道德与法治",
     "textbook": "人教版（统编）",
-    "count": 28,
-    "note": "人工编写覆盖统编二年级上、下册主要单元（节假日、班级、公共场所、环保、自我保护等）。 每题带 term 字段（上/下）标明所在册。",
+    "count": 46,
+    "note": "人工编写覆盖统编二年级上、下册主要单元（节假日、班级、公共场所、环保、自我保护等）。 每题带 term 字段（上/下）标明所在册。 第 3 批扩充 18 题（按单元补道法常识）。",
     "terms": {
-      "上": 17,
-      "下": 11
+      "上": 28,
+      "下": 18
     }
   }
 }

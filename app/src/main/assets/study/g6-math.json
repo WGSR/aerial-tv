@@ -1493,6 +1493,3336 @@
       "grade": 6,
       "subject": "math",
       "term": "上"
+    },
+    {
+      "id": "g6-ma-0084",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/2 × 1/2 = ？",
+      "options": [
+        "2/5",
+        "1/5",
+        "1/2",
+        "1/4"
+      ],
+      "answer": 3,
+      "explain": "分子相乘 1×1=1，分母相乘 2×2=4，约分得 1/4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0085",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/2 × 1/3 = ？",
+      "options": [
+        "1/7",
+        "1/6",
+        "2/7",
+        "1/3"
+      ],
+      "answer": 1,
+      "explain": "分子相乘 1×1=1，分母相乘 2×3=6，约分得 1/6。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0086",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/2 × 3/4 = ？",
+      "options": [
+        "1/4",
+        "1/2",
+        "1/3",
+        "3/8"
+      ],
+      "answer": 3,
+      "explain": "分子相乘 1×3=3，分母相乘 2×4=8，约分得 3/8。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0087",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/2 × 2/5 = ？",
+      "options": [
+        "2/5",
+        "1/6",
+        "1/5",
+        "1/3"
+      ],
+      "answer": 2,
+      "explain": "分子相乘 1×2=2，分母相乘 2×5=10，约分得 1/5。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0088",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/2 × 3/5 = ？",
+      "options": [
+        "3/10",
+        "3/11",
+        "1/5",
+        "2/5"
+      ],
+      "answer": 0,
+      "explain": "分子相乘 1×3=3，分母相乘 2×5=10，约分得 3/10。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0089",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/3 × 1/2 = ？",
+      "options": [
+        "2/7",
+        "1/7",
+        "1/6",
+        "1/3"
+      ],
+      "answer": 2,
+      "explain": "分子相乘 1×1=1，分母相乘 3×2=6，约分得 1/6。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0090",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/3 × 1/3 = ？",
+      "options": [
+        "1/5",
+        "1/10",
+        "1/9",
+        "2/9"
+      ],
+      "answer": 2,
+      "explain": "分子相乘 1×1=1，分母相乘 3×3=9，约分得 1/9。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0091",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/3 × 2/3 = ？",
+      "options": [
+        "2/9",
+        "1/3",
+        "1/9",
+        "1/5"
+      ],
+      "answer": 0,
+      "explain": "分子相乘 1×2=2，分母相乘 3×3=9，约分得 2/9。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0092",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/3 × 1/4 = ？",
+      "options": [
+        "1/13",
+        "1/12",
+        "2/13",
+        "1/6"
+      ],
+      "answer": 1,
+      "explain": "分子相乘 1×1=1，分母相乘 3×4=12，约分得 1/12。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0093",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/3 × 3/4 = ？",
+      "options": [
+        "1/5",
+        "1/2",
+        "1/4",
+        "2/5"
+      ],
+      "answer": 2,
+      "explain": "分子相乘 1×3=3，分母相乘 3×4=12，约分得 1/4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0094",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/3 × 2/5 = ？",
+      "options": [
+        "2/15",
+        "1/15",
+        "1/5",
+        "1/8"
+      ],
+      "answer": 0,
+      "explain": "分子相乘 1×2=2，分母相乘 3×5=15，约分得 2/15。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0095",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/3 × 3/5 = ？",
+      "options": [
+        "1/6",
+        "1/3",
+        "2/5",
+        "1/5"
+      ],
+      "answer": 3,
+      "explain": "分子相乘 1×3=3，分母相乘 3×5=15，约分得 1/5。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0096",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/4 × 1/2 = ？",
+      "options": [
+        "2/9",
+        "1/9",
+        "1/4",
+        "1/8"
+      ],
+      "answer": 3,
+      "explain": "分子相乘 1×1=1，分母相乘 4×2=8，约分得 1/8。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0097",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/4 × 1/3 = ？",
+      "options": [
+        "1/13",
+        "1/12",
+        "2/13",
+        "1/6"
+      ],
+      "answer": 1,
+      "explain": "分子相乘 1×1=1，分母相乘 4×3=12，约分得 1/12。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0098",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/4 × 2/3 = ？",
+      "options": [
+        "1/3",
+        "2/7",
+        "1/7",
+        "1/6"
+      ],
+      "answer": 3,
+      "explain": "分子相乘 1×2=2，分母相乘 4×3=12，约分得 1/6。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0099",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数乘法",
+      "knowledge": "分数乘分数",
+      "difficulty": 2,
+      "stem": "1/4 × 1/4 = ？",
+      "options": [
+        "2/17",
+        "1/17",
+        "1/16",
+        "1/8"
+      ],
+      "answer": 2,
+      "explain": "分子相乘 1×1=1，分母相乘 4×4=16，约分得 1/16。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0100",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/2 ÷ 1/3 = ？",
+      "options": [
+        "1",
+        "2",
+        "3/2",
+        "4/3"
+      ],
+      "answer": 2,
+      "explain": "除以一个分数等于乘它的倒数：1/2×3/1=3/2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0101",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/2 ÷ 3/4 = ？",
+      "options": [
+        "1/3",
+        "1/2",
+        "2/3",
+        "1"
+      ],
+      "answer": 2,
+      "explain": "除以一个分数等于乘它的倒数：1/2×4/3=2/3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0102",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/2 ÷ 3/5 = ？",
+      "options": [
+        "5/7",
+        "1",
+        "2/3",
+        "5/6"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：1/2×5/3=5/6。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0103",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/3 ÷ 1/2 = ？",
+      "options": [
+        "1/3",
+        "2/3",
+        "1",
+        "1/2"
+      ],
+      "answer": 1,
+      "explain": "除以一个分数等于乘它的倒数：1/3×2/1=2/3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0104",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/3 ÷ 2/3 = ？",
+      "options": [
+        "1",
+        "1/2",
+        "2/3",
+        "1/3"
+      ],
+      "answer": 1,
+      "explain": "除以一个分数等于乘它的倒数：1/3×3/2=1/2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0105",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/3 ÷ 1/4 = ？",
+      "options": [
+        "1",
+        "4/3",
+        "5/4",
+        "5/3"
+      ],
+      "answer": 1,
+      "explain": "除以一个分数等于乘它的倒数：1/3×4/1=4/3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0106",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/3 ÷ 3/4 = ？",
+      "options": [
+        "1/3",
+        "2/5",
+        "5/9",
+        "4/9"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：1/3×4/3=4/9。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0107",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/3 ÷ 2/5 = ？",
+      "options": [
+        "5/7",
+        "2/3",
+        "1",
+        "5/6"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：1/3×5/2=5/6。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0108",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/4 ÷ 1/2 = ？",
+      "options": [
+        "1",
+        "2/3",
+        "1/3",
+        "1/2"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：1/4×2/1=1/2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0109",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/4 ÷ 1/3 = ？",
+      "options": [
+        "1",
+        "3/5",
+        "3/4",
+        "1/2"
+      ],
+      "answer": 2,
+      "explain": "除以一个分数等于乘它的倒数：1/4×3/1=3/4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0110",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/4 ÷ 2/3 = ？",
+      "options": [
+        "1/3",
+        "1/2",
+        "1/4",
+        "3/8"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：1/4×3/2=3/8。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0111",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/4 ÷ 3/4 = ？",
+      "options": [
+        "1/3",
+        "1/2",
+        "2/3",
+        "1/4"
+      ],
+      "answer": 0,
+      "explain": "除以一个分数等于乘它的倒数：1/4×4/3=1/3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0112",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/4 ÷ 2/5 = ？",
+      "options": [
+        "1/2",
+        "3/4",
+        "5/8",
+        "5/9"
+      ],
+      "answer": 2,
+      "explain": "除以一个分数等于乘它的倒数：1/4×5/2=5/8。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0113",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/6 ÷ 1/2 = ？",
+      "options": [
+        "2/3",
+        "1/3",
+        "1/4",
+        "1/2"
+      ],
+      "answer": 1,
+      "explain": "除以一个分数等于乘它的倒数：1/6×2/1=1/3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0114",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/7 ÷ 1/2 = ？",
+      "options": [
+        "3/7",
+        "1/4",
+        "2/7",
+        "1/7"
+      ],
+      "answer": 2,
+      "explain": "除以一个分数等于乘它的倒数：1/7×2/1=2/7。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0115",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/8 ÷ 1/2 = ？",
+      "options": [
+        "1/2",
+        "2/5",
+        "1/5",
+        "1/4"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：1/8×2/1=1/4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0116",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "1/9 ÷ 1/2 = ？",
+      "options": [
+        "1/9",
+        "1/5",
+        "2/9",
+        "1/3"
+      ],
+      "answer": 2,
+      "explain": "除以一个分数等于乘它的倒数：1/9×2/1=2/9。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0117",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "2/3 ÷ 1/2 = ？",
+      "options": [
+        "5/3",
+        "4/3",
+        "1",
+        "5/4"
+      ],
+      "answer": 1,
+      "explain": "除以一个分数等于乘它的倒数：2/3×2/1=4/3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0118",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "2/4 ÷ 1/3 = ？",
+      "options": [
+        "3/2",
+        "2",
+        "4/3",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "除以一个分数等于乘它的倒数：2/4×3/1=3/2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0119",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "2/5 ÷ 1/2 = ？",
+      "options": [
+        "1",
+        "3/5",
+        "2/3",
+        "4/5"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：2/5×2/1=4/5。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0120",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "2/6 ÷ 1/2 = ？",
+      "options": [
+        "2/3",
+        "1/3",
+        "1/2",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "除以一个分数等于乘它的倒数：2/6×2/1=2/3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0121",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "2/7 ÷ 1/2 = ？",
+      "options": [
+        "4/7",
+        "1/2",
+        "5/7",
+        "3/7"
+      ],
+      "answer": 0,
+      "explain": "除以一个分数等于乘它的倒数：2/7×2/1=4/7。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0122",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "2/8 ÷ 1/2 = ？",
+      "options": [
+        "1",
+        "1/3",
+        "1/2",
+        "2/3"
+      ],
+      "answer": 2,
+      "explain": "除以一个分数等于乘它的倒数：2/8×2/1=1/2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0123",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "2/9 ÷ 1/2 = ？",
+      "options": [
+        "4/9",
+        "5/9",
+        "2/5",
+        "1/3"
+      ],
+      "answer": 0,
+      "explain": "除以一个分数等于乘它的倒数：2/9×2/1=4/9。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0124",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "3/4 ÷ 1/2 = ？",
+      "options": [
+        "2",
+        "1",
+        "4/3",
+        "3/2"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：3/4×2/1=3/2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0125",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "3/5 ÷ 1/2 = ？",
+      "options": [
+        "7/6",
+        "1",
+        "7/5",
+        "6/5"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：3/5×2/1=6/5。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0126",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "3/6 ÷ 1/3 = ？",
+      "options": [
+        "2",
+        "4/3",
+        "1",
+        "3/2"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：3/6×3/1=3/2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0127",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "3/7 ÷ 1/2 = ？",
+      "options": [
+        "3/4",
+        "5/7",
+        "6/7",
+        "1"
+      ],
+      "answer": 2,
+      "explain": "除以一个分数等于乘它的倒数：3/7×2/1=6/7。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0128",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "3/8 ÷ 1/2 = ？",
+      "options": [
+        "3/5",
+        "1/2",
+        "1",
+        "3/4"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：3/8×2/1=3/4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0129",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "3/9 ÷ 1/2 = ？",
+      "options": [
+        "1/2",
+        "2/3",
+        "1",
+        "1/3"
+      ],
+      "answer": 1,
+      "explain": "除以一个分数等于乘它的倒数：3/9×2/1=2/3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0130",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "4/5 ÷ 1/2 = ？",
+      "options": [
+        "7/5",
+        "4/3",
+        "9/5",
+        "8/5"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：4/5×2/1=8/5。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0131",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "4/6 ÷ 1/2 = ？",
+      "options": [
+        "1",
+        "5/3",
+        "5/4",
+        "4/3"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：4/6×2/1=4/3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0132",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "4/7 ÷ 1/2 = ？",
+      "options": [
+        "8/7",
+        "9/7",
+        "1",
+        "9/8"
+      ],
+      "answer": 0,
+      "explain": "除以一个分数等于乘它的倒数：4/7×2/1=8/7。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0133",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "4/8 ÷ 1/3 = ？",
+      "options": [
+        "1",
+        "3/2",
+        "2",
+        "4/3"
+      ],
+      "answer": 1,
+      "explain": "除以一个分数等于乘它的倒数：4/8×3/1=3/2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0134",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "4/9 ÷ 1/2 = ？",
+      "options": [
+        "8/9",
+        "4/5",
+        "1",
+        "7/9"
+      ],
+      "answer": 0,
+      "explain": "除以一个分数等于乘它的倒数：4/9×2/1=8/9。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0135",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "5/6 ÷ 1/2 = ？",
+      "options": [
+        "2",
+        "5/3",
+        "5/4",
+        "4/3"
+      ],
+      "answer": 1,
+      "explain": "除以一个分数等于乘它的倒数：5/6×2/1=5/3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0136",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "5/7 ÷ 1/2 = ？",
+      "options": [
+        "11/7",
+        "5/4",
+        "9/7",
+        "10/7"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：5/7×2/1=10/7。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0137",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "5/8 ÷ 1/2 = ？",
+      "options": [
+        "6/5",
+        "5/4",
+        "1",
+        "3/2"
+      ],
+      "answer": 1,
+      "explain": "除以一个分数等于乘它的倒数：5/8×2/1=5/4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0138",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "5/9 ÷ 1/2 = ？",
+      "options": [
+        "10/9",
+        "11/10",
+        "1",
+        "11/9"
+      ],
+      "answer": 0,
+      "explain": "除以一个分数等于乘它的倒数：5/9×2/1=10/9。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0139",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "6/7 ÷ 1/2 = ？",
+      "options": [
+        "13/7",
+        "3/2",
+        "12/7",
+        "11/7"
+      ],
+      "answer": 2,
+      "explain": "除以一个分数等于乘它的倒数：6/7×2/1=12/7。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0140",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "6/8 ÷ 1/2 = ？",
+      "options": [
+        "2",
+        "1",
+        "4/3",
+        "3/2"
+      ],
+      "answer": 3,
+      "explain": "除以一个分数等于乘它的倒数：6/8×2/1=3/2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0141",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数除法",
+      "knowledge": "分数除以分数",
+      "difficulty": 2,
+      "stem": "6/9 ÷ 1/2 = ？",
+      "options": [
+        "4/3",
+        "5/3",
+        "5/4",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "除以一个分数等于乘它的倒数：6/9×2/1=4/3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0142",
+      "grade": 6,
+      "subject": "math",
+      "unit": "倒数",
+      "knowledge": "求倒数",
+      "difficulty": 1,
+      "stem": "5 的倒数是？",
+      "options": [
+        "5",
+        "2",
+        "1/5",
+        "1/2"
+      ],
+      "answer": 2,
+      "explain": "整数 5 可以看成 5/1，倒数是 1/5。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0143",
+      "grade": 6,
+      "subject": "math",
+      "unit": "倒数",
+      "knowledge": "求倒数",
+      "difficulty": 1,
+      "stem": "1 的倒数是？",
+      "options": [
+        "0",
+        "1/1",
+        "没有倒数",
+        "1"
+      ],
+      "answer": 3,
+      "explain": "1×1=1，所以 1 的倒数是 1。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0144",
+      "grade": 6,
+      "subject": "math",
+      "unit": "倒数",
+      "knowledge": "求倒数",
+      "difficulty": 1,
+      "stem": "0.5 的倒数是？",
+      "options": [
+        "1/2",
+        "0.2",
+        "2",
+        "5"
+      ],
+      "answer": 2,
+      "explain": "0.5=1/2，它的倒数是 2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0145",
+      "grade": 6,
+      "subject": "math",
+      "unit": "倒数",
+      "knowledge": "求倒数",
+      "difficulty": 1,
+      "stem": "0.25 的倒数是？",
+      "options": [
+        "25",
+        "1/4",
+        "4",
+        "0.4"
+      ],
+      "answer": 2,
+      "explain": "0.25=1/4，它的倒数是 4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0146",
+      "grade": 6,
+      "subject": "math",
+      "unit": "倒数",
+      "knowledge": "求倒数",
+      "difficulty": 1,
+      "stem": "下面哪个数没有倒数？",
+      "options": [
+        "1/2",
+        "0.5",
+        "1",
+        "0"
+      ],
+      "answer": 3,
+      "explain": "0 乘任何数都得 0，找不到与它相乘得 1 的数，所以 0 没有倒数。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0147",
+      "grade": 6,
+      "subject": "math",
+      "unit": "倒数",
+      "knowledge": "求倒数",
+      "difficulty": 1,
+      "stem": "3/8 的倒数是？",
+      "options": [
+        "3/8",
+        "1/3",
+        "3/1",
+        "8/3"
+      ],
+      "answer": 3,
+      "explain": "分子分母交换位置，得 8/3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0148",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数与小数互化",
+      "difficulty": 2,
+      "stem": "35% 化成小数是？",
+      "options": [
+        "0.350",
+        "00.35",
+        "0.35",
+        "035"
+      ],
+      "answer": 2,
+      "explain": "百分数化小数除以 100；小数化百分数乘 100 再加百分号，答案是 0.35。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0149",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数与小数互化",
+      "difficulty": 2,
+      "stem": "7% 化成小数是？",
+      "options": [
+        "00.07",
+        "0.070",
+        "007",
+        "0.07"
+      ],
+      "answer": 3,
+      "explain": "百分数化小数除以 100；小数化百分数乘 100 再加百分号，答案是 0.07。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0150",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "求一个数的百分之几",
+      "difficulty": 2,
+      "stem": "50 的 40% 是多少？",
+      "options": [
+        "20",
+        "15",
+        "25",
+        "30"
+      ],
+      "answer": 0,
+      "explain": "50×40%=50×0.4=20。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0151",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "求一个数的百分之几",
+      "difficulty": 2,
+      "stem": "90 的 20% 是多少？",
+      "options": [
+        "13",
+        "18",
+        "28",
+        "23"
+      ],
+      "answer": 1,
+      "explain": "90×20%=90×0.2=18。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0152",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "求一个数的百分之几",
+      "difficulty": 2,
+      "stem": "160 的 25% 是多少？",
+      "options": [
+        "45",
+        "40",
+        "35",
+        "50"
+      ],
+      "answer": 1,
+      "explain": "160×25%=160×0.25=40。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0153",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "求一个数的百分之几",
+      "difficulty": 2,
+      "stem": "300 的 12% 是多少？",
+      "options": [
+        "36",
+        "41",
+        "46",
+        "31"
+      ],
+      "answer": 0,
+      "explain": "300×12%=300×0.12=36。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0154",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "求一个数的百分之几",
+      "difficulty": 2,
+      "stem": "75 的 60% 是多少？",
+      "options": [
+        "50",
+        "45",
+        "55",
+        "40"
+      ],
+      "answer": 1,
+      "explain": "75×60%=75×0.6=45。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0155",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "求一个数的百分之几",
+      "difficulty": 2,
+      "stem": "250 的 16% 是多少？",
+      "options": [
+        "40",
+        "35",
+        "50",
+        "45"
+      ],
+      "answer": 0,
+      "explain": "250×16%=250×0.16=40。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0156",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "求一个数的百分之几",
+      "difficulty": 2,
+      "stem": "45 的 20% 是多少？",
+      "options": [
+        "14",
+        "19",
+        "9",
+        "4"
+      ],
+      "answer": 2,
+      "explain": "45×20%=45×0.2=9。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0157",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "求一个数的百分之几",
+      "difficulty": 2,
+      "stem": "180 的 5% 是多少？",
+      "options": [
+        "14",
+        "19",
+        "4",
+        "9"
+      ],
+      "answer": 3,
+      "explain": "180×5%=180×0.05=9。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0158",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "求一个数的百分之几",
+      "difficulty": 2,
+      "stem": "64 的 75% 是多少？",
+      "options": [
+        "48",
+        "58",
+        "53",
+        "43"
+      ],
+      "answer": 0,
+      "explain": "64×75%=64×0.75=48。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0159",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "求一个数的百分之几",
+      "difficulty": 2,
+      "stem": "400 的 35% 是多少？",
+      "options": [
+        "150",
+        "140",
+        "135",
+        "145"
+      ],
+      "answer": 1,
+      "explain": "400×35%=400×0.35=140。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0160",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数应用",
+      "difficulty": 3,
+      "stem": "一件商品原价 100 元，打八折出售，现价是多少元？",
+      "options": [
+        "20 元",
+        "88 元",
+        "80 元",
+        "92 元"
+      ],
+      "answer": 2,
+      "explain": "八折就是原价的 80%，100×80%=80（元）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0161",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数应用",
+      "difficulty": 3,
+      "stem": "一件商品原价 200 元，打七五折出售，现价是多少元？",
+      "options": [
+        "150 元",
+        "175 元",
+        "125 元",
+        "75 元"
+      ],
+      "answer": 0,
+      "explain": "200×75%=150（元）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0162",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数应用",
+      "difficulty": 3,
+      "stem": "六（1）班有 50 人，今天出勤 48 人，出勤率是多少？",
+      "options": [
+        "98%",
+        "48%",
+        "95%",
+        "96%"
+      ],
+      "answer": 3,
+      "explain": "48÷50×100%=96%。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0163",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数应用",
+      "difficulty": 3,
+      "stem": "小华做 20 道题，做对 17 道，正确率是多少？",
+      "options": [
+        "17%",
+        "83%",
+        "85%",
+        "80%"
+      ],
+      "answer": 2,
+      "explain": "17÷20×100%=85%。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0164",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数应用",
+      "difficulty": 3,
+      "stem": "把 20 克盐放入 80 克水中，盐占盐水的百分之几？",
+      "options": [
+        "16%",
+        "80%",
+        "20%",
+        "25%"
+      ],
+      "answer": 2,
+      "explain": "盐水共 20+80=100 克，20÷100=20%。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0165",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数应用",
+      "difficulty": 3,
+      "stem": "某数增加 20% 后是 60，这个数是多少？",
+      "options": [
+        "40",
+        "50",
+        "72",
+        "48"
+      ],
+      "answer": 1,
+      "explain": "60÷(1+20%)=60÷1.2=50。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0166",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数应用",
+      "difficulty": 3,
+      "stem": "某数减少 25% 后是 45，这个数是多少？",
+      "options": [
+        "56.25",
+        "33.75",
+        "50",
+        "60"
+      ],
+      "answer": 3,
+      "explain": "45÷(1-25%)=45÷0.75=60。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0167",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数应用",
+      "difficulty": 3,
+      "stem": "六年级有男生 30 人，女生 20 人，男生比女生多百分之几？",
+      "options": [
+        "50%",
+        "150%",
+        "33.3%",
+        "10%"
+      ],
+      "answer": 0,
+      "explain": "(30-20)÷20×100%=50%。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0168",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数应用",
+      "difficulty": 3,
+      "stem": "六年级有男生 20 人，女生 25 人，男生比女生少百分之几？",
+      "options": [
+        "20%",
+        "25%",
+        "80%",
+        "5%"
+      ],
+      "answer": 0,
+      "explain": "(25-20)÷25×100%=20%。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0169",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数应用",
+      "difficulty": 3,
+      "stem": "一台电视机原价 3000 元，现价 2700 元，便宜了百分之几？",
+      "options": [
+        "90%",
+        "10%",
+        "11%",
+        "30%"
+      ],
+      "answer": 1,
+      "explain": "(3000-2700)÷3000×100%=10%。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0170",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "化简比",
+      "difficulty": 2,
+      "stem": "28 : 35 化成最简整数比是？",
+      "options": [
+        "28:35",
+        "5:4",
+        "4:5",
+        "56:70"
+      ],
+      "answer": 2,
+      "explain": "28 和 35 的最大公因数是 7，同时除以它得 4:5。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0171",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "化简比",
+      "difficulty": 2,
+      "stem": "45 : 60 化成最简整数比是？",
+      "options": [
+        "4:3",
+        "90:120",
+        "3:4",
+        "45:60"
+      ],
+      "answer": 2,
+      "explain": "45 和 60 的最大公因数是 15，同时除以它得 3:4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0172",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "化简比",
+      "difficulty": 2,
+      "stem": "42 : 56 化成最简整数比是？",
+      "options": [
+        "4:3",
+        "84:112",
+        "42:56",
+        "3:4"
+      ],
+      "answer": 3,
+      "explain": "42 和 56 的最大公因数是 14，同时除以它得 3:4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0173",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "化简比",
+      "difficulty": 2,
+      "stem": "32 : 48 化成最简整数比是？",
+      "options": [
+        "3:2",
+        "32:48",
+        "64:96",
+        "2:3"
+      ],
+      "answer": 3,
+      "explain": "32 和 48 的最大公因数是 16，同时除以它得 2:3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0174",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "化简比",
+      "difficulty": 2,
+      "stem": "54 : 72 化成最简整数比是？",
+      "options": [
+        "54:72",
+        "4:3",
+        "3:4",
+        "108:144"
+      ],
+      "answer": 2,
+      "explain": "54 和 72 的最大公因数是 18，同时除以它得 3:4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0175",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "化简比",
+      "difficulty": 2,
+      "stem": "30 : 45 化成最简整数比是？",
+      "options": [
+        "2:3",
+        "60:90",
+        "30:45",
+        "3:2"
+      ],
+      "answer": 0,
+      "explain": "30 和 45 的最大公因数是 15，同时除以它得 2:3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0176",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "化简比",
+      "difficulty": 2,
+      "stem": "27 : 36 化成最简整数比是？",
+      "options": [
+        "54:72",
+        "27:36",
+        "4:3",
+        "3:4"
+      ],
+      "answer": 3,
+      "explain": "27 和 36 的最大公因数是 9，同时除以它得 3:4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0177",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "化简比",
+      "difficulty": 2,
+      "stem": "64 : 80 化成最简整数比是？",
+      "options": [
+        "64:80",
+        "4:5",
+        "5:4",
+        "128:160"
+      ],
+      "answer": 1,
+      "explain": "64 和 80 的最大公因数是 16，同时除以它得 4:5。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0178",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "化简比",
+      "difficulty": 2,
+      "stem": "18 : 24 化成最简整数比是？",
+      "options": [
+        "3:4",
+        "4:3",
+        "18:24",
+        "36:48"
+      ],
+      "answer": 0,
+      "explain": "18 和 24 的最大公因数是 6，同时除以它得 3:4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0179",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "化简比",
+      "difficulty": 2,
+      "stem": "25 : 40 化成最简整数比是？",
+      "options": [
+        "8:5",
+        "5:8",
+        "50:80",
+        "25:40"
+      ],
+      "answer": 1,
+      "explain": "25 和 40 的最大公因数是 5，同时除以它得 5:8。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0180",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "求比值",
+      "difficulty": 2,
+      "stem": "21 : 14 的比值是？",
+      "options": [
+        "21:14",
+        "3",
+        "3/2",
+        "14/21"
+      ],
+      "answer": 2,
+      "explain": "比值 = 前项 ÷ 后项 = 21÷14 = 3/2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0181",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "求比值",
+      "difficulty": 2,
+      "stem": "25 : 5 的比值是？",
+      "options": [
+        "25:5",
+        "5/25",
+        "5",
+        "10"
+      ],
+      "answer": 2,
+      "explain": "比值 = 前项 ÷ 后项 = 25÷5 = 5。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0182",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "求比值",
+      "difficulty": 2,
+      "stem": "36 : 27 的比值是？",
+      "options": [
+        "4/3",
+        "36:27",
+        "8/3",
+        "27/36"
+      ],
+      "answer": 0,
+      "explain": "比值 = 前项 ÷ 后项 = 36÷27 = 4/3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0183",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "求比值",
+      "difficulty": 2,
+      "stem": "60 : 24 的比值是？",
+      "options": [
+        "5/2",
+        "5",
+        "60:24",
+        "24/60"
+      ],
+      "answer": 0,
+      "explain": "比值 = 前项 ÷ 后项 = 60÷24 = 5/2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0184",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "求比值",
+      "difficulty": 2,
+      "stem": "14 : 35 的比值是？",
+      "options": [
+        "35/14",
+        "14:35",
+        "4/5",
+        "2/5"
+      ],
+      "answer": 3,
+      "explain": "比值 = 前项 ÷ 后项 = 14÷35 = 2/5。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0185",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "求比值",
+      "difficulty": 2,
+      "stem": "48 : 32 的比值是？",
+      "options": [
+        "32/48",
+        "48:32",
+        "3",
+        "3/2"
+      ],
+      "answer": 3,
+      "explain": "比值 = 前项 ÷ 后项 = 48÷32 = 3/2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0186",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "求比值",
+      "difficulty": 2,
+      "stem": "75 : 25 的比值是？",
+      "options": [
+        "25/75",
+        "3",
+        "75:25",
+        "6"
+      ],
+      "answer": 1,
+      "explain": "比值 = 前项 ÷ 后项 = 75÷25 = 3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0187",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "求比值",
+      "difficulty": 2,
+      "stem": "18 : 30 的比值是？",
+      "options": [
+        "18:30",
+        "30/18",
+        "6/5",
+        "3/5"
+      ],
+      "answer": 3,
+      "explain": "比值 = 前项 ÷ 后项 = 18÷30 = 3/5。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0188",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "按比例分配",
+      "difficulty": 3,
+      "stem": "把 36 按 2 : 3 分成两份，较大的一份是多少？",
+      "options": [
+        "21",
+        "28",
+        "18",
+        "14"
+      ],
+      "answer": 0,
+      "explain": "总份数 2+3=5，每份 36÷5=7，较大一份是 7×3=21。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0189",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "按比例分配",
+      "difficulty": 3,
+      "stem": "把 45 按 4 : 5 分成两份，较大的一份是多少？",
+      "options": [
+        "20",
+        "25",
+        "30",
+        "22"
+      ],
+      "answer": 1,
+      "explain": "总份数 4+5=9，每份 45÷9=5，较大一份是 5×5=25。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0190",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "按比例分配",
+      "difficulty": 3,
+      "stem": "把 60 按 1 : 2 分成两份，较大的一份是多少？",
+      "options": [
+        "60",
+        "30",
+        "20",
+        "40"
+      ],
+      "answer": 3,
+      "explain": "总份数 1+2=3，每份 60÷3=20，较大一份是 20×2=40。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0191",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "按比例分配",
+      "difficulty": 3,
+      "stem": "把 120 按 3 : 5 分成两份，较大的一份是多少？",
+      "options": [
+        "90",
+        "60",
+        "45",
+        "75"
+      ],
+      "answer": 3,
+      "explain": "总份数 3+5=8，每份 120÷8=15，较大一份是 15×5=75。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0192",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "按比例分配",
+      "difficulty": 3,
+      "stem": "把 80 按 3 : 5 分成两份，较大的一份是多少？",
+      "options": [
+        "40",
+        "50",
+        "30",
+        "60"
+      ],
+      "answer": 1,
+      "explain": "总份数 3+5=8，每份 80÷8=10，较大一份是 10×5=50。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0193",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "按比例分配",
+      "difficulty": 3,
+      "stem": "把 56 按 3 : 4 分成两份，较大的一份是多少？",
+      "options": [
+        "24",
+        "40",
+        "32",
+        "28"
+      ],
+      "answer": 2,
+      "explain": "总份数 3+4=7，每份 56÷7=8，较大一份是 8×4=32。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0194",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "按比例分配",
+      "difficulty": 3,
+      "stem": "把 90 按 4 : 5 分成两份，较大的一份是多少？",
+      "options": [
+        "45",
+        "60",
+        "50",
+        "40"
+      ],
+      "answer": 2,
+      "explain": "总份数 4+5=9，每份 90÷9=10，较大一份是 10×5=50。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0195",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比",
+      "knowledge": "按比例分配",
+      "difficulty": 3,
+      "stem": "把 70 按 2 : 5 分成两份，较大的一份是多少？",
+      "options": [
+        "35",
+        "20",
+        "50",
+        "60"
+      ],
+      "answer": 2,
+      "explain": "总份数 2+5=7，每份 70÷7=10，较大一份是 10×5=50。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0196",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的周长",
+      "difficulty": 2,
+      "stem": "一个圆的半径是 7 厘米，它的周长是多少厘米？（π 取 3.14）",
+      "options": [
+        "43.96 厘米",
+        "153.86 厘米",
+        "87.92 厘米",
+        "21.98 厘米"
+      ],
+      "answer": 0,
+      "explain": "C=2πr=2×3.14×7=43.96（厘米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0197",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的面积",
+      "difficulty": 2,
+      "stem": "一个圆的半径是 7 分米，它的面积是多少平方分米？（π 取 3.14）",
+      "options": [
+        "43.96 平方分米",
+        "21.98 平方分米",
+        "307.72 平方分米",
+        "153.86 平方分米"
+      ],
+      "answer": 3,
+      "explain": "S=πr²=3.14×7×7=153.86（平方分米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0198",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的周长",
+      "difficulty": 2,
+      "stem": "一个圆的半径是 8 厘米，它的周长是多少厘米？（π 取 3.14）",
+      "options": [
+        "25.12 厘米",
+        "200.96 厘米",
+        "100.48 厘米",
+        "50.24 厘米"
+      ],
+      "answer": 3,
+      "explain": "C=2πr=2×3.14×8=50.24（厘米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0199",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的面积",
+      "difficulty": 2,
+      "stem": "一个圆的半径是 8 分米，它的面积是多少平方分米？（π 取 3.14）",
+      "options": [
+        "200.96 平方分米",
+        "25.12 平方分米",
+        "401.92 平方分米",
+        "50.24 平方分米"
+      ],
+      "answer": 0,
+      "explain": "S=πr²=3.14×8×8=200.96（平方分米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0200",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的周长",
+      "difficulty": 2,
+      "stem": "一个圆的半径是 9 厘米，它的周长是多少厘米？（π 取 3.14）",
+      "options": [
+        "28.26 厘米",
+        "254.34 厘米",
+        "113.04 厘米",
+        "56.52 厘米"
+      ],
+      "answer": 3,
+      "explain": "C=2πr=2×3.14×9=56.52（厘米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0201",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的面积",
+      "difficulty": 2,
+      "stem": "一个圆的半径是 9 分米，它的面积是多少平方分米？（π 取 3.14）",
+      "options": [
+        "28.26 平方分米",
+        "254.34 平方分米",
+        "508.68 平方分米",
+        "56.52 平方分米"
+      ],
+      "answer": 1,
+      "explain": "S=πr²=3.14×9×9=254.34（平方分米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0202",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的周长",
+      "difficulty": 2,
+      "stem": "一个圆的半径是 10 厘米，它的周长是多少厘米？（π 取 3.14）",
+      "options": [
+        "62.8 厘米",
+        "31.4 厘米",
+        "314 厘米",
+        "125.6 厘米"
+      ],
+      "answer": 0,
+      "explain": "C=2πr=2×3.14×10=62.8（厘米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0203",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的面积",
+      "difficulty": 2,
+      "stem": "一个圆的半径是 10 分米，它的面积是多少平方分米？（π 取 3.14）",
+      "options": [
+        "31.4 平方分米",
+        "314 平方分米",
+        "628 平方分米",
+        "62.8 平方分米"
+      ],
+      "answer": 1,
+      "explain": "S=πr²=3.14×10×10=314（平方分米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0204",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "已知直径求周长",
+      "difficulty": 2,
+      "stem": "一个圆的直径是 4 厘米，它的周长是多少厘米？（π 取 3.14）",
+      "options": [
+        "50.24 厘米",
+        "12.56 厘米",
+        "25.12 厘米",
+        "6.28 厘米"
+      ],
+      "answer": 1,
+      "explain": "C=πd=3.14×4=12.56（厘米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0205",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "已知直径求周长",
+      "difficulty": 2,
+      "stem": "一个圆的直径是 6 厘米，它的周长是多少厘米？（π 取 3.14）",
+      "options": [
+        "9.42 厘米",
+        "37.68 厘米",
+        "18.84 厘米",
+        "113.04 厘米"
+      ],
+      "answer": 2,
+      "explain": "C=πd=3.14×6=18.84（厘米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0206",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "已知直径求周长",
+      "difficulty": 2,
+      "stem": "一个圆的直径是 8 厘米，它的周长是多少厘米？（π 取 3.14）",
+      "options": [
+        "12.56 厘米",
+        "200.96 厘米",
+        "50.24 厘米",
+        "25.12 厘米"
+      ],
+      "answer": 3,
+      "explain": "C=πd=3.14×8=25.12（厘米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0207",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "已知直径求周长",
+      "difficulty": 2,
+      "stem": "一个圆的直径是 10 厘米，它的周长是多少厘米？（π 取 3.14）",
+      "options": [
+        "62.8 厘米",
+        "15.7 厘米",
+        "31.4 厘米",
+        "314 厘米"
+      ],
+      "answer": 2,
+      "explain": "C=πd=3.14×10=31.4（厘米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0208",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的认识",
+      "difficulty": 2,
+      "stem": "一个圆的直径是它半径的几倍？",
+      "options": [
+        "3 倍",
+        "2 倍",
+        "4 倍",
+        "一半"
+      ],
+      "answer": 1,
+      "explain": "d=2r，直径是半径的 2 倍。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0209",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的认识",
+      "difficulty": 2,
+      "stem": "圆周率 π 表示什么？",
+      "options": [
+        "圆的周长与直径的比值",
+        "圆的周长与半径的比值",
+        "圆的面积与半径的比值",
+        "圆的直径与半径的比值"
+      ],
+      "answer": 0,
+      "explain": "π=C÷d，是圆的周长与直径的比值，约等于 3.14。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0210",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的认识",
+      "difficulty": 2,
+      "stem": "一个圆的半径扩大到原来的 2 倍，周长扩大到原来的几倍？",
+      "options": [
+        "4 倍",
+        "不变",
+        "2 倍",
+        "3 倍"
+      ],
+      "answer": 2,
+      "explain": "C=2πr，半径扩大 2 倍，周长也扩大 2 倍。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0211",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的认识",
+      "difficulty": 2,
+      "stem": "一个圆的半径扩大到原来的 2 倍，面积扩大到原来的几倍？",
+      "options": [
+        "3 倍",
+        "8 倍",
+        "4 倍",
+        "2 倍"
+      ],
+      "answer": 2,
+      "explain": "S=πr²，半径扩大 2 倍，面积扩大 2²=4 倍。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0212",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的认识",
+      "difficulty": 2,
+      "stem": "圆有几条对称轴？",
+      "options": [
+        "无数条",
+        "2 条",
+        "1 条",
+        "4 条"
+      ],
+      "answer": 0,
+      "explain": "任何一条经过圆心的直线都是圆的对称轴，有无数条。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0213",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆",
+      "knowledge": "圆的认识",
+      "difficulty": 2,
+      "stem": "一个半圆的半径是 2 厘米，它的周长是多少厘米？（π 取 3.14）",
+      "options": [
+        "6.28 厘米",
+        "10.28 厘米",
+        "12.56 厘米",
+        "8.28 厘米"
+      ],
+      "answer": 1,
+      "explain": "半圆周长=πr+2r=3.14×2+2×2=10.28（厘米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0214",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆柱",
+      "knowledge": "已知底面半径求体积",
+      "difficulty": 2,
+      "stem": "一个圆柱的底面半径是 3 厘米，高是 4 厘米，体积是多少立方厘米？（π 取 3.14）",
+      "options": [
+        "226.08 立方厘米",
+        "113.04 立方厘米",
+        "75.36 立方厘米",
+        "28.26 立方厘米"
+      ],
+      "answer": 1,
+      "explain": "底面积=3.14×3×3=28.26（平方厘米），V=Sh=28.26×4=113.04（立方厘米）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0215",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆柱",
+      "knowledge": "已知底面半径求体积",
+      "difficulty": 2,
+      "stem": "一个圆柱的底面半径是 4 厘米，高是 3 厘米，体积是多少立方厘米？（π 取 3.14）",
+      "options": [
+        "150.72 立方厘米",
+        "75.36 立方厘米",
+        "50.24 立方厘米",
+        "301.44 立方厘米"
+      ],
+      "answer": 0,
+      "explain": "底面积=3.14×4×4=50.24（平方厘米），V=Sh=50.24×3=150.72（立方厘米）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0216",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆柱",
+      "knowledge": "已知底面半径求体积",
+      "difficulty": 2,
+      "stem": "一个圆柱的底面半径是 5 厘米，高是 2 厘米，体积是多少立方厘米？（π 取 3.14）",
+      "options": [
+        "314 立方厘米",
+        "157 立方厘米",
+        "78.5 立方厘米",
+        "62.8 立方厘米"
+      ],
+      "answer": 1,
+      "explain": "底面积=3.14×5×5=78.5（平方厘米），V=Sh=78.5×2=157（立方厘米）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0217",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆柱",
+      "knowledge": "圆柱与圆锥的关系",
+      "difficulty": 2,
+      "stem": "等底等高的圆柱和圆锥，圆柱的体积是圆锥的几倍？",
+      "options": [
+        "3 倍",
+        "2 倍",
+        "相等",
+        "6 倍"
+      ],
+      "answer": 0,
+      "explain": "等底等高时 V圆柱=3V圆锥。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0218",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆柱",
+      "knowledge": "圆柱与圆锥的关系",
+      "difficulty": 2,
+      "stem": "等底等高的圆柱和圆锥，圆锥的体积是圆柱的几分之几？",
+      "options": [
+        "1/3",
+        "1/6",
+        "3 倍",
+        "1/2"
+      ],
+      "answer": 0,
+      "explain": "等底等高时圆锥体积是圆柱的 1/3。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0219",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆柱",
+      "knowledge": "圆柱与圆锥的关系",
+      "difficulty": 2,
+      "stem": "把圆柱沿高剪开，侧面展开后一般是什么图形？",
+      "options": [
+        "圆形",
+        "长方形",
+        "三角形",
+        "梯形"
+      ],
+      "answer": 1,
+      "explain": "圆柱侧面展开是长方形（或正方形），长等于底面周长，宽等于高。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0220",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆柱",
+      "knowledge": "圆柱与圆锥的关系",
+      "difficulty": 2,
+      "stem": "一个圆柱的底面直径是 4 厘米，高是 10 厘米，侧面积是多少平方厘米？（π 取 3.14）",
+      "options": [
+        "125.6 平方厘米",
+        "62.8 平方厘米",
+        "40 平方厘米",
+        "1256 平方厘米"
+      ],
+      "answer": 0,
+      "explain": "侧面积=πdh=3.14×4×10=125.6（平方厘米）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0221",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆柱",
+      "knowledge": "圆柱与圆锥的关系",
+      "difficulty": 2,
+      "stem": "一个圆锥的体积是 24 立方厘米，与它等底等高的圆柱体积是多少立方厘米？",
+      "options": [
+        "48 立方厘米",
+        "72 立方厘米",
+        "8 立方厘米",
+        "12 立方厘米"
+      ],
+      "answer": 1,
+      "explain": "圆柱体积是圆锥的 3 倍：24×3=72（立方厘米）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0222",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "负数的大小比较",
+      "difficulty": 2,
+      "stem": "−2 和 −5 相比，谁大？",
+      "options": [
+        "−-2",
+        "无法比较",
+        "−-5",
+        "一样大"
+      ],
+      "answer": 0,
+      "explain": "在数轴上，右边的数总比左边的大；负数越靠近 0 越大。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0223",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "负数的大小比较",
+      "difficulty": 2,
+      "stem": "−4 和 −1 相比，谁大？",
+      "options": [
+        "−-4",
+        "−-1",
+        "无法比较",
+        "一样大"
+      ],
+      "answer": 1,
+      "explain": "在数轴上，右边的数总比左边的大；负数越靠近 0 越大。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0224",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "负数的大小比较",
+      "difficulty": 2,
+      "stem": "−7 和 −3 相比，谁大？",
+      "options": [
+        "无法比较",
+        "−-3",
+        "−-7",
+        "一样大"
+      ],
+      "answer": 1,
+      "explain": "在数轴上，右边的数总比左边的大；负数越靠近 0 越大。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0225",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "负数的大小比较",
+      "difficulty": 2,
+      "stem": "−6 和 −9 相比，谁大？",
+      "options": [
+        "−-9",
+        "一样大",
+        "无法比较",
+        "−-6"
+      ],
+      "answer": 3,
+      "explain": "在数轴上，右边的数总比左边的大；负数越靠近 0 越大。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0226",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "负数的大小比较",
+      "difficulty": 2,
+      "stem": "−0 和 −4 相比，谁大？",
+      "options": [
+        "−0",
+        "−-4",
+        "一样大",
+        "无法比较"
+      ],
+      "answer": 0,
+      "explain": "在数轴上，右边的数总比左边的大；负数越靠近 0 越大。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0227",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "负数的大小比较",
+      "difficulty": 2,
+      "stem": "−3 和 −8 相比，谁大？",
+      "options": [
+        "无法比较",
+        "−-3",
+        "−-8",
+        "一样大"
+      ],
+      "answer": 1,
+      "explain": "在数轴上，右边的数总比左边的大；负数越靠近 0 越大。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0228",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "正负数的实际应用",
+      "difficulty": 2,
+      "stem": "某天最高气温 2℃，最低气温 -9℃，这一天的温差是多少℃？",
+      "options": [
+        "12℃",
+        "-7℃",
+        "11℃",
+        "7℃"
+      ],
+      "answer": 2,
+      "explain": "温差 = 最高气温 − 最低气温 = 2−(-9)=11（℃）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0229",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "负数的意义",
+      "difficulty": 1,
+      "stem": "如果把收入 200 元记作 +200 元，那么支出 50 元记作？",
+      "options": [
+        "+250 元",
+        "−50 元",
+        "+50 元",
+        "−200 元"
+      ],
+      "answer": 1,
+      "explain": "收入为正，支出为负，支出 50 元记作 −50 元。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0230",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "负数的意义",
+      "difficulty": 1,
+      "stem": "海拔 −20 米表示什么？",
+      "options": [
+        "海平面以下 20 千米",
+        "离海平面 20 米以上",
+        "高于海平面 20 米",
+        "低于海平面 20 米"
+      ],
+      "answer": 3,
+      "explain": "以海平面为 0，负号表示低于海平面，−20 米就是低于海平面 20 米。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0231",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "负数的意义",
+      "difficulty": 1,
+      "stem": "下面哪个数既不是正数也不是负数？",
+      "options": [
+        "0",
+        "−1",
+        "1",
+        "0.5"
+      ],
+      "answer": 0,
+      "explain": "0 是正数和负数的分界点，既不是正数也不是负数。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0232",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "负数的意义",
+      "difficulty": 1,
+      "stem": "在数轴上，−4 在 −2 的哪边？",
+      "options": [
+        "左边",
+        "同一点",
+        "右边",
+        "上面"
+      ],
+      "answer": 0,
+      "explain": "数轴上左边的数小，−4 比 −2 小，所以在 −2 的左边。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0233",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "负数的意义",
+      "difficulty": 1,
+      "stem": "如果向东走 30 米记作 +30 米，那么 −40 米表示？",
+      "options": [
+        "向东走 40 米",
+        "向北走 40 米",
+        "向西走 40 米",
+        "向西走 30 米"
+      ],
+      "answer": 2,
+      "explain": "向东为正，向西为负，−40 米表示向西走 40 米。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0234",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比例",
+      "knowledge": "解比例",
+      "difficulty": 2,
+      "stem": "x : 4 = 9 : 6，x = ？",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "5"
+      ],
+      "answer": 2,
+      "explain": "由比例的基本性质，6x=9×4，解得 x=6。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0235",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比例",
+      "knowledge": "解比例",
+      "difficulty": 2,
+      "stem": "x : 10 = 8 : 5，x = ？",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "answer": 1,
+      "explain": "由比例的基本性质，5x=8×10，解得 x=16。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0236",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比例",
+      "knowledge": "比例的意义与比例尺",
+      "difficulty": 2,
+      "stem": "在比例里，两个外项的积等于两个内项的积，这叫做？",
+      "options": [
+        "比例的基本性质",
+        "比的基本性质",
+        "分数的基本性质",
+        "等式的性质"
+      ],
+      "answer": 0,
+      "explain": "这是比例的基本性质。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0237",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比例",
+      "knowledge": "比例的意义与比例尺",
+      "difficulty": 2,
+      "stem": "一幅地图的比例尺是 1:100000，图上 1 厘米表示实际多少千米？",
+      "options": [
+        "1 千米",
+        "100 千米",
+        "10 千米",
+        "1000 千米"
+      ],
+      "answer": 0,
+      "explain": "100000 厘米 = 1000 米 = 1 千米。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0238",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比例",
+      "knowledge": "比例的意义与比例尺",
+      "difficulty": 2,
+      "stem": "比例尺 1:500 表示图上距离是实际距离的几分之几？",
+      "options": [
+        "1/5000",
+        "1/500",
+        "500 倍",
+        "1/50"
+      ],
+      "answer": 1,
+      "explain": "比例尺 = 图上距离 : 实际距离，1:500 就是 1/500。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0239",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比例",
+      "knowledge": "比例的意义与比例尺",
+      "difficulty": 2,
+      "stem": "下面哪一组比可以组成比例？",
+      "options": [
+        "1:2 和 3:5",
+        "2:3 和 4:6",
+        "2:3 和 3:2",
+        "2:3 和 4:5"
+      ],
+      "answer": 1,
+      "explain": "2×6=12，3×4=12，两个外项积等于两个内项积，所以能组成比例。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0240",
+      "grade": 6,
+      "subject": "math",
+      "unit": "比例",
+      "knowledge": "比例的意义与比例尺",
+      "difficulty": 2,
+      "stem": "如果 3a = 4b（a、b 均不为 0），那么 a : b = ？",
+      "options": [
+        "2 : 3",
+        "3 : 4",
+        "4 : 3",
+        "1 : 1"
+      ],
+      "answer": 2,
+      "explain": "由比例的基本性质，a 与 3 是内项时 b 与 4 是外项，整理得 a:b=4:3。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0241",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数四则混合运算",
+      "knowledge": "分数四则混合与简便计算",
+      "difficulty": 3,
+      "stem": "1/2 + 1/4 = ？",
+      "options": [
+        "3/4",
+        "2/6",
+        "1/4",
+        "1/6"
+      ],
+      "answer": 0,
+      "explain": "先通分：2/4+1/4=3/4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0242",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数四则混合运算",
+      "knowledge": "分数四则混合与简便计算",
+      "difficulty": 3,
+      "stem": "3/4 - 1/2 = ？",
+      "options": [
+        "3/2",
+        "2/2",
+        "1/4",
+        "1/2"
+      ],
+      "answer": 2,
+      "explain": "3/4-2/4=1/4。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0243",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数四则混合运算",
+      "knowledge": "分数四则混合与简便计算",
+      "difficulty": 3,
+      "stem": "2/3 × 3/4 ÷ 1/2 = ？",
+      "options": [
+        "3/4",
+        "1/2",
+        "1",
+        "2"
+      ],
+      "answer": 2,
+      "explain": "2/3×3/4=1/2，1/2÷1/2=1。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0244",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数四则混合运算",
+      "knowledge": "分数四则混合与简便计算",
+      "difficulty": 3,
+      "stem": "（1 - 1/4）× 4 = ？",
+      "options": [
+        "1/4",
+        "3",
+        "1",
+        "4/3"
+      ],
+      "answer": 1,
+      "explain": "1-1/4=3/4，3/4×4=3。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0245",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数四则混合运算",
+      "knowledge": "分数四则混合与简便计算",
+      "difficulty": 3,
+      "stem": "5/8 + 3/8 = ？",
+      "options": [
+        "8/16",
+        "1",
+        "1/2",
+        "15/8"
+      ],
+      "answer": 1,
+      "explain": "5/8+3/8=8/8=1。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0246",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数四则混合运算",
+      "knowledge": "分数四则混合与简便计算",
+      "difficulty": 3,
+      "stem": "6 × 1/3 - 1/2 = ？",
+      "options": [
+        "1/2",
+        "3/2",
+        "1",
+        "5/2"
+      ],
+      "answer": 1,
+      "explain": "6×1/3=2，2-1/2=3/2。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0247",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数四则混合运算",
+      "knowledge": "分数四则混合与简便计算",
+      "difficulty": 3,
+      "stem": "一根绳子长 3/4 米，用去 1/4 米，还剩多少米？",
+      "options": [
+        "2/4 米",
+        "1/2 米",
+        "1 米",
+        "3/8 米"
+      ],
+      "answer": 1,
+      "explain": "3/4-1/4=2/4=1/2（米）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0248",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数四则混合运算",
+      "knowledge": "分数四则混合与简便计算",
+      "difficulty": 3,
+      "stem": "3/4 时 = ？分",
+      "options": [
+        "30",
+        "40",
+        "45",
+        "60"
+      ],
+      "answer": 2,
+      "explain": "60×3/4=45（分）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0249",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数四则混合运算",
+      "knowledge": "分数四则混合与简便计算",
+      "difficulty": 3,
+      "stem": "1/2 千克 = ？克",
+      "options": [
+        "50",
+        "5000",
+        "500",
+        "200"
+      ],
+      "answer": 2,
+      "explain": "1 千克 = 1000 克，1000×1/2=500（克）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0250",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数四则混合运算",
+      "knowledge": "分数四则混合与简便计算",
+      "difficulty": 3,
+      "stem": "一本书 120 页，看了全书的 1/3，看了多少页？",
+      "options": [
+        "30 页",
+        "40 页",
+        "80 页",
+        "60 页"
+      ],
+      "answer": 1,
+      "explain": "120×1/3=40（页）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0251",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数四则混合运算",
+      "knowledge": "分数四则混合与简便计算",
+      "difficulty": 3,
+      "stem": "一本书 120 页，看了全书的 1/3，还剩多少页？",
+      "options": [
+        "90 页",
+        "60 页",
+        "40 页",
+        "80 页"
+      ],
+      "answer": 3,
+      "explain": "120×(1-1/3)=120×2/3=80（页）。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0252",
+      "grade": 6,
+      "subject": "math",
+      "unit": "分数四则混合运算",
+      "knowledge": "分数四则混合与简便计算",
+      "difficulty": 3,
+      "stem": "（1/5 + 2/5）× 10 = ？",
+      "options": [
+        "10",
+        "6",
+        "5",
+        "3"
+      ],
+      "answer": 1,
+      "explain": "1/5+2/5=3/5，3/5×10=6。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0253",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数与小数互化",
+      "difficulty": 2,
+      "stem": "150% 化成小数是？",
+      "options": [
+        "1.5",
+        "1.05",
+        "0.15",
+        "15"
+      ],
+      "answer": 0,
+      "explain": "百分数化小数除以 100；小数化百分数乘 100 再加百分号，答案是 1.5。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0254",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数与小数互化",
+      "difficulty": 2,
+      "stem": "0.9 化成百分数是？",
+      "options": [
+        "9%",
+        "900%",
+        "90%",
+        "0.9%"
+      ],
+      "answer": 2,
+      "explain": "百分数化小数除以 100；小数化百分数乘 100 再加百分号，答案是 90%。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0255",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数与小数互化",
+      "difficulty": 2,
+      "stem": "0.23 化成百分数是？",
+      "options": [
+        "2.3%",
+        "23%",
+        "230%",
+        "0.23%"
+      ],
+      "answer": 1,
+      "explain": "百分数化小数除以 100；小数化百分数乘 100 再加百分号，答案是 23%。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0256",
+      "grade": 6,
+      "subject": "math",
+      "unit": "百分数",
+      "knowledge": "百分数与小数互化",
+      "difficulty": 2,
+      "stem": "1.05 化成百分数是？",
+      "options": [
+        "150%",
+        "105%",
+        "1.05%",
+        "10.5%"
+      ],
+      "answer": 1,
+      "explain": "百分数化小数除以 100；小数化百分数乘 100 再加百分号，答案是 105%。",
+      "term": "上"
+    },
+    {
+      "id": "g6-ma-0257",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆柱",
+      "knowledge": "已知底面半径求体积",
+      "difficulty": 2,
+      "stem": "一个圆柱的底面半径是 2 厘米，高是 5 厘米，体积是多少立方厘米？（π 取 3.14）",
+      "options": [
+        "125.6 立方厘米",
+        "12.56 立方厘米",
+        "31.4 立方厘米",
+        "62.8 立方厘米"
+      ],
+      "answer": 3,
+      "explain": "底面积=3.14×2×2=12.56（平方厘米），V=Sh=12.56×5=62.8（立方厘米）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0258",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆柱",
+      "knowledge": "已知底面半径求体积",
+      "difficulty": 2,
+      "stem": "一个圆柱的底面半径是 1 厘米，高是 6 厘米，体积是多少立方厘米？（π 取 3.14）",
+      "options": [
+        "9.42 立方厘米",
+        "3.14 立方厘米",
+        "18.84 立方厘米",
+        "37.68 立方厘米"
+      ],
+      "answer": 2,
+      "explain": "底面积=3.14×1×1=3.14（平方厘米），V=Sh=3.14×6=18.84（立方厘米）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0259",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆柱",
+      "knowledge": "已知底面半径求体积",
+      "difficulty": 2,
+      "stem": "一个圆柱的底面半径是 2 厘米，高是 8 厘米，体积是多少立方厘米？（π 取 3.14）",
+      "options": [
+        "50.24 立方厘米",
+        "200.96 立方厘米",
+        "12.56 立方厘米",
+        "100.48 立方厘米"
+      ],
+      "answer": 3,
+      "explain": "底面积=3.14×2×2=12.56（平方厘米），V=Sh=12.56×8=100.48（立方厘米）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0260",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆锥",
+      "knowledge": "已知底面半径求体积",
+      "difficulty": 2,
+      "stem": "一个圆锥的底面半径是 2 厘米，高是 6 厘米，体积是多少立方厘米？（π 取 3.14）",
+      "options": [
+        "50.24 立方厘米",
+        "12.56 立方厘米",
+        "75.36 立方厘米",
+        "25.12 立方厘米"
+      ],
+      "answer": 3,
+      "explain": "V=1/3×πr²h=1/3×3.14×2×2×6=25.12（立方厘米）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0261",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆锥",
+      "knowledge": "已知底面半径求体积",
+      "difficulty": 2,
+      "stem": "一个圆锥的底面半径是 3 厘米，高是 5 厘米，体积是多少立方厘米？（π 取 3.14）",
+      "options": [
+        "94.2 立方厘米",
+        "47.1 立方厘米",
+        "23.55 立方厘米",
+        "141.3 立方厘米"
+      ],
+      "answer": 1,
+      "explain": "V=1/3×πr²h=1/3×3.14×3×3×5=47.1（立方厘米）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0262",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆锥",
+      "knowledge": "已知底面半径求体积",
+      "difficulty": 2,
+      "stem": "一个圆锥的底面半径是 4 厘米，高是 3 厘米，体积是多少立方厘米？（π 取 3.14）",
+      "options": [
+        "50.24 立方厘米",
+        "150.72 立方厘米",
+        "25.12 立方厘米",
+        "100.48 立方厘米"
+      ],
+      "answer": 0,
+      "explain": "V=1/3×πr²h=1/3×3.14×4×4×3=50.24（立方厘米）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0263",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆锥",
+      "knowledge": "已知底面半径求体积",
+      "difficulty": 2,
+      "stem": "一个圆锥的底面半径是 1 厘米，高是 9 厘米，体积是多少立方厘米？（π 取 3.14）",
+      "options": [
+        "18.84 立方厘米",
+        "28.26 立方厘米",
+        "9.42 立方厘米",
+        "4.71 立方厘米"
+      ],
+      "answer": 2,
+      "explain": "V=1/3×πr²h=1/3×3.14×1×1×9=9.42（立方厘米）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0264",
+      "grade": 6,
+      "subject": "math",
+      "unit": "圆锥",
+      "knowledge": "已知底面半径求体积",
+      "difficulty": 2,
+      "stem": "一个圆锥的底面半径是 2 厘米，高是 12 厘米，体积是多少立方厘米？（π 取 3.14）",
+      "options": [
+        "50.24 立方厘米",
+        "150.72 立方厘米",
+        "25.12 立方厘米",
+        "100.48 立方厘米"
+      ],
+      "answer": 0,
+      "explain": "V=1/3×πr²h=1/3×3.14×2×2×12=50.24（立方厘米）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0265",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "正负数的实际应用",
+      "difficulty": 2,
+      "stem": "某天最高气温 5℃，最低气温 -3℃，这一天的温差是多少℃？",
+      "options": [
+        "2℃",
+        "3℃",
+        "8℃",
+        "9℃"
+      ],
+      "answer": 2,
+      "explain": "温差 = 最高气温 − 最低气温 = 5−(-3)=8（℃）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0266",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "正负数的实际应用",
+      "difficulty": 2,
+      "stem": "某天最高气温 8℃，最低气温 -2℃，这一天的温差是多少℃？",
+      "options": [
+        "11℃",
+        "6℃",
+        "2℃",
+        "10℃"
+      ],
+      "answer": 3,
+      "explain": "温差 = 最高气温 − 最低气温 = 8−(-2)=10（℃）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0267",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "正负数的实际应用",
+      "difficulty": 2,
+      "stem": "某天最高气温 4℃，最低气温 -4℃，这一天的温差是多少℃？",
+      "options": [
+        "0℃",
+        "9℃",
+        "4℃",
+        "8℃"
+      ],
+      "answer": 3,
+      "explain": "温差 = 最高气温 − 最低气温 = 4−(-4)=8（℃）。",
+      "term": "下"
+    },
+    {
+      "id": "g6-ma-0268",
+      "grade": 6,
+      "subject": "math",
+      "unit": "负数",
+      "knowledge": "正负数的实际应用",
+      "difficulty": 2,
+      "stem": "某天最高气温 0℃，最低气温 -6℃，这一天的温差是多少℃？",
+      "options": [
+        "6℃",
+        "7℃",
+        "-6℃",
+        "0℃"
+      ],
+      "answer": 0,
+      "explain": "温差 = 最高气温 − 最低气温 = 0−(-6)=6（℃）。",
+      "term": "下"
     }
   ],
   "meta": {
@@ -1500,11 +4830,11 @@
     "subject": "math",
     "subjectName": "数学",
     "textbook": "人教版",
-    "count": 83,
-    "note": "脚本生成 83 题（答案由脚本计算，选项固定种子乱序）；后续继续扩充。 每题带 term 字段（上/下）标明所在册。",
+    "count": 268,
+    "note": "脚本生成 83 题（答案由脚本计算，选项固定种子乱序）；后续继续扩充。 每题带 term 字段（上/下）标明所在册。 第 3 批扩充 169 题（计算类由脚本生成并验算）。",
     "terms": {
-      "上": 68,
-      "下": 15
+      "上": 214,
+      "下": 54
     }
   }
 }

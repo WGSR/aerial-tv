@@ -539,6 +539,438 @@
       "answer": 2,
       "explain": "银河系是一个旋涡状星系，从侧面看像一个中间厚、边缘薄的扁平盘。",
       "term": "下"
+    },
+    {
+      "id": "g6-sc-0031",
+      "grade": 6,
+      "subject": "science",
+      "unit": "微小世界",
+      "knowledge": "放大镜",
+      "difficulty": 1,
+      "stem": "用放大镜看到报纸上的字比原来大，这是因为？",
+      "options": [
+        "报纸变大了",
+        "字变大了",
+        "放大镜会发光",
+        "放大镜把字放大了"
+      ],
+      "answer": 3,
+      "explain": "放大镜是凸透镜，能把物体的图像放大。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0032",
+      "grade": 6,
+      "subject": "science",
+      "unit": "微小世界",
+      "knowledge": "显微镜",
+      "difficulty": 1,
+      "stem": "使用显微镜观察标本时，应该用哪个部位观察？",
+      "options": [
+        "物镜",
+        "载物台",
+        "反光镜",
+        "目镜"
+      ],
+      "answer": 3,
+      "explain": "人眼通过目镜观察标本。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0033",
+      "grade": 6,
+      "subject": "science",
+      "unit": "微小世界",
+      "knowledge": "微生物",
+      "difficulty": 1,
+      "stem": "下面哪种微生物能使牛奶变成酸奶？",
+      "options": [
+        "酵母菌",
+        "草履虫",
+        "病毒",
+        "乳酸菌"
+      ],
+      "answer": 3,
+      "explain": "乳酸菌能发酵牛奶，使牛奶变成酸奶。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0034",
+      "grade": 6,
+      "subject": "science",
+      "unit": "微小世界",
+      "knowledge": "微生物",
+      "difficulty": 1,
+      "stem": "下面哪种微生物会让面团发起来变松软？",
+      "options": [
+        "乳酸菌",
+        "变形虫",
+        "草履虫",
+        "酵母菌"
+      ],
+      "answer": 3,
+      "explain": "酵母菌发酵产生气体，让面团松软。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0035",
+      "grade": 6,
+      "subject": "science",
+      "unit": "微小世界",
+      "knowledge": "细胞",
+      "difficulty": 1,
+      "stem": "下面哪一项不是细胞的作用？",
+      "options": [
+        "完成生命活动",
+        "让物体自己发光",
+        "分裂产生新细胞",
+        "构成生物体"
+      ],
+      "answer": 1,
+      "explain": "细胞是生物体的基本组成单位，不会让物体发光。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0036",
+      "grade": 6,
+      "subject": "science",
+      "unit": "地球的运动",
+      "knowledge": "自转",
+      "difficulty": 1,
+      "stem": "在地球上，我们每天看到太阳东升西落，这是因为？",
+      "options": [
+        "月亮绕地球转",
+        "太阳绕着地球转",
+        "地球自西向东自转",
+        "地球自东向西自转"
+      ],
+      "answer": 2,
+      "explain": "地球自西向东自转，所以看起来太阳从东边升起、西边落下。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0037",
+      "grade": 6,
+      "subject": "science",
+      "unit": "地球的运动",
+      "knowledge": "公转",
+      "difficulty": 1,
+      "stem": "一年中有四季变化，地球公转时地轴是？",
+      "options": [
+        "倾斜的",
+        "竖直的",
+        "与轨道垂直的",
+        "不断摇摆的"
+      ],
+      "answer": 0,
+      "explain": "地轴倾斜约 23.5°，公转时太阳直射点变化形成四季。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0038",
+      "grade": 6,
+      "subject": "science",
+      "unit": "地球的运动",
+      "knowledge": "昼夜",
+      "difficulty": 1,
+      "stem": "当北京是白天时，美国纽约大致是？",
+      "options": [
+        "中午",
+        "夜晚",
+        "白天",
+        "一样的白天"
+      ],
+      "answer": 1,
+      "explain": "地球自转造成不同地方昼夜不同，北京白天时纽约大致是夜晚。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0039",
+      "grade": 6,
+      "subject": "science",
+      "unit": "地球的运动",
+      "knowledge": "极昼极夜",
+      "difficulty": 1,
+      "stem": "北极地区出现极昼时，太阳？",
+      "options": [
+        "整天都不升起",
+        "整天都不落下",
+        "一天只升一次就落",
+        "不出来了"
+      ],
+      "answer": 1,
+      "explain": "极昼时太阳整天在地平线以上，不会落下。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0040",
+      "grade": 6,
+      "subject": "science",
+      "unit": "工具与技术",
+      "knowledge": "滑轮",
+      "difficulty": 1,
+      "stem": "既能省力又能改变用力方向的滑轮组合叫？",
+      "options": [
+        "动滑轮",
+        "定滑轮",
+        "杠杆",
+        "滑轮组"
+      ],
+      "answer": 3,
+      "explain": "滑轮组由定滑轮和动滑轮组成，既省力又能改变用力方向。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0041",
+      "grade": 6,
+      "subject": "science",
+      "unit": "工具与技术",
+      "knowledge": "杠杆",
+      "difficulty": 1,
+      "stem": "用羊角锤拔钉子时，羊角锤属于？",
+      "options": [
+        "杠杆",
+        "滑轮",
+        "斜面",
+        "轮轴"
+      ],
+      "answer": 0,
+      "explain": "羊角锤绕着支点转动，属于杠杆。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0042",
+      "grade": 6,
+      "subject": "science",
+      "unit": "工具与技术",
+      "knowledge": "斜面",
+      "difficulty": 1,
+      "stem": "把重物沿斜面推上去比直接提上去省力，是因为？",
+      "options": [
+        "斜面可以省力",
+        "斜面让物体变轻",
+        "斜面增加高度",
+        "斜面能消除重力"
+      ],
+      "answer": 0,
+      "explain": "斜面是简单机械，能省力但要多移动距离。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0043",
+      "grade": 6,
+      "subject": "science",
+      "unit": "工具与技术",
+      "knowledge": "轮轴",
+      "difficulty": 1,
+      "stem": "下面哪个工具属于轮轴？",
+      "options": [
+        "盘山公路",
+        "筷子",
+        "方向盘",
+        "剪刀"
+      ],
+      "answer": 2,
+      "explain": "方向盘绕轴转动，轮上用力省力，属于轮轴。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0044",
+      "grade": 6,
+      "subject": "science",
+      "unit": "能量",
+      "knowledge": "电磁铁",
+      "difficulty": 1,
+      "stem": "要增强电磁铁的磁性，下面哪种做法有效？",
+      "options": [
+        "减少线圈匝数",
+        "增加线圈匝数",
+        "断开电源",
+        "换用更细的铁钉"
+      ],
+      "answer": 1,
+      "explain": "电流越大、线圈匝数越多，电磁铁磁性越强。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0045",
+      "grade": 6,
+      "subject": "science",
+      "unit": "能量",
+      "knowledge": "能量转化",
+      "difficulty": 1,
+      "stem": "电灯工作时，电能主要转化成什么能？",
+      "options": [
+        "化学能",
+        "声能",
+        "光能和热能",
+        "机械能"
+      ],
+      "answer": 2,
+      "explain": "电灯发光发热，电能主要转化为光能和热能。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0046",
+      "grade": 6,
+      "subject": "science",
+      "unit": "能量",
+      "knowledge": "能量转化",
+      "difficulty": 1,
+      "stem": "发电机工作时，主要把什么能转化为电能？",
+      "options": [
+        "机械能",
+        "光能",
+        "声能",
+        "化学能"
+      ],
+      "answer": 0,
+      "explain": "发电机把机械能转化为电能。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0047",
+      "grade": 6,
+      "subject": "science",
+      "unit": "能量",
+      "knowledge": "能源",
+      "difficulty": 1,
+      "stem": "下面哪一种能源属于不可再生能源？",
+      "options": [
+        "太阳能",
+        "煤",
+        "水能",
+        "风能"
+      ],
+      "answer": 1,
+      "explain": "煤、石油、天然气等化石能源不可再生。",
+      "term": "上"
+    },
+    {
+      "id": "g6-sc-0048",
+      "grade": 6,
+      "subject": "science",
+      "unit": "小小工程师",
+      "knowledge": "工程结构",
+      "difficulty": 1,
+      "stem": "建造塔台时，为了让塔台更稳定，下面哪种设计更合适？",
+      "options": [
+        "上下一样粗越细越好",
+        "上小下大、上轻下重",
+        "上大下小、上重下轻",
+        "只有一根立柱"
+      ],
+      "answer": 1,
+      "explain": "上小下大、上轻下重可以降低重心，提高稳定性。",
+      "term": "下"
+    },
+    {
+      "id": "g6-sc-0049",
+      "grade": 6,
+      "subject": "science",
+      "unit": "小小工程师",
+      "knowledge": "工程结构",
+      "difficulty": 1,
+      "stem": "塔台框架中加入斜杆形成三角形，主要为了？",
+      "options": [
+        "方便爬上去",
+        "减轻重量",
+        "好看",
+        "增加稳定性"
+      ],
+      "answer": 3,
+      "explain": "三角形具有稳定性，框架中加入斜杆更稳固。",
+      "term": "下"
+    },
+    {
+      "id": "g6-sc-0050",
+      "grade": 6,
+      "subject": "science",
+      "unit": "生物多样性",
+      "knowledge": "生物多样性",
+      "difficulty": 1,
+      "stem": "保护生物多样性最有效的措施是什么？",
+      "options": [
+        "把动物都关进笼子",
+        "多引进外来物种",
+        "保护生物的栖息环境",
+        "把植物都移进室内"
+      ],
+      "answer": 2,
+      "explain": "保护栖息地、建立自然保护区是保护生物多样性的有效措施。",
+      "term": "下"
+    },
+    {
+      "id": "g6-sc-0051",
+      "grade": 6,
+      "subject": "science",
+      "unit": "生物多样性",
+      "knowledge": "变异",
+      "difficulty": 1,
+      "stem": "“一母生九子，连母十个样”说的是什么现象？",
+      "options": [
+        "繁殖",
+        "变异",
+        "遗传",
+        "进化"
+      ],
+      "answer": 1,
+      "explain": "同种生物个体之间的差异叫变异。",
+      "term": "下"
+    },
+    {
+      "id": "g6-sc-0052",
+      "grade": 6,
+      "subject": "science",
+      "unit": "宇宙",
+      "knowledge": "太阳系",
+      "difficulty": 1,
+      "stem": "太阳系八大行星中，体积最大的行星是？",
+      "options": [
+        "木星",
+        "土星",
+        "火星",
+        "地球"
+      ],
+      "answer": 0,
+      "explain": "木星是太阳系中体积最大的行星。",
+      "term": "下"
+    },
+    {
+      "id": "g6-sc-0053",
+      "grade": 6,
+      "subject": "science",
+      "unit": "宇宙",
+      "knowledge": "太阳系",
+      "difficulty": 1,
+      "stem": "地球在太阳系八大行星中排第几？",
+      "options": [
+        "第四",
+        "第三",
+        "第一",
+        "第二"
+      ],
+      "answer": 1,
+      "explain": "由近到远：水星、金星、地球，地球排第三。",
+      "term": "下"
+    },
+    {
+      "id": "g6-sc-0054",
+      "grade": 6,
+      "subject": "science",
+      "unit": "宇宙",
+      "knowledge": "月相",
+      "difficulty": 1,
+      "stem": "农历十五前后，我们看到的月亮一般是？",
+      "options": [
+        "弯弯的月牙",
+        "半个圆",
+        "圆圆的满月",
+        "看不到月亮"
+      ],
+      "answer": 2,
+      "explain": "农历十五前后是满月，看起来又大又圆。",
+      "term": "下"
     }
   ],
   "meta": {
@@ -546,11 +978,11 @@
     "subject": "science",
     "subjectName": "科学",
     "textbook": "教科版",
-    "count": 30,
-    "note": "人工编写覆盖教科版六年级上、下册主要单元（微小世界、地球的运动、工具与技术、能量、小小工程师、生物多样性、宇宙）。 每题带 term 字段（上/下）标明所在册。",
+    "count": 54,
+    "note": "人工编写覆盖教科版六年级上、下册主要单元（微小世界、地球的运动、工具与技术、能量、小小工程师、生物多样性、宇宙）。 每题带 term 字段（上/下）标明所在册。 第 3 批扩充 24 题（按单元补科学常识）。",
     "terms": {
-      "上": 22,
-      "下": 8
+      "上": 39,
+      "下": 15
     }
   }
 }

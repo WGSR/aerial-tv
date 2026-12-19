@@ -665,6 +665,456 @@
       "answer": 2,
       "explain": "课文里的竹节人是用毛笔杆锯成一截截，用线穿起来做成的。",
       "term": "上"
+    },
+    {
+      "id": "g6-cn-0038",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "字词",
+      "knowledge": "字音",
+      "difficulty": 2,
+      "stem": "“涔涔”的“涔”正确读音是？",
+      "options": [
+        "chén",
+        "cén",
+        "qín",
+        "jīn"
+      ],
+      "answer": 1,
+      "explain": "涔涔读 cén cén，形容汗、泪等不断流下。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0039",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "字词",
+      "knowledge": "字音",
+      "difficulty": 2,
+      "stem": "“懵懂”的“懵”正确读音是？",
+      "options": [
+        "méng",
+        "mèng",
+        "mēng",
+        "měng"
+      ],
+      "answer": 3,
+      "explain": "懵懂读 měng dǒng，形容不明事理、糊涂。",
+      "term": "上"
+    },
+    {
+      "id": "g6-cn-0040",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "字词",
+      "knowledge": "字音",
+      "difficulty": 1,
+      "stem": "“唾沫”的“唾”正确读音是？",
+      "options": [
+        "tù",
+        "chuí",
+        "tuò",
+        "shuì"
+      ],
+      "answer": 2,
+      "explain": "唾沫读 tuò mo。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0041",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "词语",
+      "knowledge": "词语解释",
+      "difficulty": 1,
+      "stem": "“别具一格”中的“格”是什么意思？",
+      "options": [
+        "格外",
+        "风格、格调",
+        "格子",
+        "规矩"
+      ],
+      "answer": 1,
+      "explain": "别具一格指另有一种独特的风格。",
+      "term": "上"
+    },
+    {
+      "id": "g6-cn-0042",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "词语",
+      "knowledge": "词语解释",
+      "difficulty": 1,
+      "stem": "“不约而同”的意思是什么？",
+      "options": [
+        "意见各不相同",
+        "事先没有商量而彼此见解或行动一致",
+        "同时约好见面",
+        "约好一起不来"
+      ],
+      "answer": 1,
+      "explain": "不约而同：没有事先商量，彼此的行动却一致。",
+      "term": "上"
+    },
+    {
+      "id": "g6-cn-0043",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "词语",
+      "knowledge": "错别字",
+      "difficulty": 1,
+      "stem": "下面词语书写完全正确的一项是？",
+      "options": [
+        "专心志致",
+        "专心致志",
+        "专心至志",
+        "专心制志"
+      ],
+      "answer": 1,
+      "explain": "正确写法是“专心致志”，志：志向、意志。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0044",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗默写",
+      "difficulty": 2,
+      "stem": "《寒食》中“春城无处不飞花”的下一句是什么？",
+      "options": [
+        "日暮汉宫传蜡烛",
+        "寒食东风御柳斜",
+        "轻烟散入五侯家",
+        "春色满园关不住"
+      ],
+      "answer": 1,
+      "explain": "韩翃《寒食》：春城无处不飞花，寒食东风御柳斜。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0045",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗默写",
+      "difficulty": 2,
+      "stem": "《迢迢牵牛星》中“纤纤擢素手”的下一句是什么？",
+      "options": [
+        "泣涕零如雨",
+        "脉脉不得语",
+        "札札弄机杼",
+        "终日不成章"
+      ],
+      "answer": 2,
+      "explain": "《古诗十九首·迢迢牵牛星》：纤纤擢素手，札札弄机杼。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0046",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗默写",
+      "difficulty": 2,
+      "stem": "《十五夜望月》中“今夜月明人尽望”的下一句是什么？",
+      "options": [
+        "冷露无声湿桂花",
+        "千里共婵娟",
+        "不知秋思落谁家",
+        "中庭地白树栖鸦"
+      ],
+      "answer": 2,
+      "explain": "王建《十五夜望月》：今夜月明人尽望，不知秋思落谁家。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0047",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗默写",
+      "difficulty": 2,
+      "stem": "《长歌行》中“少壮不努力”的下一句是什么？",
+      "options": [
+        "老大徒伤悲",
+        "万物生光辉",
+        "朝露待日晞",
+        "何时复西归"
+      ],
+      "answer": 0,
+      "explain": "《长歌行》：少壮不努力，老大徒伤悲。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0048",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗默写",
+      "difficulty": 2,
+      "stem": "《竹石》中“千磨万击还坚劲”的下一句是什么？",
+      "options": [
+        "立根原在破岩中",
+        "要留清白在人间",
+        "咬定青山不放松",
+        "任尔东西南北风"
+      ],
+      "answer": 3,
+      "explain": "郑燮《竹石》：千磨万击还坚劲，任尔东西南北风。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0049",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗默写",
+      "difficulty": 2,
+      "stem": "《马诗》中“大漠沙如雪”的下一句是什么？",
+      "options": [
+        "快走踏清秋",
+        "燕山月似钩",
+        "一片冰心在玉壶",
+        "何当金络脑"
+      ],
+      "answer": 1,
+      "explain": "李贺《马诗》：大漠沙如雪，燕山月似钩。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0050",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗默写",
+      "difficulty": 2,
+      "stem": "《泊船瓜洲》中“春风又绿江南岸”的下一句是什么？",
+      "options": [
+        "两岸猿声啼不住",
+        "京口瓜洲一水间",
+        "明月何时照我还",
+        "钟山只隔数重山"
+      ],
+      "answer": 2,
+      "explain": "王安石《泊船瓜洲》：春风又绿江南岸，明月何时照我还。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0051",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗默写",
+      "difficulty": 2,
+      "stem": "《游园不值》中“春色满园关不住”的下一句是什么？",
+      "options": [
+        "小扣柴扉久不开",
+        "万紫千红总是春",
+        "应怜屐齿印苍苔",
+        "一枝红杏出墙来"
+      ],
+      "answer": 3,
+      "explain": "叶绍翁《游园不值》：春色满园关不住，一枝红杏出墙来。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0052",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗默写",
+      "difficulty": 2,
+      "stem": "《早春呈水部张十八员外》中“天街小雨润如酥”的下一句是什么？",
+      "options": [
+        "草色遥看近却无",
+        "最是一年春好处",
+        "二月春风似剪刀",
+        "绝胜烟柳满皇都"
+      ],
+      "answer": 0,
+      "explain": "韩愈诗句：天街小雨润如酥，草色遥看近却无。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0053",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗理解",
+      "difficulty": 2,
+      "stem": "《石灰吟》中“粉骨碎身浑不怕”的下一句是什么？",
+      "options": [
+        "千锤万凿出深山",
+        "要留清白在人间",
+        "任尔东西南北风",
+        "烈火焚烧若等闲"
+      ],
+      "answer": 1,
+      "explain": "于谦《石灰吟》：粉骨碎身浑不怕，要留清白在人间。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0054",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "文言文",
+      "difficulty": 2,
+      "stem": "《学弈》中“弈秋，通国之善弈者也”的“善”是什么意思？",
+      "options": [
+        "擅长",
+        "容易",
+        "喜欢",
+        "善良"
+      ],
+      "answer": 0,
+      "explain": "“善”在这里是擅长、善于的意思，指擅长下棋。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0055",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "文言文",
+      "difficulty": 2,
+      "stem": "《两小儿辩日》选自哪部作品？",
+      "options": [
+        "《论语》",
+        "《孟子》",
+        "《庄子》",
+        "《列子》"
+      ],
+      "answer": 3,
+      "explain": "《两小儿辩日》选自《列子·汤问》。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0056",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "名著",
+      "knowledge": "文学常识",
+      "difficulty": 1,
+      "stem": "《西游记》的作者是谁？",
+      "options": [
+        "曹雪芹",
+        "罗贯中",
+        "施耐庵",
+        "吴承恩"
+      ],
+      "answer": 3,
+      "explain": "《西游记》作者是明代吴承恩。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0057",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "名著",
+      "knowledge": "文学常识",
+      "difficulty": 1,
+      "stem": "《三国演义》的作者是谁？",
+      "options": [
+        "罗贯中",
+        "施耐庵",
+        "曹雪芹",
+        "吴承恩"
+      ],
+      "answer": 0,
+      "explain": "《三国演义》作者是元末明初罗贯中。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0058",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "名著",
+      "knowledge": "文学常识",
+      "difficulty": 1,
+      "stem": "《水浒传》的作者是谁？",
+      "options": [
+        "施耐庵",
+        "吴承恩",
+        "曹雪芹",
+        "罗贯中"
+      ],
+      "answer": 0,
+      "explain": "《水浒传》作者一般认为是施耐庵。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0059",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "名著",
+      "knowledge": "文学常识",
+      "difficulty": 1,
+      "stem": "《红楼梦》的作者是谁？",
+      "options": [
+        "曹雪芹",
+        "罗贯中",
+        "蒲松龄",
+        "吴承恩"
+      ],
+      "answer": 0,
+      "explain": "《红楼梦》作者是清代曹雪芹。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0060",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "课文",
+      "knowledge": "课文内容",
+      "difficulty": 1,
+      "stem": "《十六年前的回忆》回忆的是哪位革命先辈？",
+      "options": [
+        "李大钊",
+        "方志敏",
+        "张思德",
+        "董存瑞"
+      ],
+      "answer": 0,
+      "explain": "《十六年前的回忆》是李大钊的女儿李星华写的回忆。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0061",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "课文",
+      "knowledge": "课文内容",
+      "difficulty": 1,
+      "stem": "《北京的春节》的作者是谁？",
+      "options": [
+        "老舍",
+        "鲁迅",
+        "朱自清",
+        "巴金"
+      ],
+      "answer": 0,
+      "explain": "《北京的春节》作者是老舍。",
+      "term": "下"
+    },
+    {
+      "id": "g6-cn-0062",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "课文",
+      "knowledge": "课文内容",
+      "difficulty": 1,
+      "stem": "《为人民服务》是毛泽东在谁的追悼会上的演讲？",
+      "options": [
+        "白求恩",
+        "张思德",
+        "李大钊",
+        "雷锋"
+      ],
+      "answer": 1,
+      "explain": "《为人民服务》是毛泽东为纪念张思德所作。",
+      "term": "下"
     }
   ],
   "meta": {
@@ -672,11 +1122,11 @@
     "subject": "chinese",
     "subjectName": "语文",
     "textbook": "人教版（统编）",
-    "count": 37,
-    "note": "人工编写覆盖统编六年级上、下册字词、古诗文、名著与重点课文。 每题带 term 字段（上/下）标明所在册。",
+    "count": 62,
+    "note": "人工编写覆盖统编六年级上、下册字词、古诗文、名著与重点课文。 每题带 term 字段（上/下）标明所在册。 第 3 批扩充 25 题（按单元补字词、古诗文、名著与课文）。",
     "terms": {
-      "上": 25,
-      "下": 12
+      "上": 28,
+      "下": 34
     }
   }
 }

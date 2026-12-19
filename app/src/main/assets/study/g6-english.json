@@ -1079,6 +1079,726 @@
       "answer": 2,
       "explain": "more and more 越来越多的；buildings 楼房。",
       "term": "下"
+    },
+    {
+      "id": "g6-en-0061",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How can I get there?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“science museum” 是什么意思？",
+      "options": [
+        "科学实验室",
+        "科技馆",
+        "科学博物馆",
+        "自然博物馆"
+      ],
+      "answer": 2,
+      "explain": "science museum 科学博物馆。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0062",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How can I get there?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“excuse me” 是什么意思？",
+      "options": [
+        "谢谢你",
+        "请再说一遍",
+        "打扰一下",
+        "对不起，我错了"
+      ],
+      "answer": 2,
+      "explain": "excuse me 用于向别人问路或打扰时，意为“打扰一下”。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0063",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How can I get there?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“Italian restaurant” 是什么意思？",
+      "options": [
+        "意大利超市",
+        "意大利餐厅",
+        "快餐店",
+        "中餐厅"
+      ],
+      "answer": 1,
+      "explain": "Italian restaurant 意大利餐厅。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0064",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How can I get there?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“get to” 是什么意思？",
+      "options": [
+        "离开",
+        "出发",
+        "寻找",
+        "到达"
+      ],
+      "answer": 3,
+      "explain": "get to 到达。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0065",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Ways to go to school",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“by ship” 是什么意思？",
+      "options": [
+        "乘火车",
+        "乘飞机",
+        "乘船",
+        "步行"
+      ],
+      "answer": 2,
+      "explain": "by ship 乘船。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0066",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Ways to go to school",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“slow down” 是什么意思？",
+      "options": [
+        "减速",
+        "停下来",
+        "向左转",
+        "加速"
+      ],
+      "answer": 0,
+      "explain": "slow down 是减速、慢下来。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0067",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Ways to go to school",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“helmet” 是什么意思？",
+      "options": [
+        "头盔",
+        "雨伞",
+        "手套",
+        "安全带"
+      ],
+      "answer": 0,
+      "explain": "helmet 头盔，骑电动车时要戴。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0068",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Ways to go to school",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“by train” 是什么意思？",
+      "options": [
+        "乘火车",
+        "乘公交车",
+        "乘出租车",
+        "乘地铁"
+      ],
+      "answer": 0,
+      "explain": "by train 乘火车。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0069",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“this evening” 是什么意思？",
+      "options": [
+        "明天下午",
+        "今天晚上",
+        "今天早上",
+        "昨天早上"
+      ],
+      "answer": 1,
+      "explain": "this evening 今天晚上。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0070",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“next week” 是什么意思？",
+      "options": [
+        "下个月",
+        "下周",
+        "本周",
+        "上周"
+      ],
+      "answer": 1,
+      "explain": "next week 下周。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0071",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“word book” 是什么意思？",
+      "options": [
+        "漫画书",
+        "笔记本",
+        "单词书",
+        "故事书"
+      ],
+      "answer": 2,
+      "explain": "word book 单词书。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0072",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“postcard” 是什么意思？",
+      "options": [
+        "明信片",
+        "贺卡",
+        "邮票",
+        "报纸"
+      ],
+      "answer": 0,
+      "explain": "postcard 明信片。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0073",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 I have a pen pal",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“cooking” 是什么意思？",
+      "options": [
+        "唱歌",
+        "跳舞",
+        "做饭、烹饪",
+        "画画"
+      ],
+      "answer": 2,
+      "explain": "cooking 烹饪、做饭，是 cook 的现在分词。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0074",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 I have a pen pal",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“dancing” 是什么意思？",
+      "options": [
+        "唱歌",
+        "读书",
+        "游泳",
+        "跳舞"
+      ],
+      "answer": 3,
+      "explain": "dancing 跳舞，是 dance 的现在分词。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0075",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 I have a pen pal",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "She ___ reading stories. 横线上填什么？",
+      "options": [
+        "like",
+        "likes",
+        "liking",
+        "liked"
+      ],
+      "answer": 1,
+      "explain": "主语 She 是第三人称单数，一般现在时动词加 s，填 likes。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0076",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 I have a pen pal",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“Does she live in Beijing?” 正确的否定回答是？",
+      "options": [
+        "No, she doesn't.",
+        "No, she don't.",
+        "No, she does.",
+        "No, she isn't."
+      ],
+      "answer": 0,
+      "explain": "Does 引导的一般疑问句用 doesn't 作否定回答。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0077",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 5 What does he do?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“coach” 是什么意思？",
+      "options": [
+        "医生",
+        "司机",
+        "厨师",
+        "教练"
+      ],
+      "answer": 3,
+      "explain": "coach 教练。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0078",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 5 What does he do?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“scientist” 是什么意思？",
+      "options": [
+        "护士",
+        "画家",
+        "科学家",
+        "教师"
+      ],
+      "answer": 2,
+      "explain": "scientist 科学家。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0079",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 5 What does he do?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“fisherman” 是什么意思？",
+      "options": [
+        "农民",
+        "渔民",
+        "工人",
+        "警察"
+      ],
+      "answer": 1,
+      "explain": "fisherman 渔民。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0080",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 5 What does he do?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "— Where does she work? — She ___ in a school. 横线上填什么？",
+      "options": [
+        "worked",
+        "working",
+        "work",
+        "works"
+      ],
+      "answer": 3,
+      "explain": "主语 She 是第三人称单数，动词用 works。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0081",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 6 How do you feel?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“afraid” 是什么意思？",
+      "options": [
+        "高兴的",
+        "激动的",
+        "生气的",
+        "害怕的"
+      ],
+      "answer": 3,
+      "explain": "afraid 害怕的。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0082",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 6 How do you feel?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“sad” 是什么意思？",
+      "options": [
+        "难过的",
+        "开心的",
+        "生气的",
+        "紧张的"
+      ],
+      "answer": 0,
+      "explain": "sad 难过的、伤心的。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0083",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 6 How do you feel?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“see a doctor” 是什么意思？",
+      "options": [
+        "看护士",
+        "看电影",
+        "看医生",
+        "买药"
+      ],
+      "answer": 2,
+      "explain": "see a doctor 去看医生。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0084",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 6 How do you feel?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“take a deep breath” 是什么意思？",
+      "options": [
+        "数数",
+        "深呼吸",
+        "跑得快",
+        "大声喊叫"
+      ],
+      "answer": 1,
+      "explain": "take a deep breath 深呼吸，可以让人平静下来。",
+      "term": "上"
+    },
+    {
+      "id": "g6-en-0085",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How tall are you?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "long 的比较级是什么？",
+      "options": [
+        "more long",
+        "longest",
+        "longs",
+        "longer"
+      ],
+      "answer": 3,
+      "explain": "形容词 long 加 -er 变成 longer。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0086",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How tall are you?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "thin 的比较级是什么？",
+      "options": [
+        "thinner",
+        "thinnest",
+        "more thin",
+        "thiner"
+      ],
+      "answer": 0,
+      "explain": "thin 是重读闭音节，双写 n 再加 er，得 thinner。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0087",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How tall are you?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "young 的比较级是什么？",
+      "options": [
+        "more young",
+        "youngest",
+        "younger",
+        "younggest"
+      ],
+      "answer": 2,
+      "explain": "young 加 er 得 younger。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0088",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How tall are you?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "small 的比较级是什么？",
+      "options": [
+        "smaller",
+        "more small",
+        "smallest",
+        "smalls"
+      ],
+      "answer": 0,
+      "explain": "small 加 er 得 smaller。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0089",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Last weekend",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "read 的过去式是什么？",
+      "options": [
+        "read",
+        "readed",
+        "reads",
+        "reading"
+      ],
+      "answer": 0,
+      "explain": "read 的过去式拼写不变，仍为 read，读音变为 /red/。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0090",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Last weekend",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "wash 的过去式是什么？",
+      "options": [
+        "washes",
+        "washing",
+        "washs",
+        "washed"
+      ],
+      "answer": 3,
+      "explain": "规则动词 wash 加 ed 得 washed。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0091",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Last weekend",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "stay 的过去式是什么？",
+      "options": [
+        "stays",
+        "stayed",
+        "staying",
+        "staied"
+      ],
+      "answer": 1,
+      "explain": "stay 的过去式是 stayed。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0092",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Last weekend",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“have a cold” 用过去式怎么说？",
+      "options": [
+        "had a cold",
+        "have a cold",
+        "has a cold",
+        "haved a cold"
+      ],
+      "answer": 0,
+      "explain": "have 的过去式是 had，had a cold 表示感冒了。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0093",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 Where did you go?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“went fishing” 是什么意思？",
+      "options": [
+        "去骑马",
+        "去游泳",
+        "去钓鱼",
+        "去拍照"
+      ],
+      "answer": 2,
+      "explain": "went fishing 去钓鱼。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0094",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 Where did you go?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“went camping” 是什么意思？",
+      "options": [
+        "去野营",
+        "去爬山",
+        "去购物",
+        "去钓鱼"
+      ],
+      "answer": 0,
+      "explain": "went camping 去野营。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0095",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 Where did you go?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“ate fresh food” 是什么意思？",
+      "options": [
+        "吃了新鲜食物",
+        "买了新鲜食物",
+        "做了新鲜食物",
+        "看了新鲜食物"
+      ],
+      "answer": 0,
+      "explain": "ate 是 eat 的过去式，ate fresh food 吃了新鲜的食物。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0096",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 Where did you go?",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“fell off” 是什么意思？",
+      "options": [
+        "从……摔下来",
+        "走下来",
+        "跳下来",
+        "跑过来"
+      ],
+      "answer": 0,
+      "explain": "fell off 摔下来、跌落。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0097",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 Then and now",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“before” 是什么意思？",
+      "options": [
+        "以后",
+        "将来",
+        "现在",
+        "以前"
+      ],
+      "answer": 3,
+      "explain": "before 以前、在……之前。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0098",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 Then and now",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“different” 是什么意思？",
+      "options": [
+        "相同的",
+        "困难的",
+        "安静的",
+        "不同的"
+      ],
+      "answer": 3,
+      "explain": "different 不同的。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0099",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 Then and now",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“active” 是什么意思？",
+      "options": [
+        "激动的",
+        "安静的",
+        "积极的、活跃的",
+        "懒惰的"
+      ],
+      "answer": 2,
+      "explain": "active 积极的、活跃的。",
+      "term": "下"
+    },
+    {
+      "id": "g6-en-0100",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 Then and now",
+      "knowledge": "词汇与语法",
+      "difficulty": 1,
+      "stem": "“There ___ no computers before.” 横线上填什么？",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "was"
+      ],
+      "answer": 2,
+      "explain": "computers 是复数，before 表示过去，用 were。",
+      "term": "下"
     }
   ],
   "meta": {
@@ -1086,11 +1806,11 @@
     "subject": "english",
     "subjectName": "英语",
     "textbook": "人教版（PEP）",
-    "count": 60,
-    "note": "人工编写覆盖 PEP 六年级上、下册（Unit 1–6 上下册）词汇、短语、时态与句型。 每题带 term 字段（上/下）标明所在册。",
+    "count": 100,
+    "note": "人工编写覆盖 PEP 六年级上、下册（Unit 1–6 上下册）词汇、短语、时态与句型。 每题带 term 字段（上/下）标明所在册。 第 3 批扩充 40 题（按单元补词汇与语法）。",
     "terms": {
-      "上": 38,
-      "下": 22
+      "上": 62,
+      "下": 38
     }
   }
 }
