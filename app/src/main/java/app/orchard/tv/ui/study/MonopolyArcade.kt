@@ -146,7 +146,7 @@ fun MonopolyArcadeScreen(
 }
 
 /** Shuffles options of each drawn question and remembers where the right one went. */
-private fun prepareRound(context: Context, kidId: String, grade: Int, subject: String?, term: String?): List<ArcadeQuestion> {
+internal fun prepareRound(context: Context, kidId: String, grade: Int, subject: String?, term: String?): List<ArcadeQuestion> {
     if (subject == null) return emptyList()
     val bank = Questions.bank(context, grade, subject, term)
     if (bank.isEmpty()) return emptyList()
@@ -165,7 +165,7 @@ private fun prepareRound(context: Context, kidId: String, grade: Int, subject: S
 }
 
 /** The configuration handed to the page as `window.startGame(cfg)`. */
-private fun buildConfig(context: Context, kidId: String, kidName: String, grade: Int, questions: List<ArcadeQuestion>): String {
+internal fun buildConfig(context: Context, kidId: String, kidName: String, grade: Int, questions: List<ArcadeQuestion>): String {
     val root = JSONObject()
     root.put("lang", Study.gameLang)
     root.put("sfx", Study.sfxOn)

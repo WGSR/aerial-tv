@@ -63,36 +63,8 @@ fun TowerArcadeScreen(
     val webRef = remember { arrayOfNulls<WebView>(1) }
     val focus = remember { FocusRequester() }
 
-    // Everything the page needs to configure itself; read once per round.
-    val configJson = remember(questions) {
-        // buildConfig is file-private in MonopolyArcade.kt; reuse the same payload shape via a local copy.
-        val root = JSONObject()
-        root.put("lang", Study.gameLang)
-        root.put("sfx", Study.sfxOn)
-        root.put("voice", Study.voiceEnglish)
-        root.put("kid", kidId)
-        root.put("grade", grade)
-        root.put("rate", Study.pointsPerMinute)
-        root.put("points", Study.pointsOf(kidId))
-        root.put("minutes", Study.minutesLeft())
-        root.put("earnedPoints", Study.earnedPointsToday(kidId))
-        root.put("kidName", kidName)
-        root.put("total", questions.size)
-        root.put("perRight", Study.POINTS_PER_RIGHT)
-        val arr = org.json.JSONArray()
-        for (q in questions) {
-            val o = JSONObject()
-            o.put("stem", q.stem)
-            o.put("answer", q.answer)
-            val opts = org.json.JSONArray()
-            for (t in q.options) opts.put(t)
-            o.put("options", opts)
-            o.put("explain", q.explain)
-            arr.put(o)
-        }
-        root.put("questions", arr)
-        root.toString()
-    }
+    // Everything the page needs to configure itself; read once per round (shared payload builder).
+    val configJson = remember(questions) { buildConfig(context, kidId, kidName, grade, questions) }
 
     bridge.onStart = {
         val code = "window.startGame(" + JSONObject.quote(configJson) + ");"
