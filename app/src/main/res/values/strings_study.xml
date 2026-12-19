@@ -46,4 +46,8 @@
     <string name="study_guard_channel">Study gate</string>
     <string name="study_guard_title">Study gate is counting</string>
     <string name="study_guard_text">Gated apps use up the minutes earned by answering questions.</string>
+
+    <!-- Forced break after twenty minutes of continuous watching. -->
+    <string name="study_rest_title">Eye break</string>
+    <string name="study_rest_hint">You have been watching for 20 minutes. The screen comes back when the countdown ends.</string>
 </resources>

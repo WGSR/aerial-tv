@@ -127,6 +127,15 @@
         <!-- Study gate (fork addition): the questions a child answers before an app opens. Not
              exported and not in Recents: only Aerial itself starts it. -->
         <activity
+            android:name=".ui.study.RestActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:taskAffinity="app.orchard.tv.studyrest"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density" />
+
+        <activity
             android:name=".ui.study.StudyActivity"
             android:exported="false"
             android:launchMode="singleTop"
@@ -234,8 +243,19 @@
                 android:value="study gate minute counter" />
         </service>
 
+        <service
+            android:name=".study.StudyJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false" />
+
         <receiver
             android:name=".study.StudyKeeperReceiver"
-            android:exported="false" />
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.SCREEN_ON" />
+                <action android:name="android.intent.action.USER_PRESENT" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

@@ -18,6 +18,7 @@ import app.orchard.tv.guard.HomeGuardService
 import app.orchard.tv.guard.UsageFront
 import app.orchard.tv.system.DiagLog
 import app.orchard.tv.system.SystemProbe
+import app.orchard.tv.ui.study.RestActivity
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -48,6 +49,14 @@ object StudyWatch {
     private var carryMs = 0L
     private var lastTickAt = 0L
 
+    /** When the part of a minute was last written to the preferences file. */
+    private var carrySavedAt = 0L
+
+    /** The last tick on which watching was charged, for the "long enough away resets" rule. */
+    private var lastChargedAt = 0L
+    private var chargedThisTick = false
+    private var broughtRestAt = Long.MIN_VALUE / 2
+
     /** What the previous usage query said was in front; charges wait one tick for a fresh look. */
     private var frontPkg: String? = null
     private var broughtBackAt = Long.MIN_VALUE / 2
@@ -67,6 +76,7 @@ object StudyWatch {
         // and its tick interval, only a fresh counter starts one.
         if (app != null) return
         app = ctx
+        carryMs = Study.carryMs()
         if (ctx is Application) registerActivities(ctx)
         poke()
     }
@@ -110,6 +120,16 @@ object StudyWatch {
         val since = if (lastTickAt == 0L) 0L else (at - lastTickAt).coerceIn(0L, MAX_STEP_MS)
         lastTickAt = at
 
+        // The forced break comes first: while it lasts nothing is charged and the rest screen is
+        // held in front, wherever the child tries to go.
+        if (Study.restRemainingMs() > 0) {
+            frontPkg = null
+            bringRest(ctx)
+            handler.postDelayed(loop, 1_000L)
+            return
+        }
+
+        chargedThisTick = false
         val interactive = ctx.getSystemService<PowerManager>()?.isInteractive != false
         val watching = interactive && resumed == 0 && !AerialDream.showing
         if (!watching) {
@@ -124,6 +144,7 @@ object StudyWatch {
                 chargeMs(ctx, since)
             }
         }
+        if (!chargedThisTick) Study.breakFor(at - lastChargedAt)
         handler.postDelayed(loop, if (watching) TICK_MS else TICK_MS * 2)
     }
 
@@ -145,18 +166,43 @@ object StudyWatch {
             bringBack(ctx)
             return
         }
+        val at = SystemClock.elapsedRealtime()
+        chargedThisTick = true
+        lastChargedAt = at
         carryMs += ms
+        // Twenty minutes in a row without a break: the rest screen takes over until its countdown ends.
+        if (Study.noteWatching(ms)) {
+            frontPkg = null
+            DiagLog.i("study: 20 minutes watched, forcing a break")
+            bringRest(ctx)
+            return
+        }
         while (carryMs >= 60_000L && Study.minutesLeft() > 0) {
             carryMs -= 60_000L
             val spent = Study.spendAny(1)
             DiagLog.i("study: minute spent, ${Study.minutesLeft()} left")
             if (spent == 0) break
         }
+        // The part of a minute is kept in the preferences file so a kill does not lose it.
+        if (carryMs == 0L || at - carrySavedAt >= 15_000L) {
+            carrySavedAt = at
+            Study.setCarry(carryMs)
+        }
         if (Study.minutesLeft() <= 0) {
             carryMs = 0L
+            Study.setCarry(0L)
             DiagLog.i("study: minutes are gone, bringing Aerial back")
             bringBack(ctx)
         }
+    }
+
+    /** Brings the rest screen to the front; called every tick while the break runs. */
+    private fun bringRest(ctx: Context) {
+        val now = SystemClock.uptimeMillis()
+        if (now - broughtRestAt < 1_500L) return
+        broughtRestAt = now
+        runCatching { ctx.startActivity(RestActivity.intent(ctx)) }
+            .onFailure { DiagLog.i("study: could not bring the rest screen up: $it") }
     }
 
     private fun bringBack(ctx: Context) {
@@ -202,5 +248,6 @@ object StudyWatch {
 
     /** What the diagnostics page shows. */
     fun diagnosticState(): String =
-        "resumed=$resumed carry=${carryMs / 1000}s front=${frontPkg ?: "-"} usage=${app?.let { usageOk(it) } ?: false}"
+        "resumed=$resumed carry=${carryMs / 1000}s front=${frontPkg ?: "-"} usage=${app?.let { usageOk(it) } ?: false} " +
+            "session=${Study.sessionMs() / 1000}s rest=${Study.restRemainingMs() / 1000}s"
 }

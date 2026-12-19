@@ -39,6 +39,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import app.orchard.tv.R
+import app.orchard.tv.study.Cards
 import app.orchard.tv.study.Game
 import app.orchard.tv.study.Games
 import app.orchard.tv.study.Questions
@@ -282,9 +283,12 @@ private fun RoundScreen(
 ) {
     val context = LocalContext.current
     val grade = kid?.grade ?: 2
+    val kidId = kid?.id ?: Study.kids.first().id
+    // Spaced repetition: questions whose review is due come first, then unseen ones, then the
+    // ones scheduled furthest out; the order is drawn when the round starts.
     val questions = remember(kid, subject) {
         val bank = subject?.let { Questions.bank(context, grade, it) } ?: emptyList()
-        bank.shuffled().take(Study.ROUND)
+        Cards.order(context, kidId, bank, System.currentTimeMillis(), Study.ROUND)
     }
     var index by remember { mutableStateOf(0) }
     var correct by remember { mutableStateOf(0) }
@@ -348,8 +352,10 @@ private fun RoundScreen(
                         onClick = {
                             if (picked != Picked.None) return@OptionCard
                             chosen = original
-                            picked = if (original == q.answer) Picked.Right else Picked.Wrong
-                            if (original == q.answer) correct += 1
+                            val right = original == q.answer
+                            picked = if (right) Picked.Right else Picked.Wrong
+                            Cards.record(context, kidId, q.id, right, System.currentTimeMillis())
+                            if (right) correct += 1
                         },
                     )
                 }

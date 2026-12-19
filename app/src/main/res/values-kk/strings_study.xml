@@ -44,4 +44,8 @@
     <string name="study_guard_channel">Оқу рұқсаты</string>
     <string name="study_guard_title">Оқу рұқсаты уақыт санап жатыр</string>
     <string name="study_guard_text">Шектелген қосымшалар сұрақтармен жиналған минуттарды жұмсайды.</string>
+
+    <!-- Forced break after twenty minutes of continuous watching. -->
+    <string name="study_rest_title">Көзге демалыс</string>
+    <string name="study_rest_hint">Сіз 20 минут бойы көріп отырсыз. Кері санақ аяқталғанда экран қайтады.</string>
 </resources>

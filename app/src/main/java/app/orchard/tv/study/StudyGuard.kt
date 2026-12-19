@@ -6,6 +6,11 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.app.job.JobInfo
+import android.app.job.JobParameters
+import android.app.job.JobScheduler
+import android.app.job.JobService
+import android.content.ComponentName
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -29,11 +34,37 @@ import app.orchard.tv.system.DiagLog
 object StudyKeeper {
     internal const val ACTION_KEEP = "app.orchard.tv.study.KEEP"
     private const val PERIOD_MS = 60_000L
+    private const val JOB_ID = 0x5732
+
+    /** System broadcasts that mean "the box just woke up or changed hands": put the counter back. */
+    internal val WAKE_ACTIONS = setOf(
+        Intent.ACTION_SCREEN_ON,
+        Intent.ACTION_USER_PRESENT,
+        Intent.ACTION_MY_PACKAGE_REPLACED,
+    )
 
     /** Called by Home: arm the watchdog and make sure the counter is held by one of the two. */
     fun start(context: Context) {
         arm(context)
+        scheduleJob(context)
         kick(context)
+    }
+
+    /**
+     * A second watchdog next to the minute alarm: a persisted system job every fifteen minutes.
+     * The system re-schedules it after a reboot even on boxes that drop third-party boot
+     * broadcasts, and on firmwares that throttle alarms it is the path that still runs.
+     */
+    fun scheduleJob(context: Context) {
+        runCatching {
+            val js = context.applicationContext.getSystemService(Context.JOB_SCHEDULER_SERVICE) as? JobScheduler ?: return
+            if (js.allPendingJobs.any { it.id == JOB_ID }) return
+            val job = JobInfo.Builder(JOB_ID, ComponentName(context.applicationContext, StudyJobService::class.java))
+                .setPeriodic(15 * 60_000L)
+                .setPersisted(true)
+                .build()
+            js.schedule(job)
+        }.onFailure { DiagLog.i("study: could not schedule the watchdog job: $it") }
     }
 
     /** Makes sure the counter is alive: under Home Guard if bound, else in the foreground service. */
@@ -74,13 +105,28 @@ object StudyKeeper {
     }
 }
 
-/** The watchdog's minute: put back the counter and keep the alarm going. */
+/**
+ * The watchdog's minute, and the system broadcasts that come from outside the app (screen on,
+ * user present, this package updated): put back the counter and keep both watchdogs going.
+ */
 class StudyKeeperReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
-        if (intent?.action != StudyKeeper.ACTION_KEEP) return
+        val action = intent?.action ?: return
+        if (action != StudyKeeper.ACTION_KEEP && action !in StudyKeeper.WAKE_ACTIONS) return
         StudyKeeper.kick(context)
         StudyKeeper.arm(context)
+        StudyKeeper.scheduleJob(context)
     }
+}
+
+/** The second watchdog: a persisted periodic job that brings back whichever holder is missing. */
+class StudyJobService : JobService() {
+    override fun onStartJob(params: JobParameters?): Boolean {
+        runCatching { StudyKeeper.kick(this) }
+        return false
+    }
+
+    override fun onStopJob(params: JobParameters?): Boolean = true
 }
 
 /**
@@ -100,6 +146,9 @@ class StudyGuardService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // Every start (not only the first) re-asserts the foreground notification, so a service
+        // the system kept around without its foreground state cannot be demoted to a background one.
+        runCatching { startForeground(NOTIF_ID, notification()) }
         StudyWatch.start(this)
         return START_STICKY
     }

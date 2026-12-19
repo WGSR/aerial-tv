@@ -2,6 +2,9 @@ package app.orchard.tv.study
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.os.SystemClock
+import android.provider.Settings
 import java.time.LocalDate
 import app.orchard.tv.system.SystemProbe
 import app.orchard.tv.ui.study.StudyActivity
@@ -32,9 +35,28 @@ object Study {
     /** A day cannot be earned past this, whatever the streak. */
     const val DAILY_CAP = 60
 
+    /** Continuous watching that calls for a break, and how long the break lasts. */
+    const val SESSION_LIMIT_MS = 20 * 60_000L
+    const val REST_MS = 2 * 60_000L
+
+    /** Time away from the screen that counts as a break and starts the 20 minutes afresh. */
+    const val BREAK_MS = 5 * 60_000L
+
     private val left = HashMap<String, Int>()
     private val earned = HashMap<String, Int>()
     private var day = ""
+
+    /** Milliseconds watched in the current stretch, before the forced break. */
+    private var sessionMs = 0L
+
+    /** The forced break while it runs: milliseconds left, its end on the monotonic clock, its boot. */
+    private var restLeftMs = 0L
+    private var restEndElapsed = 0L
+    private var restBoot = -1
+    private var restSavedLeftMs = -1L
+
+    /** Part-watched milliseconds of the next minute, kept across a process kill. */
+    private var carryMs = 0L
 
     /** Whether every app is gated, or only [listed] ones. */
     var gateAll = true
@@ -54,6 +76,15 @@ object Study {
             left[kid.id] = p.getInt("left_${kid.id}", 0)
             earned[kid.id] = p.getInt("earned_${kid.id}", 0)
         }
+        sessionMs = p.getLong("session_ms", 0L)
+        restLeftMs = p.getLong("rest_left_ms", 0L)
+        restEndElapsed = p.getLong("rest_end", 0L)
+        restBoot = p.getInt("rest_boot", -1)
+        restSavedLeftMs = restLeftMs
+        carryMs = p.getLong("carry_ms", 0L)
+        // A stretch of watching does not carry over a reboot.
+        val boot = bootCount()
+        if (boot >= 0 && p.getInt("session_boot", boot) != boot) sessionMs = 0L
         rollDay()
     }
 
@@ -64,6 +95,12 @@ object Study {
             .putBoolean("gate_all", gateAll)
             .putString("listed", listed.joinToString("\n"))
             .putString("day", day)
+            .putLong("session_ms", sessionMs)
+            .putLong("rest_left_ms", restLeftMs)
+            .putLong("rest_end", restEndElapsed)
+            .putInt("rest_boot", restBoot)
+            .putLong("carry_ms", carryMs)
+            .putInt("session_boot", bootCount())
             .apply {
                 for (kid in kids) {
                     putInt("left_${kid.id}", left[kid.id] ?: 0)
@@ -71,6 +108,7 @@ object Study {
                 }
             }
             .apply()
+        restSavedLeftMs = restLeftMs
     }
 
     /** Minutes are for the day they were earned: a new day starts at zero, as the Kids mode's do. */
@@ -82,6 +120,7 @@ object Study {
             left[kid.id] = 0
             earned[kid.id] = 0
         }
+        carryMs = 0L
         save()
     }
 
@@ -176,6 +215,90 @@ object Study {
     }
 
     private fun gated(pkg: String): Boolean = if (gateAll) true else pkg in listed
+    /** Milliseconds watched toward the next minute, so a kill does not lose the part already watched. */
+    fun carryMs(): Long = carryMs
+
+    fun setCarry(ms: Long) {
+        if (!::app.isInitialized) return
+        carryMs = ms.coerceAtLeast(0L)
+        save()
+    }
+
+    /**
+     * Adds [ms] of watching in a gated app to the current stretch. When the stretch reaches
+     * [SESSION_LIMIT_MS] the forced break starts and true is returned.
+     */
+    fun noteWatching(ms: Long): Boolean {
+        if (!::app.isInitialized || ms <= 0L) return false
+        sessionMs += ms
+        if (sessionMs >= SESSION_LIMIT_MS) {
+            sessionMs = 0L
+            restLeftMs = REST_MS
+            restBoot = bootCount()
+            restEndElapsed = SystemClock.elapsedRealtime() + REST_MS
+            save()
+            return true
+        }
+        save()
+        return false
+    }
+
+    /** A pause of [gapMs] away from the screen: long enough and the stretch starts over. */
+    fun breakFor(gapMs: Long) {
+        if (!::app.isInitialized) return
+        if (gapMs >= BREAK_MS && sessionMs > 0L) {
+            sessionMs = 0L
+            save()
+        }
+    }
+
+    fun sessionMs(): Long = sessionMs
+
+    /**
+     * Milliseconds the forced break still has to run; 0 when there is none. The countdown lives
+     * on the monotonic clock and remembers which boot it belongs to: a reboot resumes the same
+     * break from where it stopped rather than skipping it, and turning the clock back does nothing.
+     */
+    fun restRemainingMs(): Long {
+        if (!::app.isInitialized || restLeftMs <= 0L) return 0L
+        val now = SystemClock.elapsedRealtime()
+        val boot = bootCount()
+        if (boot < 0 || restBoot == boot) {
+            // Same boot (or no boot counter to ask): the end time on the monotonic clock decides.
+            val left = restEndElapsed - now
+            if (left <= 0L) {
+                clearRest()
+                return 0L
+            }
+            restLeftMs = left
+            if (restSavedLeftMs - left >= 1_000L) save()
+            return left
+        }
+        // Another boot: the monotonic clock started over, so the break resumes from what was left.
+        val left = restLeftMs.coerceIn(0L, REST_MS)
+        if (left <= 0L) {
+            clearRest()
+            return 0L
+        }
+        restBoot = boot
+        restEndElapsed = now + left
+        save()
+        return left
+    }
+
+    /** Ends the forced break and starts the next stretch from zero. */
+    private fun clearRest() {
+        restLeftMs = 0L
+        restEndElapsed = 0L
+        restBoot = -1
+        sessionMs = 0L
+        save()
+    }
+
+    private fun bootCount(): Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) runCatching {
+        Settings.Global.getInt(app.contentResolver, Settings.Global.BOOT_COUNT, -1)
+    }.getOrDefault(-1) else -1
+
 
     /**
      * Whether opening [pkg] has to wait for questions. The TV's own settings and Aerial itself are

@@ -44,4 +44,8 @@
     <string name="study_guard_channel">Навчальний допуск</string>
     <string name="study_guard_title">Навчальний допуск рахує час</string>
     <string name="study_guard_text">Обмежені застосунки витрачають хвилини, набрані на запитаннях.</string>
+
+    <!-- Forced break after twenty minutes of continuous watching. -->
+    <string name="study_rest_title">Перерва для очей</string>
+    <string name="study_rest_hint">Ви дивитеся вже 20 хвилин. Екран повернеться, коли завершиться відлік.</string>
 </resources>

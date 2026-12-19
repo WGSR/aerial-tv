@@ -44,4 +44,8 @@
     <string name="study_guard_channel">Учебный допуск</string>
     <string name="study_guard_title">Учебный допуск считает время</string>
     <string name="study_guard_text">Ограниченные приложения расходуют минуты, набранные на вопросах.</string>
+
+    <!-- Forced break after twenty minutes of continuous watching. -->
+    <string name="study_rest_title">Перерыв для глаз</string>
+    <string name="study_rest_hint">Вы смотрите уже 20 минут. Экран вернётся, когда закончится отсчёт.</string>
 </resources>

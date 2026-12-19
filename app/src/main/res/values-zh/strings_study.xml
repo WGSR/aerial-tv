@@ -46,4 +46,8 @@
     <string name="study_guard_channel">学习门禁</string>
     <string name="study_guard_title">学习门禁计时中</string>
     <string name="study_guard_text">被拦的 App 会消耗答题攒下的分钟。</string>
+
+    <!-- Forced break after twenty minutes of continuous watching. -->
+    <string name="study_rest_title">休息一下眼睛</string>
+    <string name="study_rest_hint">已经连续看了 20 分钟，倒计时结束后才能继续看。</string>
 </resources>
