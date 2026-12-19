@@ -64,4 +64,16 @@
     <string name="study_term_all">Усі</string>
     <string name="study_term_first">I півр.</string>
     <string name="study_term_second">II півр.</string>
+
+    <!-- Uninstall protection (device administrator). -->
+    <string name="study_set_admin">Захист від видалення</string>
+    <string name="study_set_admin_hint">Робить застосунок адміністратором пристрою: Android попросить спершу зняти захист. Щоб видалити, вимкніть його тут.</string>
+    <string name="study_set_admin_hint_on">Увімкнено: застосунок не можна видалити звичайним способом. Щоб видалити, вимкніть тут.</string>
+    <string name="study_set_admin_off">Увімкнути</string>
+    <string name="study_set_admin_on">Увімк. · вимкнути</string>
+    <string name="study_set_admin_enabled">Захист від видалення увімкнено.</string>
+    <string name="study_set_admin_disabled">Захист від видалення вимкнено.</string>
+    <string name="study_set_admin_ask">Натисніть «Активувати» в системному вікні.</string>
+    <string name="study_set_admin_failed">У цій системі немає адміністраторів пристрою.</string>
+    <string name="study_guard_admin_explain">Не дає випадково або дитячими руками видалити навчальний застосунок.</string>
 </resources>

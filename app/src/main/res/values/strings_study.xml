@@ -66,4 +66,16 @@
     <string name="study_term_all">All</string>
     <string name="study_term_first">Term 1</string>
     <string name="study_term_second">Term 2</string>
+
+    <!-- Uninstall protection (device administrator). -->
+    <string name="study_set_admin">Uninstall protection</string>
+    <string name="study_set_admin_hint">Makes this app a device administrator, so Android asks to turn it off here before the app can be uninstalled. Turn it off here to uninstall.</string>
+    <string name="study_set_admin_hint_on">On: the app cannot be uninstalled the usual way. Turn it off here to uninstall.</string>
+    <string name="study_set_admin_off">Turn on</string>
+    <string name="study_set_admin_on">On · tap to turn off</string>
+    <string name="study_set_admin_enabled">Uninstall protection is on.</string>
+    <string name="study_set_admin_disabled">Uninstall protection is off.</string>
+    <string name="study_set_admin_ask">Tap Activate in the system window.</string>
+    <string name="study_set_admin_failed">This system offers no device administrator.</string>
+    <string name="study_guard_admin_explain">Stops the study app from being uninstalled by accident or by a child.</string>
 </resources>

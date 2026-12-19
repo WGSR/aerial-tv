@@ -66,4 +66,16 @@
     <string name="study_term_all">全部</string>
     <string name="study_term_first">上册</string>
     <string name="study_term_second">下册</string>
+
+    <!-- Uninstall protection (device administrator). -->
+    <string name="study_set_admin">防卸载保护</string>
+    <string name="study_set_admin_hint">把本应用设为设备管理员，卸载前系统会要求先在这里关闭。要卸载时在这里关闭即可。</string>
+    <string name="study_set_admin_hint_on">已开启：不能从系统设置直接卸载。要卸载先在这里关闭。</string>
+    <string name="study_set_admin_off">开启</string>
+    <string name="study_set_admin_on">已开启 · 点击关闭</string>
+    <string name="study_set_admin_enabled">已开启防卸载保护。</string>
+    <string name="study_set_admin_disabled">已关闭防卸载保护。</string>
+    <string name="study_set_admin_ask">请在系统弹窗中点击「激活」。</string>
+    <string name="study_set_admin_failed">该系统不支持设备管理员。</string>
+    <string name="study_guard_admin_explain">防止学习应用被误删或被孩子直接卸载。</string>
 </resources>

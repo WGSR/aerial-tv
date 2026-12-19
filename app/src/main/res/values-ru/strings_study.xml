@@ -64,4 +64,16 @@
     <string name="study_term_all">Все</string>
     <string name="study_term_first">I полуг.</string>
     <string name="study_term_second">II полуг.</string>
+
+    <!-- Uninstall protection (device administrator). -->
+    <string name="study_set_admin">Защита от удаления</string>
+    <string name="study_set_admin_hint">Делает приложение администратором устройства: Android попросит сначала снять защиту. Чтобы удалить, отключите её здесь.</string>
+    <string name="study_set_admin_hint_on">Включена: приложение нельзя удалить обычным способом. Чтобы удалить, отключите здесь.</string>
+    <string name="study_set_admin_off">Включить</string>
+    <string name="study_set_admin_on">Вкл. · отключить</string>
+    <string name="study_set_admin_enabled">Защита от удаления включена.</string>
+    <string name="study_set_admin_disabled">Защита от удаления выключена.</string>
+    <string name="study_set_admin_ask">Нажмите «Активировать» в системном окне.</string>
+    <string name="study_set_admin_failed">В этой системе нет администраторов устройства.</string>
+    <string name="study_guard_admin_explain">Не даёт случайно или детскими руками удалить учебное приложение.</string>
 </resources>

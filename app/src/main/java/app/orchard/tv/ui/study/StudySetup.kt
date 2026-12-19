@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,9 +45,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.orchard.tv.R
 import app.orchard.tv.apps.AppEntry
 import app.orchard.tv.study.Study
+import app.orchard.tv.guard.UninstallGuard
 import app.orchard.tv.study.StudyWatch
 import app.orchard.tv.ui.components.Pressable
 import app.orchard.tv.ui.components.consumeTaps
@@ -108,6 +113,26 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
     val gradeChanged = stringResource(R.string.study_set_kid_grade)
     val context = androidx.compose.ui.platform.LocalContext.current
     var kids by remember { mutableStateOf(Study.kids) }
+    var admin by remember { mutableStateOf(UninstallGuard.isActive(context)) }
+    val adminEnabled = stringResource(R.string.study_set_admin_enabled)
+    val adminDisabled = stringResource(R.string.study_set_admin_disabled)
+    val adminAsk = stringResource(R.string.study_set_admin_ask)
+    val adminFailed = stringResource(R.string.study_set_admin_failed)
+    // The system confirmation page is another app: refresh the flag when this page is back on top.
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                val now = UninstallGuard.isActive(context)
+                if (now != admin) {
+                    admin = now
+                    note = if (now) adminEnabled else null
+                }
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
     Column(modifier.verticalScroll(rememberScrollState())) {
         BasicText(stringResource(R.string.study_set_title), style = Type.LargeTitle)
         BasicText(stringResource(R.string.study_set_hint), style = Type.Callout, modifier = Modifier.padding(top = 4.dp, bottom = 14.dp))
@@ -191,6 +216,25 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
             SetupRow(R.string.study_set_reset, stringResource(R.string.study_set_reset_hint), { note = it }) {
                 WideButton(stringResource(R.string.study_set_reset), Glyph.Trash) {
                     Study.resetToday(); tick++; StudyWatch.poke(); note = cleared
+                }
+            }
+            SetupRow(
+                R.string.study_set_admin,
+                stringResource(if (admin) R.string.study_set_admin_hint_on else R.string.study_set_admin_hint),
+                { note = it },
+            ) {
+                WideButton(
+                    stringResource(if (admin) R.string.study_set_admin_on else R.string.study_set_admin_off),
+                    Glyph.Shield,
+                ) {
+                    if (admin) {
+                        UninstallGuard.remove(context)
+                        admin = UninstallGuard.isActive(context)
+                        note = if (admin) null else adminDisabled
+                    } else {
+                        val started = runCatching { context.startActivity(UninstallGuard.requestIntent(context)) }.isSuccess
+                        note = if (started) adminAsk else adminFailed
+                    }
                 }
             }
         }

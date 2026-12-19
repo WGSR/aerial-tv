@@ -13,6 +13,7 @@ import app.orchard.tv.guard.GuardSetup
 import app.orchard.tv.system.DeviceClass
 import app.orchard.tv.wallpaper.AerialQuality
 import java.security.MessageDigest
+import java.security.SecureRandom
 
 /**
  * How the focused app shows itself, named after tvOS's Accessibility > Increase Contrast > Focus Style.
@@ -206,6 +207,14 @@ object AerialSettings {
      */
     var pinArrows by mutableStateOf(false); private set
     private var pinHash: String? = null
+    private var recoveryHash: String? = null
+
+    /**
+     * Fork addition: the 8-digit recovery code generated with the PIN, shown to the parent once at
+     * creation (kept in memory for that panel only; after a restart only its hash is on disk). Entering
+     * it on the PIN pad resets a forgotten PIN without ADB.
+     */
+    var recoveryCode by mutableStateOf<String?>(null); private set
     private var unlockedUntil = 0L
     private const val UNLOCK_MS = 10 * 60 * 1000L
 
@@ -247,6 +256,7 @@ object AerialSettings {
         bootSource = prefs.getString("boot_source", null)
         bootApp = prefs.getString("boot_app", null)
         pinHash = prefs.getString("pin_hash", null)
+        recoveryHash = prefs.getString("recovery_hash", null)
         pinSet = pinHash != null
         pinArrows = prefs.getBoolean("pin_arrows", false)
         oneRowHome = prefs.getBoolean("one_row_home", true)
@@ -309,11 +319,37 @@ object AerialSettings {
         pinHash = pin?.let(::hash)
         pinSet = pinHash != null
         pinArrows = pin != null && arrows
+        // A fresh 8-digit recovery code comes with every PIN; turning the PIN off drops it too.
+        val code = pin?.let { newRecoveryCode() }
+        recoveryCode = code
+        recoveryHash = code?.let { hash("recovery:$it") }
         // Locked from the start: a parent who sets the PIN and hands the remote over expects it
         // to hold at once, not after the next Home press (issue #718).
         unlockedUntil = 0L
-        app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { putString("pin_hash", pinHash); putBoolean("pin_arrows", pinArrows) }
+        app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putString("pin_hash", pinHash)
+            putBoolean("pin_arrows", pinArrows)
+            putString("recovery_hash", recoveryHash)
+        }
     }
+
+    /** Whether a recovery code was stored for the current PIN. */
+    val hasRecovery: Boolean get() = recoveryHash != null
+
+    /** True when [code] matches the recovery code; the PIN is then cleared so a new one can be set. */
+    fun recoverWith(code: String): Boolean {
+        val clean = code.filter { it.isDigit() }
+        if (recoveryHash == null || clean.length != RECOVERY_LENGTH || hash("recovery:$clean") != recoveryHash) return false
+        choosePin(null)
+        return true
+    }
+
+    private fun newRecoveryCode(): String {
+        val random = SecureRandom()
+        return buildString { repeat(RECOVERY_LENGTH) { append('0' + random.nextInt(10)) } }
+    }
+
+    private const val RECOVERY_LENGTH = 8
 
     private fun hash(pin: String): String =
         MessageDigest.getInstance("SHA-256").digest("aerial:$pin".toByteArray()).joinToString("") { "%02x".format(it) }

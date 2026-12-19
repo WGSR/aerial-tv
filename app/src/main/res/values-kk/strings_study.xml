@@ -64,4 +64,16 @@
     <string name="study_term_all">Барлығы</string>
     <string name="study_term_first">I жартыж.</string>
     <string name="study_term_second">II жартыж.</string>
+
+    <!-- Uninstall protection (device administrator). -->
+    <string name="study_set_admin">Жоюдан қорғау</string>
+    <string name="study_set_admin_hint">Қолданбаны жою алдында Android PIN сұрауы үшін оны құрылғы әкімшісі етіп қосады. Жою үшін осы жерде өшіріңіз.</string>
+    <string name="study_set_admin_hint_on">Қосулы: қолданбаны қарапайым жолмен жою мүмкін емес. Жою үшін осы жерден өшіріңіз.</string>
+    <string name="study_set_admin_off">Қосу</string>
+    <string name="study_set_admin_on">Қосулы · өшіру</string>
+    <string name="study_set_admin_enabled">Жоюдан қорғау қосулы.</string>
+    <string name="study_set_admin_disabled">Жоюдан қорғау өшірілді.</string>
+    <string name="study_set_admin_ask">Жүйе терезесінде «Іске қосу» түймесін басыңыз.</string>
+    <string name="study_set_admin_failed">Бұл жүйеде құрылғы әкімшісі мүмкін емес.</string>
+    <string name="study_guard_admin_explain">Оқу қолданбасы кездейсоқ немесе баланың қолымен жойылуынан сақтайды.</string>
 </resources>
