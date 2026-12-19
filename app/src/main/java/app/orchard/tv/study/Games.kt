@@ -16,8 +16,8 @@ object Games {
         Game("pet", "宠物养成", setOf("science", "morality")),
     )
 
-    /** Games that are written and can be played now; the rest are added one at a time. */
-    val playable = setOf("monopoly")
+    /** Games that are written and can be played now: all six, each with its own strip above the question. */
+    val playable: Set<String> = all.map { it.id }.toSet()
 
     fun forSubject(subject: String): List<Game> =
         all.filter { subject in it.subjects && it.id in playable }

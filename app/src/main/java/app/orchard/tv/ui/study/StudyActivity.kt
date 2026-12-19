@@ -270,8 +270,9 @@ private fun GameScreen(subject: String?, onPick: (Game) -> Unit, onBack: () -> U
 }
 
 /**
- * The round: a board game's track, a question at a time. A right answer moves the token one step,
- * a wrong one stops there until the next question, and both show the explanation.
+ * The round: a question at a time under the strip of the picked game ([GameHud]). A right answer
+ * moves the game forward, a wrong one holds it back, and both show the explanation before the
+ * next question.
  */
 @Composable
 private fun RoundScreen(
@@ -292,6 +293,7 @@ private fun RoundScreen(
     }
     var index by remember { mutableStateOf(0) }
     var correct by remember { mutableStateOf(0) }
+    var wrong by remember { mutableStateOf(0) }
     var picked by remember { mutableStateOf(Picked.None) }
     var chosen by remember { mutableStateOf(-1) }
     if (questions.isEmpty()) {
@@ -316,9 +318,9 @@ private fun RoundScreen(
             style = Type.Caption,
         )
     }
-    Spacer(Modifier.height(12.dp))
-    Track(steps = questions.size, done = correct)
-    Spacer(Modifier.height(18.dp))
+    Spacer(Modifier.height(8.dp))
+    GameHud(game, correct, wrong, questions.size, Modifier.fillMaxWidth())
+    Spacer(Modifier.height(14.dp))
     BasicText(q.stem, style = Type.LargeTitle)
     Spacer(Modifier.height(18.dp))
     val letters = listOf("A", "B", "C", "D")
@@ -349,13 +351,15 @@ private fun RoundScreen(
                         state = state,
                         enabled = picked == Picked.None,
                         requester = if (at == 0) first else null,
+                        // The memory game hides the options face down: the focused card turns over.
+                        conceal = game.id == "memory" && picked == Picked.None,
                         onClick = {
                             if (picked != Picked.None) return@OptionCard
                             chosen = original
                             val right = original == q.answer
                             picked = if (right) Picked.Right else Picked.Wrong
                             Cards.record(context, kidId, q.id, right, System.currentTimeMillis())
-                            if (right) correct += 1
+                            if (right) correct += 1 else wrong += 1
                         },
                     )
                 }
@@ -390,25 +394,13 @@ private fun RoundScreen(
 }
 
 @Composable
-private fun Track(steps: Int, done: Int) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        for (i in 0 until steps) {
-            val filled = i < done
-            Box(
-                Modifier.size(if (filled) 18.dp else 14.dp)
-                    .background(if (filled) Palette.Orange else Palette.FillStrong, RoundedCornerShape(50)),
-            )
-        }
-    }
-}
-
-@Composable
 private fun OptionCard(
     label: String,
     text: String,
     state: Picked,
     enabled: Boolean,
     requester: FocusRequester?,
+    conceal: Boolean = false,
     onClick: () -> Unit,
 ) {
     Pressable(
@@ -430,7 +422,7 @@ private fun OptionCard(
         ) {
             BasicText(label, style = Type.Headline.copy(color = ink))
             Spacer(Modifier.width(12.dp))
-            BasicText(text, style = Type.Body.copy(color = ink), maxLines = 2)
+            BasicText(if (conceal && !ps.focused) "?" else text, style = Type.Body.copy(color = ink), maxLines = 2)
         }
     }
 }
