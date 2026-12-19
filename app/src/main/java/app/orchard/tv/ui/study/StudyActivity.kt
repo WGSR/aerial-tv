@@ -100,7 +100,7 @@ private fun StudyFlow(pkg: String?, label: String) {
     // The arcade game paints its own full-screen cabinet; the Compose pages keep their padding.
     val who = kid
     val subj = subject
-    if (step == Step.Round && (game.id == "monopoly" || game.id == "tower" || game.id == "match" || game.id == "cards") && who != null && subj != null) {
+    if (step == Step.Round && (game.id == "monopoly" || game.id == "tower" || game.id == "match" || game.id == "cards" || game.id == "pet") && who != null && subj != null) {
         val onFinishedRound: (Int, Int, Int) -> Unit = { correct, earned, wanted ->
             won = wanted
             added = earned
@@ -118,6 +118,11 @@ private fun StudyFlow(pkg: String?, label: String) {
                 onFinished = onFinishedRound, onBack = { step = Step.Game },
             )
             "cards" -> CardsArcadeScreen(
+                kidId = who.id, kidName = who.name, grade = who.grade,
+                subject = subj, term = term,
+                onFinished = onFinishedRound, onBack = { step = Step.Game },
+            )
+            "pet" -> PetArcadeScreen(
                 kidId = who.id, kidName = who.name, grade = who.grade,
                 subject = subj, term = term,
                 onFinished = onFinishedRound, onBack = { step = Step.Game },

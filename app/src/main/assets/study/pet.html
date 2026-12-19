@@ -1,0 +1,1854 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-family:"Noto Sans CJK SC","Noto Sans CJK JP",sans-serif;-webkit-font-smoothing:antialiased;color:#fff;user-select:none}
+.stage{position:relative;width:1920px;height:1080px;overflow:hidden;
+ background:
+  radial-gradient(1100px 660px at 14% 24%,rgba(255,110,190,.24),transparent 62%),
+  radial-gradient(900px 640px at 88% 22%,rgba(90,130,255,.26),transparent 65%),
+  radial-gradient(900px 560px at 52% 106%,rgba(60,230,220,.18),transparent 60%),
+  linear-gradient(180deg,#170B44 0%,#0B0629 56%,#050216 100%);}
+.stars{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.65) 1px,transparent 1.5px),radial-gradient(rgba(160,240,255,.45) 1px,transparent 1.5px);background-size:130px 130px,210px 210px;background-position:0 0,52px 84px;opacity:.32}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);z-index:0}
+.orb.a{width:480px;height:480px;left:-150px;top:420px;background:rgba(255,90,180,.20)}
+.orb.b{width:560px;height:560px;right:-170px;top:-170px;background:rgba(90,120,255,.25)}
+.orb.c{width:360px;height:360px;left:640px;top:400px;background:rgba(255,190,90,.14)}
+.scan{position:absolute;inset:0;pointer-events:none;z-index:85;background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);mix-blend-mode:screen;opacity:.5}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:86;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.48) 100%)}
+.frame{position:absolute;inset:12px;border-radius:32px;border:2px solid rgba(255,170,220,.34);box-shadow:inset 0 0 36px rgba(130,110,255,.18),0 0 32px rgba(255,90,180,.16);pointer-events:none;z-index:90}
+.frame:after{content:"";position:absolute;inset:6px;border-radius:26px;border:1px dashed rgba(255,190,230,.16)}
+
+/* ===== HUD ===== */
+.hud{position:absolute;left:40px;right:40px;top:24px;height:106px;border-radius:26px;padding:0 30px 10px;display:flex;align-items:center;z-index:40;
+ background:linear-gradient(180deg,rgba(48,22,104,.94),rgba(18,9,52,.95));
+ border:1.5px solid rgba(255,120,200,.55);
+ box-shadow:0 0 36px rgba(255,70,180,.24),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -20px 30px rgba(0,0,0,.4)}
+.bulbs{position:absolute;left:24px;right:24px;bottom:6px;display:flex;justify-content:space-between;pointer-events:none}
+.bulb{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8cf,#ffc23d 55%,#ff7a00);box-shadow:0 0 10px #ffb020,0 0 18px rgba(255,150,0,.6);opacity:.3}
+.logo{display:flex;align-items:center;gap:14px;flex:none}
+.ic{width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,#FFE066,#FF8A00);box-shadow:0 0 24px rgba(255,160,30,.7),inset 0 2px 0 rgba(255,255,255,.7),0 4px 0 #9a4a00;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.ttl{display:flex;flex-direction:column;line-height:1.05;white-space:nowrap;flex:none}
+.ttl .line{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.ttl b{font-size:42px;font-weight:900;letter-spacing:2px;background:linear-gradient(180deg,#FFF8DC,#FFD25C 55%,#FF9A1F);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #7a2e00) drop-shadow(0 0 16px rgba(255,170,40,.4))}
+.ttl em{font-style:normal;font-size:22px;font-weight:800;letter-spacing:3px;color:#7DEBFF;text-shadow:0 0 14px rgba(60,220,255,.75),0 2px 0 rgba(0,60,110,.8)}
+.ttl i{font-style:normal;font-family:monospace;font-size:11px;letter-spacing:3px;color:#FF7CCB;margin-top:5px;text-shadow:0 0 10px rgba(255,80,190,.8)}
+.chip{flex:none;white-space:nowrap;height:46px;padding:0 18px;border-radius:999px;display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,160,220,.36);font-size:21px;font-weight:700;color:#FFE0F2;margin-left:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 16px rgba(255,90,190,.14)}
+.chip.stagechip{color:#FFE08F;border-color:rgba(255,200,90,.5);letter-spacing:1px}
+.chip.combo{color:#FFD166;border-color:rgba(255,190,70,.6);background:linear-gradient(145deg,rgba(255,190,60,.22),rgba(255,90,0,.1));font-weight:900}
+.hud .sp{flex:1}
+.kid{display:flex;align-items:center;gap:9px;margin-right:12px;flex:none;white-space:nowrap}
+.kid small{font-family:monospace;font-size:10px;color:#FF9AD8;letter-spacing:1px;line-height:1.4;text-align:right}
+.kid .who{display:flex;align-items:center;gap:8px;font-size:22px;color:#DCE6FF;font-weight:600;white-space:nowrap}
+.kid .who i{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#FFB84D,#FF7A00);border:2px solid #fff;box-shadow:0 0 14px rgba(255,150,40,.6),0 4px 10px rgba(0,0,0,.4);font-style:normal;display:flex;align-items:center;justify-content:center;font-size:17px;color:#3A1C00;font-weight:900}
+.pill{flex:none;display:flex;align-items:center;gap:9px;height:50px;padding:0 20px;border-radius:999px;font-size:23px;font-weight:800;margin-left:12px;white-space:nowrap}
+.pill.coins{background:linear-gradient(145deg,rgba(255,150,30,.34),rgba(255,90,0,.14));border:1.5px solid rgba(255,175,60,.85);color:#FFD27A;box-shadow:0 0 24px rgba(255,150,20,.36),inset 0 1px 0 rgba(255,255,255,.2)}
+.pill.coins .c{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C4,#FFB000 60%,#C56A00);box-shadow:inset 0 -2px 2px rgba(120,60,0,.55),0 0 10px rgba(255,190,60,.8);border:2px solid #FFE89A}
+.pill.watch{background:linear-gradient(145deg,rgba(60,190,255,.28),rgba(20,80,200,.14));border:1.5px solid rgba(100,215,255,.75);color:#BDEBFF;box-shadow:0 0 24px rgba(40,180,255,.32),inset 0 1px 0 rgba(255,255,255,.16)}
+.pill.watch .tv{width:24px;height:24px;border-radius:7px;background:linear-gradient(145deg,#8FE6FF,#2E7CFF);display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;padding-left:2px;box-shadow:0 0 10px rgba(60,180,255,.7)}
+
+/* ===== PET STAGE ===== */
+.field{position:absolute;left:44px;top:142px;width:1124px;height:838px;z-index:10}
+.dome{position:absolute;left:88px;top:36px;width:948px;height:760px;border-radius:50% 50% 46% 46%/48% 48% 52% 52%;
+ background:radial-gradient(ellipse at 50% 32%,rgba(255,235,255,.16),rgba(140,110,255,.10) 42%,rgba(20,12,70,.36) 78%,rgba(8,4,30,.5) 100%);
+ border:2px solid rgba(255,190,235,.35);box-shadow:inset 0 0 90px rgba(160,130,255,.22),inset 0 22px 40px rgba(255,255,255,.08),0 34px 70px rgba(0,0,0,.5),0 0 60px rgba(255,110,200,.18)}
+.dome:before{content:"";position:absolute;left:96px;top:44px;width:250px;height:110px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.34),transparent);filter:blur(12px);transform:rotate(-22deg)}
+.dome:after{content:"";position:absolute;inset:14px;border-radius:50% 50% 46% 46%/48% 48% 52% 52%;border:1px dashed rgba(255,210,240,.16)}
+.halo{position:absolute;left:250px;top:130px;width:620px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,120,.30),rgba(255,120,190,.16) 42%,transparent 70%);filter:blur(10px)}
+
+/* floating platform */
+.plat{position:absolute;left:242px;top:610px;width:636px;height:190px;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#FFD7F2 0%,#E79CFF 26%,#8D6BFF 56%,#3B2A9E 82%,#1B1160 100%);box-shadow:0 26px 0 #2A1A7A,0 44px 0 #170E52,0 70px 40px rgba(0,0,0,.65),inset 0 10px 22px rgba(255,255,255,.55),0 0 60px rgba(200,120,255,.55);border:3px solid rgba(255,230,250,.6)}
+.plat:before{content:"";position:absolute;left:40px;right:40px;top:16px;height:70px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.55),transparent 70%);filter:blur(6px)}
+.plat:after{content:"";position:absolute;left:-26px;right:-26px;top:24px;height:120px;border-radius:50%;border:8px solid rgba(255,214,120,.75);box-shadow:0 0 24px rgba(255,190,80,.7),inset 0 0 16px rgba(255,190,80,.5);transform:rotate(-4deg)}
+.grass{position:absolute;left:296px;top:596px;width:528px;height:126px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#B6FFD8 0%,#58E6AD 40%,#1DA877 80%,#0C6B50 100%);box-shadow:inset 0 6px 14px rgba(255,255,255,.55),0 12px 0 rgba(10,70,60,.55)}
+.grass i{position:absolute;width:10px;height:20px;border-radius:50% 50% 0 0;background:#7CF2BE;box-shadow:inset 0 -3px 0 rgba(0,110,80,.5)}
+.grass i:nth-child(1){left:70px;top:28px;transform:rotate(-14deg)}
+.grass i:nth-child(2){left:120px;top:14px;transform:rotate(8deg);height:26px}
+.grass i:nth-child(3){right:96px;top:20px;transform:rotate(-8deg)}
+.grass i:nth-child(4){right:52px;top:44px;transform:rotate(16deg);height:16px}
+.pet{position:absolute;left:318px;top:150px;width:482px;height:494px;object-fit:contain;filter:drop-shadow(0 26px 22px rgba(10,4,40,.55)) drop-shadow(0 0 36px rgba(255,170,210,.45));z-index:6;animation:float 3.6s ease-in-out infinite alternate}
+@keyframes float{0%{transform:translateY(0) rotate(-1.2deg)}100%{transform:translateY(-12px) rotate(1.2deg)}}
+.shadow{position:absolute;left:420px;top:660px;width:280px;height:44px;border-radius:50%;background:radial-gradient(ellipse,rgba(8,4,30,.62),transparent 70%);z-index:5}
+
+/* speech bubble */
+.bubble{position:absolute;left:724px;top:176px;z-index:8;padding:18px 26px;border-radius:26px;background:linear-gradient(160deg,#FFFFFF,#FFE9F7);color:#4A1B6E;font-size:26px;font-weight:900;line-height:1.3;box-shadow:0 10px 0 rgba(90,30,130,.45),0 16px 30px rgba(0,0,0,.35),0 0 30px rgba(255,180,230,.55);transform:rotate(3deg)}
+.bubble:after{content:"";position:absolute;left:-18px;bottom:18px;width:34px;height:34px;background:#FFE9F7;clip-path:polygon(100% 0,100% 100%,0 70%);}
+.bubble b{color:#E0258A}
+
+/* pet nameplate + stats */
+.nameplate{position:absolute;left:32px;top:26px;width:320px;z-index:9;border-radius:24px;padding:18px 20px 16px;background:linear-gradient(160deg,rgba(46,24,102,.92),rgba(18,10,54,.94));border:1.5px solid rgba(255,150,220,.55);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16),0 0 26px rgba(255,90,190,.18)}
+.np-top{display:flex;align-items:center;gap:10px}
+.np-top .nm{font-size:30px;font-weight:900;color:#FFF0C9;text-shadow:0 2px 0 rgba(90,30,0,.6)}
+.np-top .lv{font-family:monospace;font-size:13px;font-weight:900;padding:6px 12px;border-radius:999px;background:linear-gradient(145deg,#FFE066,#FF8A00);color:#4A1E00;border:2px solid #FFF4C8;box-shadow:0 3px 0 #9A4A00}
+.np-sub{margin-top:6px;font-size:18px;font-weight:700;color:#FFB6E2;letter-spacing:1px}
+.meter{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:#DCE6FF}
+.meter .k{width:74px;flex:none;display:flex;align-items:center;gap:6px}
+.meter .bar{flex:1;height:16px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:999px}
+.meter.food .bar i{width:72%;background:linear-gradient(90deg,#FFB84D,#FF6A3D);box-shadow:0 0 12px rgba(255,140,60,.8)}
+.meter.mood .bar i{width:88%;background:linear-gradient(90deg,#FF7CCB,#FF3DA6);box-shadow:0 0 12px rgba(255,90,190,.8)}
+.meter.mv{font-family:monospace;font-size:15px;color:#FFE08F;width:46px;text-align:right;flex:none}
+
+/* evolution ruler */
+.evo{position:absolute;right:26px;top:28px;width:300px;z-index:9;border-radius:24px;padding:16px 18px 14px;background:linear-gradient(160deg,rgba(46,24,102,.92),rgba(18,10,54,.94));border:1.5px solid rgba(140,220,255,.45);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16),0 0 26px rgba(60,180,255,.16)}
+.evo .tt{font-family:monospace;font-size:12px;letter-spacing:2px;color:#8FF3FF;text-align:center}
+.evo .track{margin-top:12px;display:flex;align-items:center;justify-content:space-between;position:relative}
+.evo .track:before{content:"";position:absolute;left:24px;right:24px;top:50%;height:4px;margin-top:-2px;background:linear-gradient(90deg,#FFD166 0 46%,rgba(255,255,255,.16) 46% 100%);border-radius:2px}
+.evo .st{position:relative;z-index:2;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);color:#9A96C8}
+.evo .st.on{background:linear-gradient(145deg,#FFF1A8,#FFB01F);border-color:#FFF7D6;color:#4A1E00;box-shadow:0 0 20px rgba(255,180,50,.8),0 4px 0 #9A4A00}
+.evo .st.now{transform:scale(1.12);background:linear-gradient(145deg,#FFC6EC,#FF5AB8);border-color:#FFF0FB;color:#4A0A32;box-shadow:0 0 24px rgba(255,90,190,.85),0 4px 0 #8A1155}
+.evo .names{margin-top:8px;display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:#B9B3E8;padding:0 2px}
+.evo .names b{color:#FFE08F}
+
+/* bottom growth bar */
+.growth{position:absolute;left:170px;top:790px;width:780px;height:64px;border-radius:999px;z-index:9;display:flex;align-items:center;gap:12px;padding:0 18px;background:linear-gradient(160deg,rgba(46,24,102,.94),rgba(18,10,54,.96));border:1.5px solid rgba(255,180,90,.55);box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14),0 0 24px rgba(255,160,60,.18)}
+.growth .lb{flex:none;font-size:20px;font-weight:900;color:#FFD98A;letter-spacing:1px}
+.growth .gbar{flex:1;height:24px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);overflow:hidden;position:relative}
+.growth .gbar i{display:block;height:100%;width:58%;border-radius:999px;background:linear-gradient(90deg,#7DFFB2,#38E0C2 40%,#5AC8FF 70%,#B07CFF);box-shadow:0 0 16px rgba(80,220,220,.8);position:relative}
+.growth .gbar i:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(110deg,rgba(255,255,255,.34) 0 6px,transparent 6px 16px);animation:stripes 1.6s linear infinite}
+@keyframes stripes{to{background-position:32px 0}}
+.growth .num{flex:none;font-size:20px;font-weight:900;color:#BDEBFF;font-family:monospace}
+
+/* floating decor */
+.deco{position:absolute;z-index:7;font-size:34px;filter:drop-shadow(0 0 12px rgba(255,150,220,.8))}
+.deco.d1{left:156px;top:212px;transform:rotate(-14deg);font-size:44px}
+.deco.d2{left:196px;top:496px;font-size:30px;transform:rotate(10deg)}
+.deco.d3{right:180px;top:392px;font-size:42px;transform:rotate(12deg)}
+.deco.d4{right:214px;top:560px;font-size:28px}
+.deco.d5{left:864px;top:100px;font-size:26px}
+.sparkle{position:absolute;width:22px;height:22px;z-index:7;background:linear-gradient(180deg,#fff,#FFE45C 55%,#FF9A1F);clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);filter:drop-shadow(0 0 10px rgba(255,230,120,.9))}
+.sp1{left:264px;top:150px}.sp2{right:250px;top:198px;width:16px;height:16px}.sp3{left:210px;top:410px;width:18px;height:18px}.sp4{right:196px;top:472px;width:14px;height:14px}.sp5{left:840px;top:248px;width:18px;height:18px}
+
+/* ===== QUESTION PANEL ===== */
+.panel{position:absolute;right:40px;top:142px;width:700px;height:838px;z-index:20;border-radius:36px;padding:32px 34px;background:linear-gradient(160deg,rgba(34,24,86,.9),rgba(12,8,40,.94));border:1.5px solid rgba(255,130,215,.36);box-shadow:0 36px 76px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,255,255,.14),0 0 46px rgba(120,90,255,.22);backdrop-filter:blur(16px);display:flex;flex-direction:column;overflow:hidden}
+.qwrap{display:flex;flex-direction:column;height:100%;flex:1 1 auto;min-height:0;position:relative}
+.qtag{display:inline-flex;align-items:center;align-self:flex-start;height:44px;padding:0 18px;border-radius:999px;background:linear-gradient(145deg,rgba(255,190,60,.32),rgba(255,110,0,.14));border:1px solid rgba(255,190,70,.65);color:#FFD98A;font-size:21px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.qstem{margin-top:18px;font-size:52px;line-height:1.26;font-weight:900;letter-spacing:.5px;color:#fff;text-shadow:0 4px 0 rgba(8,4,40,.85),0 0 24px rgba(190,150,255,.4)}
+.qstem b{color:#FFE45C}
+.opts{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:17px 17px}
+.opt{height:104px;border-radius:22px;background:linear-gradient(160deg,rgba(58,54,134,.82),rgba(24,22,72,.88));border:1.5px solid rgba(170,180,255,.26);display:flex;align-items:center;gap:13px;padding:0 16px;font-size:30px;font-weight:800;box-shadow:0 8px 0 rgba(4,4,20,.8),0 14px 22px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.14);position:relative;overflow:hidden}
+.opt .lbl{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 8px rgba(0,0,0,.3)}
+.opt.ob0 .lbl{background:linear-gradient(145deg,#FF9EC4,#E62E8A);color:#fff;border:2px solid #FFD9EA}
+.opt.ob1 .lbl{background:linear-gradient(145deg,#8FE6FF,#2E8CFF);color:#fff;border:2px solid #D6F4FF}
+.opt.ob2 .lbl{background:linear-gradient(145deg,#9CFFC4,#16C97A);color:#fff;border:2px solid #D8FFE8}
+.opt.ob3 .lbl{background:linear-gradient(145deg,#FFE08F,#FF9A1F);color:#4A1E00;border:2px solid #FFF4C8}
+.opt.focus{background:linear-gradient(160deg,#FFE9F7,#FFB8E4)!important;color:#4A1260!important;border-color:#fff!important;transform:translateY(-4px) scale(1.03);box-shadow:0 10px 0 #9A2A7A,0 0 40px rgba(255,130,220,.7)!important}
+.opt.focus .lbl{border:2px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.25),0 0 14px rgba(255,255,255,.6)}
+.opt .otxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feedcard{margin-top:auto;margin-bottom:18px;display:flex;align-items:center;gap:14px;border-radius:22px;padding:16px 18px;background:linear-gradient(145deg,rgba(255,170,90,.18),rgba(255,90,170,.10));border:1px solid rgba(255,180,110,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 24px rgba(255,150,90,.14)}
+.feedcard .fc-ic{width:54px;height:54px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(145deg,#FFE9A8,#FF9A3D);border:2px solid #FFF4D0;box-shadow:0 4px 0 #9A4A00,0 0 18px rgba(255,170,60,.5)}
+.feedcard .fc-tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.feedcard .fc-tx b{font-size:23px;font-weight:900;color:#FFE4A8}
+.feedcard .fc-tx span{font-size:17px;font-weight:600;color:#D9D2FF;white-space:nowrap}
+.feedcard .fc-xp{margin-left:auto;flex:none;font-size:34px;font-weight:900;color:#8CFFB9;text-shadow:0 0 16px rgba(80,240,150,.6)}
+.qfoot{margin-top:0;display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px dashed rgba(200,200,255,.18);font-size:19px;font-weight:700;color:#B9B3E8;white-space:nowrap}
+.qfoot .keys{display:flex;gap:8px;align-items:center}
+.kbd{height:34px;padding:0 12px;border-radius:9px;display:inline-flex;align-items:center;font-family:monospace;font-size:14px;font-weight:900;color:#E9E4FF;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.qfoot .earn{color:#8CFFB9}
+
+/* option feedback */
+.opt.correct{background:linear-gradient(160deg,#6CFF98,#16B654)!important;color:#043312!important;border-color:#C8FFD8!important;transform:translateY(-4px) scale(1.04)!important;box-shadow:0 9px 0 rgba(4,60,22,.85),0 20px 40px rgba(30,220,110,.45),0 0 54px rgba(60,255,150,.65)!important}
+.opt.correct .lbl{filter:none}
+.opt.wrong{background:linear-gradient(160deg,#FF7A8E,#D42A4A)!important;color:#3A0008!important;border-color:#FFC9D2!important;transform:translateY(-4px) scale(1.02)!important;box-shadow:0 9px 0 rgba(60,4,14,.85),0 0 44px rgba(255,70,110,.55)!important;animation:opt-shake .34s}
+@keyframes opt-shake{0%,100%{margin-left:0}25%{margin-left:-10px}50%{margin-left:8px}75%{margin-left:-5px}}
+.panel.shake{animation:panelShake .45s}
+@keyframes panelShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-12px) rotate(-.3deg)}38%{transform:translateX(10px) rotate(.3deg)}58%{transform:translateX(-7px)}78%{transform:translateX(5px)}}
+
+
+/* result overlay inside the panel (shared cabinet style) */
+.winwrap{position:absolute;inset:32px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .4s;z-index:5}
+.winwrap.hidden{opacity:0;pointer-events:none;display:none!important}
+.wjack{font-family:'Pixel';font-size:18px;letter-spacing:2px;color:#4A1500;background:linear-gradient(180deg,#FFE45C,#FF9A1F);padding:9px 22px 7px;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 4px #ff3da6,0 6px 0 rgba(0,0,0,.35),0 0 26px rgba(255,200,40,.55);margin-bottom:14px;transform:rotate(-4deg)}
+.wbadge{min-height:46px;padding:8px 20px;border-radius:999px;background:linear-gradient(145deg,rgba(80,240,140,.3),rgba(20,170,80,.14));border:1px solid rgba(100,255,170,.65);color:#8CFFB9;font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px;box-shadow:0 0 22px rgba(40,230,120,.3);text-align:center;justify-content:center}
+.lang-en .wbadge{font-family:'Pixel';font-size:12px}
+.wbig{margin-top:18px;font-size:128px;line-height:1;font-weight:900;letter-spacing:-2px;font-family:'Noto Sans CJK SC';background:linear-gradient(180deg,#FFF7D6,#FFC14D 55%,#FF8A00);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 0 #7A2E00) drop-shadow(0 12px 30px rgba(255,150,0,.45))}
+.wbig span{font-size:38px;margin-left:10px;letter-spacing:1px;font-weight:900}
+.lang-en .wbig{font-family:'Pixel';font-size:92px;letter-spacing:-2px}
+.lang-en .wbig span{font-family:'Pixel';font-size:26px}
+.wline{margin-top:14px;font-size:23px;font-weight:500;color:rgba(212,224,255,.85)}
+.wex{margin-top:18px;width:100%;max-width:580px;border-radius:20px;padding:16px 20px;background:rgba(255,255,255,.06);border:1px solid rgba(160,190,255,.25);display:flex;align-items:center;justify-content:space-between;font-size:21px;font-weight:700;gap:8px}
+.wex .lft{display:flex;align-items:center;gap:8px;color:#FFC45C}
+.wex .pset{font-size:14px;font-weight:700;color:#FFB0E0;border:1px solid rgba(255,120,210,.5);background:rgba(255,80,190,.12);border-radius:999px;padding:3px 9px}
+.wex b{color:#9FE6FF}
+.lang-en .wex{font-size:16px}
+.lang-en .wex .pset{font-size:11px}
+.wbtn{margin-top:24px;height:78px;width:100%;max-width:580px;border-radius:24px;background:linear-gradient(180deg,#FFD25C,#FF8A1F);border:2px solid #FFE9A8;color:#3B1600;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 7px 0 #9A4400,0 14px 30px rgba(255,130,0,.32),inset 0 2px 0 rgba(255,255,255,.6)}
+.lang-en .wbtn{font-family:'Pixel';font-size:16px}
+.wexplain{margin-top:16px;width:100%;max-width:620px;border-radius:18px;padding:14px 22px;background:rgba(255,255,255,.06);border:1px solid rgba(160,190,255,.25);font-size:22px;line-height:1.45;font-weight:600;color:#DCE8FF;display:none;text-align:center}
+.lang-en .wexplain{font-size:17px}
+.winwrap.show-explain .wexplain{display:block}
+.winwrap.show-explain .wbig{font-size:86px;margin-top:10px}
+.lang-en .winwrap.show-explain .wbig{font-size:64px}
+.winwrap.bad .wjack{background:linear-gradient(180deg,#FF9BB5,#FF3D7A);box-shadow:0 0 0 4px #ffd23d,0 6px 0 rgba(0,0,0,.35),0 0 26px rgba(255,80,140,.55)}
+.winwrap.bad .wbadge{background:linear-gradient(145deg,rgba(255,110,140,.3),rgba(190,30,70,.14));border-color:rgba(255,140,170,.7);color:#FFC2D2;max-width:620px;white-space:normal;padding:9px 22px;line-height:1.35}
+.winwrap.bad .wbig{background:linear-gradient(180deg,#FFE1E8,#FF8FA8 55%,#E0405E);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 0 #6A1024) drop-shadow(0 12px 30px rgba(255,80,120,.4))}
+
+/* READY overlay */
+.ready{position:absolute;z-index:75;left:50%;top:46%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;pointer-events:none;padding:34px 74px 30px;border-radius:34px;background:radial-gradient(ellipse at center,rgba(8,4,32,.9) 0%,rgba(8,4,32,.72) 58%,rgba(8,4,32,0) 82%)}
+.ready b{font-family:'Pixel';font-size:76px;color:#FFF36B;letter-spacing:3px;white-space:nowrap;text-shadow:0 6px 0 #C2187A,0 0 40px rgba(255,220,60,.9),0 0 90px rgba(255,60,170,.7)}
+.ready span{margin-top:12px;font-size:28px;font-weight:900;color:#9FF3FF;text-shadow:0 0 18px rgba(60,220,255,.9),0 2px 0 rgba(0,50,90,.8);letter-spacing:3px}
+
+/* English typography tweaks */
+.lang-en .qtag{font-family:'Pixel';font-size:18px;letter-spacing:.5px}
+.lang-en .qstem{font-size:44px}
+.lang-en .rule{font-size:18px}
+.lang-en .qfoot{font-size:17px}
+.lang-en .opt{font-size:27px}
+.lang-en .hintbar{font-family:'Pixel';font-size:19px;letter-spacing:.5px}
+
+/* Virtual remote: shown only on touch phones so the test build can act like a TV remote. */
+.vremote{display:none;position:fixed;right:14px;bottom:14px;z-index:200;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.vpad{position:relative;width:138px;height:138px;border-radius:50%;background:radial-gradient(circle at 40% 30%,rgba(44,34,110,.92),rgba(10,8,36,.94));border:2px solid rgba(255,90,190,.65);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 22px rgba(255,60,170,.28),inset 0 1px 0 rgba(255,255,255,.18);opacity:.92}
+.vbtn{position:absolute;border:0;outline:0;padding:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#3A3290,#1C1750);color:#EAF2FF;border-radius:12px;box-shadow:0 3px 0 rgba(4,4,20,.9),inset 0 1px 0 rgba(255,255,255,.22);font-family:'Pixel','Noto Sans CJK SC',sans-serif;cursor:pointer}
+.vbtn:active,.vbtn.down{transform:translateY(2px);box-shadow:0 1px 0 rgba(4,4,20,.9);filter:brightness(1.25)}
+.vup{left:49px;top:5px;width:40px;height:36px;font-size:15px}
+.vdown{left:49px;bottom:5px;width:40px;height:36px;font-size:15px}
+.vleft{left:5px;top:49px;width:36px;height:40px;font-size:15px}
+.vright{right:5px;top:49px;width:36px;height:40px;font-size:15px}
+.vok{left:43px;top:43px;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#FFD25C,#FF8A1F);color:#3B1600;font-family:'Pixel';font-size:15px;box-shadow:0 4px 0 #8E3E00,0 0 18px rgba(255,150,40,.5),inset 0 2px 0 rgba(255,255,255,.45)}
+.vok:active,.vok.down{transform:translateY(2px);box-shadow:0 2px 0 #8E3E00}
+.vq{position:absolute;left:-52px;bottom:6px;width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#FF7FB8,#C62A74);color:#fff;font-family:'Pixel';font-size:14px;box-shadow:0 3px 0 #6E0F3C,0 0 16px rgba(255,70,170,.45)}
+.vtoggle{position:absolute;right:0;top:-34px;height:28px;padding:0 12px;border-radius:14px;background:linear-gradient(180deg,#2A246E,#141038);border:1.5px solid rgba(120,220,255,.6);color:#9FF3FF;font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer}
+.vremote.collapsed .vpad,.vremote.collapsed .vq{display:none}
+.vremote.collapsed .vtoggle{position:static;height:34px;border-radius:17px}
+
+/* ===== modes ===== */
+
+.headwrap{position:absolute;left:0;right:0;top:166px;text-align:center;z-index:12}
+.headwrap h1{font-size:64px;font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#FFF8DC,#FFD25C 55%,#FF9A1F);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #7A2E00) drop-shadow(0 0 24px rgba(255,180,60,.45))}
+.headwrap p{margin-top:8px;font-family:monospace;font-size:15px;letter-spacing:5px;color:#8FF3FF;text-shadow:0 0 12px rgba(60,220,255,.7)}
+.modes{position:absolute;left:110px;right:110px;top:306px;height:600px;display:flex;gap:48px;z-index:12}
+.mode{flex:1;border-radius:38px;position:relative;overflow:hidden;padding:34px 38px;display:flex;flex-direction:column;
+ background:linear-gradient(160deg,rgba(44,26,104,.92),rgba(16,10,50,.95));border:2px solid rgba(160,170,255,.28);
+ box-shadow:0 34px 70px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.12)}
+.mode.m1{border-color:rgba(110,240,200,.5);box-shadow:0 34px 70px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.12),0 0 46px rgba(60,220,180,.18)}
+.mode.m2{border-color:rgba(255,130,220,.55);box-shadow:0 34px 70px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.12),0 0 46px rgba(255,90,190,.22)}
+.mode.focus{transform:translateY(-10px) scale(1.025);border:4px solid #fff;box-shadow:0 38px 80px rgba(0,0,0,.6),0 0 0 8px rgba(255,150,220,.35),0 0 70px rgba(255,120,210,.6)}
+.mode .ribbon{position:absolute;right:28px;top:26px;display:none;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:linear-gradient(145deg,#FFE066,#FF8A00);color:#4A1E00;font-size:21px;font-weight:900;border:2px solid #FFF4C8;box-shadow:0 4px 0 #9A4A00,0 0 22px rgba(255,180,50,.7)}
+.mode.focus .ribbon{display:flex}
+.mode .tag{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;font-size:20px;font-weight:900;letter-spacing:1px}
+.m1 .tag{background:linear-gradient(145deg,rgba(110,255,210,.26),rgba(20,180,140,.12));border:1px solid rgba(120,255,215,.65);color:#9CFFE0}
+.m2 .tag{background:linear-gradient(145deg,rgba(255,150,230,.26),rgba(180,90,255,.12));border:1px solid rgba(255,160,235,.65);color:#FFC2F1}
+.mode h2{margin-top:16px;font-size:54px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 4px 0 rgba(8,4,40,.85)}
+.mode .desc{margin-top:8px;font-size:23px;font-weight:600;color:#C9C3F5}
+.m1 .art{position:absolute;left:30px;right:30px;top:210px;bottom:110px;display:flex;align-items:flex-end;justify-content:center}
+.m1 .art img{height:100%;object-fit:contain;filter:drop-shadow(0 24px 20px rgba(8,4,30,.6)) drop-shadow(0 0 30px rgba(120,255,220,.35));animation:float 3.6s ease-in-out infinite alternate}
+.m1 .petinfo{position:absolute;left:36px;bottom:34px;display:flex;align-items:center;gap:14px}
+.m1 .petinfo .nm{font-size:32px;font-weight:900;color:#FFF0C9;text-shadow:0 2px 0 rgba(90,30,0,.6)}
+.m1 .petinfo .lv{font-family:monospace;font-size:14px;font-weight:900;padding:6px 12px;border-radius:999px;background:linear-gradient(145deg,#FFE066,#FF8A00);color:#4A1E00;border:2px solid #FFF4C8;box-shadow:0 3px 0 #9A4A00}
+.m1 .petinfo .trait{margin-left:4px;font-size:19px;font-weight:800;color:#9CFFE0}
+.m1 .gb{margin-left:auto;width:260px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:#DCE6FF}
+.m1 .gb .bar{flex:1;height:16px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;border:1px solid rgba(255,255,255,.16)}
+.m1 .gb .bar i{display:block;width:58%;height:100%;border-radius:999px;background:linear-gradient(90deg,#7DFFB2,#38E0C2 40%,#5AC8FF 70%,#B07CFF)}
+.m2 .nestzone{position:absolute;left:0;right:0;top:196px;height:270px;display:flex;align-items:center;justify-content:center;gap:8px}
+.m2 .nest{position:relative;width:540px;height:250px;display:flex;align-items:flex-end;justify-content:center}
+.m2 .nest:before{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#FFD98A,#E08A3D 45%,#8A4418 85%);box-shadow:inset 0 12px 20px rgba(255,240,200,.55),0 18px 0 #5A2A0C,0 30px 40px rgba(0,0,0,.55)}
+.m2 .egg{position:relative;z-index:3;width:112px;height:146px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin:0 6px 42px;box-shadow:inset -12px -14px 22px rgba(0,0,0,.25),inset 12px 14px 20px rgba(255,255,255,.55),0 12px 18px rgba(0,0,0,.4);border:3px solid rgba(255,255,255,.7)}
+.m2 .egg.e1{background:radial-gradient(circle at 32% 26%,#FFF3D6 0 9%,transparent 10%),radial-gradient(circle at 68% 42%,#FFE0B0 0 8%,transparent 9%),radial-gradient(circle at 40% 68%,#FFE0B0 0 10%,transparent 11%),linear-gradient(160deg,#FFD08A,#FF9A3D 55%,#D96A18)}
+.m2 .egg.e2{background:radial-gradient(circle at 30% 30%,#FFE3FA 0 9%,transparent 10%),radial-gradient(circle at 66% 58%,#FFC8F2 0 8%,transparent 9%),repeating-linear-gradient(135deg,rgba(255,255,255,.25) 0 8px,transparent 8px 22px),linear-gradient(160deg,#D8B4FF,#A66CFF 55%,#6A2ED8)}
+.m2 .egg.e3{background:radial-gradient(circle at 34% 28%,#F0FFF0 0 9%,transparent 10%),radial-gradient(circle at 64% 62%,#D4FFE0 0 9%,transparent 10%),linear-gradient(160deg,#B6FFD8,#58E6AD 55%,#1DA877)}
+.m2 .egg.e4{background:radial-gradient(circle at 32% 28%,#FFFFFF 0 9%,transparent 10%),radial-gradient(circle at 68% 44%,#E6F8FF 0 8%,transparent 9%),linear-gradient(160deg,#D6F4FF,#8FD8FF 50%,#3E8CFF)}
+.m2 .egg.e5{background:radial-gradient(circle at 50% 30%,#FFFDF0 0 10%,transparent 11%),conic-gradient(from 0deg at 50% 70%,rgba(255,255,255,.35) 0 20deg,transparent 20deg 40deg),linear-gradient(160deg,#FFE9A8,#FFC24D 50%,#FF8A1F)}
+.m2 .egg.big{width:150px;height:190px;margin-bottom:36px;z-index:4;filter:drop-shadow(0 0 24px rgba(255,210,120,.85));animation:eggWob 1.8s ease-in-out infinite}
+.m2 .egg.big.e2{filter:drop-shadow(0 0 28px rgba(190,130,255,.9))}
+@keyframes eggWob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-4px)}}
+.m2 .sparkles i{position:absolute;width:22px;height:22px;background:linear-gradient(180deg,#fff,#FFE45C 55%,#FF9A1F);clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%)}
+.m2 .sparkles i:nth-child(1){left:120px;top:30px}.m2 .sparkles i:nth-child(2){right:120px;top:60px;width:16px;height:16px}.m2 .sparkles i:nth-child(3){right:170px;top:150px;width:14px;height:14px}
+.m2 .prog{position:absolute;left:38px;right:38px;bottom:34px;display:flex;flex-direction:column;gap:12px}
+.m2 .prog .pline{display:flex;align-items:center;justify-content:space-between;font-size:22px;font-weight:800;color:#FFE0F6}
+.m2 .prog .pline b{color:#FFD166}
+.m2 .prog .pips{display:flex;align-items:center;gap:10px}
+.m2 .prog .pip{flex:1;height:20px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);overflow:hidden;position:relative}
+.m2 .prog .pip.on{background:linear-gradient(90deg,#FFD166,#FF8A3D);box-shadow:0 0 14px rgba(255,180,60,.7)}
+.m2 .prog .sub{display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:700;color:#C9C3F5}
+.m2 .prog .sub em{font-style:normal;color:#9CFFE0}
+.m2 .dex{position:absolute;right:38px;top:28px;display:flex;align-items:center;gap:6px;font-size:18px;font-weight:800;color:#FFD166}
+.foot{position:absolute;left:0;right:0;bottom:34px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:22px;font-weight:700;color:#B9B3E8;z-index:12}
+.kbd{height:36px;padding:0 13px;border-radius:9px;display:inline-flex;align-items:center;font-family:monospace;font-size:15px;font-weight:900;color:#E9E4FF;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);box-shadow:0 3px 0 rgba(0,0,0,.4)}
+
+/* ===== hatch ===== */
+
+.bigeggwrap{position:absolute;left:180px;top:150px;width:764px;height:560px;display:flex;align-items:center;justify-content:center;z-index:6}
+.egg3d{position:relative;width:330px;height:430px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+ background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.9) 0 5%,transparent 6%),radial-gradient(circle at 64% 36%,rgba(255,255,255,.55) 0 4%,transparent 5%),radial-gradient(circle at 40% 62%,rgba(255,255,255,.45) 0 5%,transparent 6%),repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 16px,transparent 16px 44px),linear-gradient(160deg,#E6CCFF 0%,#B07CFF 42%,#7A3BE0 74%,#44178E 100%);
+ border:5px solid rgba(255,240,255,.85);box-shadow:inset -28px -34px 50px rgba(20,0,60,.45),inset 24px 28px 44px rgba(255,255,255,.45),0 34px 40px rgba(0,0,0,.55),0 0 60px rgba(190,130,255,.75);animation:eggFloat 2.8s ease-in-out infinite alternate}
+@keyframes eggFloat{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-14px) rotate(3deg)}}
+.egg3d:before{content:"";position:absolute;left:28px;top:34px;width:86px;height:150px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0));filter:blur(4px);transform:rotate(20deg)}
+.crack{position:absolute;left:50%;top:18%;width:130px;height:120px;margin-left:-60px;z-index:4;filter:drop-shadow(0 0 10px rgba(255,230,120,.9))}
+.nest2{position:absolute;left:110px;top:544px;width:900px;height:200px;z-index:5}
+.nest2 .straw{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 50% 32%,#FFE0A0 0%,#F2A64D 24%,#C26A26 55%,#7A3A10 86%);box-shadow:inset 0 18px 28px rgba(255,245,210,.55),0 22px 0 #5A2A0C,0 40px 50px rgba(0,0,0,.6)}
+.nest2 .straw:before{content:"";position:absolute;inset:20px 36px;border-radius:50%;border:14px dashed rgba(255,235,190,.35)}
+.nest2 .straw:after{content:"";position:absolute;left:40px;right:40px;top:-20px;height:80px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,235,190,.45),transparent 70%);filter:blur(8px)}
+.ring{position:absolute;left:262px;top:300px;width:600px;height:420px;border-radius:50%;border:4px dashed rgba(255,190,240,.45);z-index:4;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.progtop{position:absolute;left:190px;top:26px;width:744px;z-index:12;display:flex;flex-direction:column;align-items:center;gap:12px}
+.progtitle{display:flex;align-items:center;gap:12px;height:52px;padding:0 24px;border-radius:999px;background:linear-gradient(160deg,rgba(48,24,104,.94),rgba(18,10,54,.96));border:1.5px solid rgba(255,170,90,.6);box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 26px rgba(255,150,60,.22);font-size:24px;font-weight:900;color:#FFE08F}
+.progtitle b{color:#9CFFE0;font-family:monospace;font-size:26px}
+.pips3{display:flex;align-items:center;gap:14px}
+.pip3{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22);color:#8E88C4;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.pip3.on{background:linear-gradient(145deg,#FFF1A8,#FFB01F);border-color:#FFF7D6;color:#4A1E00;box-shadow:0 0 24px rgba(255,190,60,.85),0 4px 0 #9A4A00}
+.pip3.now{background:linear-gradient(145deg,#FFC6EC,#FF5AB8);border-color:#FFF0FB;color:#4A0A32;box-shadow:0 0 26px rgba(255,90,190,.85),0 4px 0 #8A1155;transform:scale(1.08)}
+.tip{position:absolute;left:500px;top:672px;z-index:9;padding:16px 24px;border-radius:24px;background:linear-gradient(160deg,#FFFFFF,#FFE9F7);color:#4A1B6E;font-size:24px;font-weight:900;box-shadow:0 10px 0 rgba(90,30,130,.45),0 16px 30px rgba(0,0,0,.35),0 0 30px rgba(255,180,230,.55);transform:rotate(2deg)}
+.tip b{color:#E0258A}
+.tip:after{content:"";position:absolute;left:34px;top:-16px;width:34px;height:34px;background:#FFF3FB;clip-path:polygon(0 100%,100% 100%,30% 0)}
+.dexbar{position:absolute;left:40px;top:756px;width:1044px;height:76px;border-radius:24px;z-index:9;display:flex;align-items:center;gap:12px;padding:0 18px;background:linear-gradient(160deg,rgba(46,24,102,.94),rgba(18,10,54,.96));border:1.5px solid rgba(170,150,255,.4);box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.dexbar .dt{flex:none;font-size:19px;font-weight:900;color:#8FF3FF;letter-spacing:1px;margin-right:6px}
+.dexbar .slot{flex:1;height:56px;border-radius:16px;display:flex;align-items:center;gap:8px;padding:4px 8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.dexbar .slot.own{border-color:rgba(255,200,90,.55);background:rgba(255,190,90,.10)}
+.dexbar .slot img{height:48px;width:48px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+.dexbar .slot .si{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:24px;color:#6C66A0;font-weight:900}
+.dexbar .slot .sn{font-size:17px;font-weight:800;color:#E9E4FF;line-height:1.2;white-space:nowrap}
+.dexbar .slot .sn small{display:block;font-size:13px;font-weight:800;color:#FFD166}
+.dexbar .slot.lock .sn{color:#7E79B5}
+.dexbar .slot.lock .sn small{color:#6C66A0}
+.dexbar .slot.new{position:relative}
+.dexbar .slot.new:after{content:"NEW";position:absolute;right:4px;top:-8px;font-family:monospace;font-size:10px;font-weight:900;color:#4A1500;background:linear-gradient(180deg,#FFE45C,#FF9A1F);padding:2px 6px;border-radius:6px;border:1px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.qstem.qsmall{font-size:46px}
+.feedcard.hact{margin-top:auto;margin-bottom:18px;display:flex;align-items:center;gap:14px;border-radius:22px;padding:16px 18px;background:linear-gradient(145deg,rgba(190,130,255,.22),rgba(255,90,190,.10));border:1px solid rgba(210,150,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 24px rgba(180,110,255,.18)}
+.feedcard.hact .fc-ic{width:54px;height:54px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(145deg,#FFE9FF,#C08CFF);border:2px solid #F6E6FF;box-shadow:0 4px 0 #5A2A9A,0 0 18px rgba(190,130,255,.5)}
+.feedcard.hact .fc-tx{display:flex;flex-direction:column;gap:4px}
+.feedcard.hact .fc-tx b{font-size:23px;font-weight:900;color:#FFE0FF}
+.feedcard.hact .fc-tx span{font-size:17px;font-weight:600;color:#D9D2FF;white-space:nowrap}
+.feedcard.hact .fc-xp{margin-left:auto;flex:none;font-size:30px;font-weight:900;color:#9CFFE0}
+
+/* ===== reveal ===== */
+
+.reveal{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center}
+.raysbg{position:absolute;left:50%;top:48%;width:1900px;height:1900px;margin:-950px 0 0 -950px;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(255,220,255,.22) 0 4deg,transparent 4deg 13deg),radial-gradient(circle,rgba(255,200,255,.5) 0%,rgba(170,110,255,.32) 26%,rgba(70,30,150,.12) 48%,transparent 64%);animation:spin 28s linear infinite}
+.glowcore{position:absolute;left:50%;top:46%;width:940px;height:940px;margin:-470px 0 0 -470px;border-radius:50%;background:radial-gradient(circle,rgba(255,245,220,.65) 0%,rgba(255,170,240,.35) 28%,rgba(150,90,255,.16) 50%,transparent 68%);filter:blur(10px)}
+.rarity{position:absolute;left:50%;top:66px;transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;align-items:center;gap:12px}
+.rbadge{display:flex;align-items:center;gap:12px;height:92px;padding:0 42px;border-radius:26px;background:linear-gradient(180deg,#FFF7D6,#FFD15C 40%,#FF9A1F 75%,#FF5AB8);border:4px solid #fff;box-shadow:0 0 0 6px rgba(255,90,190,.55),0 12px 0 rgba(90,20,60,.55),0 0 60px rgba(255,180,80,.85);transform:rotate(-2deg)}
+.rbadge b{font-family:monospace;font-size:56px;font-weight:900;letter-spacing:6px;color:#4A1500;-webkit-text-stroke:2px #fff;text-shadow:0 4px 0 rgba(255,255,255,.45)}
+.rbadge span{font-size:26px;font-weight:900;color:#4A1500;letter-spacing:3px}
+.rtitle{font-family:monospace;font-size:20px;letter-spacing:8px;color:#FFE0FF;text-shadow:0 0 16px rgba(255,120,240,.9)}
+.petstage{position:absolute;left:200px;top:196px;width:660px;height:660px;z-index:24;display:flex;align-items:flex-end;justify-content:center}
+.petstage img{height:100%;object-fit:contain;filter:drop-shadow(0 30px 26px rgba(10,4,40,.65)) drop-shadow(0 0 46px rgba(210,150,255,.8));animation:popIn .7s cubic-bezier(.1,1.5,.4,1) both, float 3.6s ease-in-out 1s infinite alternate}
+@keyframes popIn{0%{transform:scale(.3) translateY(120px);opacity:0}70%{transform:scale(1.08) translateY(-10px);opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+.shell{position:absolute;left:250px;top:748px;width:580px;height:150px;z-index:25}
+.shell .half{position:absolute;width:250px;height:150px;background:radial-gradient(circle at 40% 30%,#F2E2FF 0 12%,transparent 13%),linear-gradient(160deg,#D8B4FF,#9A66F0 55%,#5A2AB8);border:4px solid rgba(255,240,255,.85);box-shadow:0 16px 26px rgba(0,0,0,.55),0 0 36px rgba(170,110,255,.7)}
+.shell .half.l{left:0;border-radius:120px 20px 30px 120px;clip-path:polygon(0 22%,12% 6%,26% 18%,42% 2%,58% 16%,74% 4%,88% 18%,100% 8%,100% 100%,0 100%)}
+.shell .half.r{right:0;border-radius:20px 120px 120px 30px;clip-path:polygon(0 8%,12% 18%,28% 4%,44% 16%,60% 2%,76% 18%,90% 6%,100% 22%,100% 100%,0 100%)}
+.shell .frag{position:absolute;width:60px;height:70px;background:linear-gradient(160deg,#D8B4FF,#8A56E8);border:3px solid rgba(255,240,255,.8);clip-path:polygon(50% 0,100% 35%,80% 100%,10% 90%,0 30%);filter:drop-shadow(0 0 16px rgba(190,130,255,.8))}
+.shell .frag.f1{left:120px;top:-110px;transform:rotate(25deg)}
+.shell .frag.f2{right:100px;top:-150px;transform:rotate(-30deg) scale(.8)}
+.shell .frag.f3{right:220px;top:-60px;transform:rotate(60deg) scale(.6)}
+
+.info{position:absolute;left:950px;top:214px;width:830px;z-index:28}
+.newtag{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px;border-radius:14px;background:linear-gradient(180deg,#FFE45C,#FF9A1F);border:3px solid #fff;color:#4A1500;font-family:monospace;font-size:24px;font-weight:900;letter-spacing:2px;box-shadow:0 5px 0 rgba(90,30,0,.6),0 0 28px rgba(255,190,70,.7);transform:rotate(-3deg)}
+.iname{margin-top:20px;display:flex;align-items:baseline;gap:18px}
+.iname b{font-size:96px;line-height:1;font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#FFFFFF,#FFE0FA 40%,#D8A6FF 80%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 0 rgba(70,20,110,.9)) drop-shadow(0 0 30px rgba(210,150,255,.65))}
+.iname em{font-style:normal;font-family:monospace;font-size:22px;letter-spacing:3px;color:#FFE08F}
+.isub{margin-top:12px;font-size:32px;font-weight:900;color:#EADFFF;letter-spacing:2px}
+.isub i{font-style:normal;color:#FFD166}
+.traitbox{margin-top:20px;display:flex;gap:16px}
+.tr{flex:1;border-radius:24px;padding:18px 20px;background:linear-gradient(160deg,rgba(60,34,130,.9),rgba(22,12,62,.94));border:1.5px solid rgba(210,160,255,.5);box-shadow:0 16px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14)}
+.tr .k{font-size:18px;font-weight:800;color:#C9B8FF;letter-spacing:1px}
+.tr .v{margin-top:8px;font-size:26px;font-weight:900;color:#fff}
+.tr .v b{color:#9CFFE0}
+.starbar{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;color:#FFE0A0}
+.starbar .st{font-size:38px;color:#FFD166;text-shadow:0 0 16px rgba(255,190,60,.8)}
+.starbar small{font-size:18px;color:#B9B3E8;font-weight:700;margin-left:6px}
+.acts{margin-top:22px;display:flex;gap:18px;align-items:center}
+.btn{height:78px;padding:0 34px;border-radius:22px;display:flex;align-items:center;gap:12px;font-size:30px;font-weight:900;letter-spacing:1px}
+.btn.pri{background:linear-gradient(160deg,#FFE45C,#FF9A1F);color:#4A1E00;border:3px solid #FFF7D6;box-shadow:0 10px 0 #9A4A00,0 0 34px rgba(255,190,70,.65)}
+.btn.sec{background:rgba(255,255,255,.08);color:#E9E4FF;border:2px solid rgba(200,180,255,.4);box-shadow:0 8px 0 rgba(0,0,0,.4)}
+.btn .kbd{height:40px;padding:0 12px;font-size:16px;background:rgba(0,0,0,.22);border-color:rgba(0,0,0,.35);color:inherit;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.dexstrip{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:12px;padding:10px 18px;border-radius:24px;background:linear-gradient(160deg,rgba(46,24,102,.92),rgba(18,10,54,.95));border:1.5px solid rgba(170,150,255,.4);box-shadow:0 16px 34px rgba(0,0,0,.5)}
+.dexstrip .dt{font-size:19px;font-weight:900;color:#8FF3FF;margin-right:4px;flex:none;white-space:nowrap}
+.dexstrip .slot{height:54px;min-width:154px;flex:none;white-space:nowrap;border-radius:16px;display:flex;align-items:center;gap:8px;padding:4px 10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.dexstrip .slot img{height:46px;width:46px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+.dexstrip .slot .si{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:24px;color:#6C66A0;font-weight:900}
+.dexstrip .slot .sn{font-size:19px;font-weight:800;color:#E9E4FF;line-height:1.2}
+.dexstrip .slot .sn small{display:block;font-size:13px;color:#FFD166;font-weight:800}
+.dexstrip .slot.lock .sn,.dexstrip .slot.lock .sn small{color:#6C66A0}
+.dexstrip .slot.own{border-color:rgba(255,200,90,.55);background:rgba(255,190,90,.10)}
+.dexstrip .slot.new{border-color:#fff;box-shadow:0 0 0 3px rgba(255,150,240,.6),0 0 24px rgba(255,130,230,.7);position:relative}
+.dexstrip .slot.new:after{content:"NEW";position:absolute;right:4px;top:-10px;font-family:monospace;font-size:11px;font-weight:900;color:#4A1500;background:linear-gradient(180deg,#FFE45C,#FF9A1F);padding:2px 7px;border-radius:6px;border:1px solid #fff}
+.sp{position:absolute;z-index:26;background:linear-gradient(180deg,#fff,#FFE45C 55%,#FF9A1F);clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);filter:drop-shadow(0 0 16px rgba(255,230,120,.95))}
+
+/* ===== runtime additions (Pet Paradise live page) ===== */
+.hidden{display:none!important}
+.viewmodes{position:absolute;inset:0;z-index:12}
+.viewplay{position:absolute;inset:0;z-index:10}
+.reveal{display:none}
+.reveal.show{display:flex}
+.reveal .petstage img{animation:none}
+.reveal.show .petstage img{animation:popIn .7s cubic-bezier(.1,1.5,.4,1) both, float 3.6s ease-in-out 1s infinite alternate}
+.reveal.show .rbadge{animation:badgeIn .55s cubic-bezier(.1,1.6,.4,1) both}
+@keyframes badgeIn{0%{transform:rotate(-8deg) scale(.3);opacity:0}100%{transform:rotate(-2deg) scale(1);opacity:1}}
+.rbadge.r-r{background:linear-gradient(180deg,#EAF8FF,#9FD8FF 40%,#4A9BFF 75%,#7A6CFF);box-shadow:0 0 0 6px rgba(90,160,255,.5),0 12px 0 rgba(20,40,90,.55),0 0 50px rgba(90,170,255,.8)}
+.rbadge.r-ssr{background:linear-gradient(180deg,#FFF7D6,#FFD15C 32%,#FF9A1F 62%,#FF5AB8);box-shadow:0 0 0 6px rgba(255,90,190,.6),0 12px 0 rgba(90,20,60,.55),0 0 70px rgba(255,180,80,.95)}
+
+/* grow stage: pet wrapper so stage scaling never fights the idle float animation */
+.petbox{position:absolute;left:318px;top:150px;width:482px;height:494px;z-index:6;transform-origin:50% 96%;transition:transform .65s cubic-bezier(.2,1.3,.4,1),filter .65s}
+.petbox .pet{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}
+.stagegrow.s-baby .petbox{transform:scale(.80) translateY(34px)}
+.stagegrow.s-teen .petbox{transform:scale(.93) translateY(10px)}
+.stagegrow.s-legend .petbox{transform:scale(1) translateY(0)}
+.stagegrow.s-legend .petbox .pet{filter:drop-shadow(0 26px 22px rgba(10,4,40,.55)) drop-shadow(0 0 46px rgba(255,205,90,.95)) drop-shadow(0 0 80px rgba(255,150,230,.45))}
+.petbox .pet.happy{animation:petHappy .62s cubic-bezier(.2,1.5,.4,1)}
+@keyframes petHappy{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-34px) scale(1.06,.96)}55%{transform:translateY(0) scale(.97,1.03)}75%{transform:translateY(-12px) scale(1.03)}100%{transform:translateY(0) scale(1)}}
+.petbox .pet.sad{animation:petSad .6s ease-in-out}
+@keyframes petSad{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-12px) rotate(-5deg) translateY(6px)}45%{transform:translateX(10px) rotate(4deg) translateY(8px)}70%{transform:translateX(-6px) rotate(-2deg)}}
+.cape{display:none;position:absolute;left:50%;top:46%;width:300px;height:300px;margin-left:-150px;z-index:5;border-radius:50% 50% 44% 44%;background:radial-gradient(ellipse at 50% 30%,rgba(255,220,150,.55),rgba(190,120,255,.35) 46%,transparent 72%);filter:blur(6px);pointer-events:none}
+.stagegrow.s-teen .cape{display:block;animation:auraPulse 2.4s ease-in-out infinite alternate}
+.stagegrow.s-legend .cape{display:block;background:radial-gradient(ellipse at 50% 30%,rgba(255,235,160,.85),rgba(255,150,90,.45) 40%,rgba(255,110,220,.25) 60%,transparent 74%);animation:auraPulse 1.8s ease-in-out infinite alternate}
+@keyframes auraPulse{0%{opacity:.55;transform:scale(.94)}100%{opacity:1;transform:scale(1.08)}}
+.crown{display:none;position:absolute;left:50%;top:128px;width:120px;margin-left:-60px;text-align:center;font-size:72px;line-height:1;z-index:9;pointer-events:none;filter:drop-shadow(0 0 18px rgba(255,210,90,.95)) drop-shadow(0 5px 0 rgba(120,60,0,.6));transform-origin:50% 100%}
+.stagegrow.s-legend .crown{display:block;animation:crownBob 2.2s ease-in-out infinite alternate}
+@keyframes crownBob{0%{transform:translateY(0) rotate(-4deg)}100%{transform:translateY(-8px) rotate(4deg)}}
+.stagegrow.s-legend .halo{background:radial-gradient(circle,rgba(255,225,140,.55),rgba(255,130,210,.25) 42%,transparent 70%)}
+.stagegrow.s-teen .halo{background:radial-gradient(circle,rgba(255,220,240,.42),rgba(150,130,255,.22) 42%,transparent 70%)}
+.fxlayer{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:visible}
+.foodfly{position:absolute;left:0;top:0;font-size:52px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));animation:foodFly .78s cubic-bezier(.25,.8,.35,1) forwards}
+@keyframes foodFly{0%{transform:translate(850px,340px) scale(.6) rotate(-20deg);opacity:0}18%{opacity:1}70%{transform:translate(600px,300px) scale(1.18) rotate(8deg);opacity:1}100%{transform:translate(560px,360px) scale(.35) rotate(20deg);opacity:0}}
+.heart{position:absolute;font-size:40px;pointer-events:none;animation:heartUp 1.05s ease-out forwards;filter:drop-shadow(0 0 10px rgba(255,120,190,.8))}
+@keyframes heartUp{0%{transform:translate(0,0) scale(.4);opacity:0}18%{opacity:1;transform:translate(0,-10px) scale(1.1)}100%{transform:translate(var(--dx,0),-180px) scale(.85) rotate(var(--rot,12deg));opacity:0}}
+.fxcombo{position:absolute;left:640px;top:280px;z-index:14;font-weight:900;color:#FFE45C;text-shadow:0 4px 0 #7A2E00,0 0 22px rgba(255,180,60,.9);animation:comboRise .95s cubic-bezier(.2,1.4,.4,1) forwards;white-space:nowrap}
+@keyframes comboRise{0%{opacity:0;transform:translateY(20px) scale(.5) rotate(-6deg)}25%{opacity:1;transform:translateY(0) scale(1.15) rotate(-6deg)}100%{opacity:0;transform:translateY(-60px) scale(1) rotate(-6deg)}}
+.evolveflash{position:absolute;inset:0;z-index:13;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(255,250,220,.95),rgba(255,210,120,.6) 28%,rgba(255,130,230,.35) 48%,transparent 70%);animation:evolveFlash 1.2s ease-out forwards}
+@keyframes evolveFlash{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+.petbox.pop .pet{animation:petPop .7s cubic-bezier(.1,1.5,.4,1)}
+
+/* hatch stage live bits */
+.egg3d{transition:filter .4s}
+.egg3d.wobble{animation:eggWob .5s ease-in-out 2}
+@keyframes eggWob{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-5deg)}}
+.egg3d.crack1{filter:drop-shadow(0 0 30px rgba(255,220,120,.8))}
+.egg3d.crack2{filter:drop-shadow(0 0 44px rgba(255,210,120,.95));animation:eggPulse .9s ease-in-out infinite alternate}
+@keyframes eggPulse{0%{transform:scale(1) rotate(-2deg)}100%{transform:scale(1.04) rotate(2deg)}}
+.eggCrack{position:absolute;inset:0;pointer-events:none;display:none;z-index:5}
+.egg3d.crack1 .eggCrack,.egg3d.crack2 .eggCrack{display:block}
+.eggCrack i{position:absolute;display:none;background:#3B1E70;height:8px;border-radius:4px;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 0 12px rgba(255,230,120,.8)}
+.eggCrack i.c1{display:block;left:96px;top:96px;width:92px;transform:rotate(24deg);clip-path:polygon(0 40%,18% 0,30% 62%,52% 8%,66% 70%,84% 22%,100% 55%,100% 100%,0 100%)}
+.egg3d.crack2 .eggCrack i.c2{display:block;left:150px;top:190px;width:80px;transform:rotate(-38deg);clip-path:polygon(0 40%,18% 0,30% 62%,52% 8%,66% 70%,84% 22%,100% 55%,100% 100%,0 100%)}
+.bigeggwrap{z-index:6;transition:opacity .25s,transform .25s}
+.bigeggwrap.gone{opacity:0;transform:scale(1.25)}
+.pip3.fill{animation:pipPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pipPop{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.dexbar .slot img{flex:none}
+.dexbar .slot .sn{display:flex;flex-direction:column;line-height:1.2}
+.dexbar .slot .sn small{display:block}
+.dexbar .slot.new{position:relative;border-color:#fff;box-shadow:0 0 0 2px rgba(255,150,240,.55),0 0 16px rgba(255,130,230,.6)}
+.dexbar .slot.new:after{content:"NEW";position:absolute;right:2px;top:-6px;font-family:monospace;font-size:10px;font-weight:900;color:#4A1500;background:linear-gradient(180deg,#FFE45C,#FF9A1F);padding:1px 5px;border-radius:5px;border:1px solid #fff}
+.mode{cursor:pointer;transition:transform .22s ease-out,box-shadow .22s ease-out,border-color .22s ease-out}
+.mode.focus .ribbon{display:flex}
+.opt{cursor:pointer}
+.ready{pointer-events:none}
+.qwrap{transition:opacity .2s}
+#winView .wbtn{margin-top:18px}
+.dextitle{white-space:nowrap}
+.dexbar .dt{white-space:nowrap}
+.egg3d .eggCrack{display:none}
+.egg3d.crack1 .eggCrack,.egg3d.crack2 .eggCrack{display:block}
+.petbox .cape{pointer-events:none}
+.stagegrow.s-baby .crown,.stagegrow.s-teen .crown{display:none}
+
+/* reveal sits above the HUD; ready hint styling */
+.reveal{z-index:80}
+.ready .readyhint{margin-top:12px;font-size:21px;font-weight:900;color:#FFD166;letter-spacing:2px;text-shadow:0 2px 0 rgba(80,30,0,.7),0 0 14px rgba(255,170,60,.7)}
+.lang-en .ready .readyhint{font-family:monospace;font-size:16px;letter-spacing:1px}
+.lang-en .ready span{font-size:24px;letter-spacing:1px}
+.lang-en .ttl b{font-size:38px}
+.lang-en .qstem{font-size:40px}
+.lang-en .opt{font-size:24px}
+.lang-en .feedcard .fc-tx b{font-size:19px}
+.lang-en .feedcard .fc-tx span{font-size:14px}
+.lang-en .qfoot{font-size:15px}
+.lang-en .qtag{font-size:17px}
+.lang-en .bubble{font-size:21px}
+.lang-en .nameplate .np-top .nm{font-size:26px}
+.lang-en .mode h2{font-size:40px}
+.lang-en .mode .desc{font-size:19px}
+.lang-en .headwrap h1{font-size:52px}
+.lang-en .iname b{font-size:78px}
+.lang-en .isub{font-size:26px}
+.lang-en .tr .v{font-size:20px}
+.lang-en .rvBtn{}
+.lang-en .btn{font-size:24px}
+
+/* reveal must cover HUD/panel completely with an opaque cabinet backdrop */
+.reveal{background:radial-gradient(circle at 50% 46%, #3b247e 0%, #21124f 44%, #0d0826 100%)}
+.reveal.r-r{background:radial-gradient(circle at 50% 46%, #2c2a78 0%, #171442 44%, #0a0822 100%)}
+.reveal.r-sr{background:radial-gradient(circle at 50% 46%, #43248a 0%, #241457 44%, #0e0828 100%)}
+.reveal.r-ssr{background:radial-gradient(circle at 50% 46%, #5a2a7a 0%, #2a1450 44%, #120826 100%)}
+.lang-en .mode .ribbon{font-size:16px;padding:0 20px;letter-spacing:1px}
+
+</style></head><body>
+<div class="stage" id="stage">
+  <div class="stars"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+  <div class="hud">
+    <div class="bulbs" id="bulbs"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></div>
+    <div class="logo">
+      <div class="ic" id="logoChar">🐾</div>
+      <div class="ttl"><div class="line"><b id="titleMain">宠物养成</b><em id="titleSub">PET PARADISE</em></div><i id="titleEn">ARCADE · HATCH &amp; GROW</i></div>
+    </div>
+    <div class="chip stagechip" id="stageChip">第 1 / 10 题 · 幼崽期</div>
+    <div class="chip combo hidden" id="comboChip">🔥 连对 ×2</div>
+    <div class="sp"></div>
+    <div class="kid"><small id="playerLbl">KID<br>LEVEL</small><div class="who"><i id="kidChar">明</i><span id="kidName">小明</span></div></div>
+    <div class="pill coins" id="coinPill"><span class="c"></span><span id="coinCnt">0</span></div>
+    <div class="pill watch" id="watchPill"><span class="tv">▶</span><span id="watchVal">0 分钟</span></div>
+  </div>
+
+  <!-- ===== MODE SELECT ===== -->
+  <div class="viewmodes hidden" id="viewModes">
+    <div class="headwrap"><h1 id="modesTitle">今天想做什么？</h1><p id="modesSub">CHOOSE YOUR MODE</p></div>
+    <div class="modes">
+      <div class="mode m1" id="modeGrow">
+        <span class="tag" id="m1Tag">🌱 养成伙伴</span>
+        <h2 id="m1Title">继续养小糯</h2>
+        <div class="desc" id="m1Desc">答题投喂，陪它从幼崽进化成神兽</div>
+        <div class="art"><img id="m1Pet" src="pets/nuo.png" alt=""></div>
+        <div class="petinfo"><span class="nm" id="m1Name">小糯</span><span class="lv" id="m1Lv">Lv.1</span><span class="trait" id="m1Trait">幼崽期 · 均衡型</span>
+          <div class="gb"><span id="m1GrowLbl">成长</span><span class="bar"><i id="m1GrowBar"></i></span><span id="m1GrowTxt">0/100</span></div>
+        </div>
+      </div>
+      <div class="mode m2" id="modeHatch">
+        <span class="ribbon" id="m2Ribbon">▶ 选中</span>
+        <span class="tag" id="m2Tag">🥚 抽蛋孵化</span>
+        <div class="dex" id="m2Dex">图鉴 0 / 5</div>
+        <h2 id="m2Title">继续抽蛋</h2>
+        <div class="desc" id="m2Desc">答对 3 题可抽一颗蛋，孵化随机伙伴</div>
+        <div class="nestzone"><div class="nest">
+          <div class="sparkles"><i></i><i></i><i></i></div>
+          <div class="egg e1"></div><div class="egg e2 big"></div><div class="egg e3"></div><div class="egg e4"></div><div class="egg e5"></div>
+        </div></div>
+        <div class="prog">
+          <div class="pline"><span id="m2ProgLbl">本次孵化进度</span><b id="m2ProgTxt">0 / 3 题</b></div>
+          <div class="pips"><span class="pip" id="mpip0"></span><span class="pip" id="mpip1"></span><span class="pip" id="mpip2"></span></div>
+          <div class="sub"><span id="m2SubL">还差 3 题 就能敲蛋啦</span><span id="m2SubR">重复孵化 → ★ 升星</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span class="kbd">←</span><span class="kbd">→</span><span id="modesFootTxt">选择</span> <span class="kbd">OK</span><span id="modesFootOk">确认</span> <span class="kbd">Q</span><span id="modesFootQ">返回</span></div>
+  </div>
+
+  <!-- ===== PLAY (grow / hatch) ===== -->
+  <div class="viewplay hidden" id="viewPlay">
+    <div class="field" id="field">
+      <div class="dome"></div>
+      <div class="halo"></div>
+
+      <!-- grow stage -->
+      <div class="stagegrow s-baby" id="stageGrow">
+        <div class="plat"><div class="grass"><i></i><i></i><i></i><i></i></div></div>
+        <div class="shadow"></div>
+        <div class="cape" id="petCape"></div>
+        <div class="petbox" id="petBox"><img class="pet" id="petImg" src="pets/nuo.png" alt="pet"></div>
+        <div class="crown" id="petCrown">👑</div>
+        <div class="deco d1">💗</div><div class="deco d2">🍖</div><div class="deco d3">✨</div><div class="deco d4">🎀</div><div class="deco d5">💫</div>
+        <div class="sparkle sp1"></div><div class="sparkle sp2"></div><div class="sparkle sp3"></div><div class="sparkle sp4"></div><div class="sparkle sp5"></div>
+
+        <div class="bubble" id="bubble">答对就喂我<b>好吃的</b>！<br>我要快快长大～</div>
+
+        <div class="nameplate">
+          <div class="np-top"><span class="nm" id="petName">小糯</span><span class="lv" id="petLv">Lv.1</span></div>
+          <div class="np-sub" id="petStageTxt">幼崽期 · 均衡型</div>
+          <div class="meter food"><span class="k" id="foodLbl">🍖 饱食</span><span class="bar"><i id="foodBar"></i></span><span class="mv" id="foodPct">70%</span></div>
+          <div class="meter mood"><span class="k" id="moodLbl">💗 心情</span><span class="bar"><i id="moodBar"></i></span><span class="mv" id="moodPct">60%</span></div>
+        </div>
+
+        <div class="evo">
+          <div class="tt" id="evoTitle">EVOLUTION TRACK</div>
+          <div class="track">
+            <span class="st on" id="evo0">🥚</span><span class="st" id="evo1">🐾</span><span class="st" id="evo2">🦊</span><span class="st" id="evo3">🐉</span>
+          </div>
+          <div class="names"><span id="evon0">蛋</span><span id="evon1">幼崽</span><span id="evon2">少年</span><span id="evon3">神兽</span></div>
+        </div>
+
+        <div class="growth">
+          <span class="lb" id="growLbl">🌟 成长值</span>
+          <div class="gbar"><i id="growBar"></i></div>
+          <span class="num" id="growNum">0 / 100</span>
+        </div>
+        <div class="fxlayer" id="fxLayer"></div>
+      </div>
+
+      <!-- hatch stage -->
+      <div class="stagehatch hidden" id="stageHatch">
+        <div class="ring"></div>
+        <div class="progtop">
+          <div class="progtitle" id="hTitle">再答对 3 题，神秘蛋就会破壳！</div>
+          <div class="pips3"><span class="pip3" id="hPip0">🥚</span><span class="pip3" id="hPip1">🥚</span><span class="pip3" id="hPip2">🥚</span></div>
+        </div>
+        <div class="bigeggwrap" id="bigEggWrap"><div class="egg3d" id="bigEgg"><div class="eggCrack"><i class="c1"></i><i class="c2"></i></div></div></div>
+        <div class="nest2"><div class="straw"></div></div>
+        <div class="tip" id="hatchTip">答对就能敲蛋啦～</div>
+        <div class="sparkle sp1" style="left:230px;top:250px"></div><div class="sparkle sp2" style="right:220px;top:300px"></div><div class="sparkle sp3" style="left:248px;top:520px;width:16px;height:16px"></div>
+        <div class="dexbar" id="dexBar"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel">
+      <div class="qwrap" id="qView">
+        <span class="qtag" id="qtag">第 1 题 · 抽蛋题</span>
+        <div class="qstem" id="qstem"></div>
+        <div class="opts" id="opts">
+          <div class="opt ob0" id="optA"><span class="lbl">A</span><span class="otxt"></span></div>
+          <div class="opt ob1" id="optB"><span class="lbl">B</span><span class="otxt"></span></div>
+          <div class="opt ob2" id="optC"><span class="lbl">C</span><span class="otxt"></span></div>
+          <div class="opt ob3" id="optD"><span class="lbl">D</span><span class="otxt"></span></div>
+        </div>
+        <div class="feedcard" id="feedCard">
+          <div class="fc-ic" id="fcIcon">🥚</div>
+          <div class="fc-tx"><b id="fcTitle">答对累计孵化进度</b><span id="fcSub">答对 3 题即可破壳 · 答错不扣进度</span></div>
+          <div class="fc-xp" id="fcXp">0 / 3</div>
+        </div>
+        <div class="qfoot">
+          <div class="keys" id="qfootL"><span class="kbd">←</span><span class="kbd">→</span>选择 <span class="kbd">OK</span>确认 <span class="kbd">Q</span>返回</div>
+          <span class="earn" id="qfootR">答对 +10 积分</span>
+        </div>
+      </div>
+      <div id="winView" class="winwrap hidden">
+        <div class="wjack px" id="wjack">Yummy!</div>
+        <div class="wbadge" id="wbadge">✓ 答对啦</div>
+        <div class="wbig" id="wbig">+10<span>成长</span></div>
+        <div class="wline" id="wline">已喂饱小糯！积分已到账，可兑换看电视时长</div>
+        <div class="wexplain" id="wexplain"></div>
+        <div class="wex"><span class="lft"><span id="wexL">10 积分 = 1 分钟</span><span class="pset" id="wexNote">家长后台可调</span></span><b id="wexR">可看时长 12 → 13 分钟</b></div>
+        <div class="wbtn" id="wbtn"><span id="wbtnText">下一题</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ready" id="ready"><b id="readyTitle">READY?</b><span id="readySub">按 OK 开始</span><div class="readyhint" id="readyHint"></div></div>
+
+  <!-- ===== HATCH REVEAL ===== -->
+  <div class="reveal hidden" id="viewReveal">
+    <div class="raysbg"></div>
+    <div class="glowcore"></div>
+    <div class="rarity"><div class="rbadge" id="rvBadge"><b id="rvRar">SR</b><span id="rvRarLabel">稀 有 伙 伴</span></div><div class="rtitle" id="rvTitle">HATCH SUCCESS · 孵化成功</div></div>
+    <div class="petstage"><img id="rvPet" src="pets/nuo.png" alt=""></div>
+    <div class="shell"><div class="half l"></div><div class="half r"></div><div class="frag f1"></div><div class="frag f2"></div><div class="frag f3"></div></div>
+    <div class="info">
+      <span class="newtag" id="rvNewTag">✦ NEW · 新伙伴解锁</span>
+      <div class="iname"><b id="rvName">小莓</b><em id="rvEn">BERRY</em></div>
+      <div class="isub" id="rvSub">紫狐 · <i>魔法型</i></div>
+      <div class="traitbox">
+        <div class="tr"><div class="k" id="rvT1K">✨ 专属特长</div><div class="v" id="rvT1V">连对奖励 +20%</div></div>
+        <div class="tr"><div class="k" id="rvT2K">💗 入队心情</div><div class="v" id="rvT2V">初始心情 +10</div></div>
+      </div>
+      <div class="starbar"><span class="st" id="rvSt0">★</span><span class="st" id="rvSt1">★</span><span class="st" id="rvSt2">★</span><span id="rvStarTxt">1 / 3 星</span><small id="rvStarNote">重复孵化可升星，每星专属特长更强</small></div>
+      <div class="acts"><div class="btn pri" id="rvBtnOk"><span class="kbd">OK</span><span id="rvOkTxt">收下小莓</span></div><div class="btn sec" id="rvBtnQ"><span class="kbd">Q</span><span id="rvQTxt">再抽一颗</span></div></div>
+    </div>
+    <div class="dexstrip" id="rvDex"></div>
+    <div class="sp" style="left:180px;top:240px;width:34px;height:34px"></div>
+    <div class="sp" style="left:860px;top:190px;width:24px;height:24px"></div>
+    <div class="sp" style="left:130px;top:520px;width:20px;height:20px"></div>
+    <div class="sp" style="left:930px;top:560px;width:18px;height:18px"></div>
+    <div class="sp" style="left:860px;top:760px;width:26px;height:26px"></div>
+  </div>
+
+  <div class="scan"></div><div class="vig"></div><div class="frame"></div>
+</div>
+<div class="vremote" id="vremote" aria-hidden="true">
+  <button class="vtoggle" id="vkToggle" type="button">收起</button>
+  <div class="vpad">
+    <button class="vbtn vup" id="vkUp" type="button">▲</button>
+    <button class="vbtn vleft" id="vkLeft" type="button">◀</button>
+    <button class="vbtn vok" id="vkOk" type="button">OK</button>
+    <button class="vbtn vright" id="vkRight" type="button">▶</button>
+    <button class="vbtn vdown" id="vkDown" type="button">▼</button>
+  </div>
+  <button class="vbtn vq" id="vkQ" type="button">Q</button>
+</div>
+
+<script>
+/**
+ * Pet Paradise (宠物养成) – interactive controller for the approved 1920x1080 cabinet design.
+ * First visit goes straight to Egg Hatch mode: 10 questions per round, every right answer adds one
+ * hatch pip; 3 right answers (progress saved across rounds) hatch a random pet (R 60% / SR 30% /
+ * SSR 10%). Duplicate hatches raise the pet's star (max 3). After the first pet, every visit shows
+ * a mode screen: Raise Pet (feed the active pet, switch pets with left/right, evolutions by level)
+ * or Keep Hatching. Points / wallet / exchange rate all go through the native bridge (MonopolyBridge).
+ */
+(function () {
+  'use strict';
+
+  var PETS = [
+    { id: 'nuo', zh: '小糯', en: 'NUO', spZh: '橘猫', spEn: 'CAT', rarity: 'R', typeZh: '均衡型', typeEn: 'BALANCED', img: 'pets/nuo.png',
+      traitZh: '成长收益 +10%', traitEn: '+10% GROWTH', descZh: '答题投喂均衡成长，无短板', descEn: 'Balanced growth, no weak spots' },
+    { id: 'sprout', zh: '小芽', en: 'SPROUT', spZh: '薄荷兔', spEn: 'MINT BUNNY', rarity: 'R', typeZh: '自然型', typeEn: 'NATURE', img: 'pets/sprout.png',
+      traitZh: '答错心情减半', traitEn: 'HALF MOOD LOSS', descZh: '答错少掉心情，心情更稳', descEn: 'Loses less mood on a wrong answer' },
+    { id: 'frost', zh: '小冰', en: 'FROST', spZh: '企鹅', spEn: 'PENGUIN', rarity: 'SR', typeZh: '冰雪型', typeEn: 'ICE', img: 'pets/frost.png',
+      traitZh: '饱食下降更慢', traitEn: 'SLOW HUNGER', descZh: '饱食下降更慢，更耐饿', descEn: 'Hunger drops much slower' },
+    { id: 'berry', zh: '小莓', en: 'BERRY', spZh: '紫狐', spEn: 'PURPLE FOX', rarity: 'SR', typeZh: '魔法型', typeEn: 'MAGIC', img: 'pets/berry.png',
+      traitZh: '连对奖励 +20%', traitEn: 'COMBO +20%', descZh: '连对奖励更高，越答越猛', descEn: 'Bigger combo growth bonus' },
+    { id: 'star', zh: '小星', en: 'STAR', spZh: '金龙', spEn: 'GOLD DRAGON', rarity: 'SSR', typeZh: '火焰型', typeEn: 'FLAME', img: 'pets/star.png',
+      traitZh: '答对积分 +2', traitEn: '+2 PTS PER HIT', descZh: '答对积分小幅加成，每题 +2', descEn: 'Every right answer gives +2 extra points' }
+  ];
+  var PET_BY_ID = {};
+  for (var pi0 = 0; pi0 < PETS.length; pi0++) PET_BY_ID[PETS[pi0].id] = PETS[pi0];
+  var RAR_NAME_ZH = { SSR: 'SSR 传说', SR: 'SR 稀有', R: 'R 普通' };
+  var RAR_NAME_EN = { SSR: 'SSR LEGEND', SR: 'SR RARE', R: 'R COMMON' };
+  var RAR_LABEL_ZH = { SSR: '传 说 伙 伴', SR: '稀 有 伙 伴', R: '普 通 伙 伴' };
+  var RAR_LABEL_EN = { SSR: 'LEGEND PARTNER', SR: 'RARE PARTNER', R: 'COMMON PARTNER' };
+  var OWN_KEY = 'pet_owned_v1', ACTIVE_KEY = 'pet_active_v1', HATCH_KEY = 'pet_hatch_v1';
+  var HATCH_NEED = 3, SSR_RATE = 10, SR_RATE = 30; // R = 60%, uniform within each rarity pool
+  var STAGE_KEYS = ['baby', 'teen', 'legend'];
+
+  var TXT = {
+    zh: {
+      titleMain: '宠物养成', titleSub: 'PET PARADISE', titleEn: 'ARCADE · HATCH & GROW', logoChar: '🐾', player: 'KID<br>LEVEL', watchUnit: '分钟',
+      modesTitle: '今天想做什么？', modesSub: 'CHOOSE YOUR MODE',
+      m1Tag: '🌱 养成伙伴', m1Title: function (n) { return '继续养' + n; }, m1GrowLbl: '成长',
+      m2Tag: '🥚 抽蛋孵化', m2Title: '继续抽蛋', m2Desc: '答对 3 题可抽一颗蛋，孵化随机伙伴', m2Ribbon: '▶ 选中',
+      m2Dex: function (n) { return '图鉴 ' + n + ' / 5'; }, m2ProgLbl: '本次孵化进度', m2ProgTxt: function (p) { return p + ' / 3 题'; },
+      m2SubL: function (need) { return '还差 ' + need + ' 题 就能敲蛋啦'; }, m2SubR: '重复孵化 → ★ 升星',
+      modesFoot: ['选择', '确认', '返回'],
+      readyHatch: function (need) { return need > 0 ? ('答对 ' + need + ' 题，孵化一颗蛋') : '蛋要破壳啦！按 OK 继续'; },
+      readyHatchHint: '按 OK 开始答题', readyGrow: function (n) { return '按 OK 开始喂养' + n; }, readyGrowHint: '← → 切换已解锁伙伴',
+      stageNames: ['幼崽期', '少年期', '神兽期'], evoNames: ['蛋', '幼崽', '少年', '神兽'],
+      hudGrowStage: function (a, b, s) { return '第 ' + a + ' / ' + b + ' 题 · ' + s; }, hudHatch: function (p) { return '孵化进度 ' + p + ' / 3 题'; },
+      comboChip: function (n) { return '🔥 连对 ×' + n; },
+      qtagGrow: function (n) { return '第 ' + n + ' 题 · 养成喂食'; }, qtagHatch: function (n) { return '第 ' + n + ' 题 · 抽蛋题'; },
+      feedGrowTitle: function (n) { return '答对就投喂' + n; }, feedGrowSub: function (b, c) { return '成长 +' + b + ' · 连对 ×2 额外 +' + c + ' · 答错掉心情'; }, feedGrowXp: function (b) { return '+' + b; },
+      feedHatchTitle: '答对累计孵化进度', feedHatchSub: '答对 3 题即可破壳 · 答错不扣进度', feedHatchXp: function (p) { return p + ' / 3'; },
+      qfootL: '← → ↑ ↓ 选择 · OK 确认 · Q 返回', qfootGrowR: function (g) { return '答对 +' + g + ' 成长'; }, qfootHatchR: function (p) { return '孵化进度 ' + p + ' / 3'; },
+      hTitle: function (need) { return need > 0 ? ('再答对 ' + need + ' 题，神秘蛋就会破壳！') : '就是现在，蛋要破壳啦！'; },
+      hatchTip: '答对就能敲蛋啦～', bubbleIdle: '答对就喂我<b>好吃的</b>！<br>我要快快长大～', bubbleHungry: '我肚子饿啦…<br>快喂我好吃的！', bubbleHappy: '今天好开心！<br>再来一题吧～',
+      bubbleFed: function (g) { return '好吃！成长 <b>+' + g + '</b>'; }, bubbleCombo: function (n, b) { return '连对 ×' + n + '！奖励 <b>+' + b + '</b>'; },
+      bubbleLevel: function (lv) { return '升级啦！<b>Lv.' + lv + '</b>'; }, bubbleEvolve: '进化啦！<b>新形态</b>闪亮登场！', bubbleWrong: '呜呜…答错了，<br>心情下降了…',
+      wjackGrowOk: 'YUMMY!', wjackHatchOk: 'NICE!', wjackBad: 'OOPS!',
+      wbadgeGrowOk: function (n, g, c) { return '✓ 答对啦 · ' + n + ' 成长 +' + g + (c > 0 ? '（连对奖励 +' + c + '）' : ''); },
+      wbadgeHatchOk: function (p) { return '✓ 答对 · 孵化进度 ' + p + ' / 3'; },
+      wbadgeBad: function (ans) { return '✗ 答错了 · 正确答案：' + ans; },
+      wbigGrowth: function (g) { return '+' + g + '<span>成长</span>'; }, wbigPts: function (g) { return '+' + g + '<span>积分</span>'; },
+      wbigZeroGrowth: '+0<span>成长</span>', wbigZeroPts: '+0<span>积分</span>',
+      wlineGrowOk: function (n, g) { return '已喂饱' + n + '！答题积分 +' + g + '，可兑换看电视时长'; },
+      wlineGrowCap: function (n) { return '已喂饱' + n + '！今天的积分额度已满，明天继续来养它！'; },
+      wlineHatchOk: function (need) { return '蛋壳出现裂纹！再答对 ' + need + ' 题就能敲蛋啦！'; },
+      wlineGrowBad: function (loss, n) { return '心情 -' + loss + '，下一题喂口好吃的哄哄' + n + '吧！'; },
+      wlineHatchBad: '答错不扣孵化进度，下一题继续加油！',
+      wexRate: function (r) { return r + ' 积分 = 1 分钟'; }, wexNote: '家长后台可调', wexROk: function (a, b) { return '可看时长 ' + a + ' → ' + b + ' 分钟'; }, wexRBad: function (a) { return '可看时长 ' + a + ' 分钟'; },
+      wbtnNext: '下一题', wbtnLast: '看本轮战果',
+      dexTitle: '伙伴图鉴', dexCount: function (n) { return '图鉴 ' + n + ' / 5'; },
+      rvTitle: 'HATCH SUCCESS · 孵化成功', rvNew: '✦ NEW · 新伙伴解锁', rvDup: '✦ DUP · 重复孵化升星', rvDupMax: '★ 已满星 · 成长 +30',
+      rvT1K: '✨ 专属特长', rvT2KNew: '💗 入队心情', rvT2VNew: '初始心情 +10', rvT2KDup: '⭐ 升星奖励', rvT2VDup: function (a, b) { return '★ ' + a + ' → ' + b + ' 星'; }, rvT2VMax: '成长 +30',
+      rvStarTxt: function (n) { return n + ' / 3 星'; }, rvStarNote: '重复孵化可升星，每星专属特长更强',
+      rvOk: function (n) { return '收下' + n; }, rvOkDup: function (n) { return '继续养' + n; }, rvQ: '再抽一颗'
+    },
+    en: {
+      titleMain: 'PET PARADISE', titleSub: 'HATCH & GROW', titleEn: 'ARCADE EDITION', logoChar: '🐾', player: 'KID<br>LEVEL', watchUnit: 'MIN',
+      modesTitle: 'WHAT SHALL WE DO?', modesSub: 'CHOOSE YOUR MODE',
+      m1Tag: '🌱 RAISE PET', m1Title: function (n) { return 'RAISE ' + n; }, m1GrowLbl: 'XP',
+      m2Tag: '🥚 HATCH EGG', m2Title: 'KEEP HATCHING', m2Desc: '3 right answers hatch a random pet egg', m2Ribbon: '▶ SELECTED',
+      m2Dex: function (n) { return 'DEX ' + n + ' / 5'; }, m2ProgLbl: 'HATCH PROGRESS', m2ProgTxt: function (p) { return p + ' / 3 Q'; },
+      m2SubL: function (need) { return need + ' more right answers to hatch'; }, m2SubR: 'DUPLICATE → ★ STAR UP',
+      modesFoot: ['SELECT', 'OK', 'BACK'],
+      readyHatch: function (need) { return need > 0 ? (need + ' RIGHT ANSWERS HATCH AN EGG') : 'THE EGG IS READY! PRESS OK'; },
+      readyHatchHint: 'PRESS OK TO START', readyGrow: function (n) { return 'PRESS OK TO FEED ' + n; }, readyGrowHint: '← → SWITCH UNLOCKED PET',
+      stageNames: ['BABY', 'TEEN', 'LEGEND'], evoNames: ['EGG', 'BABY', 'TEEN', 'LEGEND'],
+      hudGrowStage: function (a, b, s) { return 'Q ' + a + ' / ' + b + ' · ' + s; }, hudHatch: function (p) { return 'HATCH ' + p + ' / 3 Q'; },
+      comboChip: function (n) { return '🔥 COMBO ×' + n; },
+      qtagGrow: function (n) { return 'QUESTION ' + n + ' · FEEDING'; }, qtagHatch: function (n) { return 'QUESTION ' + n + ' · HATCH EGG'; },
+      feedGrowTitle: function (n) { return 'FEED ' + n + ' WITH RIGHT ANSWERS'; }, feedGrowSub: function (b, c) { return '+' + b + ' XP · ×2 COMBO +' + c + ' · WRONG = MOOD DOWN'; }, feedGrowXp: function (b) { return '+' + b; },
+      feedHatchTitle: 'RIGHT ANSWERS FILL THE HATCH', feedHatchSub: '3 RIGHT ANSWERS HATCH · WRONG KEEPS PROGRESS', feedHatchXp: function (p) { return p + ' / 3'; },
+      qfootL: '← → ↑ ↓ SELECT · OK CONFIRM · Q BACK', qfootGrowR: function (g) { return 'RIGHT +' + g + ' XP'; }, qfootHatchR: function (p) { return 'HATCH ' + p + ' / 3'; },
+      hTitle: function (need) { return need > 0 ? (need + ' MORE RIGHT ANSWERS TO CRACK THE EGG!') : 'IT IS TIME! THE EGG IS HATCHING!'; },
+      hatchTip: 'ANSWER RIGHT TO CRACK THE EGG!', bubbleIdle: 'Feed me <b>tasty answers</b>!<br>I want to grow big!', bubbleHungry: 'I am hungry…<br>Feed me please!', bubbleHappy: 'So happy today!<br>One more question!',
+      bubbleFed: function (g) { return 'Yummy! Growth <b>+' + g + '</b>'; }, bubbleCombo: function (n, b) { return 'COMBO ×' + n + '! Bonus <b>+' + b + '</b>'; },
+      bubbleLevel: function (lv) { return 'LEVEL UP! <b>Lv.' + lv + '</b>'; }, bubbleEvolve: 'EVOLVED! <b>New form</b> unlocked!', bubbleWrong: 'Oops… wrong answer,<br>my mood dropped…',
+      wjackGrowOk: 'YUMMY!', wjackHatchOk: 'NICE!', wjackBad: 'OOPS!',
+      wbadgeGrowOk: function (n, g, c) { return '✓ RIGHT · ' + n + ' +' + g + ' XP' + (c > 0 ? ' (COMBO +' + c + ')' : ''); },
+      wbadgeHatchOk: function (p) { return '✓ RIGHT · HATCH ' + p + ' / 3'; },
+      wbadgeBad: function (ans) { return '✗ WRONG · ANSWER: ' + ans; },
+      wbigGrowth: function (g) { return '+' + g + '<span>XP</span>'; }, wbigPts: function (g) { return '+' + g + '<span>PTS</span>'; },
+      wbigZeroGrowth: '+0<span>XP</span>', wbigZeroPts: '+0<span>PTS</span>',
+      wlineGrowOk: function (n, g) { return n + ' is fed! +' + g + ' points added for TV time.'; },
+      wlineGrowCap: function (n) { return n + ' is fed! Daily points are full, come back tomorrow!'; },
+      wlineHatchOk: function (need) { return 'The shell is cracking! ' + need + ' more right answers to hatch!'; },
+      wlineGrowBad: function (loss, n) { return 'Mood -' + loss + '. Cheer ' + n + ' up with the next right answer!'; },
+      wlineHatchBad: 'Wrong answers never reduce hatch progress. Keep going!',
+      wexRate: function (r) { return r + ' PTS = 1 MIN'; }, wexNote: 'SET BY PARENTS', wexROk: function (a, b) { return 'TV TIME ' + a + ' → ' + b + ' MIN'; }, wexRBad: function (a) { return 'TV TIME ' + a + ' MIN'; },
+      wbtnNext: 'NEXT QUESTION', wbtnLast: 'SEE RESULTS',
+      dexTitle: 'PET DEX', dexCount: function (n) { return 'DEX ' + n + ' / 5'; },
+      rvTitle: 'HATCH SUCCESS', rvNew: '✦ NEW · PET UNLOCKED', rvDup: '✦ DUP · STAR UP', rvDupMax: '★ MAX STARS · +30 XP',
+      rvT1K: '✨ SPECIAL TRAIT', rvT2KNew: '💗 START BONUS', rvT2VNew: 'MOOD +10', rvT2KDup: '⭐ STAR BONUS', rvT2VDup: function (a, b) { return '★ ' + a + ' → ' + b + ' STAR'; }, rvT2VMax: '+30 XP',
+      rvStarTxt: function (n) { return n + ' / 3 STARS'; }, rvStarNote: 'Duplicate hatches raise stars and boost the trait',
+      rvOk: function (n) { return 'TAKE ' + n; }, rvOkDup: function (n) { return 'RAISE ' + n; }, rvQ: 'HATCH AGAIN'
+    }
+  };
+
+  var cfg = null, lang = 'zh', T = TXT.zh, questions = [], idx = 0;
+  var correct = 0, totalGained = 0, points = 0, minutes = 0, rate = 10;
+  var phase = 'boot', focus = 0, modeFocus = 1, busy = false;
+  var mode = 'hatch'; // 'grow' | 'hatch'
+  var optEls = [], bulbEls = [];
+  var owned = {}, activeId = '', hatchProgress = 0, streak = 0;
+  var roundNewPetId = '';
+  var lastReveal = null, lastGrowth = 0, lastCombo = 0, lastGained = 0, lastRarity = '', lastNewPet = false, lastMoodLoss = 0;
+  var pendingRoll = null;
+  var runToken = 0, timers = [];
+  var altArt = {};
+
+  function Q(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function sleep(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+  function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+  function clearTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+  function sfx(name) { try { if (cfg && cfg.sfx && typeof Android !== 'undefined' && Android && Android.sfx) Android.sfx(name); } catch (e) {} }
+  function voice(key) { try { if (cfg && cfg.voice && typeof Android !== 'undefined' && Android && Android.voice) Android.voice(key); } catch (e) {} }
+  function say(key) { voice('pet_' + key); }
+  function nativeCall(fn, args) {
+    if (typeof Android === 'undefined' || !Android) return null;
+    args = args || [];
+    try {
+      if (typeof Android[fn] !== 'function') return null;
+      // Direct member calls: real WebView bridge methods reject `.apply(null, ...)` with Illegal invocation.
+      if (args.length === 0) return Android[fn]();
+      if (args.length === 1) return Android[fn](args[0]);
+      if (args.length === 2) return Android[fn](args[0], args[1]);
+      if (args.length === 3) return Android[fn](args[0], args[1], args[2]);
+      return Android[fn].apply(Android, args);
+    } catch (e) {
+      if (window.console && console.warn) console.warn('nativeCall ' + fn + ': ' + e);
+      return null;
+    }
+  }
+  function bump(id) {
+    var el = Q(id); if (!el) return;
+    el.classList.add('bump');
+    setTimeout(function () { el.classList.remove('bump'); }, 220);
+  }
+  function petName(p) { return lang === 'zh' ? p.zh : p.en; }
+  function rarName(r) { return lang === 'zh' ? RAR_NAME_ZH[r] : RAR_NAME_EN[r]; }
+  function typeName(p) { return lang === 'zh' ? p.typeZh : p.typeEn; }
+  function speciesName(p) { return lang === 'zh' ? p.spZh : p.spEn; }
+  function stageName(i) { return T.stageNames[i] || T.stageNames[0]; }
+
+  /* ---------- persistence ---------- */
+  function loadData() {
+    owned = {};
+    try {
+      var raw = window.localStorage ? window.localStorage.getItem(OWN_KEY) : null;
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          for (var id in o) {
+            if (!PET_BY_ID[id] || !o[id]) continue;
+            var rec = o[id];
+            owned[id] = {
+              stars: Math.max(1, Math.min(3, parseInt(rec.stars, 10) || 1)),
+              xp: Math.max(0, parseInt(rec.xp, 10) || 0),
+              mood: Math.max(0, Math.min(100, typeof rec.mood === 'number' ? rec.mood : 60)),
+              fullness: Math.max(0, Math.min(100, typeof rec.fullness === 'number' ? rec.fullness : 70))
+            };
+          }
+        }
+      }
+    } catch (e) { owned = {}; }
+    activeId = '';
+    try { activeId = window.localStorage ? (window.localStorage.getItem(ACTIVE_KEY) || '') : ''; } catch (e2) { activeId = ''; }
+    if (!owned[activeId]) {
+      activeId = '';
+      for (var k = 0; k < PETS.length; k++) if (owned[PETS[k].id]) { activeId = PETS[k].id; break; }
+    }
+    hatchProgress = 0;
+    try { hatchProgress = parseInt(window.localStorage ? (window.localStorage.getItem(HATCH_KEY) || '0') : '0', 10) || 0; } catch (e3) { hatchProgress = 0; }
+    hatchProgress = Math.max(0, Math.min(HATCH_NEED - 1, hatchProgress));
+  }
+  function saveOwned() { try { if (window.localStorage) window.localStorage.setItem(OWN_KEY, JSON.stringify(owned)); } catch (e) {} }
+  function saveActive() { try { if (window.localStorage) window.localStorage.setItem(ACTIVE_KEY, activeId || ''); } catch (e) {} }
+  function saveHatch() { try { if (window.localStorage) window.localStorage.setItem(HATCH_KEY, String(hatchProgress)); } catch (e) {} }
+  function ownedCount() { var n = 0; for (var id in owned) if (owned[id]) n++; return n; }
+  function ownedList() { var out = []; for (var i = 0; i < PETS.length; i++) if (owned[PETS[i].id]) out.push(PETS[i].id); return out; }
+  function activePet() { return PET_BY_ID[activeId] || PETS[0]; }
+  function activeRec() { return owned[activeId] || { stars: 1, xp: 0, mood: 60, fullness: 70 }; }
+  function starsOf(id) { return (owned[id] && owned[id].stars) || 1; }
+  function levelOf(rec) { return 1 + Math.floor((rec.xp || 0) / 100); }
+  function stageOf(rec) { var lv = levelOf(rec); return lv <= 3 ? 0 : (lv <= 5 ? 1 : 2); }
+
+  /* ---------- pet traits ---------- */
+  function growthMult(id) { return id === 'nuo' ? (1.10 + 0.02 * (starsOf(id) - 1)) : 1; }
+  function baseGrowthOf(p) { return Math.round(10 * growthMult(p.id)); }
+  function comboBonusOf(p) { var st = starsOf(p.id); if (p.id === 'berry') return Math.round(20 * (1.20 + 0.05 * (st - 1))); return 20; }
+  function pointsBonusOf(p) { if (!p || p.id !== 'star') return 0; return 2 + (starsOf(p.id) - 1); }
+  function moodLossOf(p) { if (p.id !== 'sprout') return 12; return Math.max(4, 6 - (starsOf(p.id) - 1)); }
+  function hungerDecayOf(p) { if (p.id !== 'frost') return 10; return Math.max(0, 7 - 3 * (starsOf(p.id) - 1)); }
+  function traitText(p, stars) {
+    var st = stars || starsOf(p.id);
+    if (p.id === 'nuo') { var g = Math.round((1.10 + 0.02 * (st - 1)) * 100); return lang === 'zh' ? ('成长收益 +' + (g - 100) + '%') : ('+' + (g - 100) + '% GROWTH'); }
+    if (p.id === 'sprout') { var m = Math.max(4, 6 - (st - 1)); return lang === 'zh' ? ('答错心情仅 -' + m) : ('WRONG MOOD -' + m); }
+    if (p.id === 'frost') { var d = Math.max(0, 7 - 3 * (st - 1)); return lang === 'zh' ? ('每轮饱食仅 -' + d) : ('ROUND HUNGER -' + d); }
+    if (p.id === 'berry') { var c = Math.round(20 * (1.20 + 0.05 * (st - 1))); return lang === 'zh' ? ('连对奖励 +' + c + '（+20%）') : ('COMBO +' + c + ' (+20%)'); }
+    var b = 2 + (st - 1); return lang === 'zh' ? ('答对积分 +' + b) : ('+' + b + ' PTS PER HIT');
+  }
+
+  /* ---------- adaptive cabinet (same rules as the other arcade games; 16:9 = exact 1920x1080) ---------- */
+  function fitStage() {
+    var s = Q('stage');
+    if (!s) return;
+    var de = document.documentElement;
+    var vw = Math.min(window.innerWidth || de.clientWidth || 1920, de.clientWidth || 1920);
+    var vh = Math.min(window.innerHeight || de.clientHeight || 1080, de.clientHeight || 1080);
+    var k = Math.min(vw / 1920, vh / 1080);
+    if (!(k > 0)) k = 1;
+    var fullW = vw / k;
+    var DW = fullW > 1920.5 ? fullW : 1920;
+    var extra = DW - 1920;
+    var eL = Math.round(extra * 0.33);
+    var eR = Math.round(extra * 0.33);
+    s.style.width = DW.toFixed(2) + 'px';
+    s.style.height = '1080px';
+    s.style.left = Math.max(0, (vw - DW * k) / 2) + 'px';
+    s.style.top = Math.max(0, (vh - 1080 * k) / 2) + 'px';
+    s.style.transform = 'scale(' + k + ')';
+    s.style.transformOrigin = '0 0';
+    window.__stageScale = k;
+    window.__stageW = DW;
+    var fw = Q('field');
+    var pn = Q('panel');
+    if (fw) fw.style.left = (44 + eL) + 'px';
+    if (pn) pn.style.right = (40 + eR) + 'px';
+    var ms = document.querySelector('.modes');
+    if (ms) { ms.style.left = (110 + eL) + 'px'; ms.style.right = (110 + eR) + 'px'; }
+  }
+
+  /* ---------- rendering: shared chrome ---------- */
+  function applyLang() {
+    document.documentElement.classList.toggle('lang-en', lang === 'en');
+    Q('logoChar').textContent = T.logoChar;
+    Q('titleMain').textContent = T.titleMain;
+    Q('titleSub').textContent = T.titleSub;
+    Q('titleEn').textContent = T.titleEn;
+    Q('playerLbl').innerHTML = T.player;
+    Q('modesTitle').textContent = T.modesTitle;
+    Q('modesSub').textContent = T.modesSub;
+    var mf = document.querySelectorAll('.foot .kbd');
+    var ft = Q('modesFootTxt'), fo = Q('modesFootOk'), fq = Q('modesFootQ');
+    if (ft) ft.textContent = T.modesFoot[0];
+    if (fo) fo.textContent = T.modesFoot[1];
+    if (fq) fq.textContent = T.modesFoot[2];
+    Q('evoTitle').textContent = 'EVOLUTION TRACK';
+    Q('foodLbl').textContent = lang === 'zh' ? '🍖 饱食' : '🍖 FOOD';
+    Q('moodLbl').textContent = lang === 'zh' ? '💗 心情' : '💗 MOOD';
+    Q('growLbl').textContent = lang === 'zh' ? '🌟 成长值' : '🌟 GROWTH';
+    Q('dexTitle') && (Q('dexTitle').textContent = T.dexTitle);
+    for (var i = 0; i < 4; i++) { var en = Q('evon' + i); if (en) en.textContent = T.evoNames[i]; }
+  }
+
+  function updateHUD() {
+    var p = activePet();
+    if (mode === 'grow') {
+      var rec = activeRec();
+      Q('stageChip').textContent = T.hudGrowStage(Math.min(idx + 1, questions.length || 10), questions.length || 10, stageName(stageOf(rec)));
+    } else {
+      Q('stageChip').textContent = T.hudHatch(hatchProgress);
+    }
+    var cc = Q('comboChip');
+    if (mode === 'grow' && streak >= 2 && (phase === 'question' || phase === 'fx')) {
+      cc.classList.remove('hidden');
+      cc.textContent = T.comboChip(streak);
+    } else {
+      cc.classList.add('hidden');
+    }
+    Q('coinCnt').textContent = points;
+    Q('watchVal').textContent = minutes + ' ' + T.watchUnit;
+  }
+
+  /* ---------- rendering: mode select ---------- */
+  function renderModes() {
+    var p = activePet();
+    var rec = activeRec();
+    var lv = levelOf(rec);
+    Q('m1Tag').textContent = T.m1Tag;
+    Q('m1Title').textContent = T.m1Title(petName(p));
+    Q('m1Desc').textContent = lang === 'zh' ? p.descZh : p.descEn;
+    Q('m1Pet').src = p.img;
+    Q('m1Name').textContent = petName(p);
+    Q('m1Lv').textContent = 'Lv.' + lv;
+    Q('m1Trait').textContent = stageName(stageOf(rec)) + ' · ' + typeName(p);
+    Q('m1GrowLbl').textContent = T.m1GrowLbl;
+    Q('m1GrowBar').style.width = (rec.xp % 100) + '%';
+    Q('m1GrowTxt').textContent = (rec.xp % 100) + '/100';
+    Q('m2Tag').textContent = T.m2Tag;
+    Q('m2Ribbon').textContent = T.m2Ribbon;
+    Q('m2Dex').textContent = T.m2Dex(ownedCount());
+    Q('m2Title').textContent = T.m2Title;
+    Q('m2Desc').textContent = T.m2Desc;
+    Q('m2ProgLbl').textContent = T.m2ProgLbl;
+    Q('m2ProgTxt').textContent = T.m2ProgTxt(hatchProgress);
+    for (var i = 0; i < 3; i++) {
+      var pip = Q('mpip' + i);
+      if (pip) pip.classList.toggle('on', i < hatchProgress);
+    }
+    Q('m2SubL').textContent = T.m2SubL(HATCH_NEED - hatchProgress);
+    Q('m2SubR').textContent = T.m2SubR;
+    refreshModeFocus();
+  }
+  function refreshModeFocus() {
+    Q('modeGrow').classList.toggle('focus', modeFocus === 0);
+    Q('modeHatch').classList.toggle('focus', modeFocus === 1);
+  }
+
+  /* ---------- rendering: egg hatch stage ---------- */
+  function dexSlotHtml(p, isReveal) {
+    var rec = owned[p.id];
+    if (rec) {
+      var fresh = (p.id === roundNewPetId) ? ' new' : '';
+      return '<div class="slot own' + fresh + '"><img src="' + p.img + '" alt=""><span class="sn">' + esc(petName(p)) + '<small>' + p.rarity + ' · ' + esc(typeName(p)) + '</small></span></div>';
+    }
+    return '<div class="slot lock"><span class="si">?</span><span class="sn">' + esc(petName(p)) + '<small>' + p.rarity + ' · ' + esc(typeName(p)) + '</small></span></div>';
+  }
+  function renderDexBar() {
+    var bar = Q('dexBar');
+    if (bar) {
+      var h = '<span class="dt">' + T.dexTitle + '</span>';
+      for (var i = 0; i < PETS.length; i++) h += dexSlotHtml(PETS[i]);
+      bar.innerHTML = h;
+    }
+    var rv = Q('rvDex');
+    if (rv) {
+      var h2 = '<span class="dt">' + T.dexCount(ownedCount()) + '</span>';
+      for (var j = 0; j < PETS.length; j++) h2 += dexSlotHtml(PETS[j]);
+      rv.innerHTML = h2;
+    }
+  }
+  function renderHatchStage() {
+    var need = HATCH_NEED - hatchProgress;
+    Q('hTitle').textContent = T.hTitle(need);
+    Q('hatchTip').textContent = T.hatchTip;
+    for (var i = 0; i < 3; i++) {
+      var pip = Q('hPip' + i);
+      if (!pip) continue;
+      var cls = 'pip3';
+      if (i < hatchProgress) { cls += ' on'; pip.textContent = '🐣'; }
+      else if (i === hatchProgress) { cls += ' now'; pip.textContent = '🥚'; }
+      else { pip.textContent = '🥚'; }
+      pip.className = cls;
+    }
+    var egg = Q('bigEgg');
+    egg.className = 'egg3d' + (hatchProgress >= 2 ? ' crack2' : (hatchProgress === 1 ? ' crack1' : ''));
+    var bw = Q('bigEggWrap');
+    if (bw) bw.classList.remove('gone');
+    renderDexBar();
+  }
+
+  /* ---------- rendering: grow stage ---------- */
+  var bubbleTimer = null;
+  function setBubble(html, ms) {
+    var b = Q('bubble');
+    if (!b) return;
+    b.innerHTML = html;
+    if (bubbleTimer) clearTimeout(bubbleTimer);
+    if (ms) bubbleTimer = setTimeout(function () { renderBubbleIdle(); }, ms);
+  }
+  function renderBubbleIdle() {
+    var rec = activeRec();
+    var p = activePet();
+    var msg;
+    if (rec.fullness < 30) msg = T.bubbleHungry;
+    else if (rec.mood > 85) msg = T.bubbleHappy;
+    else msg = T.bubbleIdle;
+    Q('bubble').innerHTML = msg;
+  }
+  function setPetArt(p, stIdx) {
+    var img = Q('petImg');
+    var key = STAGE_KEYS[stIdx];
+    var special = 'pets/' + p.id + '_' + key + '.png';
+    if (stIdx > 0 && altArt[special] !== false) {
+      img.onerror = function () { altArt[special] = false; img.onerror = null; img.src = p.img; };
+      img.src = special;
+    } else {
+      img.onerror = null;
+      img.src = p.img;
+    }
+  }
+  function renderGrowStage() {
+    var p = activePet();
+    var rec = activeRec();
+    var lv = levelOf(rec);
+    var st = stageOf(rec);
+    var sg = Q('stageGrow');
+    sg.className = 'stagegrow s-' + STAGE_KEYS[st];
+    setPetArt(p, st);
+    Q('petName').textContent = petName(p);
+    Q('petLv').textContent = 'Lv.' + lv;
+    Q('petStageTxt').textContent = stageName(st) + ' · ' + typeName(p);
+    Q('foodBar').style.width = rec.fullness + '%';
+    Q('moodBar').style.width = rec.mood + '%';
+    Q('foodPct').textContent = rec.fullness + '%';
+    Q('moodPct').textContent = rec.mood + '%';
+    // evolution track: egg is always done, stages below current are done, current is highlighted
+    for (var i = 0; i < 4; i++) {
+      var el = Q('evo' + i);
+      if (!el) continue;
+      var nm = Q('evon' + i);
+      var cls = 'st';
+      var label;
+      if (i === 0) { cls += ' on'; label = T.evoNames[0]; }
+      else if (i - 1 < st) { cls += ' on'; label = T.evoNames[i]; }
+      else if (i - 1 === st) { cls += ' now'; label = '<b>' + esc(T.evoNames[i]) + '</b>'; }
+      else { label = esc(T.evoNames[i]); }
+      el.className = cls;
+      if (nm) nm.innerHTML = label;
+    }
+    Q('growBar').style.width = (rec.xp % 100) + '%';
+    Q('growNum').textContent = (rec.xp % 100) + ' / 100';
+    renderBubbleIdle();
+  }
+
+  function renderFeedCard() {
+    var p = activePet();
+    if (mode === 'grow') {
+      var base = baseGrowthOf(p);
+      var combo = comboBonusOf(p);
+      Q('fcIcon').textContent = '🍖';
+      Q('fcTitle').textContent = T.feedGrowTitle(petName(p));
+      Q('fcSub').textContent = T.feedGrowSub(base, combo);
+      Q('fcXp').textContent = T.feedGrowXp(base);
+      Q('qtag').textContent = T.qtagGrow(idx + 1);
+      Q('qfootR').textContent = T.qfootGrowR(base);
+    } else {
+      Q('fcIcon').textContent = '🥚';
+      Q('fcTitle').textContent = T.feedHatchTitle;
+      Q('fcSub').textContent = T.feedHatchSub;
+      Q('fcXp').textContent = T.feedHatchXp(hatchProgress);
+      Q('qtag').textContent = T.qtagHatch(idx + 1);
+      Q('qfootR').textContent = T.qfootHatchR(hatchProgress);
+    }
+    Q('qfootL').textContent = T.qfootL;
+  }
+
+  function renderPlayStage() {
+    Q('stageGrow').classList.toggle('hidden', mode !== 'grow');
+    Q('stageHatch').classList.toggle('hidden', mode !== 'hatch');
+    if (mode === 'grow') renderGrowStage(); else renderHatchStage();
+    renderFeedCard();
+    updateHUD();
+  }
+
+  function refreshFocus() {
+    for (var i = 0; i < optEls.length; i++) optEls[i].classList.toggle('focus', i === focus);
+  }
+  function loadQuestion() {
+    var q = questions[idx];
+    if (!q) return;
+    var letters = ['A', 'B', 'C', 'D'];
+    Q('qstem').textContent = q.stem || '';
+    for (var i = 0; i < optEls.length; i++) {
+      var el = optEls[i];
+      el.className = 'opt ob' + i;
+      el.style.display = 'flex';
+      if (i < (q.options || []).length) {
+        el.innerHTML = '<span class="lbl">' + letters[i] + '</span><span class="otxt">' + esc(q.options[i]) + '</span>';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+    focus = 0;
+    refreshFocus();
+  }
+  function showQuestionView() {
+    var qv = Q('qView'), wv = Q('winView');
+    wv.classList.add('hidden');
+    qv.classList.remove('hidden');
+    qv.style.opacity = '1';
+  }
+
+  /* ---------- views ---------- */
+  function showModesView() {
+    Q('viewModes').classList.remove('hidden');
+    Q('viewPlay').classList.add('hidden');
+    Q('viewReveal').classList.add('hidden');
+    Q('viewReveal').classList.remove('show');
+    renderModes();
+  }
+  function showPlayView() {
+    Q('viewModes').classList.add('hidden');
+    Q('viewReveal').classList.add('hidden');
+    Q('viewReveal').classList.remove('show');
+    Q('viewPlay').classList.remove('hidden');
+  }
+  function showReady() {
+    var rd = Q('ready');
+    rd.style.display = 'flex';
+    rd.style.opacity = '1';
+    rd.style.transition = '';
+    if (mode === 'hatch') {
+      Q('readyTitle').textContent = 'READY?';
+      Q('readySub').textContent = T.readyHatch(HATCH_NEED - hatchProgress);
+      Q('readyHint').textContent = T.readyHatchHint;
+    } else {
+      var p = activePet();
+      Q('readyTitle').textContent = 'READY?';
+      Q('readySub').textContent = T.readyGrow(petName(p));
+      Q('readyHint').textContent = T.readyGrowHint;
+    }
+  }
+  function hideReady() {
+    var rd = Q('ready');
+    rd.style.transition = 'opacity .22s';
+    rd.style.opacity = '0';
+    setTimeout(function () { rd.style.display = 'none'; rd.style.opacity = '1'; rd.style.transition = ''; }, 200);
+  }
+
+  /* ---------- mode selection & pet switching ---------- */
+  function chooseMode(m) {
+    if (phase !== 'modes') return;
+    sfx('click');
+    mode = m === 'grow' ? 'grow' : 'hatch';
+    if (mode === 'grow' && !owned[activeId]) {
+      var list = ownedList();
+      activeId = list.length ? list[0] : '';
+    }
+    showPlayView();
+    renderPlayStage();
+    loadQuestion();
+    phase = 'ready';
+    busy = false;
+    showReady();
+    sfx('whoosh');
+    if (mode === 'hatch') say('hatch'); else say('grow');
+  }
+  function cycleActive(dir) {
+    var list = ownedList();
+    if (list.length < 2) return;
+    var at = list.indexOf(activeId);
+    if (at < 0) at = 0;
+    at = ((at + dir) % list.length + list.length) % list.length;
+    activeId = list[at];
+    saveActive();
+    sfx('focus');
+    renderGrowStage();
+    showReady();
+  }
+
+  /* ---------- round flow ---------- */
+  function startLevel() {
+    clearTimers();
+    runToken++;
+    clearFx();
+    showQuestionView();
+    hideReady();
+    if (mode === 'grow') {
+      var p = activePet();
+      var rec = owned[p.id];
+      if (rec && idx === 0) {
+        rec.fullness = Math.max(0, rec.fullness - hungerDecayOf(p));
+        saveOwned();
+      }
+    }
+    loadQuestion();
+    renderPlayStage();
+    phase = 'question';
+    busy = false;
+    updateHUD();
+    sfx('whoosh');
+    if (idx === 0) say(mode === 'grow' ? 'grow' : 'hatch');
+    if (mode === 'grow') later(function () { if (phase === 'question') renderBubbleIdle(); }, 2600);
+  }
+  function beginGame() {
+    if (phase !== 'ready') return;
+    sfx('click');
+    hideReady();
+    startLevel();
+  }
+  function clearFx() {
+    var fx = Q('fxLayer');
+    if (fx) fx.innerHTML = '';
+  }
+  function spanBubble(html, ms) { setBubble(html, ms); }
+
+  function spawnFood(n) {
+    var fx = Q('fxLayer');
+    if (!fx) return;
+    var foods = ['🍖', '🍗', '🥕', '🍎', '🍪'];
+    for (var i = 0; i < n; i++) {
+      (function (i) {
+        var el = document.createElement('span');
+        el.className = 'foodfly';
+        el.textContent = foods[i % foods.length];
+        el.style.animationDelay = (i * 90) + 'ms';
+        fx.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1200 + i * 90);
+      })(i);
+    }
+  }
+  function spawnHearts(n) {
+    var fx = Q('fxLayer');
+    if (!fx) return;
+    for (var i = 0; i < n; i++) {
+      (function (i) {
+        var el = document.createElement('span');
+        el.className = 'heart';
+        el.textContent = i % 2 ? '💗' : '💖';
+        el.style.left = (420 + Math.random() * 300) + 'px';
+        el.style.top = (480 + Math.random() * 90) + 'px';
+        el.style.setProperty('--dx', ((Math.random() - 0.5) * 160).toFixed(0) + 'px');
+        el.style.setProperty('--rot', ((Math.random() - 0.5) * 40).toFixed(0) + 'deg');
+        el.style.animationDelay = (i * 80) + 'ms';
+        fx.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1350 + i * 80);
+      })(i);
+    }
+  }
+  function spawnComboPop(text) {
+    var fx = Q('fxLayer');
+    if (!fx) return;
+    var el = document.createElement('div');
+    el.className = 'fxcombo';
+    el.style.fontSize = '62px';
+    el.textContent = text;
+    fx.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1100);
+  }
+  function petAnim(cls, ms) {
+    var img = Q('petImg');
+    if (!img) return;
+    img.classList.remove('happy', 'sad');
+    void img.offsetWidth;
+    img.classList.add(cls);
+    setTimeout(function () { img.classList.remove(cls); }, ms);
+  }
+  function evolveFlash() {
+    var sg = Q('stageGrow');
+    if (!sg) return;
+    var f = document.createElement('div');
+    f.className = 'evolveflash';
+    sg.appendChild(f);
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 1300);
+  }
+
+  function rollPet() {
+    // two Math.random() calls: rarity roll, then uniform pick inside that rarity pool
+    var r = Math.random() * 100;
+    var rar = r < SSR_RATE ? 'SSR' : (r < SSR_RATE + SR_RATE ? 'SR' : 'R');
+    var pool = [];
+    for (var i = 0; i < PETS.length; i++) if (PETS[i].rarity === rar) pool.push(PETS[i]);
+    if (!pool.length) pool = [PETS[0]];
+    var pet = pool[Math.floor(Math.random() * pool.length) % pool.length];
+    return { pet: pet, rarity: rar };
+  }
+
+  function submit() {
+    if (phase !== 'question' || busy) return;
+    busy = true;
+    phase = 'fx';
+    runToken++;
+    var token = runToken;
+    var q = questions[idx];
+    var choice = focus;
+    sfx('click');
+    var p = activePet();
+    var basePoints = 10 + (mode === 'grow' ? pointsBonusOf(p) : 0);
+    var wasOwnedBefore = !!owned[activeId];
+    // hatch roll is decided when the third pip lands; roll now only for hatch mode so timing is clean
+    var raw = nativeCall('submitAnswer', [idx, choice, basePoints]);
+    var res = null;
+    if (typeof raw === 'string') { try { res = JSON.parse(raw); } catch (e) { res = null; } }
+    if (!res || typeof res.correct !== 'boolean') {
+      var right0 = choice === (typeof q.answer === 'number' ? q.answer : -1);
+      var g0 = right0 ? basePoints : 0;
+      if (right0) points += g0;
+      res = { correct: right0, answer: q.answer, explain: q.explain || '', gained: g0, bonus: 0, points: points, minutes: Math.floor(points / rate), rate: rate };
+    }
+    var gained = typeof res.gained === 'number' ? res.gained : 0;
+    var bonus = typeof res.bonus === 'number' ? res.bonus : 0;
+    var ans = typeof res.answer === 'number' ? res.answer : (typeof q.answer === 'number' ? q.answer : 0);
+    if (typeof res.points === 'number') points = res.points;
+    if (typeof res.minutes === 'number') minutes = res.minutes;
+    if (typeof res.rate === 'number' && res.rate > 0) rate = res.rate;
+    if (res.correct && gained > 0) totalGained += gained;
+
+    for (var i = 0; i < optEls.length; i++) optEls[i].classList.remove('focus');
+    if (optEls[ans]) optEls[ans].classList.add('correct');
+    if (!res.correct && optEls[choice]) optEls[choice].classList.add('wrong');
+    if (res.correct && gained > 0) bump('coinPill');
+
+    lastGained = gained;
+    lastGrowth = 0; lastCombo = 0; lastMoodLoss = 0; lastRarity = ''; lastNewPet = false;
+
+    if (res.correct) {
+      correct++;
+      streak++;
+      if (mode === 'grow') {
+        var rec = owned[p.id];
+        if (!rec) { rec = { stars: 1, xp: 0, mood: 60, fullness: 70 }; owned[p.id] = rec; activeId = p.id; }
+        var baseG = baseGrowthOf(p);
+        var combo = (streak > 0 && streak % 2 === 0) ? comboBonusOf(p) : 0;
+        var gainG = baseG + combo;
+        var oldLv = levelOf(rec), oldSt = stageOf(rec);
+        rec.xp += gainG;
+        rec.fullness = Math.min(100, rec.fullness + 16);
+        rec.mood = Math.min(100, rec.mood + 8);
+        saveOwned();
+        var newLv = levelOf(rec), newSt = stageOf(rec);
+        lastGrowth = gainG; lastCombo = combo;
+        updateHUD();
+        petAnim('happy', 640);
+        spawnFood(combo > 0 ? 3 : 2);
+        spawnHearts(combo > 0 ? 7 : 4);
+        sfx('correct');
+        later(function () { sfx('munch'); }, 300);
+        if (combo > 0) {
+          spanBubble(T.bubbleCombo(streak, combo), 1900);
+          spawnComboPop(T.comboChip(streak).replace('🔥 ', ''));
+          later(function () { sfx('fanfare'); }, 520);
+          say('combo');
+        } else {
+          spanBubble(T.bubbleFed(gainG), 1700);
+          say('correct');
+        }
+        if (newSt > oldSt) {
+          later(function () { evolveFlash(); sfx('legend'); say('evolve'); spanBubble(T.bubbleEvolve, 2400); }, 700);
+          petAnim('happy', 700);
+        } else if (newLv > oldLv) {
+          later(function () { sfx('fanfare'); say('level'); spanBubble(T.bubbleLevel(newLv), 2000); }, 760);
+        }
+        renderGrowStage();
+        updateHUD();
+        // keep the event bubble visible over the idle one
+        if (newSt > oldSt) spanBubble(T.bubbleEvolve, 2500);
+        else if (newLv > oldLv) spanBubble(T.bubbleLevel(newLv), 2200);
+        else if (combo > 0) spanBubble(T.bubbleCombo(streak, combo), 2000);
+        else spanBubble(T.bubbleFed(gainG), 1800);
+        awaitThen(token, 1080, function () {
+          // if a level-up/evolve message was scheduled keep the bubble as is for a beat
+          showResult(res, ans, true, token);
+        });
+      } else {
+        // hatch mode
+        hatchProgress++;
+        saveHatch();
+        var egg = Q('bigEgg');
+        sfx('crack');
+        if (egg) {
+          egg.classList.remove('wobble'); void egg.offsetWidth; egg.classList.add('wobble');
+          egg.className = 'egg3d' + (hatchProgress >= 2 ? ' crack2' : ' crack1') + ' wobble';
+        }
+        renderHatchStage();
+        updateHUD();
+        if (hatchProgress >= HATCH_NEED) {
+          // third pip landed: hatch the egg after a short wobble
+          pendingRoll = rollPet();
+          hatchProgress = 0;
+          saveHatch();
+          say('hatch_ready');
+          awaitThen(token, 780, function () { runHatchReveal(pendingRoll, token); });
+        } else {
+          sfx('hop');
+          say('correct');
+          awaitThen(token, 620, function () { if (token === runToken) showResult(res, ans, true, token); });
+        }
+      }
+    } else {
+      streak = 0;
+      if (mode === 'grow') {
+        var rec2 = owned[p.id];
+        if (rec2) {
+          var loss = moodLossOf(p);
+          lastMoodLoss = loss;
+          rec2.mood = Math.max(0, rec2.mood - loss);
+          rec2.fullness = Math.max(0, rec2.fullness - 4);
+          saveOwned();
+        }
+        petAnim('sad', 620);
+        spanBubble(T.bubbleWrong, 1800);
+        renderGrowStage();
+        spanBubble(T.bubbleWrong, 1800);
+        updateHUD();
+      } else {
+        var egg2 = Q('bigEgg');
+        if (egg2) { egg2.classList.remove('wobble'); void egg2.offsetWidth; egg2.classList.add('wobble'); }
+      }
+      sfx('wrong');
+      say('wrong');
+      updateHUD();
+      // re-apply wrong bubble because renderGrowStage resets it to idle
+      if (mode === 'grow') spanBubble(T.bubbleWrong, 1900);
+      awaitThen(token, 720, function () {
+        if (token === runToken) showResult(res, ans, false, token);
+      });
+    }
+  }
+
+  function awaitThen(token, ms, fn) {
+    var start = Date.now();
+    function tick() {
+      if (token !== runToken) return;
+      if (Date.now() - start >= ms) { fn(); return; }
+      timers.push(setTimeout(tick, Math.min(40, ms - (Date.now() - start) + 5)));
+    }
+    timers.push(setTimeout(tick, Math.min(40, ms)));
+  }
+
+  /* ---------- hatch reveal overlay ---------- */
+  function runHatchReveal(roll, token) {
+    if (token !== runToken) return;
+    var p = roll.pet;
+    var rar = roll.rarity || p.rarity;
+    var had = !!owned[p.id];
+    var oldStars = had ? owned[p.id].stars : 0;
+    var newStars = 1, maxed = false;
+    roundNewPetId = had ? '' : p.id;
+    if (!had) {
+      owned[p.id] = { stars: 1, xp: 0, mood: 70, fullness: 70 };
+      newStars = 1;
+    } else {
+      if (oldStars < 3) {
+        owned[p.id].stars = oldStars + 1;
+        newStars = owned[p.id].stars;
+      } else {
+        owned[p.id].xp += 30;
+        maxed = true;
+        newStars = 3;
+      }
+    }
+    activeId = p.id;
+    saveOwned(); saveActive();
+    lastReveal = { pet: p, rarity: rar, isNew: !had, oldStars: oldStars, stars: newStars, maxed: maxed };
+    lastNewPet = !had;
+    lastRarity = rar;
+
+    var rv = Q('viewReveal');
+    rv.className = 'reveal r-' + rar.toLowerCase();
+    Q('rvRar').textContent = rar;
+    Q('rvRarLabel').textContent = lang === 'zh' ? RAR_LABEL_ZH[rar] : RAR_LABEL_EN[rar];
+    Q('rvTitle').textContent = T.rvTitle;
+    Q('rvPet').src = p.img;
+    Q('rvName').textContent = petName(p);
+    Q('rvEn').textContent = lang === 'zh' ? p.en : p.zh;
+    Q('rvSub').innerHTML = esc(speciesName(p)) + ' · <i>' + esc(typeName(p)) + '</i>';
+    Q('rvNewTag').textContent = maxed ? T.rvDupMax : (had ? T.rvDup : T.rvNew);
+    Q('rvT1K').textContent = T.rvT1K;
+    Q('rvT1V').textContent = traitText(p, newStars);
+    Q('rvT2K').textContent = had ? T.rvT2KDup : T.rvT2KNew;
+    Q('rvT2V').textContent = maxed ? T.rvT2VMax : (had ? T.rvT2VDup(oldStars, newStars) : T.rvT2VNew);
+    for (var i = 0; i < 3; i++) {
+      var st = Q('rvSt' + i);
+      st.style.opacity = i < newStars ? '1' : '0.3';
+    }
+    Q('rvStarTxt').textContent = T.rvStarTxt(newStars);
+    Q('rvStarNote').textContent = T.rvStarNote;
+    Q('rvOkTxt').textContent = had ? T.rvOkDup(petName(p)) : T.rvOk(petName(p));
+    Q('rvQTxt').textContent = T.rvQ;
+
+    // make sure the overlay is shown and its entry animations restart
+    rv.classList.remove('hidden');
+    void rv.offsetWidth;
+    rv.classList.add('show');
+    showQuestionView && Q('winView').classList.add('hidden');
+    Q('viewPlay').classList.add('hidden');
+    renderDexBar();
+
+    if (rar === 'SSR') { sfx('legend'); say('ssr'); }
+    else if (rar === 'SR') { sfx('fanfare'); say(had ? 'dup' : 'sr'); }
+    else { sfx('correct'); say(had ? 'dup' : 'r'); }
+    if (had) later(function () { say('dup'); }, 1000);
+
+    phase = 'reveal';
+    busy = false;
+    updateHUD();
+  }
+  function hideReveal() {
+    var rv = Q('viewReveal');
+    rv.classList.remove('show');
+    rv.classList.add('hidden');
+  }
+  function acceptReveal() {
+    if (phase !== 'reveal' || busy) return;
+    busy = true;
+    sfx('click');
+    hideReveal();
+    mode = 'grow';
+    streak = 0;
+    showPlayView();
+    if (idx >= questions.length - 1) { endRound(); return; }
+    idx++;
+    startLevel();
+  }
+  function hatchAgain() {
+    if (phase !== 'reveal' || busy) return;
+    busy = true;
+    sfx('click');
+    hideReveal();
+    mode = 'hatch';
+    streak = 0;
+    showPlayView();
+    if (idx >= questions.length - 1) { endRound(); return; }
+    idx++;
+    startLevel();
+  }
+
+  /* ---------- result overlay ---------- */
+  function showResult(res, ans, right, token) {
+    if (token !== runToken) return;
+    var q = questions[idx];
+    var p = activePet();
+    var wv = Q('winView');
+    var letters = ['A', 'B', 'C', 'D'];
+    wv.classList.remove('hidden', 'bad', 'show-explain');
+    wv.classList.toggle('bad', !right);
+    wv.classList.toggle('show-explain', !right);
+    Q('qView').classList.add('hidden');
+    var isLast = idx >= questions.length - 1;
+    var explainEl = Q('wexplain');
+    explainEl.textContent = '';
+    if (right) {
+      if (mode === 'grow') {
+        Q('wjack').textContent = T.wjackGrowOk;
+        Q('wbadge').textContent = T.wbadgeGrowOk(petName(p), lastGrowth, lastCombo);
+        Q('wbig').innerHTML = T.wbigGrowth(lastGrowth);
+        Q('wline').textContent = lastGained > 0 ? T.wlineGrowOk(petName(p), lastGained) : T.wlineGrowCap(petName(p));
+      } else {
+        var need = HATCH_NEED - hatchProgress;
+        Q('wjack').textContent = T.wjackHatchOk;
+        Q('wbadge').textContent = T.wbadgeHatchOk(hatchProgress);
+        Q('wbig').innerHTML = T.wbigPts(lastGained);
+        Q('wline').textContent = T.wlineHatchOk(need);
+      }
+    } else {
+      Q('wjack').textContent = T.wjackBad;
+      var ansTxt = '';
+      if (typeof ans === 'number' && q && q.options && q.options[ans] != null) ansTxt = q.options[ans];
+      Q('wbadge').textContent = T.wbadgeBad(ansTxt ? (letters[ans] + '. ' + ansTxt) : (letters[ans] || 'A'));
+      if (mode === 'grow') {
+        Q('wbig').innerHTML = T.wbigZeroGrowth;
+        Q('wline').textContent = T.wlineGrowBad(lastMoodLoss || moodLossOf(p), petName(p));
+      } else {
+        Q('wbig').innerHTML = T.wbigZeroPts;
+        Q('wline').textContent = T.wlineHatchBad;
+      }
+      explainEl.textContent = res.explain || (q && q.explain) || '';
+    }
+    var totalPts = typeof res.points === 'number' ? res.points : points;
+    var beforeMin = Math.max(0, Math.floor((totalPts - Math.max(0, lastGained)) / rate));
+    Q('wexL').textContent = T.wexRate(rate);
+    Q('wexNote').textContent = T.wexNote;
+    if (right && lastGained > 0) Q('wexR').textContent = T.wexROk(beforeMin, minutes);
+    else Q('wexR').textContent = T.wexRBad(minutes);
+    Q('wbtnText').textContent = isLast ? T.wbtnLast : T.wbtnNext;
+    wv.style.opacity = '0';
+    wv.style.transform = 'scale(.92)';
+    wv.style.transition = 'none';
+    requestAnimationFrame(function () {
+      wv.style.transition = 'opacity .35s ease-out, transform .35s cubic-bezier(.2,1.4,.4,1)';
+      wv.style.opacity = '1';
+      wv.style.transform = 'scale(1)';
+    });
+    phase = 'result';
+    busy = false;
+    updateHUD();
+    sfx('click');
+  }
+  function nextFromResult() {
+    if (phase !== 'result' || busy) return;
+    busy = true;
+    if (idx >= questions.length - 1) { endRound(); return; }
+    idx++;
+    startLevel();
+  }
+  function endRound() {
+    phase = 'end';
+    clearTimers();
+    sfx('fanfare');
+    say('finish');
+    setTimeout(function () { nativeCall('finishRound', []); }, 1200);
+  }
+
+  /* ---------- keys & taps ---------- */
+  window.gameKey = function (k) {
+    if (!T) return;
+    if (phase === 'modes') {
+      if (k === 'left' || k === 'right' || k === 'up' || k === 'down') {
+        modeFocus = 1 - modeFocus;
+        sfx('focus');
+        refreshModeFocus();
+      } else if (k === 'ok') {
+        chooseMode(modeFocus === 0 ? 'grow' : 'hatch');
+      } else if (k === 'q') {
+        nativeCall('exitGame', []);
+      }
+      return;
+    }
+    if (phase === 'ready') {
+      if (k === 'ok') beginGame();
+      else if (mode === 'grow' && k === 'left') cycleActive(-1);
+      else if (mode === 'grow' && k === 'right') cycleActive(1);
+      return;
+    }
+    if (phase === 'question') {
+      if (k === 'left' || k === 'right') {
+        var n = focus ^ 1;
+        var q = questions[idx];
+        if (!q || n < (q.options || []).length) { focus = n; refreshFocus(); sfx('focus'); }
+      } else if (k === 'up' || k === 'down') {
+        var m = focus ^ 2;
+        var q2 = questions[idx];
+        if (!q2 || m < (q2.options || []).length) { focus = m; refreshFocus(); sfx('focus'); }
+      } else if (k === 'ok') {
+        submit();
+      }
+      return;
+    }
+    if (phase === 'result') { if (k === 'ok') nextFromResult(); return; }
+    if (phase === 'reveal') {
+      if (k === 'ok') acceptReveal();
+      else if (k === 'q') hatchAgain();
+      return;
+    }
+  };
+
+  /* ---------- lifecycle ---------- */
+  window.__dbg = function () {
+    var p = activePet();
+    var rec = owned[activeId] || { stars: 1, xp: 0, mood: 60, fullness: 70 };
+    return {
+      phase: phase, mode: mode, idx: idx, focus: focus, modeFocus: modeFocus, busy: busy,
+      points: points, minutes: minutes, correct: correct, totalGained: totalGained, rate: rate,
+      active: activeId, owned: ownedList(), ownedCount: ownedCount(), petStars: rec.stars, xp: rec.xp,
+      level: levelOf(rec), stage: stageOf(rec), mood: rec.mood, fullness: rec.fullness,
+      hatch: hatchProgress, streak: streak, lastGrowth: lastGrowth, lastCombo: lastCombo,
+      lastGained: lastGained, lastRarity: lastRarity, lastNewPet: lastNewPet, lastMoodLoss: lastMoodLoss,
+      reveal: !Q('viewReveal').classList.contains('hidden'),
+      petArt: Q('petImg').getAttribute('src'),
+      stageCls: Q('stageGrow').className
+    };
+  };
+
+  window.startGame = function (json) {
+    try { cfg = (typeof json === 'string') ? JSON.parse(json) : json; } catch (e) { return; }
+    if (!cfg) return;
+    clearTimers();
+    lang = cfg.lang === 'en' ? 'en' : 'zh';
+    T = TXT[lang];
+    if (window.__remoteLabel) window.__remoteLabel();
+    questions = cfg.questions || [];
+    rate = cfg.rate > 0 ? cfg.rate : 10;
+    points = cfg.points || 0;
+    minutes = cfg.minutes || 0;
+    idx = 0; correct = 0; totalGained = 0; focus = 0; busy = false;
+    streak = 0; roundNewPetId = ''; pendingRoll = null;
+    lastReveal = null; lastGrowth = 0; lastCombo = 0; lastGained = 0; lastRarity = ''; lastNewPet = false; lastMoodLoss = 0;
+    runToken++;
+    altArt = {};
+    loadData();
+    Q('fxLayer').innerHTML = '';
+    Q('kidName').textContent = cfg.kidName || '';
+    Q('kidChar').textContent = (cfg.kidName || '?').charAt(0);
+    fitStage();
+    applyLang();
+    showQuestionView();
+    applyLang();
+    if (ownedCount() === 0) {
+      // very first visit: go straight to the hatch flow
+      mode = 'hatch';
+      hatchProgress = 0;
+      saveHatch();
+      showPlayView();
+      loadQuestion();
+      renderPlayStage();
+      phase = 'ready';
+      showReady();
+      sfx('ready');
+      say('welcome');
+    } else {
+      // returning: choose between raising the current pet or hatching another egg
+      if (!owned[activeId]) { var l = ownedList(); activeId = l.length ? l[0] : ''; }
+      modeFocus = 1;
+      phase = 'modes';
+      showModesView();
+      updateHUD();
+      sfx('ready');
+      say('modes');
+    }
+  };
+
+  /* ---------- ambient animation ---------- */
+  var lastBulb = 0, bulbPhase = 0;
+  function ambient(now) {
+    if (!lastBulb || now - lastBulb > 110) {
+      lastBulb = now; bulbPhase = 1 - bulbPhase;
+      for (var i = 0; i < bulbEls.length; i++) {
+        var on = ((i + bulbPhase) % 3 === 0);
+        bulbEls[i].style.opacity = on ? '1' : '0.2';
+        bulbEls[i].style.boxShadow = on ? '0 0 12px #ffb020,0 0 22px rgba(255,150,0,.75)' : '0 0 6px rgba(255,160,0,.3)';
+      }
+    }
+    requestAnimationFrame(ambient);
+  }
+  function buildBulbs() {
+    var bulbsEl = Q('bulbs');
+    if (!bulbsEl) return;
+    bulbEls = bulbsEl.querySelectorAll('.bulb');
+  }
+
+  /* ---------- virtual remote for touch phones ---------- */
+  function setupRemote() {
+    var vr = Q('vremote');
+    if (!vr) return;
+    var coarse = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    var show = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || !!coarse
+      || /Mobile/i.test(navigator.userAgent || '');
+    if (location.search.indexOf('remote=1') >= 0) show = true;
+    vr.style.display = show ? 'block' : 'none';
+    if (!show) return;
+    var tg = Q('vkToggle');
+    function labelToggle() {
+      if (!tg) return;
+      var collapsed = vr.classList.contains('collapsed');
+      tg.textContent = collapsed ? T.remoteShow : T.remoteHide;
+    }
+    function press(id, code) {
+      var el = Q(id);
+      if (!el) return;
+      el.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        el.classList.add('down');
+        setTimeout(function () { el.classList.remove('down'); }, 110);
+        if (code === 'q') {
+          if (phase === 'reveal') window.gameKey('q');
+          else nativeCall('exitGame', []);
+        } else window.gameKey(code);
+      });
+      el.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    }
+    press('vkUp', 'up'); press('vkDown', 'down'); press('vkLeft', 'left'); press('vkRight', 'right');
+    press('vkOk', 'ok'); press('vkQ', 'q');
+    if (tg) {
+      tg.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        vr.classList.toggle('collapsed');
+        labelToggle();
+      });
+    }
+    window.__remoteLabel = labelToggle;
+    labelToggle();
+  }
+
+  window.addEventListener('resize', function () { fitStage(); });
+  window.addEventListener('orientationchange', function () { setTimeout(fitStage, 60); });
+  window.addEventListener('load', function () {
+    fitStage();
+    optEls = [Q('optA'), Q('optB'), Q('optC'), Q('optD')];
+    buildBulbs();
+    setupRemote();
+    // touch / mouse shortcuts
+    Q('modeGrow').addEventListener('click', function (e) { e.stopPropagation(); if (phase === 'modes') chooseMode('grow'); });
+    Q('modeHatch').addEventListener('click', function (e) { e.stopPropagation(); if (phase === 'modes') chooseMode('hatch'); });
+    Q('rvBtnOk').addEventListener('click', function (e) { e.stopPropagation(); acceptReveal(); });
+    Q('rvBtnQ').addEventListener('click', function (e) { e.stopPropagation(); hatchAgain(); });
+    Q('winView').addEventListener('click', function (e) { e.stopPropagation(); if (phase === 'result') nextFromResult(); });
+    for (var i = 0; i < optEls.length; i++) {
+      (function (i) {
+        optEls[i].addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (phase !== 'question' || busy) return;
+          focus = i; refreshFocus(); submit();
+        });
+      })(i);
+    }
+    document.addEventListener('click', function () { if (phase === 'ready') beginGame(); });
+    requestAnimationFrame(ambient);
+    nativeCall('ready', []);
+  });
+})();
+
+</script>
+</body></html>
