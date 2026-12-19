@@ -454,7 +454,7 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
 
   function Q(id) { return document.getElementById(id); }
   function sfx(name) { try { if (cfg && cfg.sfx && typeof Android !== 'undefined' && Android && Android.sfx) Android.sfx(name); } catch (e) {} }
-  function speak(text) { try { if (cfg && cfg.voice && typeof Android !== 'undefined' && Android && Android.speak) Android.speak(text); } catch (e) {} }
+  function voice(key) { try { if (cfg && cfg.voice && typeof Android !== 'undefined' && Android && Android.voice) Android.voice(key); } catch (e) {} }
   function nativeCall(fn, args) {
     if (typeof Android === 'undefined' || !Android) return null;
     args = args || [];
@@ -483,7 +483,7 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
     var vz = Q('vozh');
     vz.textContent = (lang === 'zh') ? zh : '';
     vz.style.display = (lang === 'zh' && zh) ? 'block' : 'none';
-    speak(en);
+    voice('match_' + key);
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

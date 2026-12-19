@@ -2,6 +2,8 @@ package app.orchard.tv.ui.study
 
 import android.content.Intent
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -50,6 +52,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.orchard.tv.R
+import app.orchard.tv.study.CardPacks
 import app.orchard.tv.apps.AppEntry
 import app.orchard.tv.study.Study
 import app.orchard.tv.guard.UninstallGuard
@@ -128,6 +131,14 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
     var cardSsr by remember { mutableStateOf(Study.cardSsrRate) }
     var cardSr by remember { mutableStateOf(Study.cardSrRate) }
     val context = androidx.compose.ui.platform.LocalContext.current
+    var packs by remember { mutableStateOf(CardPacks.list(context)) }
+    val packPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val msg = runCatching { CardPacks.install(context, uri) }.getOrElse { context.getString(R.string.card_pack_err_file) }
+            packs = CardPacks.list(context)
+            note = msg
+        }
+    }
     var kids by remember { mutableStateOf(Study.kids) }
     var admin by remember { mutableStateOf(UninstallGuard.isActive(context)) }
     val adminEnabled = stringResource(R.string.study_set_admin_enabled)
@@ -253,6 +264,20 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
                             cardSr = Study.cardSrRate
                             note = context.getString(R.string.study_set_card_rate_note, cardSsr, cardSr, 100 - cardSsr - cardSr)
                         }
+                    }
+                }
+            }
+            // Custom card packs: upload a ZIP that adds a new gacha series to Card Legend.
+            SetupRow(R.string.study_set_card_pack, stringResource(R.string.study_set_card_pack_hint), { note = it }) {
+                WideButton(stringResource(R.string.study_card_pack_upload), Glyph.Play) {
+                    runCatching { packPicker.launch(arrayOf("application/zip", "application/octet-stream", "*/*")) }
+                        .onFailure { note = context.getString(R.string.card_pack_err_file) }
+                }
+                for (p in packs) {
+                    SmallChip(p.name + " ×", false) {
+                        CardPacks.delete(context, p.id)
+                        packs = CardPacks.list(context)
+                        note = context.getString(R.string.card_pack_deleted, p.name)
                     }
                 }
             }

@@ -401,7 +401,7 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
 <script>
 /* Interactive arcade Monopoly (fork addition).
  * The cabinet artwork and CSS come from the design mockup; this script drives the game.
- * Native side (window.Android) provides: ready(), sfx(name), speak(text), bgm(on),
+ * Native side (window.Android) provides: ready(), sfx(name), voice(key), bgm(on),
  * submitAnswer(index, choice, basePoints) -> JSON string, finishRound().
  * When opened in a plain browser (no Android object) a small local fallback answers the
  * questions so the page can be tested without the app.
@@ -533,7 +533,7 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
 
   function Q(id) { return document.getElementById(id); }
   function sfx(name) { try { if (cfg && cfg.sfx && typeof Android !== 'undefined' && Android && Android.sfx) Android.sfx(name); } catch (e) {} }
-  function speak(text) { try { if (cfg && cfg.voice && typeof Android !== 'undefined' && Android && Android.speak) Android.speak(text); } catch (e) {} }
+  function voice(key) { try { if (cfg && cfg.voice && typeof Android !== 'undefined' && Android && Android.voice) Android.voice(key); } catch (e) {} }
   function nativeCall(fn, args) {
     if (typeof Android === 'undefined' || !Android) return null;
     args = args || [];
@@ -564,14 +564,14 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
     var vz = Q('vozh');
     vz.textContent = (lang === 'zh') ? zh : '';
     vz.style.display = (lang === 'zh' && zh) ? 'block' : 'none';
-    speak(en);
+    voice('monopoly_' + key);
   }
   function capRaw(en, zh) {
     Q('voiceline').textContent = en;
     var vz = Q('vozh');
     vz.textContent = (lang === 'zh') ? zh : '';
     vz.style.display = (lang === 'zh' && zh) ? 'block' : 'none';
-    speak(en);
+    voice('monopoly_move');
   }
   /**
    * Adaptive cabinet: the design is 1920x1080 and scales whole to any viewport. Wider screens

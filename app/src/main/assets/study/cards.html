@@ -322,7 +322,8 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
 .mini.unowned .rt{opacity:.72}
 .albumgrid .mini.ssr.owned .mi{box-shadow:inset 0 0 0 2px rgba(255,235,170,.65)}
 .album .more{margin-top:8px;font-size:14px}
-.seriessep{left:44px;top:62px}
+.seriessep{left:44px;top:62px;flex-wrap:wrap;width:660px;row-gap:6px}
+.serieschip{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .serieschip{cursor:pointer;transition:transform .15s ease,box-shadow .15s}
 .serieschip.on{transform:scale(1.06)}
 .bigcard{transition:filter .45s ease}
@@ -337,6 +338,35 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
 .lang-en .opt{font-size:26px}
 .lang-en .hintbar{font-family:'Pixel';font-size:18px;letter-spacing:.5px}
 .winwrap.ssr .wjack{background:linear-gradient(180deg,#FFF6B8,#FFD25C 45%,#FF8ADF)!important;box-shadow:0 0 0 4px #6FE8FF,0 6px 0 rgba(0,0,0,.35),0 0 34px rgba(255,210,90,.8)!important}
+
+/* ===== card shuffle effect before a draw ===== */
+.shuffle{position:absolute;left:316px;top:150px;width:360px;height:464px;z-index:16;pointer-events:none;display:none;perspective:1100px}
+.shuffle.run{display:block}
+.shuffle .sc{position:absolute;left:96px;top:110px;width:168px;height:232px;border-radius:16px;background:radial-gradient(circle at 50% 38%,#6A3FE6 0%,#34189E 46%,#12083E 100%);border:2px solid rgba(255,214,140,.75);box-shadow:0 14px 26px rgba(0,0,0,.6),inset 0 0 0 4px rgba(255,255,255,.08),inset 0 0 22px rgba(255,120,230,.35);display:flex;align-items:center;justify-content:center;opacity:0;transform-origin:50% 60%;backface-visibility:hidden}
+.shuffle .sc:before{content:"";position:absolute;inset:8px;border-radius:10px;border:1.5px dashed rgba(255,214,140,.55)}
+.shuffle .sc i{font-style:normal;font-size:52px;color:#FFE45C;text-shadow:0 0 16px rgba(255,210,90,.95),0 3px 0 #7A2E00}
+.shuffle.run .sc{animation:shCard .92s cubic-bezier(.3,.85,.3,1) both}
+.shuffle .s1{--x:-150px;--x2:-104px;--r:-18deg;--d:0s;background:radial-gradient(circle at 50% 38%,#3F86FF,#16348E 60%,#0B1A52)!important}
+.shuffle .s2{--x:-82px;--x2:-50px;--r:-10deg;--d:.04s}
+.shuffle .s3{--x:82px;--x2:50px;--r:10deg;--d:.02s;background:radial-gradient(circle at 50% 38%,#9A4BFF,#4A1A9E 60%,#1E0A52)!important}
+.shuffle .s4{--x:150px;--x2:104px;--r:18deg;--d:.06s;background:radial-gradient(circle at 50% 38%,#FF6EC7,#8A1A8E 60%,#3A0A4E)!important}
+.shuffle .s5{--x:-40px;--x2:-24px;--r:-5deg;--d:.09s}
+.shuffle .s6{--x:40px;--x2:24px;--r:5deg;--d:.11s;background:radial-gradient(circle at 50% 38%,#3F86FF,#16348E 60%,#0B1A52)!important}
+.shuffle .s5 i,.shuffle .s2 i,.shuffle .s6 i{font-size:40px;opacity:.85}
+.shuffle .s1 i,.shuffle .s4 i{font-size:40px;opacity:.85}
+@keyframes shCard{
+ 0%{opacity:0;transform:translate(0,0) rotate(0) scale(.72)}
+ 10%{opacity:1;transform:translate(0,-12px) rotate(-4deg) scale(.9)}
+ 26%{transform:translate(var(--x),-18px) rotate(var(--r)) scale(.9);animation-timing-function:ease-in}
+ 44%{transform:translate(var(--x2),6px) rotate(calc(var(--r) * -1.1)) scale(.94)}
+ 60%{transform:translate(calc(var(--x) * -.65),-12px) rotate(calc(var(--r) * 1.3)) scale(.9);animation-timing-function:ease-in}
+ 78%{transform:translate(0,-6px) rotate(2deg) scale(1.03);opacity:1}
+ 100%{transform:translate(0,0) rotate(0) scale(.84);opacity:0}
+}
+.bigcard.shuffling .flip3d{animation:bcShufflePulse .9s ease-in-out}
+@keyframes bcShufflePulse{0%,100%{transform:rotateY(0) scale(1)}30%{transform:rotateY(-5deg) rotateZ(-2deg) scale(.96)}62%{transform:rotateY(5deg) rotateZ(1.5deg) scale(1.02)}}
+.pack.opening{animation:packShake .8s ease-in-out}
+@keyframes packShake{0%,100%{transform:rotateY(16deg) rotateZ(-11deg)}18%{transform:rotateY(10deg) rotateZ(-15deg) translateY(-8px)}36%{transform:rotateY(20deg) rotateZ(-7deg)}54%{transform:rotateY(12deg) rotateZ(-13deg) translateY(-5px)}72%{transform:rotateY(18deg) rotateZ(-9deg)}}
 /* option feedback */
 .opt.correct{background:linear-gradient(160deg,#6CFF98,#16B654)!important;color:#043312!important;border-color:#C8FFD8!important;transform:translateY(-4px) scale(1.04)!important;box-shadow:0 9px 0 rgba(4,60,22,.85),0 20px 40px rgba(30,220,110,.45),0 0 54px rgba(60,255,150,.65)!important}
 .opt.correct .lbl{filter:none}
@@ -444,6 +474,11 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
     <div class="ssrbanner hide" id="ssrBanner"><b id="bannerR">SSR</b><span id="bannerTxt">传说卡降临！</span></div>
     <div class="newtag hide" id="newTag">NEW!</div>
 
+    <div class="shuffle" id="shuffleFx">
+      <span class="sc s1"><i>✦</i></span><span class="sc s2"><i>✦</i></span><span class="sc s3"><i>✦</i></span>
+      <span class="sc s4"><i>✦</i></span><span class="sc s5"><i>✦</i></span><span class="sc s6"><i>✦</i></span>
+    </div>
+
     <div class="bigcard" id="bigcard">
       <div class="bc-edge"></div>
       <div class="bc-edge2"></div>
@@ -543,7 +578,7 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
   'use strict';
 
   /* ---------- 60-card catalog: 6 series x 10 (SSR 1 / SR 3 / R 6) ---------- */
-  var SERIES = [
+  var BASE_SERIES = [
     { id: 'xianxia', zh: '国风仙侠', en: 'CHINESE FANTASY', cards: [
       ['星辉麒麟', 'STARLIGHT QILIN', 'SSR'], ['青鸾剑姬', 'AZURE LUAN BLADE', 'SR'], ['白泽书生', 'BAI ZE SCHOLAR', 'SR'], ['赤焰凤翎', 'CRIMSON PHOENIX', 'SR'],
       ['云纹道童', 'CLOUD TAOIST BOY', 'R'], ['竹影剑客', 'BAMBOO SWORDSMAN', 'R'], ['灵狐少女', 'SPIRIT FOX GIRL', 'R'], ['丹青画师', 'INK PAINTER', 'R'], ['玄龟长老', 'BLACK TORTOISE ELDER', 'R'], ['桃花仙子', 'PEACH BLOSSOM FAIRY', 'R']
@@ -569,6 +604,7 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
       ['乐队鼓手', 'BAND DRUMMER', 'R'], ['应援少女', 'CHEER GIRL', 'R'], ['钢琴学妹', 'PIANO JUNIOR', 'R'], ['广播部员', 'BROADCAST CLUB', 'R'], ['摄影学长', 'PHOTO SENIOR', 'R'], ['舞台剧王子', 'STAGE PRINCE', 'R']
     ]}
   ];
+  var SERIES = BASE_SERIES.slice();
   var DUP_BONUS = { R: 2, SR: 5, SSR: 10 };
   var STAR_N = { R: 3, SR: 4, SSR: 5 };
   var RAR_ZH = { SSR: 'SSR 传说', SR: 'SR 稀有', R: 'R 普通' };
@@ -692,7 +728,7 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
   function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
   function clearTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
   function sfx(name) { try { if (cfg && cfg.sfx && typeof Android !== 'undefined' && Android && Android.sfx) Android.sfx(name); } catch (e) {} }
-  function speak(text) { try { if (cfg && cfg.voice && typeof Android !== 'undefined' && Android && Android.speak) Android.speak(text); } catch (e) {} }
+  function voice(key) { try { if (cfg && cfg.voice && typeof Android !== 'undefined' && Android && Android.voice) Android.voice(key); } catch (e) {} }
   function nativeCall(fn, args) {
     if (typeof Android === 'undefined' || !Android) return null;
     args = args || [];
@@ -723,7 +759,7 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
     var vz = Q('vozh');
     vz.textContent = (lang === 'zh') ? zh : '';
     vz.style.display = (lang === 'zh' && zh) ? 'block' : 'none';
-    speak(en);
+    voice('cards_' + key);
   }
   function bump(id) {
     var el = Q(id); if (!el) return;
@@ -732,7 +768,11 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
   }
   function curSeries() { return SERIES[seriesIdx] || SERIES[0]; }
   function cardKey(si, ci) { return SERIES[si].id + '_' + (ci + 1); }
-  function cardImg(si, ci) { return 'cards/' + SERIES[si].id + '_' + (ci < 9 ? '0' : '') + (ci + 1) + '.jpg'; }
+  function cardImg(si, ci) {
+    var s = SERIES[si];
+    if (s && s.imgs && s.imgs[ci]) return s.imgs[ci];
+    return 'cards/' + s.id + '_' + (ci < 9 ? '0' : '') + (ci + 1) + '.jpg';
+  }
   function ownedCount(si) {
     var n = 0;
     for (var c = 0; c < 10; c++) if (owned[cardKey(si, c)]) n++;
@@ -906,6 +946,11 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
     if (img) img.removeAttribute('src');
     var cn = Q('crack');
     if (cn) cn.style.display = 'none';
+    var sh = Q('shuffleFx');
+    if (sh) sh.classList.remove('run');
+    bc.classList.remove('shuffling');
+    var pk = Q('pack');
+    if (pk) pk.classList.remove('opening');
   }
   function spawnSparkles(n, color) {
     var fx = Q('fx');
@@ -1087,11 +1132,29 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
     }
   }
 
+  async function playShuffle(token) {
+    var box = Q('shuffleFx');
+    var bc = Q('bigcard');
+    var pack = Q('pack');
+    if (box) { box.classList.remove('run'); void box.offsetWidth; box.classList.add('run'); }
+    if (bc) bc.classList.add('shuffling');
+    if (pack) { pack.classList.remove('opening'); void pack.offsetWidth; pack.classList.add('opening'); }
+    sfx('shuffle');
+    await sleep(940);
+    if (bc) bc.classList.remove('shuffling');
+    if (pack) pack.classList.remove('opening');
+    if (box) box.classList.remove('run');
+    return token === runToken;
+  }
+
   async function runReveal(d, token) {
     var s = SERIES[d.seriesIdx];
     // put the drawn card on the front face while the back is still showing
     setBigcardFront(d);
     var bc = Q('bigcard');
+    // riffle-shuffle the deck first, then flip the drawn card
+    var okShuffle = await playShuffle(token);
+    if (!okShuffle) return;
     sfx('flip');
     await sleep(40);
     if (token !== runToken) return;
@@ -1265,6 +1328,23 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
     drawNo = 0; srPlusCount = 0; roundNew = {};
     lastRarity = ''; lastGained = 0; lastBonus = 0; lastNew = false; lastDup = 0; totalDraws = 0; totalSsr = 0;
     runToken++;
+    // built-in series + validated custom packs uploaded by a parent (see docs/card-pack-guide.md)
+    SERIES = BASE_SERIES.slice();
+    var cps = cfg.customPacks || [];
+    for (var pi = 0; pi < cps.length; pi++) {
+      var cp = cps[pi];
+      if (!cp || !cp.id || !cp.cards || cp.cards.length !== 10) continue;
+      var names = [], imgs = [], okp = true, cnt = { SSR: 0, SR: 0, R: 0 };
+      for (var ci2 = 0; ci2 < 10; ci2++) {
+        var cc = cp.cards[ci2];
+        if (!cc || !cc.rarity || !cc.img || cnt[cc.rarity] === undefined) { okp = false; break; }
+        cnt[cc.rarity]++;
+        names.push([String(cc.zh || cc.en || ('Card ' + (ci2 + 1))), String(cc.en || cc.zh || ('CARD ' + (ci2 + 1))), cc.rarity]);
+        imgs.push(String(cc.img));
+      }
+      if (!okp || cnt.SSR !== 1 || cnt.SR !== 3 || cnt.R !== 6) continue;
+      SERIES.push({ id: String(cp.id), zh: String(cp.zh || cp.id), en: String(cp.en || cp.id).toUpperCase(), custom: true, cards: names, imgs: imgs });
+    }
     loadOwned();
     var savedSeries = null;
     try { savedSeries = window.localStorage ? window.localStorage.getItem('cards_series_v1') : null; } catch (e2) {}

@@ -127,4 +127,19 @@
     <string name="study_card_preset_std">3% / 15%</string>
     <string name="study_card_preset_friendly">5% / 20%</string>
     <string name="study_card_preset_rare">1% / 8%</string>
+    <string name="study_set_card_pack">自定义卡牌包</string>
+    <string name="study_set_card_pack_hint">上传 ZIP 卡牌包后，「卡牌传说」里会多出对应系列。格式说明见《卡牌包制作说明》。</string>
+    <string name="study_card_pack_upload">上传卡牌包（ZIP）</string>
+    <string name="card_pack_ok">已安装卡牌包：%1$s</string>
+    <string name="card_pack_deleted">已删除卡牌包：%1$s</string>
+    <string name="card_pack_err_file">无法读取所选文件。</string>
+    <string name="card_pack_err_zip">不是有效的 ZIP 文件，或包含不安全路径。</string>
+    <string name="card_pack_err_json">缺少 pack.json 或格式无法解析。</string>
+    <string name="card_pack_err_id">卡包 id 不合法（3–24 位小写字母/数字/下划线，且不能与内置系列重名）。</string>
+    <string name="card_pack_err_name">卡包名或卡牌名为空，或长度超限。</string>
+    <string name="card_pack_err_count">卡牌数量必须正好 10 张。</string>
+    <string name="card_pack_err_rarity">稀有度必须是 1 张 SSR、3 张 SR、6 张 R。</string>
+    <string name="card_pack_err_image">卡牌图片缺失，或不是 jpg/png/webp 格式。</string>
+    <string name="card_pack_err_size">卡包过大（总大小上限 40MB，单文件 6MB）。</string>
+    <string name="card_pack_err_limit">最多安装 8 个自定义卡包，请先删除一个。</string>
 </resources>

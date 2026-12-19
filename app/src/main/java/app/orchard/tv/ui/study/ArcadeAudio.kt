@@ -6,18 +6,17 @@ import android.media.MediaPlayer
 import android.media.SoundPool
 import android.os.Handler
 import android.os.Looper
-import android.speech.tts.TextToSpeech
 import android.util.Log
 import app.orchard.tv.R
 import app.orchard.tv.study.Study
-import java.util.Locale
 
 /**
- * Cabinet audio for the arcade game (fork addition): short synthesized effects through a
- * [SoundPool], a looping chiptune background through a [MediaPlayer] and English lines spoken by
- * the platform [TextToSpeech] engine. Every call is safe to make at any time: if a sound cannot
- * be loaded, the TTS engine is missing or a parent turned voice / effects off, the call quietly
- * does nothing.
+ * Cabinet audio for the arcade games (fork addition): short synthesized effects and the bundled
+ * English announcer clips through a [SoundPool], plus a looping chiptune background through a
+ * [MediaPlayer]. Voice lines are pre-recorded OGG clips shipped in res/raw (vo_<game>_<key>.ogg)
+ * so playback is instant and does not depend on the TV's TextToSpeech engine. Every call is safe
+ * to make at any time: if a sound cannot be loaded or a parent turned voice / effects off, the
+ * call quietly does nothing.
  */
 class ArcadeAudio(context: Context) {
     private val app = context.applicationContext
@@ -26,10 +25,7 @@ class ArcadeAudio(context: Context) {
     private val ids = HashMap<String, Int>()
     private var bgm: MediaPlayer? = null
     private var bgmTried = false
-    private var tts: TextToSpeech? = null
-    private var ttsReady = false
     private var released = false
-    private val pendingSpeech = ArrayList<String>()
 
     init {
         runCatching {
@@ -37,7 +33,7 @@ class ArcadeAudio(context: Context) {
                 .setUsage(AudioAttributes.USAGE_GAME)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                 .build()
-            val sp = SoundPool.Builder().setMaxStreams(4).setAudioAttributes(attrs).build()
+            val sp = SoundPool.Builder().setMaxStreams(6).setAudioAttributes(attrs).build()
             pool = sp
             ids["ready"] = sp.load(app, R.raw.arcade_ready, 1)
             ids["dice"] = sp.load(app, R.raw.arcade_dice, 1)
@@ -52,26 +48,39 @@ class ArcadeAudio(context: Context) {
             ids["fanfare"] = sp.load(app, R.raw.arcade_fanfare, 1)
             ids["flip"] = sp.load(app, R.raw.arcade_flip, 1)
             ids["legend"] = sp.load(app, R.raw.arcade_legend, 1)
+            ids["shuffle"] = sp.load(app, R.raw.arcade_shuffle, 1)
+            // Bundled English announcer clips.
+            ids["vo_monopoly_welcome"] = sp.load(app, R.raw.vo_monopoly_welcome, 1)
+            ids["vo_monopoly_roll"] = sp.load(app, R.raw.vo_monopoly_roll, 1)
+            ids["vo_monopoly_move"] = sp.load(app, R.raw.vo_monopoly_move, 1)
+            ids["vo_monopoly_qhere"] = sp.load(app, R.raw.vo_monopoly_qhere, 1)
+            ids["vo_monopoly_correct"] = sp.load(app, R.raw.vo_monopoly_correct, 1)
+            ids["vo_monopoly_correctFull"] = sp.load(app, R.raw.vo_monopoly_correctFull, 1)
+            ids["vo_monopoly_wrong"] = sp.load(app, R.raw.vo_monopoly_wrong, 1)
+            ids["vo_monopoly_finish"] = sp.load(app, R.raw.vo_monopoly_finish, 1)
+            ids["vo_tower_welcome"] = sp.load(app, R.raw.vo_tower_welcome, 1)
+            ids["vo_tower_wave"] = sp.load(app, R.raw.vo_tower_wave, 1)
+            ids["vo_tower_qhere"] = sp.load(app, R.raw.vo_tower_qhere, 1)
+            ids["vo_tower_correct"] = sp.load(app, R.raw.vo_tower_correct, 1)
+            ids["vo_tower_correctFull"] = sp.load(app, R.raw.vo_tower_correctFull, 1)
+            ids["vo_tower_wrong"] = sp.load(app, R.raw.vo_tower_wrong, 1)
+            ids["vo_tower_finish"] = sp.load(app, R.raw.vo_tower_finish, 1)
+            ids["vo_match_welcome"] = sp.load(app, R.raw.vo_match_welcome, 1)
+            ids["vo_match_level"] = sp.load(app, R.raw.vo_match_level, 1)
+            ids["vo_match_qhere"] = sp.load(app, R.raw.vo_match_qhere, 1)
+            ids["vo_match_correct"] = sp.load(app, R.raw.vo_match_correct, 1)
+            ids["vo_match_correctFull"] = sp.load(app, R.raw.vo_match_correctFull, 1)
+            ids["vo_match_wrong"] = sp.load(app, R.raw.vo_match_wrong, 1)
+            ids["vo_match_finish"] = sp.load(app, R.raw.vo_match_finish, 1)
+            ids["vo_cards_welcome"] = sp.load(app, R.raw.vo_cards_welcome, 1)
+            ids["vo_cards_level"] = sp.load(app, R.raw.vo_cards_level, 1)
+            ids["vo_cards_ssr"] = sp.load(app, R.raw.vo_cards_ssr, 1)
+            ids["vo_cards_sr"] = sp.load(app, R.raw.vo_cards_sr, 1)
+            ids["vo_cards_r"] = sp.load(app, R.raw.vo_cards_r, 1)
+            ids["vo_cards_dup"] = sp.load(app, R.raw.vo_cards_dup, 1)
+            ids["vo_cards_wrong"] = sp.load(app, R.raw.vo_cards_wrong, 1)
+            ids["vo_cards_finish"] = sp.load(app, R.raw.vo_cards_finish, 1)
         }.onFailure { Log.w(TAG, "sound pool unavailable", it) }
-
-        runCatching {
-            tts = TextToSpeech(app) { status ->
-                val engine = tts
-                if (status == TextToSpeech.SUCCESS && engine != null) {
-                    val lang = runCatching { engine.setLanguage(Locale.US) }.getOrDefault(TextToSpeech.LANG_NOT_SUPPORTED)
-                    ttsReady = lang != TextToSpeech.LANG_MISSING_DATA && lang != TextToSpeech.LANG_NOT_SUPPORTED
-                } else {
-                    ttsReady = false
-                }
-                if (ttsReady) {
-                    val queued = ArrayList(pendingSpeech)
-                    pendingSpeech.clear()
-                    for (line in queued) speakNow(line)
-                } else {
-                    pendingSpeech.clear()
-                }
-            }
-        }.onFailure { Log.w(TAG, "tts unavailable", it) }
     }
 
     /** Plays a short cabinet effect by name ("ready", "dice", "hop", "focus", "click", ...). */
@@ -84,25 +93,19 @@ class ArcadeAudio(context: Context) {
         runCatching { sp.play(id, vol, vol, 1, 0, 1f) }
     }
 
-    /**
-     * Speaks one English line. Lines asked for before the engine finished starting are kept and
-     * spoken once it is ready, so the opening line is not lost.
-     */
-    fun speak(text: String) {
-        if (released || text.isBlank()) return
-        main.post {
-            if (released) return@post
-            if (!Study.voiceEnglish) return@post
-            if (ttsReady) {
-                speakNow(text)
-            } else if (tts != null) {
-                if (pendingSpeech.size < 4) pendingSpeech.add(text)
-            }
-        }
+    /** Plays a bundled English announcer clip, e.g. "cards_ssr" / "tower_correct". */
+    fun voice(key: String) {
+        if (released || !Study.voiceEnglish || !Study.sfxOn) return
+        val sp = pool ?: return
+        val id = ids["vo_$key"] ?: return
+        if (id == 0) return
+        runCatching { sp.play(id, 1f, 1f, 2, 0, 1f) }
     }
 
-    private fun speakNow(text: String) {
-        runCatching { tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "arcade") }
+    /** Kept for bridge compatibility; voice now comes from bundled clips via [voice]. */
+    @Suppress("unused")
+    fun speak(text: String) {
+        // no-op: the device TTS is no longer used
     }
 
     /** Starts the looping background tune (no-op when effects are off or it is already playing). */
@@ -132,14 +135,9 @@ class ArcadeAudio(context: Context) {
     fun release() {
         if (released) return
         released = true
-        pendingSpeech.clear()
         runCatching { bgm?.stop() }
         runCatching { bgm?.release() }
         bgm = null
-        runCatching { tts?.stop() }
-        runCatching { tts?.shutdown() }
-        tts = null
-        ttsReady = false
         runCatching { pool?.release() }
         pool = null
     }

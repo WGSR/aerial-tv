@@ -31,6 +31,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import app.orchard.tv.study.Cards
 import app.orchard.tv.study.Questions
 import app.orchard.tv.study.Study
+import app.orchard.tv.study.CardPacks
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.atomic.AtomicInteger
@@ -181,6 +182,7 @@ internal fun buildConfig(context: Context, kidId: String, kidName: String, grade
     root.put("perRight", Study.POINTS_PER_RIGHT)
     root.put("ssrRate", Study.cardSsrRate)
     root.put("srRate", Study.cardSrRate)
+    root.put("customPacks", CardPacks.manifest(context))
     val arr = JSONArray()
     for (q in questions) {
         val o = JSONObject()
@@ -243,8 +245,8 @@ class MonopolyBridge(
     }
 
     @JavascriptInterface
-    fun speak(text: String) {
-        audio.speak(text)
+    fun voice(key: String) {
+        audio.voice(key)
     }
 
     @JavascriptInterface

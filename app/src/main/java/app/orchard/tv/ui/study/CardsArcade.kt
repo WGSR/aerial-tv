@@ -113,6 +113,8 @@ fun CardsArcadeScreen(
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true
                     settings.allowFileAccess = true
+                    @Suppress("DEPRECATION")
+                    settings.allowFileAccessFromFileURLs = true
                     settings.mediaPlaybackRequiresUserGesture = false
                     webViewClient = WebViewClient()
                     addJavascriptInterface(bridge, "Android")

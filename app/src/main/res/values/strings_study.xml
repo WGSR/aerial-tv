@@ -127,4 +127,19 @@
     <string name="study_card_preset_std">3% / 15%</string>
     <string name="study_card_preset_friendly">5% / 20%</string>
     <string name="study_card_preset_rare">1% / 8%</string>
+    <string name="study_set_card_pack">Custom card packs</string>
+    <string name="study_set_card_pack_hint">Upload a card pack ZIP to add a new card series in Card Legend. See the pack guide for the format.</string>
+    <string name="study_card_pack_upload">Upload card pack (ZIP)</string>
+    <string name="card_pack_ok">Card pack installed: %1$s</string>
+    <string name="card_pack_deleted">Card pack removed: %1$s</string>
+    <string name="card_pack_err_file">Cannot open the selected file.</string>
+    <string name="card_pack_err_zip">Not a valid ZIP file, or it contains unsafe paths.</string>
+    <string name="card_pack_err_json">pack.json is missing or cannot be parsed.</string>
+    <string name="card_pack_err_id">Invalid pack id (3-24 lowercase letters, digits or _, not a built-in id).</string>
+    <string name="card_pack_err_name">Pack or card name is empty or too long.</string>
+    <string name="card_pack_err_count">A pack must contain exactly 10 cards.</string>
+    <string name="card_pack_err_rarity">Rarity must be 1 SSR, 3 SR and 6 R.</string>
+    <string name="card_pack_err_image">A card image is missing or not jpg/png/webp.</string>
+    <string name="card_pack_err_size">Pack is too large (max 40 MB total, 6 MB per file).</string>
+    <string name="card_pack_err_limit">Up to 8 custom packs can be installed. Delete one first.</string>
 </resources>
