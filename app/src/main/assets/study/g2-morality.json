@@ -1,0 +1,488 @@
+{
+  "questions": [
+    {
+      "id": "g2-mo-0001",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的节假日",
+      "knowledge": "国庆节",
+      "difficulty": 1,
+      "stem": "国庆节是几月几日？",
+      "options": [
+        "10 月 1 日",
+        "5 月 1 日",
+        "1 月 1 日",
+        "7 月 1 日"
+      ],
+      "answer": 0,
+      "explain": "每年的 10 月 1 日是国庆节。"
+    },
+    {
+      "id": "g2-mo-0002",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的节假日",
+      "knowledge": "中秋节",
+      "difficulty": 1,
+      "stem": "中秋节的传统习俗是什么？",
+      "options": [
+        "贴春联、放鞭炮",
+        "吃月饼、赏月",
+        "登高、插茱萸",
+        "吃粽子、赛龙舟"
+      ],
+      "answer": 1,
+      "explain": "中秋节一家人吃月饼、赏月，团圆在一起。"
+    },
+    {
+      "id": "g2-mo-0003",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的节假日",
+      "knowledge": "重阳节",
+      "difficulty": 1,
+      "stem": "重阳节是敬谁的节日？",
+      "options": [
+        "老人",
+        "军人",
+        "儿童",
+        "老师"
+      ],
+      "answer": 0,
+      "explain": "重阳节又叫老人节，要尊敬、关爱老人。"
+    },
+    {
+      "id": "g2-mo-0004",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的节假日",
+      "knowledge": "端午节",
+      "difficulty": 2,
+      "stem": "端午节吃粽子、赛龙舟，是为了纪念谁？",
+      "options": [
+        "李白",
+        "屈原",
+        "孔子",
+        "岳飞"
+      ],
+      "answer": 1,
+      "explain": "端午节吃粽子、赛龙舟的习俗与纪念爱国诗人屈原有关。"
+    },
+    {
+      "id": "g2-mo-0005",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的国家",
+      "knowledge": "国旗",
+      "difficulty": 1,
+      "stem": "我国的国旗是什么？",
+      "options": [
+        "青天白日旗",
+        "太阳旗",
+        "米字旗",
+        "五星红旗"
+      ],
+      "answer": 3,
+      "explain": "中华人民共和国国旗是五星红旗。"
+    },
+    {
+      "id": "g2-mo-0006",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的国家",
+      "knowledge": "少先队",
+      "difficulty": 1,
+      "stem": "少先队员的标志是什么？",
+      "options": [
+        "团徽",
+        "红领巾",
+        "校徽",
+        "小红花"
+      ],
+      "answer": 1,
+      "explain": "少先队员的标志是红领巾，它是红旗的一角。"
+    },
+    {
+      "id": "g2-mo-0007",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的国家",
+      "knowledge": "升旗礼仪",
+      "difficulty": 1,
+      "stem": "学校升国旗时，我们应该怎么做？",
+      "options": [
+        "继续玩耍",
+        "小声说话",
+        "立正站好，行注目礼或队礼",
+        "坐下休息"
+      ],
+      "answer": 2,
+      "explain": "升国旗要立正站好，少先队员行队礼，其他人行注目礼。"
+    },
+    {
+      "id": "g2-mo-0008",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的班级",
+      "knowledge": "班级值日",
+      "difficulty": 1,
+      "stem": "班级值日生的主要责任是什么？",
+      "options": [
+        "替同学写作业",
+        "管住同学不让说话",
+        "保持教室整洁，为大家服务",
+        "只擦自己的桌子"
+      ],
+      "answer": 2,
+      "explain": "值日生要擦黑板、扫地、整理讲台，为班级服务。"
+    },
+    {
+      "id": "g2-mo-0009",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的班级",
+      "knowledge": "班级公约",
+      "difficulty": 2,
+      "stem": "制定班级公约时，最好的办法是什么？",
+      "options": [
+        "班长一个人说了算",
+        "老师直接写完就行",
+        "大家一起讨论决定",
+        "谁嗓门大听谁的"
+      ],
+      "answer": 2,
+      "explain": "班级公约是大家的约定，要共同讨论、共同遵守。"
+    },
+    {
+      "id": "g2-mo-0010",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们的班级",
+      "knowledge": "同学相处",
+      "difficulty": 2,
+      "stem": "同学之间发生矛盾，最好的办法是什么？",
+      "options": [
+        "动手打架",
+        "大声吵回去",
+        "从此不理对方",
+        "互相沟通，讲道理"
+      ],
+      "answer": 3,
+      "explain": "同学之间有矛盾要冷静沟通、互相理解。"
+    },
+    {
+      "id": "g2-mo-0011",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们在公共场所",
+      "knowledge": "图书馆",
+      "difficulty": 1,
+      "stem": "在图书馆里应该怎么做？",
+      "options": [
+        "在书上乱画",
+        "追逐打闹",
+        "大声聊天",
+        "保持安静，不大声喧哗"
+      ],
+      "answer": 3,
+      "explain": "图书馆是阅读的地方，要保持安静、爱护图书。"
+    },
+    {
+      "id": "g2-mo-0012",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们在公共场所",
+      "knowledge": "电影院",
+      "difficulty": 1,
+      "stem": "在电影院看电影时，我们应该怎么做？",
+      "options": [
+        "把垃圾扔在地上",
+        "大声评论剧情",
+        "站起来走来走去",
+        "不大声说话，不踢前排座椅"
+      ],
+      "answer": 3,
+      "explain": "公共场所要讲文明，不给别人添麻烦。"
+    },
+    {
+      "id": "g2-mo-0013",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们在公共场所",
+      "knowledge": "交通安全",
+      "difficulty": 1,
+      "stem": "过马路时应该走哪里？",
+      "options": [
+        "人行横道（斑马线）",
+        "随便哪里都行",
+        "翻越护栏",
+        "机动车道"
+      ],
+      "answer": 0,
+      "explain": "过马路要走人行横道，看红绿灯，注意来往车辆。"
+    },
+    {
+      "id": "g2-mo-0014",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们在公共场所",
+      "knowledge": "交通安全",
+      "difficulty": 1,
+      "stem": "交通信号灯红灯亮的时候应该怎么做？",
+      "options": [
+        "推着别人一起走",
+        "停下来等待",
+        "慢慢走过去",
+        "快速跑过去"
+      ],
+      "answer": 1,
+      "explain": "红灯停，绿灯行，黄灯亮了等一等。"
+    },
+    {
+      "id": "g2-mo-0015",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们在公共场所",
+      "knowledge": "文明礼让",
+      "difficulty": 1,
+      "stem": "在公交车上遇到老人上车，我们应该怎么做？",
+      "options": [
+        "把书包放在旁边座位",
+        "主动让座",
+        "抢先坐下",
+        "假装没看见"
+      ],
+      "answer": 1,
+      "explain": "尊老爱幼是美德，要给老人、孕妇让座。"
+    },
+    {
+      "id": "g2-mo-0016",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "绿色小卫士",
+      "knowledge": "垃圾分类",
+      "difficulty": 2,
+      "stem": "废电池属于哪一类垃圾？",
+      "options": [
+        "有害垃圾",
+        "可回收物",
+        "厨余垃圾",
+        "其他垃圾"
+      ],
+      "answer": 0,
+      "explain": "废电池含有害物质，属于有害垃圾，要投放到有害垃圾桶。"
+    },
+    {
+      "id": "g2-mo-0017",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "绿色小卫士",
+      "knowledge": "垃圾分类",
+      "difficulty": 2,
+      "stem": "废纸、塑料瓶属于哪一类垃圾？",
+      "options": [
+        "可回收物",
+        "厨余垃圾",
+        "有害垃圾",
+        "其他垃圾"
+      ],
+      "answer": 0,
+      "explain": "废纸和塑料瓶可以回收再利用，属于可回收物。"
+    },
+    {
+      "id": "g2-mo-0018",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "绿色小卫士",
+      "knowledge": "爱护环境",
+      "difficulty": 1,
+      "stem": "爱护花草树木，我们应该怎么做？",
+      "options": [
+        "在树上刻字",
+        "往花坛里扔垃圾",
+        "随手折树枝",
+        "不摘花、不踩草坪"
+      ],
+      "answer": 3,
+      "explain": "花草树木也有生命，要爱护，不采摘、不践踏。"
+    },
+    {
+      "id": "g2-mo-0019",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "绿色小卫士",
+      "knowledge": "节约用水",
+      "difficulty": 1,
+      "stem": "下面哪种做法是节约用水？",
+      "options": [
+        "随手关紧水龙头",
+        "让水龙头一直滴水",
+        "用自来水打水仗",
+        "开着水龙头刷牙"
+      ],
+      "answer": 0,
+      "explain": "用完水及时关紧水龙头，一水多用，就是节约用水。"
+    },
+    {
+      "id": "g2-mo-0020",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们生活的地方",
+      "knowledge": "我爱家乡",
+      "difficulty": 2,
+      "stem": "我们祖国的首都是哪座城市？",
+      "options": [
+        "北京",
+        "西安",
+        "上海",
+        "广州"
+      ],
+      "answer": 0,
+      "explain": "北京是中华人民共和国的首都。"
+    },
+    {
+      "id": "g2-mo-0021",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们生活的地方",
+      "knowledge": "祖国山河",
+      "difficulty": 2,
+      "stem": "下面哪两条河被称为中华民族的“母亲河”？",
+      "options": [
+        "长江和钱塘江",
+        "珠江和淮河",
+        "黄河和长江",
+        "松花江和辽河"
+      ],
+      "answer": 2,
+      "explain": "黄河和长江哺育了中华文明，被称为“母亲河”。"
+    },
+    {
+      "id": "g2-mo-0022",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我会保护自己",
+      "knowledge": "安全意识",
+      "difficulty": 2,
+      "stem": "不认识的人给你零食吃，你应该怎么做？",
+      "options": [
+        "有礼貌地拒绝，不随便吃",
+        "先尝一口再说",
+        "拿着跟他走",
+        "马上就吃"
+      ],
+      "answer": 0,
+      "explain": "陌生人给的食物不能随便吃，更不能跟陌生人走。"
+    },
+    {
+      "id": "g2-mo-0023",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我会保护自己",
+      "knowledge": "安全意识",
+      "difficulty": 2,
+      "stem": "独自在家，陌生人来敲门说是修水管的，应该怎么做？",
+      "options": [
+        "马上开门让他进来",
+        "先打电话问家长，不轻易开门",
+        "大声哭着躲起来",
+        "从窗户爬出去"
+      ],
+      "answer": 1,
+      "explain": "遇到陌生人敲门不要开门，先联系家长确认。"
+    },
+    {
+      "id": "g2-mo-0024",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我会保护自己",
+      "knowledge": "健康习惯",
+      "difficulty": 1,
+      "stem": "同学感冒发烧了，正确的做法是什么？",
+      "options": [
+        "笑话他",
+        "和他共用杯子",
+        "不管他，继续玩",
+        "告诉老师或家长，及时就医"
+      ],
+      "answer": 3,
+      "explain": "身体不舒服要及时告诉大人，感冒要注意休息、多喝水。"
+    },
+    {
+      "id": "g2-mo-0025",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我会努力的",
+      "knowledge": "面对失败",
+      "difficulty": 2,
+      "stem": "考试没有考好，应该怎样做？",
+      "options": [
+        "把试卷藏起来",
+        "放弃不学了",
+        "怪老师怪同学",
+        "找出原因，努力改进"
+      ],
+      "answer": 3,
+      "explain": "没考好不要紧，找到没掌握的地方，认真复习就能进步。"
+    },
+    {
+      "id": "g2-mo-0026",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我会努力的",
+      "knowledge": "大胆尝试",
+      "difficulty": 2,
+      "stem": "第一次做家务不会做，应该怎么办？",
+      "options": [
+        "大胆试一试，向大人请教",
+        "直接说永远学不会",
+        "假装没看见",
+        "躲开不做"
+      ],
+      "answer": 0,
+      "explain": "做家务不会可以学，多尝试几次就熟练了。"
+    },
+    {
+      "id": "g2-mo-0027",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们好好玩",
+      "knowledge": "游戏安全",
+      "difficulty": 2,
+      "stem": "课间活动时，下面哪种做法是安全的？",
+      "options": [
+        "从楼梯扶手上滑下来",
+        "在教室里推搡同学",
+        "在楼梯上追逐打闹",
+        "在操场上和同学做游戏"
+      ],
+      "answer": 3,
+      "explain": "课间活动要选择安全的场地和玩法，不在楼梯上打闹。"
+    },
+    {
+      "id": "g2-mo-0028",
+      "grade": 2,
+      "subject": "morality",
+      "unit": "我们好好玩",
+      "knowledge": "遵守规则",
+      "difficulty": 2,
+      "stem": "在学校玩滑梯、荡秋千时，应该怎么做？",
+      "options": [
+        "使劲插队",
+        "一个人一直占着",
+        "推别人上去",
+        "排队轮流，遵守规则"
+      ],
+      "answer": 3,
+      "explain": "玩游戏要守规则，排队轮流、注意安全。"
+    }
+  ],
+  "meta": {
+    "grade": 2,
+    "subject": "morality",
+    "subjectName": "道德与法治",
+    "textbook": "人教版（统编）",
+    "count": 28,
+    "note": "人工编写覆盖统编二年级上、下册主要单元（节假日、班级、公共场所、环保、自我保护等）。"
+  }
+}

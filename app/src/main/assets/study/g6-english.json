@@ -1,0 +1,1032 @@
+{
+  "questions": [
+    {
+      "id": "g6-en-0001",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How can I get there?",
+      "knowledge": "介词短语",
+      "difficulty": 1,
+      "stem": "“next to” 是什么意思？",
+      "options": [
+        "在……后面",
+        "在……前面",
+        "在……旁边",
+        "在……对面"
+      ],
+      "answer": 2,
+      "explain": "next to 紧挨着、在……旁边；behind 在……后面。"
+    },
+    {
+      "id": "g6-en-0002",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How can I get there?",
+      "knowledge": "介词短语",
+      "difficulty": 1,
+      "stem": "“near” 是什么意思？",
+      "options": [
+        "在……里面",
+        "在……上面",
+        "在……附近",
+        "在……下面"
+      ],
+      "answer": 2,
+      "explain": "near the cinema 在电影院附近。"
+    },
+    {
+      "id": "g6-en-0003",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How can I get there?",
+      "knowledge": "问路指路",
+      "difficulty": 1,
+      "stem": "“turn left” 是什么意思？",
+      "options": [
+        "向右转",
+        "掉头",
+        "向左转",
+        "直走"
+      ],
+      "answer": 2,
+      "explain": "turn left 向左转，turn right 向右转。"
+    },
+    {
+      "id": "g6-en-0004",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How can I get there?",
+      "knowledge": "问路指路",
+      "difficulty": 1,
+      "stem": "“go straight” 是什么意思？",
+      "options": [
+        "跑步",
+        "转弯",
+        "直走",
+        "停下"
+      ],
+      "answer": 2,
+      "explain": "Go straight. 直走。"
+    },
+    {
+      "id": "g6-en-0005",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How can I get there?",
+      "knowledge": "词汇",
+      "difficulty": 1,
+      "stem": "“crossing” 是什么意思？",
+      "options": [
+        "十字路口",
+        "超市",
+        "邮局",
+        "电影院"
+      ],
+      "answer": 0,
+      "explain": "at the crossing 在十字路口。"
+    },
+    {
+      "id": "g6-en-0006",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How can I get there?",
+      "knowledge": "介词",
+      "difficulty": 2,
+      "stem": "Where is the bookstore? — It's behind the school. 句中“behind”是什么意思？",
+      "options": [
+        "在……前面",
+        "在……对面",
+        "在……旁边",
+        "在……后面"
+      ],
+      "answer": 3,
+      "explain": "behind 在……后面，next to 在……旁边。"
+    },
+    {
+      "id": "g6-en-0007",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How can I get there?",
+      "knowledge": "地点名词",
+      "difficulty": 1,
+      "stem": "“post office” 是什么意思？",
+      "options": [
+        "邮局",
+        "电影院",
+        "书店",
+        "医院"
+      ],
+      "answer": 0,
+      "explain": "post office 邮局；bookstore 书店；hospital 医院。"
+    },
+    {
+      "id": "g6-en-0008",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Ways to go to school",
+      "knowledge": "交通方式",
+      "difficulty": 1,
+      "stem": "“by subway” 是什么意思？",
+      "options": [
+        "步行",
+        "骑自行车",
+        "乘地铁",
+        "乘公交车"
+      ],
+      "answer": 2,
+      "explain": "by subway 乘地铁；by bus 乘公交车；by bike 骑自行车。"
+    },
+    {
+      "id": "g6-en-0009",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Ways to go to school",
+      "knowledge": "交通方式",
+      "difficulty": 1,
+      "stem": "“on foot” 是什么意思？",
+      "options": [
+        "坐船",
+        "乘车",
+        "骑车",
+        "步行"
+      ],
+      "answer": 3,
+      "explain": "on foot 步行，注意用介词 on。"
+    },
+    {
+      "id": "g6-en-0010",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Ways to go to school",
+      "knowledge": "介词",
+      "difficulty": 2,
+      "stem": "How do you come to school? — I come to school ___ foot. 横线上填什么？",
+      "options": [
+        "with",
+        "on",
+        "by",
+        "in"
+      ],
+      "answer": 1,
+      "explain": "步行是 on foot，固定搭配用 on。"
+    },
+    {
+      "id": "g6-en-0011",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Ways to go to school",
+      "knowledge": "一般现在时",
+      "difficulty": 2,
+      "stem": "How does Mike go to work? — He ___ by bus. 横线上填什么？",
+      "options": [
+        "going",
+        "goes",
+        "go",
+        "went"
+      ],
+      "answer": 1,
+      "explain": "主语 He 是第三人称单数，一般现在时动词加 -es，用 goes。"
+    },
+    {
+      "id": "g6-en-0012",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Ways to go to school",
+      "knowledge": "交通规则",
+      "difficulty": 1,
+      "stem": "“traffic lights” 是什么意思？",
+      "options": [
+        "停车场",
+        "交通信号灯",
+        "人行道",
+        "公交站"
+      ],
+      "answer": 1,
+      "explain": "traffic lights 交通信号灯；traffic rules 交通规则。"
+    },
+    {
+      "id": "g6-en-0013",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Ways to go to school",
+      "knowledge": "交通规则",
+      "difficulty": 1,
+      "stem": "红灯亮时，英语规则是哪一句？",
+      "options": [
+        "Stop at a green light.",
+        "Go at a red light.",
+        "Stop at a red light.",
+        "Run at a yellow light."
+      ],
+      "answer": 2,
+      "explain": "红灯停：Stop at a red light. 绿灯行：Go at a green light."
+    },
+    {
+      "id": "g6-en-0014",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "动词短语",
+      "difficulty": 1,
+      "stem": "“visit my grandparents” 是什么意思？",
+      "options": [
+        "去旅行",
+        "看电影",
+        "去踢足球",
+        "看望我的祖父母"
+      ],
+      "answer": 3,
+      "explain": "visit my grandparents 看望祖父母。"
+    },
+    {
+      "id": "g6-en-0015",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "动词短语",
+      "difficulty": 1,
+      "stem": "“see a film” 是什么意思？",
+      "options": [
+        "看电影",
+        "看电视",
+        "看报纸",
+        "看比赛"
+      ],
+      "answer": 0,
+      "explain": "see a film 看电影，等于 watch a movie。"
+    },
+    {
+      "id": "g6-en-0016",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "动词短语",
+      "difficulty": 1,
+      "stem": "“take a trip” 是什么意思？",
+      "options": [
+        "去上学",
+        "去旅行",
+        "去购物",
+        "去游泳"
+      ],
+      "answer": 1,
+      "explain": "take a trip 去旅行。"
+    },
+    {
+      "id": "g6-en-0017",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "词汇",
+      "difficulty": 1,
+      "stem": "“supermarket” 是什么意思？",
+      "options": [
+        "超市",
+        "医院",
+        "电影院",
+        "图书馆"
+      ],
+      "answer": 0,
+      "explain": "supermarket 超市；hospital 医院；library 图书馆。"
+    },
+    {
+      "id": "g6-en-0018",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "词汇",
+      "difficulty": 1,
+      "stem": "“dictionary” 是什么意思？",
+      "options": [
+        "漫画书",
+        "字典",
+        "日记本",
+        "明信片"
+      ],
+      "answer": 1,
+      "explain": "dictionary 字典；comic book 漫画书。"
+    },
+    {
+      "id": "g6-en-0019",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "词汇",
+      "difficulty": 1,
+      "stem": "“comic book” 是什么意思？",
+      "options": [
+        "漫画书",
+        "故事书",
+        "字典",
+        "课本"
+      ],
+      "answer": 0,
+      "explain": "comic book 漫画书；word book 单词书。"
+    },
+    {
+      "id": "g6-en-0020",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "词汇",
+      "difficulty": 1,
+      "stem": "“post office” 是下面哪个地方？",
+      "options": [
+        "警察局",
+        "消防站",
+        "邮局",
+        "书店"
+      ],
+      "answer": 2,
+      "explain": "post office 邮局。"
+    },
+    {
+      "id": "g6-en-0021",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "翻译",
+      "difficulty": 2,
+      "stem": "“I'm going to buy a word book.” 是什么意思？",
+      "options": [
+        "我要去图书馆借书。",
+        "我打算买一本单词书。",
+        "我已经买了一本漫画书。",
+        "我正在看一本单词书。"
+      ],
+      "answer": 1,
+      "explain": "be going to 表示打算、将要；word book 单词书。"
+    },
+    {
+      "id": "g6-en-0022",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "语法",
+      "difficulty": 1,
+      "stem": "“be going to” 表示什么意思？",
+      "options": [
+        "已经",
+        "打算、将要",
+        "正在",
+        "过去常常"
+      ],
+      "answer": 1,
+      "explain": "be going to 表示计划、打算做某事。"
+    },
+    {
+      "id": "g6-en-0023",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 My weekend plan",
+      "knowledge": "语法",
+      "difficulty": 2,
+      "stem": "What are you going to do this weekend? — I'm going to ___. 下面哪个回答正确？",
+      "options": [
+        "drawing pictures",
+        "draw pictures",
+        "drew pictures",
+        "draws pictures"
+      ],
+      "answer": 1,
+      "explain": "be going to 后面接动词原形，用 draw pictures。"
+    },
+    {
+      "id": "g6-en-0024",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 I have a pen pal",
+      "knowledge": "现在分词",
+      "difficulty": 2,
+      "stem": "sing 的现在分词形式是什么？",
+      "options": [
+        "singingg",
+        "singging",
+        "singing",
+        "sining"
+      ],
+      "answer": 2,
+      "explain": "sing 直接加 -ing 变成 singing。"
+    },
+    {
+      "id": "g6-en-0025",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 I have a pen pal",
+      "knowledge": "现在分词",
+      "difficulty": 2,
+      "stem": "run 的现在分词形式是什么？",
+      "options": [
+        "runing",
+        "runingg",
+        "running",
+        "runnin"
+      ],
+      "answer": 2,
+      "explain": "run 是重读闭音节，双写 n 再加 -ing，变成 running。"
+    },
+    {
+      "id": "g6-en-0026",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 I have a pen pal",
+      "knowledge": "现在分词",
+      "difficulty": 2,
+      "stem": "stop 的现在分词形式是什么？",
+      "options": [
+        "stop",
+        "stoping",
+        "stopting",
+        "stopping"
+      ],
+      "answer": 3,
+      "explain": "stop 要双写 p 再加 -ing，变成 stopping。"
+    },
+    {
+      "id": "g6-en-0027",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 I have a pen pal",
+      "knowledge": "现在分词",
+      "difficulty": 1,
+      "stem": "draw 的现在分词形式是什么？",
+      "options": [
+        "draws",
+        "drawwing",
+        "drawing",
+        "drawed"
+      ],
+      "answer": 2,
+      "explain": "draw 直接加 -ing 变成 drawing。"
+    },
+    {
+      "id": "g6-en-0028",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 I have a pen pal",
+      "knowledge": "第三人称单数",
+      "difficulty": 2,
+      "stem": "He ___ in Beijing. 横线上填什么？",
+      "options": [
+        "live",
+        "lives",
+        "liveing",
+        "living"
+      ],
+      "answer": 1,
+      "explain": "主语 He 是第三人称单数，动词 live 加 -s 变成 lives。"
+    },
+    {
+      "id": "g6-en-0029",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 I have a pen pal",
+      "knowledge": "一般疑问句",
+      "difficulty": 2,
+      "stem": "Does he like playing football? 正确的肯定回答是？",
+      "options": [
+        "Yes, he is.",
+        "Yes, he like.",
+        "Yes, he does.",
+        "Yes, he do."
+      ],
+      "answer": 2,
+      "explain": "Does 提问用 does 回答：Yes, he does."
+    },
+    {
+      "id": "g6-en-0030",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 I have a pen pal",
+      "knowledge": "动词短语",
+      "difficulty": 1,
+      "stem": "“read stories” 是什么意思？",
+      "options": [
+        "听故事",
+        "读故事",
+        "讲故事",
+        "写故事"
+      ],
+      "answer": 1,
+      "explain": "read stories 读故事；tell stories 讲故事。"
+    },
+    {
+      "id": "g6-en-0031",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 I have a pen pal",
+      "knowledge": "动词短语",
+      "difficulty": 2,
+      "stem": "“play football” 和 “playing football” 中，什么时候用 playing？",
+      "options": [
+        "任何时候都可以",
+        "只在过去时用",
+        "只在问句中用",
+        "表示正在踢或喜欢踢时"
+      ],
+      "answer": 3,
+      "explain": "like playing football 喜欢踢足球；be playing football 正在踢足球。"
+    },
+    {
+      "id": "g6-en-0032",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 5 What does he do?",
+      "knowledge": "词汇",
+      "difficulty": 1,
+      "stem": "“factory worker” 是什么意思？",
+      "options": [
+        "农民",
+        "医生",
+        "工厂工人",
+        "司机"
+      ],
+      "answer": 2,
+      "explain": "factory worker 工厂工人；farmer 农民；doctor 医生。"
+    },
+    {
+      "id": "g6-en-0033",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 5 What does he do?",
+      "knowledge": "词汇",
+      "difficulty": 1,
+      "stem": "“police officer” 是什么意思？",
+      "options": [
+        "消防员",
+        "邮递员",
+        "警察",
+        "科学家"
+      ],
+      "answer": 2,
+      "explain": "police officer 警察；firefighter 消防员。"
+    },
+    {
+      "id": "g6-en-0034",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 5 What does he do?",
+      "knowledge": "词汇",
+      "difficulty": 1,
+      "stem": "“postman” 是什么意思？",
+      "options": [
+        "司机",
+        "邮递员",
+        "厨师",
+        "护士"
+      ],
+      "answer": 1,
+      "explain": "postman 邮递员；cook 厨师；nurse 护士。"
+    },
+    {
+      "id": "g6-en-0035",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 5 What does he do?",
+      "knowledge": "句型",
+      "difficulty": 2,
+      "stem": "— What does your father do? — He is a doctor. 问句是在问什么？",
+      "options": [
+        "你爸爸是做什么工作的",
+        "你爸爸在哪里",
+        "你爸爸喜欢什么",
+        "你爸爸多大了"
+      ],
+      "answer": 0,
+      "explain": "What does he do? 用来询问职业。"
+    },
+    {
+      "id": "g6-en-0036",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 6 How do you feel?",
+      "knowledge": "词汇",
+      "difficulty": 1,
+      "stem": "“angry” 是什么意思？",
+      "options": [
+        "高兴的",
+        "生气的",
+        "伤心的",
+        "害怕的"
+      ],
+      "answer": 1,
+      "explain": "angry 生气的；happy 高兴的；sad 伤心的。"
+    },
+    {
+      "id": "g6-en-0037",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 6 How do you feel?",
+      "knowledge": "词汇",
+      "difficulty": 1,
+      "stem": "“worried” 是什么意思？",
+      "options": [
+        "无聊的",
+        "兴奋的",
+        "担心的",
+        "疲倦的"
+      ],
+      "answer": 2,
+      "explain": "worried 担心的；excited 兴奋的；tired 疲倦的。"
+    },
+    {
+      "id": "g6-en-0038",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 6 How do you feel?",
+      "knowledge": "句型",
+      "difficulty": 2,
+      "stem": "How do you feel? — I feel ___. 下面哪个回答最合适？",
+      "options": [
+        "happily",
+        "happiness",
+        "very much",
+        "happy"
+      ],
+      "answer": 3,
+      "explain": "feel 后面接形容词，I feel happy. 我感到很开心。"
+    },
+    {
+      "id": "g6-en-0039",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How tall are you?",
+      "knowledge": "比较级",
+      "difficulty": 1,
+      "stem": "tall 的比较级是什么？",
+      "options": [
+        "tallest",
+        "taller",
+        "tallly",
+        "more tall"
+      ],
+      "answer": 1,
+      "explain": "tall 是单音节词，直接加 -er 变成 taller。"
+    },
+    {
+      "id": "g6-en-0040",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How tall are you?",
+      "knowledge": "比较级",
+      "difficulty": 2,
+      "stem": "heavy 的比较级是什么？",
+      "options": [
+        "heavyer",
+        "heaviest",
+        "heavier",
+        "more heavy"
+      ],
+      "answer": 2,
+      "explain": "以辅音字母加 y 结尾的双音节词，变 y 为 i 再加 -er：heavier。"
+    },
+    {
+      "id": "g6-en-0041",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How tall are you?",
+      "knowledge": "比较级",
+      "difficulty": 2,
+      "stem": "big 的比较级是什么？",
+      "options": [
+        "bigger",
+        "biger",
+        "more big",
+        "biggest"
+      ],
+      "answer": 0,
+      "explain": "big 是重读闭音节，双写 g 再加 -er：bigger。"
+    },
+    {
+      "id": "g6-en-0042",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How tall are you?",
+      "knowledge": "比较级",
+      "difficulty": 2,
+      "stem": "short 的比较级是什么？",
+      "options": [
+        "shortly",
+        "more short",
+        "shorter",
+        "shortest"
+      ],
+      "answer": 2,
+      "explain": "short 直接加 -er 变成 shorter。"
+    },
+    {
+      "id": "g6-en-0043",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How tall are you?",
+      "knowledge": "词汇",
+      "difficulty": 1,
+      "stem": "“metres” 是什么意思？",
+      "options": [
+        "厘米",
+        "米",
+        "千米",
+        "千克"
+      ],
+      "answer": 1,
+      "explain": "metre 米；kilogram 千克；centimetre 厘米。"
+    },
+    {
+      "id": "g6-en-0044",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How tall are you?",
+      "knowledge": "词汇",
+      "difficulty": 1,
+      "stem": "“kilograms” 是什么意思？",
+      "options": [
+        "千克",
+        "磅",
+        "克",
+        "米"
+      ],
+      "answer": 0,
+      "explain": "kilogram 千克，缩写 kg。"
+    },
+    {
+      "id": "g6-en-0045",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 1 How tall are you?",
+      "knowledge": "句型",
+      "difficulty": 2,
+      "stem": "— How heavy are you? — I'm 48 kilograms. 问句是在问什么？",
+      "options": [
+        "你有多高",
+        "你多大了",
+        "你有多重",
+        "你穿多大号鞋"
+      ],
+      "answer": 2,
+      "explain": "How heavy are you? 问你有多重；How tall are you? 问你有多高。"
+    },
+    {
+      "id": "g6-en-0046",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Last weekend",
+      "knowledge": "过去式",
+      "difficulty": 1,
+      "stem": "go 的过去式是什么？",
+      "options": [
+        "gone",
+        "going",
+        "goed",
+        "went"
+      ],
+      "answer": 3,
+      "explain": "go 的过去式是 went。"
+    },
+    {
+      "id": "g6-en-0047",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Last weekend",
+      "knowledge": "过去式",
+      "difficulty": 1,
+      "stem": "see 的过去式是什么？",
+      "options": [
+        "seed",
+        "saw",
+        "seen",
+        "seeing"
+      ],
+      "answer": 1,
+      "explain": "see 的过去式是 saw。"
+    },
+    {
+      "id": "g6-en-0048",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Last weekend",
+      "knowledge": "过去式",
+      "difficulty": 1,
+      "stem": "eat 的过去式是什么？",
+      "options": [
+        "eaten",
+        "ate",
+        "eated",
+        "eating"
+      ],
+      "answer": 1,
+      "explain": "eat 的过去式是 ate。"
+    },
+    {
+      "id": "g6-en-0049",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Last weekend",
+      "knowledge": "过去式",
+      "difficulty": 1,
+      "stem": "buy 的过去式是什么？",
+      "options": [
+        "buys",
+        "boughted",
+        "bought",
+        "buyed"
+      ],
+      "answer": 2,
+      "explain": "buy 的过去式是 bought。"
+    },
+    {
+      "id": "g6-en-0050",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Last weekend",
+      "knowledge": "过去式",
+      "difficulty": 2,
+      "stem": "“Last weekend, I went to the park.” 中 went 的原形是什么？",
+      "options": [
+        "went",
+        "go",
+        "gone",
+        "going"
+      ],
+      "answer": 1,
+      "explain": "went 是 go 的过去式。"
+    },
+    {
+      "id": "g6-en-0051",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 2 Last weekend",
+      "knowledge": "一般过去时",
+      "difficulty": 2,
+      "stem": "Did you go to the museum? 正确的肯定回答是？",
+      "options": [
+        "Yes, I went.",
+        "Yes, I am.",
+        "Yes, I did.",
+        "Yes, I do."
+      ],
+      "answer": 2,
+      "explain": "Did 提问用 did 回答：Yes, I did."
+    },
+    {
+      "id": "g6-en-0052",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 Where did you go?",
+      "knowledge": "句型",
+      "difficulty": 2,
+      "stem": "— Where did you go last Sunday? — I ___ to the zoo. 横线上填什么？",
+      "options": [
+        "goes",
+        "go",
+        "went",
+        "going"
+      ],
+      "answer": 2,
+      "explain": "last Sunday 表示过去，动词用过去式 went。"
+    },
+    {
+      "id": "g6-en-0053",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 Where did you go?",
+      "knowledge": "动词短语",
+      "difficulty": 1,
+      "stem": "“take photos” 是什么意思？",
+      "options": [
+        "唱歌",
+        "拍照",
+        "画画",
+        "打电话"
+      ],
+      "answer": 1,
+      "explain": "take photos 拍照。"
+    },
+    {
+      "id": "g6-en-0054",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 Where did you go?",
+      "knowledge": "动词短语",
+      "difficulty": 1,
+      "stem": "“go swimming” 是什么意思？",
+      "options": [
+        "去爬山",
+        "去购物",
+        "去游泳",
+        "去钓鱼"
+      ],
+      "answer": 2,
+      "explain": "go swimming 去游泳；go fishing 去钓鱼。"
+    },
+    {
+      "id": "g6-en-0055",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 Where did you go?",
+      "knowledge": "过去式",
+      "difficulty": 2,
+      "stem": "ride 的过去式是什么？",
+      "options": [
+        "rided",
+        "riding",
+        "ridden",
+        "rode"
+      ],
+      "answer": 3,
+      "explain": "ride 的过去式是 rode，如 rode a horse 骑了马。"
+    },
+    {
+      "id": "g6-en-0056",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 3 Where did you go?",
+      "knowledge": "过去式",
+      "difficulty": 2,
+      "stem": "“rode a horse” 中 rode 的原形是什么？",
+      "options": [
+        "ride",
+        "riding",
+        "rode",
+        "road"
+      ],
+      "answer": 0,
+      "explain": "rode 是 ride 的过去式。"
+    },
+    {
+      "id": "g6-en-0057",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 Then and now",
+      "knowledge": "be 动词过去式",
+      "difficulty": 2,
+      "stem": "I ___ at home yesterday. 横线上填什么？",
+      "options": [
+        "am",
+        "were",
+        "is",
+        "was"
+      ],
+      "answer": 3,
+      "explain": "I 的过去式 be 动词用 was；you/we/they 用 were。"
+    },
+    {
+      "id": "g6-en-0058",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 Then and now",
+      "knowledge": "一般过去时",
+      "difficulty": 2,
+      "stem": "There were no computers in my time. 句中 were 的原形是什么？",
+      "options": [
+        "are",
+        "was",
+        "am",
+        "is"
+      ],
+      "answer": 0,
+      "explain": "were 是 are 的过去式。"
+    },
+    {
+      "id": "g6-en-0059",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 Then and now",
+      "knowledge": "情态动词",
+      "difficulty": 2,
+      "stem": "“I could see many stars before.” 中 could 是什么词？",
+      "options": [
+        "will 的过去式",
+        "may 的过去式",
+        "do 的过去式",
+        "can 的过去式"
+      ],
+      "answer": 3,
+      "explain": "could 是 can 的过去式，表示“能、会”。"
+    },
+    {
+      "id": "g6-en-0060",
+      "grade": 6,
+      "subject": "english",
+      "unit": "Unit 4 Then and now",
+      "knowledge": "翻译",
+      "difficulty": 2,
+      "stem": "“Now there are more and more buildings.” 是什么意思？",
+      "options": [
+        "以前这里没有楼房。",
+        "楼房越来越少了。",
+        "现在有越来越多的楼房。",
+        "这里有很多高楼吗？"
+      ],
+      "answer": 2,
+      "explain": "more and more 越来越多的；buildings 楼房。"
+    }
+  ],
+  "meta": {
+    "grade": 6,
+    "subject": "english",
+    "subjectName": "英语",
+    "textbook": "人教版（PEP）",
+    "count": 60,
+    "note": "人工编写覆盖 PEP 六年级上、下册（Unit 1–6 上下册）词汇、短语、时态与句型。"
+  }
+}

@@ -4,34 +4,2559 @@
     "subject": "math",
     "subjectName": "数学",
     "textbook": "人教版",
-    "count": 25,
-    "note": "样张，用于确认题型/难度/字段口径；全量将扩到 400 题"
+    "count": 150,
+    "note": "第 1 批为样张 25 题，第 2 批脚本生成 125 题（答案由脚本计算，选项固定种子乱序）；向量继续扩充中。"
   },
   "questions": [
-    { "id": "g2-ma-0001", "grade": 2, "subject": "math", "unit": "表内乘法", "knowledge": "7 的乘法口诀", "difficulty": 1, "stem": "7 × 8 = ？", "options": ["56", "54", "48", "63"], "answer": 0, "explain": "七八五十六。" },
-    { "id": "g2-ma-0002", "grade": 2, "subject": "math", "unit": "100 以内加法", "knowledge": "两位数进位加", "difficulty": 2, "stem": "45 + 27 = ？", "options": ["72", "62", "73", "71"], "answer": 0, "explain": "个位 5+7=12 进 1，十位 4+2+1=7。" },
-    { "id": "g2-ma-0003", "grade": 2, "subject": "math", "unit": "100 以内减法", "knowledge": "两位数退位减", "difficulty": 2, "stem": "81 - 36 = ？", "options": ["45", "55", "44", "46"], "answer": 0, "explain": "个位 1 不够减，向十位借 1。" },
-    { "id": "g2-ma-0004", "grade": 2, "subject": "math", "unit": "表内乘法", "knowledge": "9 的乘法口诀", "difficulty": 1, "stem": "6 × 9 = ？", "options": ["54", "45", "56", "63"], "answer": 0, "explain": "六九五十四。" },
-    { "id": "g2-ma-0005", "grade": 2, "subject": "math", "unit": "长度单位", "knowledge": "单位选择", "difficulty": 1, "stem": "一支铅笔长约 18（　），括号里填哪个单位？", "options": ["厘米", "米", "分米", "千米"], "answer": 0, "explain": "铅笔大约 18 厘米。" },
-    { "id": "g2-ma-0006", "grade": 2, "subject": "math", "unit": "时间单位", "knowledge": "单位选择", "difficulty": 1, "stem": "一节课大约 40（　），括号里填哪个单位？", "options": ["分钟", "小时", "秒", "天"], "answer": 0, "explain": "一节课 40 分钟。" },
-    { "id": "g2-ma-0007", "grade": 2, "subject": "math", "unit": "认识时间", "knowledge": "时间推算", "difficulty": 2, "stem": "现在是 8:30，再过 30 分钟是几点？", "options": ["9:00", "8:60", "9:30", "8:00"], "answer": 0, "explain": "30 分钟是半小时。" },
-    { "id": "g2-ma-0008", "grade": 2, "subject": "math", "unit": "人民币", "knowledge": "元角换算", "difficulty": 2, "stem": "3 元 5 角 = 多少角？", "options": ["35 角", "30 角", "53 角", "350 角"], "answer": 0, "explain": "1 元 = 10 角，30+5=35。" },
-    { "id": "g2-ma-0009", "grade": 2, "subject": "math", "unit": "表内乘法", "knowledge": "乘加比较", "difficulty": 2, "stem": "5 × 6 和 4 × 8 哪个大？", "options": ["4 × 8 大", "5 × 6 大", "一样大", "无法比较"], "answer": 0, "explain": "30 与 32，32 大。" },
-    { "id": "g2-ma-0010", "grade": 2, "subject": "math", "unit": "认识图形", "knowledge": "长方形特征", "difficulty": 1, "stem": "长方形有几条边？", "options": ["4 条", "3 条", "5 条", "6 条"], "answer": 0, "explain": "长方形是四边形。" },
-    { "id": "g2-ma-0011", "grade": 2, "subject": "math", "unit": "认识图形", "knowledge": "正方形特征", "difficulty": 1, "stem": "正方形的四条边有什么特点？", "options": ["都相等", "都不一样长", "只有两条相等", "无法确定"], "answer": 0, "explain": "正方形四条边一样长。" },
-    { "id": "g2-ma-0012", "grade": 2, "subject": "math", "unit": "找规律", "knowledge": "等差数列", "difficulty": 2, "stem": "2、4、6、8、（　），括号里应填几？", "options": ["10", "9", "12", "11"], "answer": 0, "explain": "每次加 2。" },
-    { "id": "g2-ma-0013", "grade": 2, "subject": "math", "unit": "找规律", "knowledge": "三角形数", "difficulty": 3, "stem": "1、3、6、10、（　），括号里应填几？", "options": ["15", "13", "14", "16"], "answer": 0, "explain": "依次加 2、3、4、5。" },
-    { "id": "g2-ma-0014", "grade": 2, "subject": "math", "unit": "解决问题", "knowledge": "乘法应用", "difficulty": 2, "stem": "每盒 6 个鸡蛋，4 盒一共有多少个？", "options": ["24 个", "10 个", "18 个", "20 个"], "answer": 0, "explain": "6 × 4 = 24。" },
-    { "id": "g2-ma-0015", "grade": 2, "subject": "math", "unit": "解决问题", "knowledge": "除法应用", "difficulty": 2, "stem": "有 35 人，每条船坐 5 人，需要几条船？", "options": ["7 条", "6 条", "8 条", "5 条"], "answer": 0, "explain": "35 ÷ 5 = 7。" },
-    { "id": "g2-ma-0016", "grade": 2, "subject": "math", "unit": "表内除法", "knowledge": "除法口算", "difficulty": 1, "stem": "48 ÷ 6 = ？", "options": ["8", "6", "7", "9"], "answer": 0, "explain": "六八四十八。" },
-    { "id": "g2-ma-0017", "grade": 2, "subject": "math", "unit": "有余数除法", "knowledge": "余数", "difficulty": 2, "stem": "17 ÷ 5 的余数是几？", "options": ["2", "3", "1", "0"], "answer": 0, "explain": "5 × 3 = 15，17 - 15 = 2。" },
-    { "id": "g2-ma-0018", "grade": 2, "subject": "math", "unit": "长度单位", "knowledge": "单位换算", "difficulty": 1, "stem": "1 米 = 多少厘米？", "options": ["100 厘米", "10 厘米", "1000 厘米", "60 厘米"], "answer": 0, "explain": "1 米 = 100 厘米。" },
-    { "id": "g2-ma-0019", "grade": 2, "subject": "math", "unit": "万以内数的认识", "knowledge": "数位", "difficulty": 2, "stem": "365 中的“6”在什么数位上？", "options": ["十位", "个位", "百位", "千位"], "answer": 0, "explain": "从右起个位 5、十位 6。" },
-    { "id": "g2-ma-0020", "grade": 2, "subject": "math", "unit": "数的比较", "knowledge": "最大两位数", "difficulty": 1, "stem": "最大的两位数是多少？", "options": ["99", "100", "90", "98"], "answer": 0, "explain": "两位数是 10 到 99。" },
-    { "id": "g2-ma-0021", "grade": 2, "subject": "math", "unit": "认识时间", "knowledge": "时针走格", "difficulty": 2, "stem": "时针走一大格是多长时间？", "options": ["1 小时", "1 分钟", "5 分钟", "半小时"], "answer": 0, "explain": "时针走一大格是 1 小时。" },
-    { "id": "g2-ma-0022", "grade": 2, "subject": "math", "unit": "认识角", "knowledge": "直角", "difficulty": 2, "stem": "一块三角尺上有几个直角？", "options": ["1 个", "2 个", "3 个", "0 个"], "answer": 0, "explain": "三角尺只有一个直角。" },
-    { "id": "g2-ma-0023", "grade": 2, "subject": "math", "unit": "解决问题", "knowledge": "减法应用", "difficulty": 1, "stem": "妈妈买了 28 个苹果，吃掉 9 个，还剩几个？", "options": ["19 个", "17 个", "21 个", "18 个"], "answer": 0, "explain": "28 - 9 = 19。" },
-    { "id": "g2-ma-0024", "grade": 2, "subject": "math", "unit": "倍的认识", "knowledge": "求几倍", "difficulty": 2, "stem": "8 的 3 倍是多少？", "options": ["24", "11", "16", "32"], "answer": 0, "explain": "8 × 3 = 24。" },
-    { "id": "g2-ma-0025", "grade": 2, "subject": "math", "unit": "100 以内减法", "knowledge": "整十计算", "difficulty": 2, "stem": "100 - 46 = ？", "options": ["54", "64", "44", "56"], "answer": 0, "explain": "100 - 46 = 54。" }
+    {
+      "id": "g2-ma-0001",
+      "grade": 2,
+      "subject": "math",
+      "unit": "表内乘法",
+      "knowledge": "7 的乘法口诀",
+      "difficulty": 1,
+      "stem": "7 × 8 = ？",
+      "options": [
+        "56",
+        "54",
+        "48",
+        "63"
+      ],
+      "answer": 0,
+      "explain": "七八五十六。"
+    },
+    {
+      "id": "g2-ma-0002",
+      "grade": 2,
+      "subject": "math",
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "45 + 27 = ？",
+      "options": [
+        "72",
+        "62",
+        "73",
+        "71"
+      ],
+      "answer": 0,
+      "explain": "个位 5+7=12 进 1，十位 4+2+1=7。"
+    },
+    {
+      "id": "g2-ma-0003",
+      "grade": 2,
+      "subject": "math",
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "81 - 36 = ？",
+      "options": [
+        "45",
+        "55",
+        "44",
+        "46"
+      ],
+      "answer": 0,
+      "explain": "个位 1 不够减，向十位借 1。"
+    },
+    {
+      "id": "g2-ma-0004",
+      "grade": 2,
+      "subject": "math",
+      "unit": "表内乘法",
+      "knowledge": "9 的乘法口诀",
+      "difficulty": 1,
+      "stem": "6 × 9 = ？",
+      "options": [
+        "54",
+        "45",
+        "56",
+        "63"
+      ],
+      "answer": 0,
+      "explain": "六九五十四。"
+    },
+    {
+      "id": "g2-ma-0005",
+      "grade": 2,
+      "subject": "math",
+      "unit": "长度单位",
+      "knowledge": "单位选择",
+      "difficulty": 1,
+      "stem": "一支铅笔长约 18（　），括号里填哪个单位？",
+      "options": [
+        "厘米",
+        "米",
+        "分米",
+        "千米"
+      ],
+      "answer": 0,
+      "explain": "铅笔大约 18 厘米。"
+    },
+    {
+      "id": "g2-ma-0006",
+      "grade": 2,
+      "subject": "math",
+      "unit": "时间单位",
+      "knowledge": "单位选择",
+      "difficulty": 1,
+      "stem": "一节课大约 40（　），括号里填哪个单位？",
+      "options": [
+        "分钟",
+        "小时",
+        "秒",
+        "天"
+      ],
+      "answer": 0,
+      "explain": "一节课 40 分钟。"
+    },
+    {
+      "id": "g2-ma-0007",
+      "grade": 2,
+      "subject": "math",
+      "unit": "认识时间",
+      "knowledge": "时间推算",
+      "difficulty": 2,
+      "stem": "现在是 8:30，再过 30 分钟是几点？",
+      "options": [
+        "9:00",
+        "8:60",
+        "9:30",
+        "8:00"
+      ],
+      "answer": 0,
+      "explain": "30 分钟是半小时。"
+    },
+    {
+      "id": "g2-ma-0008",
+      "grade": 2,
+      "subject": "math",
+      "unit": "人民币",
+      "knowledge": "元角换算",
+      "difficulty": 2,
+      "stem": "3 元 5 角 = 多少角？",
+      "options": [
+        "35 角",
+        "30 角",
+        "53 角",
+        "350 角"
+      ],
+      "answer": 0,
+      "explain": "1 元 = 10 角，30+5=35。"
+    },
+    {
+      "id": "g2-ma-0009",
+      "grade": 2,
+      "subject": "math",
+      "unit": "表内乘法",
+      "knowledge": "乘加比较",
+      "difficulty": 2,
+      "stem": "5 × 6 和 4 × 8 哪个大？",
+      "options": [
+        "4 × 8 大",
+        "5 × 6 大",
+        "一样大",
+        "无法比较"
+      ],
+      "answer": 0,
+      "explain": "30 与 32，32 大。"
+    },
+    {
+      "id": "g2-ma-0010",
+      "grade": 2,
+      "subject": "math",
+      "unit": "认识图形",
+      "knowledge": "长方形特征",
+      "difficulty": 1,
+      "stem": "长方形有几条边？",
+      "options": [
+        "4 条",
+        "3 条",
+        "5 条",
+        "6 条"
+      ],
+      "answer": 0,
+      "explain": "长方形是四边形。"
+    },
+    {
+      "id": "g2-ma-0011",
+      "grade": 2,
+      "subject": "math",
+      "unit": "认识图形",
+      "knowledge": "正方形特征",
+      "difficulty": 1,
+      "stem": "正方形的四条边有什么特点？",
+      "options": [
+        "都相等",
+        "都不一样长",
+        "只有两条相等",
+        "无法确定"
+      ],
+      "answer": 0,
+      "explain": "正方形四条边一样长。"
+    },
+    {
+      "id": "g2-ma-0012",
+      "grade": 2,
+      "subject": "math",
+      "unit": "找规律",
+      "knowledge": "等差数列",
+      "difficulty": 2,
+      "stem": "2、4、6、8、（　），括号里应填几？",
+      "options": [
+        "10",
+        "9",
+        "12",
+        "11"
+      ],
+      "answer": 0,
+      "explain": "每次加 2。"
+    },
+    {
+      "id": "g2-ma-0013",
+      "grade": 2,
+      "subject": "math",
+      "unit": "找规律",
+      "knowledge": "三角形数",
+      "difficulty": 3,
+      "stem": "1、3、6、10、（　），括号里应填几？",
+      "options": [
+        "15",
+        "13",
+        "14",
+        "16"
+      ],
+      "answer": 0,
+      "explain": "依次加 2、3、4、5。"
+    },
+    {
+      "id": "g2-ma-0014",
+      "grade": 2,
+      "subject": "math",
+      "unit": "解决问题",
+      "knowledge": "乘法应用",
+      "difficulty": 2,
+      "stem": "每盒 6 个鸡蛋，4 盒一共有多少个？",
+      "options": [
+        "24 个",
+        "10 个",
+        "18 个",
+        "20 个"
+      ],
+      "answer": 0,
+      "explain": "6 × 4 = 24。"
+    },
+    {
+      "id": "g2-ma-0015",
+      "grade": 2,
+      "subject": "math",
+      "unit": "解决问题",
+      "knowledge": "除法应用",
+      "difficulty": 2,
+      "stem": "有 35 人，每条船坐 5 人，需要几条船？",
+      "options": [
+        "7 条",
+        "6 条",
+        "8 条",
+        "5 条"
+      ],
+      "answer": 0,
+      "explain": "35 ÷ 5 = 7。"
+    },
+    {
+      "id": "g2-ma-0016",
+      "grade": 2,
+      "subject": "math",
+      "unit": "表内除法",
+      "knowledge": "除法口算",
+      "difficulty": 1,
+      "stem": "48 ÷ 6 = ？",
+      "options": [
+        "8",
+        "6",
+        "7",
+        "9"
+      ],
+      "answer": 0,
+      "explain": "六八四十八。"
+    },
+    {
+      "id": "g2-ma-0017",
+      "grade": 2,
+      "subject": "math",
+      "unit": "有余数除法",
+      "knowledge": "余数",
+      "difficulty": 2,
+      "stem": "17 ÷ 5 的余数是几？",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "answer": 0,
+      "explain": "5 × 3 = 15，17 - 15 = 2。"
+    },
+    {
+      "id": "g2-ma-0018",
+      "grade": 2,
+      "subject": "math",
+      "unit": "长度单位",
+      "knowledge": "单位换算",
+      "difficulty": 1,
+      "stem": "1 米 = 多少厘米？",
+      "options": [
+        "100 厘米",
+        "10 厘米",
+        "1000 厘米",
+        "60 厘米"
+      ],
+      "answer": 0,
+      "explain": "1 米 = 100 厘米。"
+    },
+    {
+      "id": "g2-ma-0019",
+      "grade": 2,
+      "subject": "math",
+      "unit": "万以内数的认识",
+      "knowledge": "数位",
+      "difficulty": 2,
+      "stem": "365 中的“6”在什么数位上？",
+      "options": [
+        "十位",
+        "个位",
+        "百位",
+        "千位"
+      ],
+      "answer": 0,
+      "explain": "从右起个位 5、十位 6。"
+    },
+    {
+      "id": "g2-ma-0020",
+      "grade": 2,
+      "subject": "math",
+      "unit": "数的比较",
+      "knowledge": "最大两位数",
+      "difficulty": 1,
+      "stem": "最大的两位数是多少？",
+      "options": [
+        "99",
+        "100",
+        "90",
+        "98"
+      ],
+      "answer": 0,
+      "explain": "两位数是 10 到 99。"
+    },
+    {
+      "id": "g2-ma-0021",
+      "grade": 2,
+      "subject": "math",
+      "unit": "认识时间",
+      "knowledge": "时针走格",
+      "difficulty": 2,
+      "stem": "时针走一大格是多长时间？",
+      "options": [
+        "1 小时",
+        "1 分钟",
+        "5 分钟",
+        "半小时"
+      ],
+      "answer": 0,
+      "explain": "时针走一大格是 1 小时。"
+    },
+    {
+      "id": "g2-ma-0022",
+      "grade": 2,
+      "subject": "math",
+      "unit": "认识角",
+      "knowledge": "直角",
+      "difficulty": 2,
+      "stem": "一块三角尺上有几个直角？",
+      "options": [
+        "1 个",
+        "2 个",
+        "3 个",
+        "0 个"
+      ],
+      "answer": 0,
+      "explain": "三角尺只有一个直角。"
+    },
+    {
+      "id": "g2-ma-0023",
+      "grade": 2,
+      "subject": "math",
+      "unit": "解决问题",
+      "knowledge": "减法应用",
+      "difficulty": 1,
+      "stem": "妈妈买了 28 个苹果，吃掉 9 个，还剩几个？",
+      "options": [
+        "19 个",
+        "17 个",
+        "21 个",
+        "18 个"
+      ],
+      "answer": 0,
+      "explain": "28 - 9 = 19。"
+    },
+    {
+      "id": "g2-ma-0024",
+      "grade": 2,
+      "subject": "math",
+      "unit": "倍的认识",
+      "knowledge": "求几倍",
+      "difficulty": 2,
+      "stem": "8 的 3 倍是多少？",
+      "options": [
+        "24",
+        "11",
+        "16",
+        "32"
+      ],
+      "answer": 0,
+      "explain": "8 × 3 = 24。"
+    },
+    {
+      "id": "g2-ma-0025",
+      "grade": 2,
+      "subject": "math",
+      "unit": "100 以内减法",
+      "knowledge": "整十计算",
+      "difficulty": 2,
+      "stem": "100 - 46 = ？",
+      "options": [
+        "54",
+        "64",
+        "44",
+        "56"
+      ],
+      "answer": 0,
+      "explain": "100 - 46 = 54。"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "4 的乘法口诀",
+      "difficulty": 1,
+      "stem": "4 × 7 = ？",
+      "options": [
+        "29",
+        "30",
+        "27",
+        "28"
+      ],
+      "answer": 3,
+      "explain": "四×七，得 28。",
+      "id": "g2-ma-0026",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "5 的乘法口诀",
+      "difficulty": 1,
+      "stem": "5 × 5 = ？",
+      "options": [
+        "24",
+        "27",
+        "26",
+        "25"
+      ],
+      "answer": 3,
+      "explain": "五×五，得 25。",
+      "id": "g2-ma-0027",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "9 的乘法口诀",
+      "difficulty": 1,
+      "stem": "9 × 6 = ？",
+      "options": [
+        "56",
+        "53",
+        "55",
+        "54"
+      ],
+      "answer": 3,
+      "explain": "九×六，得 54。",
+      "id": "g2-ma-0028",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "9 的乘法口诀",
+      "difficulty": 1,
+      "stem": "9 × 9 = ？",
+      "options": [
+        "80",
+        "82",
+        "81",
+        "83"
+      ],
+      "answer": 2,
+      "explain": "九×九，得 81。",
+      "id": "g2-ma-0029",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "5 的乘法口诀",
+      "difficulty": 1,
+      "stem": "5 × 3 = ？",
+      "options": [
+        "15",
+        "17",
+        "14",
+        "16"
+      ],
+      "answer": 0,
+      "explain": "五×三，得 15。",
+      "id": "g2-ma-0030",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "5 的乘法口诀",
+      "difficulty": 1,
+      "stem": "5 × 6 = ？",
+      "options": [
+        "32",
+        "31",
+        "30",
+        "29"
+      ],
+      "answer": 2,
+      "explain": "五×六，得 30。",
+      "id": "g2-ma-0031",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "7 的乘法口诀",
+      "difficulty": 1,
+      "stem": "7 × 4 = ？",
+      "options": [
+        "28",
+        "30",
+        "27",
+        "29"
+      ],
+      "answer": 0,
+      "explain": "七×四，得 28。",
+      "id": "g2-ma-0032",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "7 的乘法口诀",
+      "difficulty": 1,
+      "stem": "7 × 2 = ？",
+      "options": [
+        "15",
+        "16",
+        "13",
+        "14"
+      ],
+      "answer": 3,
+      "explain": "七×二，得 14。",
+      "id": "g2-ma-0033",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "4 的乘法口诀",
+      "difficulty": 1,
+      "stem": "4 × 2 = ？",
+      "options": [
+        "7",
+        "9",
+        "10",
+        "8"
+      ],
+      "answer": 3,
+      "explain": "四×二，得 8。",
+      "id": "g2-ma-0034",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "2 的乘法口诀",
+      "difficulty": 1,
+      "stem": "2 × 7 = ？",
+      "options": [
+        "14",
+        "15",
+        "16",
+        "13"
+      ],
+      "answer": 0,
+      "explain": "二×七，得 14。",
+      "id": "g2-ma-0035",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "3 的乘法口诀",
+      "difficulty": 1,
+      "stem": "3 × 2 = ？",
+      "options": [
+        "6",
+        "8",
+        "5",
+        "7"
+      ],
+      "answer": 0,
+      "explain": "三×二，得 6。",
+      "id": "g2-ma-0036",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "3 的乘法口诀",
+      "difficulty": 1,
+      "stem": "3 × 3 = ？",
+      "options": [
+        "8",
+        "11",
+        "9",
+        "10"
+      ],
+      "answer": 2,
+      "explain": "三×三，得 9。",
+      "id": "g2-ma-0037",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "2 的乘法口诀",
+      "difficulty": 1,
+      "stem": "2 × 6 = ？",
+      "options": [
+        "12",
+        "13",
+        "14",
+        "11"
+      ],
+      "answer": 0,
+      "explain": "二×六，得 12。",
+      "id": "g2-ma-0038",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "2 的乘法口诀",
+      "difficulty": 1,
+      "stem": "2 × 3 = ？",
+      "options": [
+        "5",
+        "6",
+        "8",
+        "7"
+      ],
+      "answer": 1,
+      "explain": "二×三，得 6。",
+      "id": "g2-ma-0039",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "8 的乘法口诀",
+      "difficulty": 1,
+      "stem": "8 × 3 = ？",
+      "options": [
+        "24",
+        "26",
+        "23",
+        "25"
+      ],
+      "answer": 0,
+      "explain": "八×三，得 24。",
+      "id": "g2-ma-0040",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "2 的乘法口诀",
+      "difficulty": 1,
+      "stem": "2 × 4 = ？",
+      "options": [
+        "10",
+        "7",
+        "9",
+        "8"
+      ],
+      "answer": 3,
+      "explain": "二×四，得 8。",
+      "id": "g2-ma-0041",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "8 的乘法口诀",
+      "difficulty": 1,
+      "stem": "8 × 2 = ？",
+      "options": [
+        "18",
+        "15",
+        "17",
+        "16"
+      ],
+      "answer": 3,
+      "explain": "八×二，得 16。",
+      "id": "g2-ma-0042",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "7 的乘法口诀",
+      "difficulty": 1,
+      "stem": "7 × 3 = ？",
+      "options": [
+        "22",
+        "21",
+        "23",
+        "20"
+      ],
+      "answer": 1,
+      "explain": "七×三，得 21。",
+      "id": "g2-ma-0043",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "3 的乘法口诀",
+      "difficulty": 1,
+      "stem": "3 × 6 = ？",
+      "options": [
+        "20",
+        "19",
+        "18",
+        "17"
+      ],
+      "answer": 2,
+      "explain": "三×六，得 18。",
+      "id": "g2-ma-0044",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "2 的乘法口诀",
+      "difficulty": 1,
+      "stem": "2 × 8 = ？",
+      "options": [
+        "18",
+        "16",
+        "15",
+        "17"
+      ],
+      "answer": 1,
+      "explain": "二×八，得 16。",
+      "id": "g2-ma-0045",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "5 的乘法口诀",
+      "difficulty": 1,
+      "stem": "5 × 4 = ？",
+      "options": [
+        "22",
+        "21",
+        "20",
+        "19"
+      ],
+      "answer": 2,
+      "explain": "五×四，得 20。",
+      "id": "g2-ma-0046",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "4 的乘法口诀",
+      "difficulty": 1,
+      "stem": "4 × 4 = ？",
+      "options": [
+        "17",
+        "15",
+        "16",
+        "18"
+      ],
+      "answer": 2,
+      "explain": "四×四，得 16。",
+      "id": "g2-ma-0047",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "8 的乘法口诀",
+      "difficulty": 1,
+      "stem": "8 × 5 = ？",
+      "options": [
+        "40",
+        "42",
+        "41",
+        "39"
+      ],
+      "answer": 0,
+      "explain": "八×五，得 40。",
+      "id": "g2-ma-0048",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内乘法",
+      "knowledge": "6 的乘法口诀",
+      "difficulty": 1,
+      "stem": "6 × 6 = ？",
+      "options": [
+        "38",
+        "35",
+        "36",
+        "37"
+      ],
+      "answer": 2,
+      "explain": "六×六，得 36。",
+      "id": "g2-ma-0049",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "21 ÷ 7 = ？",
+      "options": [
+        "4",
+        "2",
+        "5",
+        "3"
+      ],
+      "answer": 3,
+      "explain": "想口诀：7×3=21，所以 21÷7=3。",
+      "id": "g2-ma-0050",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "6 ÷ 3 = ？",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "answer": 1,
+      "explain": "想口诀：3×2=6，所以 6÷3=2。",
+      "id": "g2-ma-0051",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "35 ÷ 7 = ？",
+      "options": [
+        "7",
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": 1,
+      "explain": "想口诀：7×5=35，所以 35÷7=5。",
+      "id": "g2-ma-0052",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "72 ÷ 8 = ？",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "8"
+      ],
+      "answer": 0,
+      "explain": "想口诀：8×9=72，所以 72÷8=9。",
+      "id": "g2-ma-0053",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "18 ÷ 9 = ？",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": 2,
+      "explain": "想口诀：9×2=18，所以 18÷9=2。",
+      "id": "g2-ma-0054",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "36 ÷ 4 = ？",
+      "options": [
+        "9",
+        "10",
+        "8",
+        "11"
+      ],
+      "answer": 0,
+      "explain": "想口诀：4×9=36，所以 36÷4=9。",
+      "id": "g2-ma-0055",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "16 ÷ 4 = ？",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": 0,
+      "explain": "想口诀：4×4=16，所以 16÷4=4。",
+      "id": "g2-ma-0056",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "42 ÷ 7 = ？",
+      "options": [
+        "5",
+        "8",
+        "6",
+        "7"
+      ],
+      "answer": 2,
+      "explain": "想口诀：7×6=42，所以 42÷7=6。",
+      "id": "g2-ma-0057",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "30 ÷ 5 = ？",
+      "options": [
+        "5",
+        "8",
+        "6",
+        "7"
+      ],
+      "answer": 2,
+      "explain": "想口诀：5×6=30，所以 30÷5=6。",
+      "id": "g2-ma-0058",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "4 ÷ 2 = ？",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "explain": "想口诀：2×2=4，所以 4÷2=2。",
+      "id": "g2-ma-0059",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "18 ÷ 3 = ？",
+      "options": [
+        "8",
+        "7",
+        "6",
+        "5"
+      ],
+      "answer": 2,
+      "explain": "想口诀：3×6=18，所以 18÷3=6。",
+      "id": "g2-ma-0060",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "8 ÷ 2 = ？",
+      "options": [
+        "4",
+        "6",
+        "5",
+        "3"
+      ],
+      "answer": 0,
+      "explain": "想口诀：2×4=8，所以 8÷2=4。",
+      "id": "g2-ma-0061",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "56 ÷ 7 = ？",
+      "options": [
+        "10",
+        "7",
+        "9",
+        "8"
+      ],
+      "answer": 3,
+      "explain": "想口诀：7×8=56，所以 56÷7=8。",
+      "id": "g2-ma-0062",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "8 ÷ 4 = ？",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": 2,
+      "explain": "想口诀：4×2=8，所以 8÷4=2。",
+      "id": "g2-ma-0063",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "81 ÷ 9 = ？",
+      "options": [
+        "10",
+        "9",
+        "8",
+        "11"
+      ],
+      "answer": 1,
+      "explain": "想口诀：9×9=81，所以 81÷9=9。",
+      "id": "g2-ma-0064",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "24 ÷ 4 = ？",
+      "options": [
+        "5",
+        "7",
+        "6",
+        "8"
+      ],
+      "answer": 2,
+      "explain": "想口诀：4×6=24，所以 24÷4=6。",
+      "id": "g2-ma-0065",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "9 ÷ 3 = ？",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "4"
+      ],
+      "answer": 0,
+      "explain": "想口诀：3×3=9，所以 9÷3=3。",
+      "id": "g2-ma-0066",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "10 ÷ 5 = ？",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ],
+      "answer": 0,
+      "explain": "想口诀：5×2=10，所以 10÷5=2。",
+      "id": "g2-ma-0067",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "32 ÷ 4 = ？",
+      "options": [
+        "8",
+        "7",
+        "10",
+        "9"
+      ],
+      "answer": 0,
+      "explain": "想口诀：4×8=32，所以 32÷4=8。",
+      "id": "g2-ma-0068",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "表内除法",
+      "knowledge": "用乘法口诀求商",
+      "difficulty": 1,
+      "stem": "15 ÷ 3 = ？",
+      "options": [
+        "6",
+        "4",
+        "7",
+        "5"
+      ],
+      "answer": 3,
+      "explain": "想口诀：3×5=15，所以 15÷3=5。",
+      "id": "g2-ma-0069",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "35 + 15 = ？",
+      "options": [
+        "49",
+        "60",
+        "51",
+        "50"
+      ],
+      "answer": 3,
+      "explain": "个位相加满十向十位进 1，35+15=50。",
+      "id": "g2-ma-0070",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "35 + 19 = ？",
+      "options": [
+        "53",
+        "54",
+        "64",
+        "55"
+      ],
+      "answer": 1,
+      "explain": "个位相加满十向十位进 1，35+19=54。",
+      "id": "g2-ma-0071",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "25 + 68 = ？",
+      "options": [
+        "103",
+        "92",
+        "93",
+        "94"
+      ],
+      "answer": 2,
+      "explain": "个位相加满十向十位进 1，25+68=93。",
+      "id": "g2-ma-0072",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "17 + 68 = ？",
+      "options": [
+        "85",
+        "84",
+        "95",
+        "86"
+      ],
+      "answer": 0,
+      "explain": "个位相加满十向十位进 1，17+68=85。",
+      "id": "g2-ma-0073",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "27 + 63 = ？",
+      "options": [
+        "89",
+        "90",
+        "91",
+        "100"
+      ],
+      "answer": 1,
+      "explain": "个位相加满十向十位进 1，27+63=90。",
+      "id": "g2-ma-0074",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "37 + 28 = ？",
+      "options": [
+        "65",
+        "75",
+        "64",
+        "66"
+      ],
+      "answer": 0,
+      "explain": "个位相加满十向十位进 1，37+28=65。",
+      "id": "g2-ma-0075",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "28 + 25 = ？",
+      "options": [
+        "63",
+        "54",
+        "52",
+        "53"
+      ],
+      "answer": 3,
+      "explain": "个位相加满十向十位进 1，28+25=53。",
+      "id": "g2-ma-0076",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "65 + 16 = ？",
+      "options": [
+        "82",
+        "80",
+        "81",
+        "91"
+      ],
+      "answer": 2,
+      "explain": "个位相加满十向十位进 1，65+16=81。",
+      "id": "g2-ma-0077",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "19 + 25 = ？",
+      "options": [
+        "45",
+        "44",
+        "54",
+        "43"
+      ],
+      "answer": 1,
+      "explain": "个位相加满十向十位进 1，19+25=44。",
+      "id": "g2-ma-0078",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "61 + 39 = ？",
+      "options": [
+        "110",
+        "100",
+        "99",
+        "101"
+      ],
+      "answer": 1,
+      "explain": "个位相加满十向十位进 1，61+39=100。",
+      "id": "g2-ma-0079",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "51 + 29 = ？",
+      "options": [
+        "81",
+        "79",
+        "90",
+        "80"
+      ],
+      "answer": 3,
+      "explain": "个位相加满十向十位进 1，51+29=80。",
+      "id": "g2-ma-0080",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "19 + 36 = ？",
+      "options": [
+        "65",
+        "54",
+        "56",
+        "55"
+      ],
+      "answer": 3,
+      "explain": "个位相加满十向十位进 1，19+36=55。",
+      "id": "g2-ma-0081",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "56 + 27 = ？",
+      "options": [
+        "82",
+        "93",
+        "84",
+        "83"
+      ],
+      "answer": 3,
+      "explain": "个位相加满十向十位进 1，56+27=83。",
+      "id": "g2-ma-0082",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "28 + 29 = ？",
+      "options": [
+        "67",
+        "58",
+        "57",
+        "56"
+      ],
+      "answer": 2,
+      "explain": "个位相加满十向十位进 1，28+29=57。",
+      "id": "g2-ma-0083",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内加法",
+      "knowledge": "两位数进位加",
+      "difficulty": 2,
+      "stem": "39 + 19 = ？",
+      "options": [
+        "59",
+        "58",
+        "57",
+        "68"
+      ],
+      "answer": 1,
+      "explain": "个位相加满十向十位进 1，39+19=58。",
+      "id": "g2-ma-0084",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "50 - 34 = ？",
+      "options": [
+        "15",
+        "16",
+        "26",
+        "17"
+      ],
+      "answer": 1,
+      "explain": "个位不够减向十位借 1，50-34=16。",
+      "id": "g2-ma-0085",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "80 - 48 = ？",
+      "options": [
+        "33",
+        "32",
+        "42",
+        "31"
+      ],
+      "answer": 1,
+      "explain": "个位不够减向十位借 1，80-48=32。",
+      "id": "g2-ma-0086",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "66 - 39 = ？",
+      "options": [
+        "27",
+        "28",
+        "26",
+        "37"
+      ],
+      "answer": 0,
+      "explain": "个位不够减向十位借 1，66-39=27。",
+      "id": "g2-ma-0087",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "71 - 35 = ？",
+      "options": [
+        "35",
+        "37",
+        "46",
+        "36"
+      ],
+      "answer": 3,
+      "explain": "个位不够减向十位借 1，71-35=36。",
+      "id": "g2-ma-0088",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "41 - 19 = ？",
+      "options": [
+        "23",
+        "22",
+        "32",
+        "21"
+      ],
+      "answer": 1,
+      "explain": "个位不够减向十位借 1，41-19=22。",
+      "id": "g2-ma-0089",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "75 - 26 = ？",
+      "options": [
+        "59",
+        "49",
+        "48",
+        "50"
+      ],
+      "answer": 1,
+      "explain": "个位不够减向十位借 1，75-26=49。",
+      "id": "g2-ma-0090",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "31 - 13 = ？",
+      "options": [
+        "28",
+        "19",
+        "17",
+        "18"
+      ],
+      "answer": 3,
+      "explain": "个位不够减向十位借 1，31-13=18。",
+      "id": "g2-ma-0091",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "56 - 37 = ？",
+      "options": [
+        "19",
+        "18",
+        "29",
+        "20"
+      ],
+      "answer": 0,
+      "explain": "个位不够减向十位借 1，56-37=19。",
+      "id": "g2-ma-0092",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "82 - 26 = ？",
+      "options": [
+        "56",
+        "57",
+        "55",
+        "66"
+      ],
+      "answer": 0,
+      "explain": "个位不够减向十位借 1，82-26=56。",
+      "id": "g2-ma-0093",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "94 - 46 = ？",
+      "options": [
+        "58",
+        "49",
+        "47",
+        "48"
+      ],
+      "answer": 3,
+      "explain": "个位不够减向十位借 1，94-46=48。",
+      "id": "g2-ma-0094",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "41 - 15 = ？",
+      "options": [
+        "26",
+        "27",
+        "36",
+        "25"
+      ],
+      "answer": 0,
+      "explain": "个位不够减向十位借 1，41-15=26。",
+      "id": "g2-ma-0095",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "90 - 59 = ？",
+      "options": [
+        "32",
+        "41",
+        "31",
+        "30"
+      ],
+      "answer": 2,
+      "explain": "个位不够减向十位借 1，90-59=31。",
+      "id": "g2-ma-0096",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "73 - 46 = ？",
+      "options": [
+        "28",
+        "27",
+        "37",
+        "26"
+      ],
+      "answer": 1,
+      "explain": "个位不够减向十位借 1，73-46=27。",
+      "id": "g2-ma-0097",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "40 - 25 = ？",
+      "options": [
+        "25",
+        "14",
+        "16",
+        "15"
+      ],
+      "answer": 3,
+      "explain": "个位不够减向十位借 1，40-25=15。",
+      "id": "g2-ma-0098",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "100 以内减法",
+      "knowledge": "两位数退位减",
+      "difficulty": 2,
+      "stem": "45 - 17 = ？",
+      "options": [
+        "27",
+        "28",
+        "38",
+        "29"
+      ],
+      "answer": 1,
+      "explain": "个位不够减向十位借 1，45-17=28。",
+      "id": "g2-ma-0099",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "有余数除法",
+      "knowledge": "余数与除数的关系",
+      "difficulty": 2,
+      "stem": "52 ÷ 9 = 5 余 ？",
+      "options": [
+        "7",
+        "1",
+        "3",
+        "2"
+      ],
+      "answer": 0,
+      "explain": "9×5=45，52-45=7，余数是 7（余数一定比除数 9 小）。",
+      "id": "g2-ma-0100",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "有余数除法",
+      "knowledge": "余数与除数的关系",
+      "difficulty": 2,
+      "stem": "67 ÷ 7 = 9 余 ？",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": 3,
+      "explain": "7×9=63，67-63=4，余数是 4（余数一定比除数 7 小）。",
+      "id": "g2-ma-0101",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "有余数除法",
+      "knowledge": "余数与除数的关系",
+      "difficulty": 2,
+      "stem": "41 ÷ 5 = 8 余 ？",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 0,
+      "explain": "5×8=40，41-40=1，余数是 1（余数一定比除数 5 小）。",
+      "id": "g2-ma-0102",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "有余数除法",
+      "knowledge": "余数与除数的关系",
+      "difficulty": 2,
+      "stem": "26 ÷ 5 = 5 余 ？",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "answer": 3,
+      "explain": "5×5=25，26-25=1，余数是 1（余数一定比除数 5 小）。",
+      "id": "g2-ma-0103",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "有余数除法",
+      "knowledge": "余数与除数的关系",
+      "difficulty": 2,
+      "stem": "22 ÷ 7 = 3 余 ？",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": 0,
+      "explain": "7×3=21，22-21=1，余数是 1（余数一定比除数 7 小）。",
+      "id": "g2-ma-0104",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "有余数除法",
+      "knowledge": "余数与除数的关系",
+      "difficulty": 2,
+      "stem": "58 ÷ 9 = 6 余 ？",
+      "options": [
+        "4",
+        "1",
+        "3",
+        "2"
+      ],
+      "answer": 0,
+      "explain": "9×6=54，58-54=4，余数是 4（余数一定比除数 9 小）。",
+      "id": "g2-ma-0105",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "有余数除法",
+      "knowledge": "余数与除数的关系",
+      "difficulty": 2,
+      "stem": "52 ÷ 7 = 7 余 ？",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "3"
+      ],
+      "answer": 3,
+      "explain": "7×7=49，52-49=3，余数是 3（余数一定比除数 7 小）。",
+      "id": "g2-ma-0106",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "有余数除法",
+      "knowledge": "余数与除数的关系",
+      "difficulty": 2,
+      "stem": "49 ÷ 8 = 6 余 ？",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": 3,
+      "explain": "8×6=48，49-48=1，余数是 1（余数一定比除数 8 小）。",
+      "id": "g2-ma-0107",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "有余数除法",
+      "knowledge": "余数与除数的关系",
+      "difficulty": 2,
+      "stem": "39 ÷ 9 = 4 余 ？",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": 1,
+      "explain": "9×4=36，39-36=3，余数是 3（余数一定比除数 9 小）。",
+      "id": "g2-ma-0108",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "有余数除法",
+      "knowledge": "余数与除数的关系",
+      "difficulty": 2,
+      "stem": "75 ÷ 9 = 8 余 ？",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "3"
+      ],
+      "answer": 3,
+      "explain": "9×8=72，75-72=3，余数是 3（余数一定比除数 9 小）。",
+      "id": "g2-ma-0109",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "数的比较",
+      "knowledge": "万以内数的大小比较",
+      "difficulty": 1,
+      "stem": "下面四个数中，最大的是哪一个？",
+      "options": [
+        "3865",
+        "3986",
+        "3956",
+        "3896"
+      ],
+      "answer": 1,
+      "explain": "从最高位比起，3986 最大。",
+      "id": "g2-ma-0110",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "万以内数的认识",
+      "knowledge": "数的组成",
+      "difficulty": 1,
+      "stem": "由 5 个千、3 个十组成的数是？",
+      "options": [
+        "5003",
+        "5300",
+        "530",
+        "5030"
+      ],
+      "answer": 3,
+      "explain": "5 个千是 5000，3 个十是 30，合起来是 5030。",
+      "id": "g2-ma-0111",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "万以内数的认识",
+      "knowledge": "数的读写",
+      "difficulty": 1,
+      "stem": "三千零六 写作？",
+      "options": [
+        "3600",
+        "3060",
+        "3006",
+        "360"
+      ],
+      "answer": 2,
+      "explain": "千位 3，百位和十位都是 0，个位 6，写作 3006。",
+      "id": "g2-ma-0112",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "长度单位",
+      "knowledge": "米与厘米",
+      "difficulty": 1,
+      "stem": "3 米 = ？厘米",
+      "options": [
+        "300",
+        "13",
+        "3000",
+        "30"
+      ],
+      "answer": 0,
+      "explain": "1 米 = 100 厘米，3 米 = 300 厘米。",
+      "id": "g2-ma-0113",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "长度单位",
+      "knowledge": "米与厘米",
+      "difficulty": 1,
+      "stem": "40 分米 = ？米",
+      "options": [
+        "4",
+        "40",
+        "4000",
+        "400"
+      ],
+      "answer": 0,
+      "explain": "10 分米 = 1 米，40 分米 = 4 米。",
+      "id": "g2-ma-0114",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "长度单位",
+      "knowledge": "厘米与米",
+      "difficulty": 1,
+      "stem": "2 米 5 厘米 = ？厘米",
+      "options": [
+        "205",
+        "2500",
+        "250",
+        "25"
+      ],
+      "answer": 0,
+      "explain": "2 米 = 200 厘米，再加 5 厘米是 205 厘米。",
+      "id": "g2-ma-0115",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "长度单位",
+      "knowledge": "单位选择",
+      "difficulty": 1,
+      "stem": "教室黑板的长大约是 3（ ）。",
+      "options": [
+        "米",
+        "千米",
+        "厘米",
+        "分米"
+      ],
+      "answer": 0,
+      "explain": "黑板的长用“米”作单位比较合适。",
+      "id": "g2-ma-0116",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "认识时间",
+      "knowledge": "时与分",
+      "difficulty": 1,
+      "stem": "2 时 = ？分",
+      "options": [
+        "200",
+        "60",
+        "20",
+        "120"
+      ],
+      "answer": 3,
+      "explain": "1 时 = 60 分，2 时 = 120 分。",
+      "id": "g2-ma-0117",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "认识时间",
+      "knowledge": "时与分",
+      "difficulty": 2,
+      "stem": "90 分 = ？时 ？分",
+      "options": [
+        "9 时",
+        "1 时 90 分",
+        "1 时 30 分",
+        "2 时 30 分"
+      ],
+      "answer": 2,
+      "explain": "60 分是 1 时，90 分就是 1 时 30 分。",
+      "id": "g2-ma-0118",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "认识时间",
+      "knowledge": "分与秒",
+      "difficulty": 2,
+      "stem": "1 分 = ？秒",
+      "options": [
+        "30",
+        "60",
+        "10",
+        "100"
+      ],
+      "answer": 1,
+      "explain": "1 分 = 60 秒。",
+      "id": "g2-ma-0119",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "认识时间",
+      "knowledge": "看钟表",
+      "difficulty": 1,
+      "stem": "钟面上分针指向 6，表示多少分？",
+      "options": [
+        "6 分",
+        "15 分",
+        "60 分",
+        "30 分"
+      ],
+      "answer": 3,
+      "explain": "分针走一小格是 1 分，指向 6 是 30 分。",
+      "id": "g2-ma-0120",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "人民币",
+      "knowledge": "元与角",
+      "difficulty": 1,
+      "stem": "5 元 = ？角",
+      "options": [
+        "500",
+        "50",
+        "5",
+        "15"
+      ],
+      "answer": 1,
+      "explain": "1 元 = 10 角，5 元 = 50 角。",
+      "id": "g2-ma-0121",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "人民币",
+      "knowledge": "角与分",
+      "difficulty": 1,
+      "stem": "30 角 = ？元",
+      "options": [
+        "3",
+        "30",
+        "13",
+        "300"
+      ],
+      "answer": 0,
+      "explain": "10 角 = 1 元，30 角 = 3 元。",
+      "id": "g2-ma-0122",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "人民币",
+      "knowledge": "人民币换算",
+      "difficulty": 2,
+      "stem": "1 元 2 角 = ？角",
+      "options": [
+        "102",
+        "12",
+        "20",
+        "3"
+      ],
+      "answer": 1,
+      "explain": "1 元 = 10 角，再加 2 角是 12 角。",
+      "id": "g2-ma-0123",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "人民币",
+      "knowledge": "简单计算",
+      "difficulty": 2,
+      "stem": "小明有 10 元，买铅笔用了 3 元 5 角，还剩？",
+      "options": [
+        "6 元 5 分",
+        "7 元 5 角",
+        "6 元",
+        "6 元 5 角"
+      ],
+      "answer": 3,
+      "explain": "10 元 - 3 元 5 角 = 6 元 5 角。",
+      "id": "g2-ma-0124",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "倍的认识",
+      "knowledge": "求一个数的几倍是多少",
+      "difficulty": 2,
+      "stem": "8 的 3 倍是 ？",
+      "options": [
+        "16",
+        "24",
+        "32",
+        "25"
+      ],
+      "answer": 1,
+      "explain": "求 8 的 3 倍，用乘法：8×3=24。",
+      "id": "g2-ma-0125",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "倍的认识",
+      "knowledge": "求一个数的几倍是多少",
+      "difficulty": 2,
+      "stem": "6 的 4 倍是 ？",
+      "options": [
+        "18",
+        "25",
+        "30",
+        "24"
+      ],
+      "answer": 3,
+      "explain": "求 6 的 4 倍，用乘法：6×4=24。",
+      "id": "g2-ma-0126",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "倍的认识",
+      "knowledge": "求一个数的几倍是多少",
+      "difficulty": 2,
+      "stem": "7 的 5 倍是 ？",
+      "options": [
+        "42",
+        "28",
+        "35",
+        "36"
+      ],
+      "answer": 2,
+      "explain": "求 7 的 5 倍，用乘法：7×5=35。",
+      "id": "g2-ma-0127",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "倍的认识",
+      "knowledge": "求一个数的几倍是多少",
+      "difficulty": 2,
+      "stem": "9 的 2 倍是 ？",
+      "options": [
+        "18",
+        "19",
+        "27",
+        "9"
+      ],
+      "answer": 0,
+      "explain": "求 9 的 2 倍，用乘法：9×2=18。",
+      "id": "g2-ma-0128",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "倍的认识",
+      "knowledge": "求一个数是另一个数的几倍",
+      "difficulty": 2,
+      "stem": "24 是 8 的几倍？",
+      "options": [
+        "5",
+        "3",
+        "4",
+        "2"
+      ],
+      "answer": 1,
+      "explain": "求倍数用除法：24÷8=3。",
+      "id": "g2-ma-0129",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "倍的认识",
+      "knowledge": "求一个数是另一个数的几倍",
+      "difficulty": 2,
+      "stem": "18 是 6 的几倍？",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": 0,
+      "explain": "求倍数用除法：18÷6=3。",
+      "id": "g2-ma-0130",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "倍的认识",
+      "knowledge": "求一个数是另一个数的几倍",
+      "difficulty": 2,
+      "stem": "35 是 7 的几倍？",
+      "options": [
+        "4",
+        "5",
+        "7",
+        "6"
+      ],
+      "answer": 1,
+      "explain": "求倍数用除法：35÷7=5。",
+      "id": "g2-ma-0131",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "倍的认识",
+      "knowledge": "求一个数是另一个数的几倍",
+      "difficulty": 2,
+      "stem": "16 是 4 的几倍？",
+      "options": [
+        "3",
+        "6",
+        "5",
+        "4"
+      ],
+      "answer": 3,
+      "explain": "求倍数用除法：16÷4=4。",
+      "id": "g2-ma-0132",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "找规律",
+      "knowledge": "数列规律",
+      "difficulty": 2,
+      "stem": "找规律填数：2, 4, 6, 8, ( )",
+      "options": [
+        "11",
+        "10",
+        "12",
+        "9"
+      ],
+      "answer": 1,
+      "explain": "规律是+2，所以括号里是 10。",
+      "id": "g2-ma-0133",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "找规律",
+      "knowledge": "数列规律",
+      "difficulty": 2,
+      "stem": "找规律填数：5, 10, 15, 20, ( )",
+      "options": [
+        "25",
+        "27",
+        "26",
+        "24"
+      ],
+      "answer": 0,
+      "explain": "规律是+5，所以括号里是 25。",
+      "id": "g2-ma-0134",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "找规律",
+      "knowledge": "数列规律",
+      "difficulty": 2,
+      "stem": "找规律填数：3, 6, 9, 12, ( )",
+      "options": [
+        "17",
+        "14",
+        "16",
+        "15"
+      ],
+      "answer": 3,
+      "explain": "规律是+3，所以括号里是 15。",
+      "id": "g2-ma-0135",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "找规律",
+      "knowledge": "数列规律",
+      "difficulty": 2,
+      "stem": "找规律填数：1, 3, 5, 7, ( )",
+      "options": [
+        "10",
+        "11",
+        "9",
+        "8"
+      ],
+      "answer": 2,
+      "explain": "规律是+2，所以括号里是 9。",
+      "id": "g2-ma-0136",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "找规律",
+      "knowledge": "数列规律",
+      "difficulty": 2,
+      "stem": "找规律填数：20, 18, 16, 14, ( )",
+      "options": [
+        "11",
+        "12",
+        "14",
+        "13"
+      ],
+      "answer": 1,
+      "explain": "规律是-2，所以括号里是 12。",
+      "id": "g2-ma-0137",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "找规律",
+      "knowledge": "数列规律",
+      "difficulty": 2,
+      "stem": "找规律填数：1, 2, 4, 7, 11, ( )",
+      "options": [
+        "16",
+        "17",
+        "18",
+        "15"
+      ],
+      "answer": 0,
+      "explain": "规律是依次 +1、+2、+3、+4、+5，所以括号里是 16。",
+      "id": "g2-ma-0138",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "解决问题",
+      "knowledge": "乘法解决实际问题",
+      "difficulty": 2,
+      "stem": "每盒有 6 个鸡蛋，4 盒一共有多少个？",
+      "options": [
+        "12 个",
+        "10 个",
+        "24 个",
+        "20 个"
+      ],
+      "answer": 2,
+      "explain": "6×4=24（个）。",
+      "id": "g2-ma-0139",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "解决问题",
+      "knowledge": "除法解决实际问题",
+      "difficulty": 2,
+      "stem": "有 28 个苹果，平均分给 4 个小朋友，每人分几个？",
+      "options": [
+        "7 个",
+        "6 个",
+        "8 个",
+        "24 个"
+      ],
+      "answer": 0,
+      "explain": "28÷4=7（个）。",
+      "id": "g2-ma-0140",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "解决问题",
+      "knowledge": "减法解决实际问题",
+      "difficulty": 2,
+      "stem": "一本故事书 35 页，小红看了 18 页，还剩多少页没看？",
+      "options": [
+        "27 页",
+        "17 页",
+        "53 页",
+        "16 页"
+      ],
+      "answer": 1,
+      "explain": "35-18=17（页）。",
+      "id": "g2-ma-0141",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "解决问题",
+      "knowledge": "比多比少",
+      "difficulty": 2,
+      "stem": "二（1）班有男生 22 人，女生比男生多 5 人，女生有多少人？",
+      "options": [
+        "17 人",
+        "25 人",
+        "28 人",
+        "27 人"
+      ],
+      "answer": 3,
+      "explain": "22+5=27（人）。",
+      "id": "g2-ma-0142",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "解决问题",
+      "knowledge": "连加连减",
+      "difficulty": 2,
+      "stem": "停车场有 45 辆车，开走了 27 辆，又开来 16 辆，现在有多少辆？",
+      "options": [
+        "24 辆",
+        "36 辆",
+        "88 辆",
+        "34 辆"
+      ],
+      "answer": 3,
+      "explain": "45-27+16=34（辆）。",
+      "id": "g2-ma-0143",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "解决问题",
+      "knowledge": "乘法解决实际问题",
+      "difficulty": 2,
+      "stem": "一支钢笔 8 元，买 5 支要多少元？",
+      "options": [
+        "13 元",
+        "35 元",
+        "40 元",
+        "45 元"
+      ],
+      "answer": 2,
+      "explain": "8×5=40（元）。",
+      "id": "g2-ma-0144",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "解决问题",
+      "knowledge": "除法解决实际问题",
+      "difficulty": 2,
+      "stem": "有 30 名同学去划船，每条船坐 6 人，需要几条船？",
+      "options": [
+        "5 条",
+        "4 条",
+        "6 条",
+        "24 条"
+      ],
+      "answer": 0,
+      "explain": "30÷6=5（条）。",
+      "id": "g2-ma-0145",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "解决问题",
+      "knowledge": "乘法解决实际问题",
+      "difficulty": 2,
+      "stem": "妈妈买了 3 千克苹果，每千克 6 元，一共花了多少元？",
+      "options": [
+        "18 元",
+        "21 元",
+        "12 元",
+        "9 元"
+      ],
+      "answer": 0,
+      "explain": "3×6=18（元）。",
+      "id": "g2-ma-0146",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "认识角",
+      "knowledge": "角的大小",
+      "difficulty": 1,
+      "stem": "一个直角是多少度？",
+      "options": [
+        "180°",
+        "45°",
+        "90°",
+        "60°"
+      ],
+      "answer": 2,
+      "explain": "直角是 90°。",
+      "id": "g2-ma-0147",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "认识角",
+      "knowledge": "角的大小",
+      "difficulty": 2,
+      "stem": "三角尺上最大的角是（ ）。",
+      "options": [
+        "锐角",
+        "钝角",
+        "平角",
+        "直角"
+      ],
+      "answer": 3,
+      "explain": "三角尺上最大的角是直角。",
+      "id": "g2-ma-0148",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "认识图形",
+      "knowledge": "长方形与正方形",
+      "difficulty": 1,
+      "stem": "正方形有几条边？",
+      "options": [
+        "3 条",
+        "6 条",
+        "4 条",
+        "5 条"
+      ],
+      "answer": 2,
+      "explain": "正方形有 4 条边，且四条边都相等。",
+      "id": "g2-ma-0149",
+      "grade": 2,
+      "subject": "math"
+    },
+    {
+      "unit": "认识图形",
+      "knowledge": "观察物体",
+      "difficulty": 2,
+      "stem": "从正面观察一个长方体，最多能看到几个面？",
+      "options": [
+        "3 个",
+        "2 个",
+        "6 个",
+        "1 个"
+      ],
+      "answer": 3,
+      "explain": "从正面观察长方体只能看到正对着的那一个面。",
+      "id": "g2-ma-0150",
+      "grade": 2,
+      "subject": "math"
+    }
   ]
 }

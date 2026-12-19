@@ -1,0 +1,488 @@
+{
+  "questions": [
+    {
+      "id": "g2-sc-0001",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们的地球家园",
+      "knowledge": "太阳的位置",
+      "difficulty": 1,
+      "stem": "太阳每天从哪个方向升起？",
+      "options": [
+        "北边",
+        "东边",
+        "西边",
+        "南边"
+      ],
+      "answer": 1,
+      "explain": "太阳从东边升起，从西边落下。"
+    },
+    {
+      "id": "g2-sc-0002",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们的地球家园",
+      "knowledge": "月亮",
+      "difficulty": 1,
+      "stem": "月亮本身会发光吗？",
+      "options": [
+        "不会，它是透明的",
+        "不会，它反射太阳光",
+        "会，它会自己发热发光",
+        "会，它是一颗恒星"
+      ],
+      "answer": 1,
+      "explain": "月亮自己不发光，我们看到的月光是它反射的太阳光。"
+    },
+    {
+      "id": "g2-sc-0003",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们的地球家园",
+      "knowledge": "天气现象",
+      "difficulty": 1,
+      "stem": "下面哪一种是天气现象？",
+      "options": [
+        "树叶",
+        "下雨",
+        "石头",
+        "桌子"
+      ],
+      "answer": 1,
+      "explain": "下雨、刮风、打雷、下雪都是天气现象。"
+    },
+    {
+      "id": "g2-sc-0004",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们的地球家园",
+      "knowledge": "观察天气",
+      "difficulty": 2,
+      "stem": "风向标是用来测量什么的？",
+      "options": [
+        "风力大小",
+        "雨量",
+        "风向",
+        "气温"
+      ],
+      "answer": 2,
+      "explain": "风向标可以告诉我们风是从哪个方向吹来的。"
+    },
+    {
+      "id": "g2-sc-0005",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们的地球家园",
+      "knowledge": "测量气温",
+      "difficulty": 2,
+      "stem": "测量一天的气温，温度计应该放在哪里？",
+      "options": [
+        "口袋里",
+        "太阳直射的阳光下",
+        "室外阴凉、通风的地方",
+        "被窝里"
+      ],
+      "answer": 2,
+      "explain": "气温要在室外阴凉通风的地方测量，太阳直射会使读数偏高。"
+    },
+    {
+      "id": "g2-sc-0006",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们的地球家园",
+      "knowledge": "季节",
+      "difficulty": 1,
+      "stem": "一年四季按顺序是哪四个季节？",
+      "options": [
+        "冬、春、秋、夏",
+        "春、夏、秋、冬",
+        "夏、春、秋、冬",
+        "春、秋、夏、冬"
+      ],
+      "answer": 1,
+      "explain": "一年有四季，顺序是春夏秋冬。"
+    },
+    {
+      "id": "g2-sc-0007",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们的地球家园",
+      "knowledge": "太阳的位置",
+      "difficulty": 2,
+      "stem": "一天中，太阳在天空中的位置变化方向是？",
+      "options": [
+        "西→南→东",
+        "南→东→北",
+        "东→南→西",
+        "东→北→西"
+      ],
+      "answer": 2,
+      "explain": "太阳从东边升起，中午在南方，傍晚从西边落下。"
+    },
+    {
+      "id": "g2-sc-0008",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们的地球家园",
+      "knowledge": "土壤",
+      "difficulty": 2,
+      "stem": "蚯蚓喜欢生活在什么样的环境里？",
+      "options": [
+        "潮湿、疏松的土壤里",
+        "石头上",
+        "干燥的沙子里",
+        "结冰的土地里"
+      ],
+      "answer": 0,
+      "explain": "蚯蚓喜欢阴暗、潮湿、疏松的土壤。"
+    },
+    {
+      "id": "g2-sc-0009",
+      "grade": 2,
+      "subject": "science",
+      "unit": "材料",
+      "knowledge": "天然材料",
+      "difficulty": 2,
+      "stem": "下面哪种材料是天然材料？",
+      "options": [
+        "木头",
+        "玻璃",
+        "人造革",
+        "塑料"
+      ],
+      "answer": 0,
+      "explain": "木头可以直接从大自然中获得，是天然材料；塑料、玻璃、人造革都是人造材料。"
+    },
+    {
+      "id": "g2-sc-0010",
+      "grade": 2,
+      "subject": "science",
+      "unit": "材料",
+      "knowledge": "材料的性质",
+      "difficulty": 2,
+      "stem": "下面哪种材料做的碗最怕摔？",
+      "options": [
+        "陶瓷",
+        "塑料",
+        "木头",
+        "不锈钢"
+      ],
+      "answer": 0,
+      "explain": "陶瓷很硬但很脆，掉在地上容易摔碎。"
+    },
+    {
+      "id": "g2-sc-0011",
+      "grade": 2,
+      "subject": "science",
+      "unit": "材料",
+      "knowledge": "材料的用途",
+      "difficulty": 2,
+      "stem": "为什么电线外面要包一层塑料？",
+      "options": [
+        "塑料不容易导电，能保护人不触电",
+        "塑料很便宜",
+        "塑料很重",
+        "塑料很硬"
+      ],
+      "answer": 0,
+      "explain": "塑料是绝缘体，不容易导电，包在电线外面可以防止触电。"
+    },
+    {
+      "id": "g2-sc-0012",
+      "grade": 2,
+      "subject": "science",
+      "unit": "磁铁",
+      "knowledge": "磁铁能吸什么",
+      "difficulty": 1,
+      "stem": "下面哪个物体能被磁铁吸引？",
+      "options": [
+        "塑料尺",
+        "纸片",
+        "木棒",
+        "铁钉"
+      ],
+      "answer": 3,
+      "explain": "磁铁能吸引铁、钴、镍等材料做的东西，铁钉能被磁铁吸住。"
+    },
+    {
+      "id": "g2-sc-0013",
+      "grade": 2,
+      "subject": "science",
+      "unit": "磁铁",
+      "knowledge": "磁极",
+      "difficulty": 1,
+      "stem": "一块磁铁有几个磁极？",
+      "options": [
+        "1 个",
+        "2 个",
+        "3 个",
+        "4 个"
+      ],
+      "answer": 1,
+      "explain": "磁铁有两个磁极：南极（S）和北极（N）。"
+    },
+    {
+      "id": "g2-sc-0014",
+      "grade": 2,
+      "subject": "science",
+      "unit": "磁铁",
+      "knowledge": "磁极间的相互作用",
+      "difficulty": 2,
+      "stem": "两个磁铁的北极（N 极）相互靠近时，会怎样？",
+      "options": [
+        "互相排斥",
+        "互相吸引",
+        "粘在一起",
+        "没有变化"
+      ],
+      "answer": 0,
+      "explain": "同名磁极相互排斥，异名磁极相互吸引。"
+    },
+    {
+      "id": "g2-sc-0015",
+      "grade": 2,
+      "subject": "science",
+      "unit": "磁铁",
+      "knowledge": "指南针",
+      "difficulty": 2,
+      "stem": "指南针总是指向南北方向，指南的一端是什么极？",
+      "options": [
+        "东极",
+        "南极（S 极）",
+        "西极",
+        "北极（N 极）"
+      ],
+      "answer": 1,
+      "explain": "指南针指南的一端叫南极（S 极），指北的一端叫北极（N 极）。"
+    },
+    {
+      "id": "g2-sc-0016",
+      "grade": 2,
+      "subject": "science",
+      "unit": "磁铁",
+      "knowledge": "磁铁的应用",
+      "difficulty": 2,
+      "stem": "用磁铁把铁钉从一堆木屑里吸出来，利用了磁铁的什么性质？",
+      "options": [
+        "能吸引铁",
+        "很硬",
+        "会发热",
+        "能发光"
+      ],
+      "answer": 0,
+      "explain": "磁铁能吸引铁钉，却不能吸引木屑，所以能把它们分开。"
+    },
+    {
+      "id": "g2-sc-0017",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "身体的结构",
+      "difficulty": 1,
+      "stem": "人的身体外部可以分为哪几部分？",
+      "options": [
+        "头、颈、躯干、四肢",
+        "眼、耳、口、鼻",
+        "头、手、脚",
+        "上身、下身"
+      ],
+      "answer": 0,
+      "explain": "从外部看，人的身体由头、颈、躯干和四肢组成。"
+    },
+    {
+      "id": "g2-sc-0018",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "感觉器官",
+      "difficulty": 1,
+      "stem": "我们主要用什么器官看东西？",
+      "options": [
+        "眼睛",
+        "耳朵",
+        "舌头",
+        "鼻子"
+      ],
+      "answer": 0,
+      "explain": "眼睛是视觉器官，帮助我们看见周围的世界。"
+    },
+    {
+      "id": "g2-sc-0019",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "感觉器官",
+      "difficulty": 1,
+      "stem": "耳朵的主要作用是什么？",
+      "options": [
+        "闻气味",
+        "看东西",
+        "听声音",
+        "尝味道"
+      ],
+      "answer": 2,
+      "explain": "耳朵是听觉器官，能听到各种声音。"
+    },
+    {
+      "id": "g2-sc-0020",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "皮肤",
+      "difficulty": 2,
+      "stem": "皮肤有什么作用？",
+      "options": [
+        "指挥大脑",
+        "感觉冷热和触碰，保护身体",
+        "产生血液",
+        "帮助呼吸"
+      ],
+      "answer": 1,
+      "explain": "皮肤能感受冷热、疼痛和触摸，还能保护身体内部。"
+    },
+    {
+      "id": "g2-sc-0021",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "保护耳朵",
+      "difficulty": 2,
+      "stem": "听到很大的声音时，保护耳朵的正确做法是？",
+      "options": [
+        "张开嘴或捂住耳朵",
+        "用硬物掏耳朵",
+        "更大声地喊回去",
+        "把耳朵贴在音箱上"
+      ],
+      "answer": 0,
+      "explain": "遇到巨响要迅速张开嘴或捂住耳朵，避免震伤鼓膜。"
+    },
+    {
+      "id": "g2-sc-0022",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "观察动物",
+      "difficulty": 2,
+      "stem": "观察蜗牛时，它靠身体的哪部分爬行？",
+      "options": [
+        "壳",
+        "嘴",
+        "腹足",
+        "触角"
+      ],
+      "answer": 2,
+      "explain": "蜗牛靠腹部扁平的腹足慢慢爬行。"
+    },
+    {
+      "id": "g2-sc-0023",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "观察动物",
+      "difficulty": 2,
+      "stem": "观察完小动物后，正确的做法是什么？",
+      "options": [
+        "随手扔掉",
+        "把它们放回大自然",
+        "带回家关起来",
+        "弄死它们"
+      ],
+      "answer": 1,
+      "explain": "观察小动物要爱护它们，观察结束后放回适合它们生活的地方。"
+    },
+    {
+      "id": "g2-sc-0024",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "观察动物",
+      "difficulty": 2,
+      "stem": "蚂蚁的身体可以分为几部分？",
+      "options": [
+        "头和尾两部分",
+        "四部分",
+        "头、胸、腹三部分",
+        "一部分"
+      ],
+      "answer": 2,
+      "explain": "蚂蚁的身体由头、胸、腹三部分组成，胸部有三对足。"
+    },
+    {
+      "id": "g2-sc-0025",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "观察植物",
+      "difficulty": 2,
+      "stem": "植物生长最需要下面哪一组条件？",
+      "options": [
+        "阳光、水、空气和土壤",
+        "只需要浇水",
+        "只需要阳光",
+        "只需要泥土"
+      ],
+      "answer": 0,
+      "explain": "植物的生长需要阳光、空气、水分和养料。"
+    },
+    {
+      "id": "g2-sc-0026",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "光和影子",
+      "difficulty": 2,
+      "stem": "用手电筒照手，墙上出现手影，这是因为光被手怎么样了？",
+      "options": [
+        "吃掉了",
+        "放大了",
+        "挡住了",
+        "变弯了"
+      ],
+      "answer": 2,
+      "explain": "光沿直线传播，被手挡住后，墙上的手影区域照不到光，就形成了影子。"
+    },
+    {
+      "id": "g2-sc-0027",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "保护牙齿",
+      "difficulty": 2,
+      "stem": "我们吃苹果时，首先用哪里的牙齿咬？",
+      "options": [
+        "牙龈",
+        "门牙（前牙）",
+        "磨牙（后牙）",
+        "舌头"
+      ],
+      "answer": 1,
+      "explain": "门牙用来切咬食物，磨牙用来咀嚼、磨碎食物。"
+    },
+    {
+      "id": "g2-sc-0028",
+      "grade": 2,
+      "subject": "science",
+      "unit": "我们自己",
+      "knowledge": "健康生活",
+      "difficulty": 2,
+      "stem": "保护眼睛，下面哪种做法是正确的？",
+      "options": [
+        "躺在床上长时间看手机",
+        "看书时眼睛离书本大约一尺，看一会儿休息一下",
+        "用手使劲揉眼睛",
+        "在昏暗的光线下看书"
+      ],
+      "answer": 1,
+      "explain": "良好的用眼习惯能保护视力，看书姿势要端正，注意休息。"
+    }
+  ],
+  "meta": {
+    "grade": 2,
+    "subject": "science",
+    "subjectName": "科学",
+    "textbook": "教科版",
+    "count": 28,
+    "note": "人工编写覆盖教科版二年级上、下册主要单元（地球家园、材料、磁铁、我们自己）。"
+  }
+}

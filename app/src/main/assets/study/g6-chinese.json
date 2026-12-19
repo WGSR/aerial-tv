@@ -1,0 +1,641 @@
+{
+  "questions": [
+    {
+      "id": "g6-cn-0001",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "字词",
+      "knowledge": "字音",
+      "difficulty": 1,
+      "stem": "“炽热”的“炽”正确读音是？",
+      "options": [
+        "chì",
+        "zhǐ",
+        "chī",
+        "zhì"
+      ],
+      "answer": 0,
+      "explain": "“炽热”读 chì rè。"
+    },
+    {
+      "id": "g6-cn-0002",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "字词",
+      "knowledge": "字音",
+      "difficulty": 2,
+      "stem": "“蜷缩”的“蜷”正确读音是？",
+      "options": [
+        "quān",
+        "quán",
+        "juǎn",
+        "juàn"
+      ],
+      "answer": 1,
+      "explain": "“蜷缩”读 quán suō，指弯着身体缩起来。"
+    },
+    {
+      "id": "g6-cn-0003",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "字词",
+      "knowledge": "字音",
+      "difficulty": 2,
+      "stem": "“吞噬”的“噬”正确读音是？",
+      "options": [
+        "shí",
+        "shì",
+        "sì",
+        "zhé"
+      ],
+      "answer": 1,
+      "explain": "“吞噬”读 tūn shì，意思是吞吃掉。"
+    },
+    {
+      "id": "g6-cn-0004",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "字词",
+      "knowledge": "字音",
+      "difficulty": 2,
+      "stem": "“瞻仰”的“瞻”正确读音是？",
+      "options": [
+        "zān",
+        "shàn",
+        "zhān",
+        "zhǎn"
+      ],
+      "answer": 2,
+      "explain": "“瞻仰”读 zhān yǎng，指恭敬地看。"
+    },
+    {
+      "id": "g6-cn-0005",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "字词",
+      "knowledge": "字音",
+      "difficulty": 2,
+      "stem": "“磅礴”的“磅”正确读音是？",
+      "options": [
+        "páng",
+        "bàng",
+        "bǎng",
+        "pāng"
+      ],
+      "answer": 0,
+      "explain": "“磅礴”读 páng bó，形容气势盛大。"
+    },
+    {
+      "id": "g6-cn-0006",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "词语",
+      "knowledge": "成语理解",
+      "difficulty": 1,
+      "stem": "“全神贯注”的意思是什么？",
+      "options": [
+        "做什么事都不认真",
+        "眼睛到处乱看",
+        "精神非常疲惫",
+        "全部精神集中在一点上"
+      ],
+      "answer": 3,
+      "explain": "“全神贯注”形容注意力高度集中。"
+    },
+    {
+      "id": "g6-cn-0007",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "词语",
+      "knowledge": "成语理解",
+      "difficulty": 2,
+      "stem": "“别出心裁”中的“裁”是什么意思？",
+      "options": [
+        "裁判",
+        "设计、筹划",
+        "减少",
+        "剪开"
+      ],
+      "answer": 1,
+      "explain": "“别出心裁”指独创一格、与众不同，“裁”是设计、筹划的意思。"
+    },
+    {
+      "id": "g6-cn-0008",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "词语",
+      "knowledge": "成语理解",
+      "difficulty": 2,
+      "stem": "“技高一筹”中的“筹”是什么意思？",
+      "options": [
+        "筹码，这里指高出一截",
+        "计算",
+        "想办法",
+        "筹备"
+      ],
+      "answer": 0,
+      "explain": "“技高一筹”指技术高人一等，“筹”是筹码，引申为高出一截。"
+    },
+    {
+      "id": "g6-cn-0009",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "词语",
+      "knowledge": "字形",
+      "difficulty": 2,
+      "stem": "下面词语中没有错别字的一项是？",
+      "options": [
+        "走头无路",
+        "迫不急待",
+        "弄虚作假",
+        "一愁莫展"
+      ],
+      "answer": 2,
+      "explain": "应为“迫不及待”“走投无路”“一筹莫展”。"
+    },
+    {
+      "id": "g6-cn-0010",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "词语",
+      "knowledge": "成语理解",
+      "difficulty": 2,
+      "stem": "“惟妙惟肖”常用来形容什么？",
+      "options": [
+        "做事十分小心",
+        "模仿或描绘得非常逼真",
+        "说话声音很小",
+        "动作非常缓慢"
+      ],
+      "answer": 1,
+      "explain": "“惟妙惟肖”形容描写或模仿得非常逼真。"
+    },
+    {
+      "id": "g6-cn-0011",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗背诵",
+      "difficulty": 1,
+      "stem": "《宿建德江》中“野旷天低树”的下一句是什么？",
+      "options": [
+        "日暮客愁新",
+        "月落乌啼霜满天",
+        "江清月近人",
+        "移舟泊烟渚"
+      ],
+      "answer": 2,
+      "explain": "移舟泊烟渚，日暮客愁新。野旷天低树，江清月近人。"
+    },
+    {
+      "id": "g6-cn-0012",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗背诵",
+      "difficulty": 1,
+      "stem": "《六月二十七日望湖楼醉书》中“卷地风来忽吹散”的下一句是什么？",
+      "options": [
+        "白雨跳珠乱入船",
+        "黑云翻墨未遮山",
+        "接天莲叶无穷碧",
+        "望湖楼下水如天"
+      ],
+      "answer": 3,
+      "explain": "卷地风来忽吹散，望湖楼下水如天。"
+    },
+    {
+      "id": "g6-cn-0013",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗背诵",
+      "difficulty": 1,
+      "stem": "《西江月·夜行黄沙道中》中“稻花香里说丰年”的下一句是什么？",
+      "options": [
+        "清风半夜鸣蝉",
+        "明月别枝惊鹊",
+        "听取蛙声一片",
+        "路转溪桥忽见"
+      ],
+      "answer": 2,
+      "explain": "稻花香里说丰年，听取蛙声一片。"
+    },
+    {
+      "id": "g6-cn-0014",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗背诵",
+      "difficulty": 1,
+      "stem": "《七律·长征》中“红军不怕远征难”的下一句是什么？",
+      "options": [
+        "金沙水拍云崖暖",
+        "万水千山只等闲",
+        "五岭逶迤腾细浪",
+        "三军过后尽开颜"
+      ],
+      "answer": 1,
+      "explain": "红军不怕远征难，万水千山只等闲。"
+    },
+    {
+      "id": "g6-cn-0015",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗背诵",
+      "difficulty": 1,
+      "stem": "《浪淘沙（其一）》中“九曲黄河万里沙”的下一句是什么？",
+      "options": [
+        "千里莺啼绿映红",
+        "浪淘风簸自天涯",
+        "同到牵牛织女家",
+        "如今直上银河去"
+      ],
+      "answer": 1,
+      "explain": "九曲黄河万里沙，浪淘风簸自天涯。"
+    },
+    {
+      "id": "g6-cn-0016",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗背诵",
+      "difficulty": 1,
+      "stem": "《石灰吟》中“千锤万凿出深山”的下一句是什么？",
+      "options": [
+        "粉骨碎身浑不怕",
+        "要留清白在人间",
+        "烈火焚烧若等闲",
+        "任尔东西南北风"
+      ],
+      "answer": 2,
+      "explain": "千锤万凿出深山，烈火焚烧若等闲。"
+    },
+    {
+      "id": "g6-cn-0017",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗背诵",
+      "difficulty": 2,
+      "stem": "《己亥杂诗》中“我劝天公重抖擞”的下一句是什么？",
+      "options": [
+        "落红不是无情物",
+        "万马齐喑究可哀",
+        "不拘一格降人材",
+        "九州生气恃风雷"
+      ],
+      "answer": 2,
+      "explain": "我劝天公重抖擞，不拘一格降人材。"
+    },
+    {
+      "id": "g6-cn-0018",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "古诗背诵",
+      "difficulty": 2,
+      "stem": "《书湖阴先生壁》中“一水护田将绿绕”的下一句是什么？",
+      "options": [
+        "山重水复疑无路",
+        "茅檐长扫净无苔",
+        "花木成畦手自栽",
+        "两山排闼送青来"
+      ],
+      "answer": 3,
+      "explain": "一水护田将绿绕，两山排闼送青来。"
+    },
+    {
+      "id": "g6-cn-0019",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "作者",
+      "difficulty": 1,
+      "stem": "《石灰吟》的作者是谁？",
+      "options": [
+        "苏轼",
+        "郑燮",
+        "于谦",
+        "王安石"
+      ],
+      "answer": 2,
+      "explain": "《石灰吟》是明代于谦写的托物言志诗。"
+    },
+    {
+      "id": "g6-cn-0020",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "作者",
+      "difficulty": 1,
+      "stem": "《竹石》的作者是谁？",
+      "options": [
+        "郑燮",
+        "杜甫",
+        "李贺",
+        "于谦"
+      ],
+      "answer": 0,
+      "explain": "《竹石》是清代郑燮（郑板桥）的作品。"
+    },
+    {
+      "id": "g6-cn-0021",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "作者",
+      "difficulty": 2,
+      "stem": "《马诗》的作者是谁？",
+      "options": [
+        "李贺",
+        "王维",
+        "李白",
+        "白居易"
+      ],
+      "answer": 0,
+      "explain": "《马诗》是唐代诗人李贺所作。"
+    },
+    {
+      "id": "g6-cn-0022",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "作者",
+      "difficulty": 1,
+      "stem": "《七律·长征》的作者是谁？",
+      "options": [
+        "毛泽东",
+        "鲁迅",
+        "周恩来",
+        "老舍"
+      ],
+      "answer": 0,
+      "explain": "《七律·长征》是毛泽东在长征途中写下的诗篇。"
+    },
+    {
+      "id": "g6-cn-0023",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "文言文",
+      "difficulty": 2,
+      "stem": "《两小儿辩日》选自下面哪部作品？",
+      "options": [
+        "《孟子》",
+        "《列子》",
+        "《论语》",
+        "《史记》"
+      ],
+      "answer": 1,
+      "explain": "《两小儿辩日》选自《列子·汤问》。"
+    },
+    {
+      "id": "g6-cn-0024",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "文言文",
+      "difficulty": 2,
+      "stem": "《伯牙鼓琴》中“巍巍乎若太山”的“若”是什么意思？",
+      "options": [
+        "你",
+        "如果",
+        "左右",
+        "像"
+      ],
+      "answer": 3,
+      "explain": "“巍巍乎若太山”意思是高峻的样子像泰山，“若”是像。"
+    },
+    {
+      "id": "g6-cn-0025",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "古诗文",
+      "knowledge": "文言文",
+      "difficulty": 1,
+      "stem": "《学弈》这个故事告诉我们什么道理？",
+      "options": [
+        "做事越慢越好",
+        "学习要靠运气",
+        "下棋需要很好的体力",
+        "学习要专心致志，不能三心二意"
+      ],
+      "answer": 3,
+      "explain": "《学弈》通过两人学棋的不同结果，说明学习必须专心致志。"
+    },
+    {
+      "id": "g6-cn-0026",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "名著",
+      "knowledge": "作家作品",
+      "difficulty": 1,
+      "stem": "《少年闰土》选自鲁迅的哪篇小说？",
+      "options": [
+        "《故乡》",
+        "《阿Q正传》",
+        "《狂人日记》",
+        "《社戏》"
+      ],
+      "answer": 0,
+      "explain": "《少年闰土》节选自鲁迅的小说《故乡》。"
+    },
+    {
+      "id": "g6-cn-0027",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "名著",
+      "knowledge": "作家作品",
+      "difficulty": 2,
+      "stem": "《好的故事》的作者是谁？",
+      "options": [
+        "老舍",
+        "朱自清",
+        "沈从文",
+        "鲁迅"
+      ],
+      "answer": 3,
+      "explain": "《好的故事》是鲁迅的散文诗，选自散文诗集《野草》。"
+    },
+    {
+      "id": "g6-cn-0028",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "名著",
+      "knowledge": "作家作品",
+      "difficulty": 1,
+      "stem": "《草原》和《北京的春节》的作者是谁？",
+      "options": [
+        "老舍",
+        "宗璞",
+        "朱自清",
+        "鲁迅"
+      ],
+      "answer": 0,
+      "explain": "《草原》《北京的春节》都是老舍先生的作品。"
+    },
+    {
+      "id": "g6-cn-0029",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "名著",
+      "knowledge": "作家作品",
+      "difficulty": 1,
+      "stem": "《匆匆》的作者是谁？",
+      "options": [
+        "老舍",
+        "史铁生",
+        "朱自清",
+        "沈从文"
+      ],
+      "answer": 2,
+      "explain": "《匆匆》是朱自清的一篇散文。"
+    },
+    {
+      "id": "g6-cn-0030",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "名著",
+      "knowledge": "作家作品",
+      "difficulty": 2,
+      "stem": "《童年》的作者是谁？",
+      "options": [
+        "拉格洛芙",
+        "马克·吐温",
+        "高尔基",
+        "笛福"
+      ],
+      "answer": 2,
+      "explain": "《童年》是苏联作家高尔基的自传体小说。"
+    },
+    {
+      "id": "g6-cn-0031",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "名著",
+      "knowledge": "作家作品",
+      "difficulty": 2,
+      "stem": "《鲁滨逊漂流记》的作者是谁？",
+      "options": [
+        "马克·吐温",
+        "笛福",
+        "高尔基",
+        "安徒生"
+      ],
+      "answer": 1,
+      "explain": "《鲁滨逊漂流记》是英国作家笛福的长篇小说。"
+    },
+    {
+      "id": "g6-cn-0032",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "名著",
+      "knowledge": "作家作品",
+      "difficulty": 2,
+      "stem": "《汤姆·索亚历险记》的作者是谁？",
+      "options": [
+        "笛福",
+        "拉格洛芙",
+        "高尔基",
+        "马克·吐温"
+      ],
+      "answer": 3,
+      "explain": "《汤姆·索亚历险记》是美国作家马克·吐温的作品。"
+    },
+    {
+      "id": "g6-cn-0033",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "名著",
+      "knowledge": "作家作品",
+      "difficulty": 2,
+      "stem": "《骑鹅旅行记》的作者是谁？",
+      "options": [
+        "马克·吐温",
+        "高尔基",
+        "塞尔玛·拉格洛芙",
+        "笛福"
+      ],
+      "answer": 2,
+      "explain": "《骑鹅旅行记》是瑞典女作家塞尔玛·拉格洛芙的作品。"
+    },
+    {
+      "id": "g6-cn-0034",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "课文",
+      "knowledge": "课文理解",
+      "difficulty": 1,
+      "stem": "《只有一个地球》这篇课文告诉我们什么？",
+      "options": [
+        "要珍惜资源、保护地球",
+        "不必节约资源",
+        "地球非常大，用不完",
+        "其他星球都可以住人"
+      ],
+      "answer": 0,
+      "explain": "课文从地球的渺小、资源有限等方面说明我们要精心保护地球。"
+    },
+    {
+      "id": "g6-cn-0035",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "课文",
+      "knowledge": "课文理解",
+      "difficulty": 2,
+      "stem": "《狼牙山五壮士》讲述的是哪个历史时期的故事？",
+      "options": [
+        "新中国成立以后",
+        "清朝末年",
+        "抗日战争时期",
+        "解放战争时期"
+      ],
+      "answer": 2,
+      "explain": "课文讲述了抗日战争时期五位壮士英勇跳崖的故事。"
+    },
+    {
+      "id": "g6-cn-0036",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "课文",
+      "knowledge": "课文理解",
+      "difficulty": 1,
+      "stem": "《开国大典》描写的是哪一天的情景？",
+      "options": [
+        "1978 年 12 月 18 日",
+        "1945 年 8 月 15 日",
+        "1921 年 7 月 1 日",
+        "1949 年 10 月 1 日"
+      ],
+      "answer": 3,
+      "explain": "1949 年 10 月 1 日，中华人民共和国中央人民政府成立，举行了开国大典。"
+    },
+    {
+      "id": "g6-cn-0037",
+      "grade": 6,
+      "subject": "chinese",
+      "unit": "课文",
+      "knowledge": "课文理解",
+      "difficulty": 2,
+      "stem": "《竹节人》中，竹节人是用什么做成的？",
+      "options": [
+        "塑料和铁丝",
+        "木头和钉子",
+        "毛笔杆和线",
+        "竹子和布"
+      ],
+      "answer": 2,
+      "explain": "课文里的竹节人是用毛笔杆锯成一截截，用线穿起来做成的。"
+    }
+  ],
+  "meta": {
+    "grade": 6,
+    "subject": "chinese",
+    "subjectName": "语文",
+    "textbook": "人教版（统编）",
+    "count": 37,
+    "note": "人工编写覆盖统编六年级上、下册字词、古诗文、名著与重点课文。"
+  }
+}
