@@ -78,4 +78,27 @@
     <string name="study_set_admin_ask">Tap Activate in the system window.</string>
     <string name="study_set_admin_failed">This system offers no device administrator.</string>
     <string name="study_guard_admin_explain">Stops the study app from being uninstalled by accident or by a child.</string>
+
+    <!-- Standalone Memory Match game (not tied to questions). -->
+    <string name="memory_title">Memory Match</string>
+    <string name="study_memory_free">Memory Match (free play)</string>
+    <string name="memory_wp_hint">Flip two matching cards and train your memory. No questions.</string>
+    <string name="memory_open">Play</string>
+    <string name="memory_level_easy">Easy</string>
+    <string name="memory_level_normal">Normal</string>
+    <string name="memory_level_hard">Challenge</string>
+    <string name="memory_moves">Moves</string>
+    <string name="memory_pairs">Pairs</string>
+    <string name="memory_time">Time</string>
+    <string name="memory_best">Best</string>
+    <string name="memory_best_none">None yet</string>
+    <string name="memory_best_fmt">%1$d moves · %2$s</string>
+    <string name="memory_restart">Restart</string>
+    <string name="memory_back">Back</string>
+    <string name="memory_done_title">All matched!</string>
+    <string name="memory_done_stats">%1$d moves · %2$s</string>
+    <string name="memory_new_record">New record!</string>
+    <string name="memory_play_again">Play again</string>
+    <string name="memory_next_level">Next difficulty</string>
+    <string name="memory_preview_count">Memorize the cards · %1$d</string>
 </resources>

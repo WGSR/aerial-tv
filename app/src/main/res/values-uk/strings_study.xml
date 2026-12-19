@@ -76,4 +76,27 @@
     <string name="study_set_admin_ask">Натисніть «Активувати» в системному вікні.</string>
     <string name="study_set_admin_failed">У цій системі немає адміністраторів пристрою.</string>
     <string name="study_guard_admin_explain">Не дає випадково або дитячими руками видалити навчальний застосунок.</string>
+
+    <!-- Standalone Memory Match game (not tied to questions). -->
+    <string name="memory_title">Знайди пару</string>
+    <string name="study_memory_free">Знайди пару · Вільна гра</string>
+    <string name="memory_wp_hint">Перевертайте дві однакові картки й тренуйте пам’ять. Без запитань.</string>
+    <string name="memory_open">Грати</string>
+    <string name="memory_level_easy">Легко</string>
+    <string name="memory_level_normal">Звичайно</string>
+    <string name="memory_level_hard">Складно</string>
+    <string name="memory_moves">Ходи</string>
+    <string name="memory_pairs">Пари</string>
+    <string name="memory_time">Час</string>
+    <string name="memory_best">Найкращий</string>
+    <string name="memory_best_none">Ще немає</string>
+    <string name="memory_best_fmt">%1$d ходів · %2$s</string>
+    <string name="memory_restart">Заново</string>
+    <string name="memory_back">Назад</string>
+    <string name="memory_done_title">Усі пари знайдено!</string>
+    <string name="memory_done_stats">%1$d ходів · %2$s</string>
+    <string name="memory_new_record">Новий рекорд!</string>
+    <string name="memory_play_again">Ще раз</string>
+    <string name="memory_next_level">Інший рівень</string>
+    <string name="memory_preview_count">Запам’ятайте картки · %1$d</string>
 </resources>

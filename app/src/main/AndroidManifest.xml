@@ -135,6 +135,16 @@
             android:screenOrientation="landscape"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density" />
 
+        <!-- Memory Match (fork addition): a memory game inside Aerial Study, not tied to
+             questions and not a separate launcher app. -->
+        <activity
+            android:name=".ui.study.MemoryActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density" />
+
         <activity
             android:name=".ui.study.StudyActivity"
             android:exported="false"

@@ -78,4 +78,27 @@
     <string name="study_set_admin_ask">请在系统弹窗中点击「激活」。</string>
     <string name="study_set_admin_failed">该系统不支持设备管理员。</string>
     <string name="study_guard_admin_explain">防止学习应用被误删或被孩子直接卸载。</string>
+
+    <!-- Standalone Memory Match game (not tied to questions). -->
+    <string name="memory_title">记忆翻牌</string>
+    <string name="study_memory_free">记忆翻牌 · 自由练习</string>
+    <string name="memory_wp_hint">翻开两张一样的牌，训练记忆力（不绑定题目）。</string>
+    <string name="memory_open">开始</string>
+    <string name="memory_level_easy">简单</string>
+    <string name="memory_level_normal">普通</string>
+    <string name="memory_level_hard">挑战</string>
+    <string name="memory_moves">步数</string>
+    <string name="memory_pairs">配对</string>
+    <string name="memory_time">用时</string>
+    <string name="memory_best">最佳</string>
+    <string name="memory_best_none">还没有</string>
+    <string name="memory_best_fmt">%1$d 步 · %2$s</string>
+    <string name="memory_restart">重新开始</string>
+    <string name="memory_back">返回</string>
+    <string name="memory_done_title">全部配对完成！</string>
+    <string name="memory_done_stats">用了 %1$d 步 · %2$s</string>
+    <string name="memory_new_record">新纪录！</string>
+    <string name="memory_play_again">再来一局</string>
+    <string name="memory_next_level">换个难度</string>
+    <string name="memory_preview_count">先记住牌的位置 · %1$d 秒</string>
 </resources>

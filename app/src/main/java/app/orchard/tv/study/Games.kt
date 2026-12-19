@@ -8,15 +8,17 @@ class Game(val id: String, val name: String, val subjects: Set<String>)
 
 object Games {
     val all = listOf(
-        Game("monopoly", "大富翁", setOf("math", "chinese", "morality")),
+        Game("monopoly", "大富翁", setOf("math", "chinese", "english", "morality")),
         Game("tower", "塔防答题", setOf("math", "science")),
         Game("match", "消消乐配对", setOf("chinese", "english")),
-        Game("memory", "记忆翻牌", setOf("chinese", "english")),
         Game("cards", "抽卡集卡", setOf("science", "math")),
         Game("pet", "宠物养成", setOf("science", "morality")),
     )
 
-    /** Games that are written and can be played now: all six, each with its own strip above the question. */
+    /**
+     * Games that are written and can be played now: all five, each with its own strip above the
+     * question. Memory Match moved out of the question games into its own MemoryActivity.
+     */
     val playable: Set<String> = all.map { it.id }.toSet()
 
     fun forSubject(subject: String): List<Game> =

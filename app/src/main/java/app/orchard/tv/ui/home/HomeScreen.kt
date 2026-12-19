@@ -107,6 +107,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import app.orchard.tv.ui.study.MemoryActivity
 import app.orchard.tv.ui.study.StudySetupSheet
 
 /** The plate's distance from the bottom edge with no second row peeking: as from the sides. */
@@ -1155,6 +1156,7 @@ fun HomeScreen(
             },
             onKids = vm::setUpKidsMode,
             onStudy = vm::setUpStudy,
+            onMemory = { runCatching { appContext.startActivity(Intent(appContext, MemoryActivity::class.java)) } },
             homeStatus = vm.homeStatus,
             onUpdate = { vm.overlay = Overlay.ControlCenter(CcPage.Update) },
             onStartScreensaver = {

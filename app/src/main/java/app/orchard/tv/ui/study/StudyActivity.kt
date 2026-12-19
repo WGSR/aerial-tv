@@ -204,7 +204,12 @@ private fun WhoScreen(onPick: (Study.Kid) -> Unit, onCancel: () -> Unit) {
             }
         }
     }
-    Spacer(Modifier.height(24.dp))
+    Spacer(Modifier.height(20.dp))
+    val context = LocalContext.current
+    TextButton(stringResource(R.string.study_memory_free), {
+        runCatching { context.startActivity(Intent(context, MemoryActivity::class.java)) }
+    })
+    Spacer(Modifier.height(12.dp))
     TextButton(stringResource(R.string.study_cancel), onCancel)
 }
 

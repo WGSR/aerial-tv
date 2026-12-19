@@ -1,5 +1,6 @@
 package app.orchard.tv.ui.study
 
+import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -241,6 +242,10 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
         Box(Modifier.height(38.dp).padding(start = 16.dp, top = 7.dp)) {
             note?.let { BasicText(it, style = Type.Caption.copy(color = Palette.TertiaryLabel), maxLines = 2, overflow = TextOverflow.Ellipsis) }
         }
+        WideButton(stringResource(R.string.study_memory_free), Glyph.Play) {
+            runCatching { context.startActivity(Intent(context, MemoryActivity::class.java)) }
+        }
+        Spacer(Modifier.height(8.dp))
         WideButton(stringResource(R.string.study_back), Glyph.ChevronLeft) { onDismiss() }
         Spacer(Modifier.height(12.dp))
     }

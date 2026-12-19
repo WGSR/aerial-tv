@@ -134,6 +134,8 @@ fun WallpaperSheet(
     onKids: () -> Unit,
     /** The study gate's settings for a parent (behind the PIN). */
     onStudy: () -> Unit = {},
+    /** The standalone Memory Match game. */
+    onMemory: () -> Unit = {},
     /** Whether Aerial is the home screen or guarded, for the About group. */
     homeStatus: HomeStatus,
     /** Control Center's update page, for a new version. */
@@ -437,6 +439,9 @@ fun WallpaperSheet(
                             Glyph.ChevronRight,
                             onStudy,
                         )
+                    }
+                    SettingRow(R.string.memory_title, stringResource(R.string.memory_wp_hint), note) {
+                        ActionChip(stringResource(R.string.memory_open), Glyph.ChevronRight, onMemory)
                     }
                 }
                 // About Aerial, last (issue #1606): Control Center shows only a new version.

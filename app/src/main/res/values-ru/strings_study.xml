@@ -76,4 +76,27 @@
     <string name="study_set_admin_ask">Нажмите «Активировать» в системном окне.</string>
     <string name="study_set_admin_failed">В этой системе нет администраторов устройства.</string>
     <string name="study_guard_admin_explain">Не даёт случайно или детскими руками удалить учебное приложение.</string>
+
+    <!-- Standalone Memory Match game (not tied to questions). -->
+    <string name="memory_title">Найди пару</string>
+    <string name="study_memory_free">Найди пару · Свободная игра</string>
+    <string name="memory_wp_hint">Переворачивайте две одинаковые карточки и тренируйте память. Без вопросов.</string>
+    <string name="memory_open">Играть</string>
+    <string name="memory_level_easy">Легко</string>
+    <string name="memory_level_normal">Обычно</string>
+    <string name="memory_level_hard">Сложно</string>
+    <string name="memory_moves">Ходы</string>
+    <string name="memory_pairs">Пары</string>
+    <string name="memory_time">Время</string>
+    <string name="memory_best">Лучший</string>
+    <string name="memory_best_none">Пока нет</string>
+    <string name="memory_best_fmt">%1$d ходов · %2$s</string>
+    <string name="memory_restart">Заново</string>
+    <string name="memory_back">Назад</string>
+    <string name="memory_done_title">Все пары найдены!</string>
+    <string name="memory_done_stats">%1$d ходов · %2$s</string>
+    <string name="memory_new_record">Новый рекорд!</string>
+    <string name="memory_play_again">Ещё раз</string>
+    <string name="memory_next_level">Другой уровень</string>
+    <string name="memory_preview_count">Запомните карточки · %1$d</string>
 </resources>
