@@ -275,8 +275,9 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#050214;font-fam
 html.manual *{transition:none!important;animation:none!important}
 
 /* ===== interactive additions (fork) ===== */
-html,body{width:100%;height:100%;overflow:hidden}
-.stage{width:100vw;height:100vh}
+html,body{width:100%;height:100%;overflow:hidden;background:#02010A}
+/* The cabinet stays 1920x1080; fitStage() scales it whole to fit phones and other screens. */
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
 .opt.wrong{background:linear-gradient(160deg,#FF7A8E,#D42A4A)!important;color:#3A0008!important;border-color:#FFC9D2!important;transform:translateY(-4px) scale(1.02)!important;box-shadow:0 9px 0 rgba(60,4,14,.85),0 0 44px rgba(255,70,110,.55)!important;animation:opt-shake .34s}
 .opt.wrong .lbl{background:rgba(58,0,8,.24)!important;color:#3A0008!important}
 @keyframes opt-shake{0%,100%{margin-left:0}25%{margin-left:-10px}50%{margin-left:8px}75%{margin-left:-5px}}
@@ -530,6 +531,22 @@ html,body{width:100%;height:100%;overflow:hidden}
     vz.textContent = (lang === 'zh') ? zh : '';
     vz.style.display = (lang === 'zh' && zh) ? 'block' : 'none';
     speak(en);
+  }
+  /** The cabinet is drawn at a fixed 1920x1080; on smaller screens (phones) shrink it whole. */
+  function fitStage() {
+    var s = Q('stage');
+    if (!s) return;
+    var vw = window.innerWidth || document.documentElement.clientWidth || 1920;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 1080;
+    var k = Math.min(vw / 1920, vh / 1080);
+    if (!(k > 0)) k = 1;
+    s.style.width = '1920px';
+    s.style.height = '1080px';
+    s.style.left = Math.round((vw - 1920 * k) / 2) + 'px';
+    s.style.top = Math.round((vh - 1080 * k) / 2) + 'px';
+    s.style.transform = 'scale(' + k + ')';
+    s.style.transformOrigin = '0 0';
+    window.__stageScale = k;
   }
   function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -900,13 +917,16 @@ html,body{width:100%;height:100%;overflow:hidden}
     if (!fx) return;
     var sr = tileEls[currentTile].getBoundingClientRect();
     var pr = Q('coinPill').getBoundingClientRect();
-    var sx = sr.left + sr.width * 0.55, sy = sr.top + sr.height * 0.45;
-    var tx = pr.left + 30, ty = pr.top + 24;
+    var st = Q('stage').getBoundingClientRect();
+    var k = window.__stageScale || (st.width / 1920) || 1;
+    // #fx fills the (transformed) stage, so particles are placed in the stage's own 1920x1080 units.
+    var sx = (sr.left + sr.width * 0.55 - st.left) / k, sy = (sr.top + sr.height * 0.45 - st.top) / k;
+    var tx = (pr.left + 30 - st.left) / k, ty = (pr.top + 24 - st.top) / k;
     for (var i = 0; i < PRT.length; i++) {
       var pt = PRT[i];
       var el = document.createElement('div');
       el.className = 'cparticle';
-      el.style.position = 'fixed';
+      el.style.position = 'absolute';
       fx.appendChild(el);
       activeParticles.push({
         el: el, sx: sx, sy: sy, tx: tx, ty: ty,
@@ -1058,6 +1078,7 @@ html,body{width:100%;height:100%;overflow:hidden}
     activeParticles = [];
     Q('fx').innerHTML = '';
     Q('sticker').style.display = 'none';
+    fitStage();
     buildBoard(); // creates the center panel (#presshint, #dice) applyLang and showRollView use
     applyLang();
     buildLegend();
@@ -1108,7 +1129,10 @@ html,body{width:100%;height:100%;overflow:hidden}
     requestAnimationFrame(ambient);
   }
 
+  window.addEventListener('resize', function () { fitStage(); });
+  window.addEventListener('orientationchange', function () { setTimeout(fitStage, 60); });
   window.addEventListener('load', function () {
+    fitStage();
     optEls = [Q('optA'), Q('optB'), Q('optC'), Q('optD')];
     buildBulbs();
     // touch / mouse shortcuts (remote keys arrive through window.gameKey)
