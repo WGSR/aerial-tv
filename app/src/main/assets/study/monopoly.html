@@ -293,7 +293,7 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
 .lang-en .winwrap.show-explain .wbig{font-size:64px}
 .lang-en .winwrap.bad .wbadge{font-family:'Noto Sans CJK SC',sans-serif;font-size:20px;letter-spacing:0}
 /* Virtual remote: shown only on touch phones so the test build can act like a TV remote. */
-.vremote{display:none;position:fixed;left:14px;bottom:14px;z-index:200;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.vremote{display:none;position:fixed;right:14px;bottom:14px;z-index:200;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .vpad{position:relative;width:138px;height:138px;border-radius:50%;background:radial-gradient(circle at 40% 30%,rgba(44,34,110,.92),rgba(10,8,36,.94));border:2px solid rgba(255,90,190,.65);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 22px rgba(255,60,170,.28),inset 0 1px 0 rgba(255,255,255,.18);opacity:.92}
 .vbtn{position:absolute;border:0;outline:0;padding:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#3A3290,#1C1750);color:#EAF2FF;border-radius:12px;box-shadow:0 3px 0 rgba(4,4,20,.9),inset 0 1px 0 rgba(255,255,255,.22);font-family:'Pixel','Noto Sans CJK SC',sans-serif;cursor:pointer}
 .vbtn:active,.vbtn.down{transform:translateY(2px);box-shadow:0 1px 0 rgba(4,4,20,.9);filter:brightness(1.25)}
@@ -303,8 +303,8 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
 .vright{right:5px;top:49px;width:36px;height:40px;font-size:15px}
 .vok{left:43px;top:43px;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#FFD25C,#FF8A1F);color:#3B1600;font-family:'Pixel';font-size:15px;box-shadow:0 4px 0 #8E3E00,0 0 18px rgba(255,150,40,.5),inset 0 2px 0 rgba(255,255,255,.45)}
 .vok:active,.vok.down{transform:translateY(2px);box-shadow:0 2px 0 #8E3E00}
-.vq{position:absolute;left:146px;bottom:6px;width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#FF7FB8,#C62A74);color:#fff;font-family:'Pixel';font-size:14px;box-shadow:0 3px 0 #6E0F3C,0 0 16px rgba(255,70,170,.45)}
-.vtoggle{position:absolute;left:0;top:-34px;height:28px;padding:0 12px;border-radius:14px;background:linear-gradient(180deg,#2A246E,#141038);border:1.5px solid rgba(120,220,255,.6);color:#9FF3FF;font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer}
+.vq{position:absolute;left:-52px;bottom:6px;width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#FF7FB8,#C62A74);color:#fff;font-family:'Pixel';font-size:14px;box-shadow:0 3px 0 #6E0F3C,0 0 16px rgba(255,70,170,.45)}
+.vtoggle{position:absolute;right:0;top:-34px;height:28px;padding:0 12px;border-radius:14px;background:linear-gradient(180deg,#2A246E,#141038);border:1.5px solid rgba(120,220,255,.6);color:#9FF3FF;font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer}
 .vremote.collapsed .vpad,.vremote.collapsed .vq{display:none}
 .vremote.collapsed .vtoggle{position:static;height:34px;border-radius:17px}
 
@@ -535,8 +535,21 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
   function sfx(name) { try { if (cfg && cfg.sfx && typeof Android !== 'undefined' && Android && Android.sfx) Android.sfx(name); } catch (e) {} }
   function speak(text) { try { if (cfg && cfg.voice && typeof Android !== 'undefined' && Android && Android.speak) Android.speak(text); } catch (e) {} }
   function nativeCall(fn, args) {
-    if (typeof Android !== 'undefined' && Android && typeof Android[fn] === 'function') return Android[fn].apply(null, args || []);
-    return null;
+    if (typeof Android === 'undefined' || !Android) return null;
+    args = args || [];
+    try {
+      if (typeof Android[fn] !== 'function') return null;
+      // Call through the Android object itself: real WebView bridge methods reject `.apply(null, ...)`
+      // with "Illegal invocation", which used to kill the OK/Q buttons on phones.
+      if (args.length === 0) return Android[fn]();
+      if (args.length === 1) return Android[fn](args[0]);
+      if (args.length === 2) return Android[fn](args[0], args[1]);
+      if (args.length === 3) return Android[fn](args[0], args[1], args[2]);
+      return Android[fn].apply(Android, args);
+    } catch (e) {
+      if (window.console && console.warn) console.warn('nativeCall ' + fn + ': ' + e);
+      return null;
+    }
   }
   function fmt(s, n) {
     var i = 0;
