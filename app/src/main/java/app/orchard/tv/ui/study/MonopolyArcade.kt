@@ -73,6 +73,7 @@ fun MonopolyArcadeScreen(
 
     val bridge = remember(questions) { MonopolyBridge(context, kidId, questions, audio) }
     bridge.onFinished = onFinished
+    bridge.onExit = onBack
 
     val webRef = remember { arrayOfNulls<WebView>(1) }
     val focus = remember { FocusRequester() }
@@ -218,6 +219,15 @@ class MonopolyBridge(
 
     @Volatile
     var onFinished: ((correct: Int, earned: Int, wanted: Int) -> Unit)? = null
+
+    /** The page's virtual remote asked to leave (its Q button), same as the remote's Back key. */
+    @Volatile
+    var onExit: (() -> Unit)? = null
+
+    @JavascriptInterface
+    fun exitGame() {
+        main.post { onExit?.invoke() }
+    }
 
     /** The page has loaded and is waiting for its configuration. */
     @JavascriptInterface
