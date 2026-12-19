@@ -95,6 +95,17 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
 .wordpop .wp-w{font-size:34px;font-weight:900;letter-spacing:1px;color:#FFE066;text-shadow:0 3px 0 #7A2E00,0 0 20px rgba(255,190,50,.6);line-height:1.08;max-width:100%;overflow-wrap:anywhere}
 .wordpop .wp-z{font-size:20px;font-weight:800;color:#DDF6FF}
 .wordpop .wp-s{font-size:15px;font-weight:700;color:#FFE9A8;line-height:1.36;max-width:100%;margin-top:5px;padding-top:6px;border-top:1px dashed rgba(255,220,130,.4);overflow-wrap:anywhere}
+.wordpop .wp-sz{font-size:14px;font-weight:700;color:#BDEBFF;line-height:1.35;max-width:100%;margin-top:2px;overflow-wrap:anywhere}
+.previewbar{position:absolute;left:50%;top:68px;transform:translateX(-50%);z-index:24;display:none;align-items:center;gap:8px;height:46px;padding:0 20px 5px 16px;border-radius:999px;background:linear-gradient(145deg,#FFE066,#FF9A1F);border:2.5px solid #FFF7D6;box-shadow:0 0 34px rgba(255,190,60,.7),0 7px 0 #9A4A00,0 14px 24px rgba(0,0,0,.4);color:#3A1600;white-space:nowrap}
+.previewbar.show{display:flex;animation:pvIn .3s ease-out both}
+@keyframes pvIn{0%{opacity:0;transform:translateX(-50%) translateY(-10px) scale(.9)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+.previewbar .pv-eye{font-size:24px;line-height:1}
+.previewbar b{font-size:22px;font-weight:900;letter-spacing:1px}
+.previewbar .pv-num{font-size:32px;font-weight:900;line-height:1;min-width:42px;text-align:center;color:#7A1500;text-shadow:0 2px 0 rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+.previewbar .pv-unit{font-size:18px;font-weight:900;margin-left:-2px}
+.previewbar .pv-track{position:absolute;left:24px;right:24px;bottom:5px;height:4px;border-radius:4px;background:rgba(90,35,0,.28);overflow:hidden}
+.previewbar .pv-track i{display:block;height:100%;width:100%;border-radius:4px;background:linear-gradient(90deg,#7A1500,#D9480F)}
+.grid.previewing .card{cursor:default}
 .stageflash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);z-index:50;display:none;flex-direction:column;align-items:center;gap:10px;padding:28px 54px;border-radius:30px;
  background:linear-gradient(160deg,rgba(42,24,110,.98),rgba(14,10,52,.99));border:2.5px solid #FFE066;box-shadow:0 0 60px rgba(255,180,50,.7),0 24px 50px rgba(0,0,0,.6)}
 .stageflash.show{display:flex;animation:wpIn .35s ease-out both}
@@ -203,6 +214,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
   <div class="field" id="field">
     <div class="ray"></div>
     <div class="boardback"></div>
+    <div class="previewbar" id="previewBar"><span class="pv-eye">👀</span><b>记忆时间</b><span class="pv-num" id="pvNum">10</span><span class="pv-unit">秒</span><div class="pv-track"><i id="pvFill"></i></div></div>
     <div class="grid s1" id="grid"></div>
     <div class="wordpop" id="wordPop"></div>
     <div class="stageflash" id="stageFlash"></div>
@@ -211,7 +223,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
   <div class="panel">
     <div class="ptag" id="pTag">🎴 第 1 关 · 4×3 新手局</div>
     <div class="ptitle">翻出成对卡牌，<b>连配加分</b>！</div>
-    <div class="psub">记住位置翻出配对：读完单词再读例句，还能赚积分</div>
+    <div class="psub" id="pSub">记住位置翻出配对：读完单词再读例句，还能赚积分</div>
     <div class="stages" id="stages"></div>
     <div class="stats">
       <div class="stat"><div class="k">⏱ 用时</div><div class="v" id="stTime">00:00</div></div>
@@ -269,6 +281,10 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
   var earnedWanted = 0, earnedActual = 0, points = 0, minutes = 0;
   var startedAt = 0, timerId = null, busy = false;
   var seq = null, seqGen = 0, popTimer = null;
+  var PREVIEW_SEC = 10;
+  var previewLeft = 0, previewTimer = null, pausedMs = 0;
+  var DEFAULT_SUB = '记住位置翻出配对：读完单词再读例句，还能赚积分';
+  var PREVIEW_SUB = '先看 10 秒记住每张牌的位置！倒计时结束后牌会自动翻回背面';
 
   function Q(id) { return document.getElementById(id); }
   function esc(s) {
@@ -329,7 +345,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
     Q('hudPoints').textContent = String(points);
     Q('hudMinutes').textContent = String(minutes);
     var cl = Q('chipLevel');
-    if (cl) cl.textContent = '🎴 第 ' + (stage + 1) + ' / 3 关 · ' + cols + '×' + rows;
+    if (cl) cl.textContent = phase === 'preview' ? ('👀 记忆时间 ' + previewLeft + ' 秒') : ('🎴 第 ' + (stage + 1) + ' / 3 关 · ' + cols + '×' + rows);
     var cc = Q('chipCombo');
     if (cc) {
       cc.style.display = combo > 0 ? 'flex' : 'none';
@@ -341,7 +357,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
     return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
   }
   function tickTime() {
-    if (!startedAt) return;
+    if (!startedAt || phase === 'preview') return;
     var sec = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
     var el = Q('stTime'); if (el) el.textContent = fmtTime(sec);
   }
@@ -402,7 +418,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
   function renderGrid() {
     var grid = Q('grid');
     if (!grid) return;
-    grid.className = 'grid s' + (stage + 1);
+    grid.className = 'grid s' + (stage + 1) + (phase === 'preview' ? ' previewing' : '');
     var html = '';
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
@@ -425,11 +441,13 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
         };
       })(j);
     }
+    for (var k = 0; k < cards.length; k++) paintCard(k);
     paintFocus();
   }
   function paintFocus() {
+    var show = phase === 'play' && !busy;
     for (var i = 0; i < els.length; i++) {
-      if (els[i]) els[i].classList.toggle('focus', i === focus);
+      if (els[i]) els[i].classList.toggle('focus', show && i === focus);
     }
   }
   function paintCard(i) {
@@ -448,7 +466,8 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
     clearPopTimer();
     var media = word.img ? '<img class="wp-pic" src="' + esc(word.img) + '" alt="">' : '<div class="wp-em">' + esc(word.emoji || '🔤') + '</div>';
     el.innerHTML = media + '<div class="wp-w">' + esc(word.word) + '</div><div class="wp-z">' + esc(word.zh) + '</div>' +
-      '<div class="wp-s">' + esc(word.sentence) + '</div>';
+      '<div class="wp-s">' + esc(word.sentence) + '</div>' +
+      '<div class="wp-sz">' + esc(word.sentenceZh || '') + '</div>';
     el.classList.remove('show');
     void el.offsetWidth;
     el.classList.add('show');
@@ -482,25 +501,80 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
     }
   }
 
+  function clearPreviewTimer() {
+    if (previewTimer) { clearInterval(previewTimer); previewTimer = null; }
+  }
+  function beginPreviewTime() {
+    pausedMs = startedAt ? Math.max(0, Date.now() - startedAt) : 0;
+  }
+  function endPreviewTime() {
+    if (startedAt) startedAt = Date.now() - pausedMs;
+  }
+  function updatePreviewUI() {
+    var bar = Q('previewBar'), num = Q('pvNum');
+    if (bar) bar.classList.add('show');
+    if (num) num.textContent = String(previewLeft);
+    var cl = Q('chipLevel'); if (cl) cl.textContent = '👀 记忆时间 ' + previewLeft + ' 秒';
+  }
+  function startPreviewFill() {
+    var fill = Q('pvFill'); if (!fill) return;
+    fill.style.transition = 'none';
+    fill.style.width = '100%';
+    void fill.offsetWidth;
+    fill.style.transition = 'width ' + PREVIEW_SEC + 's linear';
+    fill.style.width = '0%';
+  }
+  function endPreview() {
+    var bar = Q('previewBar'); if (bar) bar.classList.remove('show');
+    phase = 'play';
+    for (var i = 0; i < cards.length; i++) { cards[i].up = false; cards[i].wrong = false; paintCard(i); }
+    var grid = Q('grid'); if (grid) grid.classList.remove('previewing');
+    var psub = Q('pSub'); if (psub) psub.textContent = DEFAULT_SUB;
+    endPreviewTime();
+    focus = 0; busy = false;
+    paintFocus();
+    sfx('flip');
+    updateStats();
+  }
+  function startPreviewCountdown() {
+    clearPreviewTimer();
+    previewLeft = PREVIEW_SEC;
+    updatePreviewUI();
+    startPreviewFill();
+    previewTimer = setInterval(function () {
+      if (phase !== 'preview') { clearPreviewTimer(); return; }
+      previewLeft -= 1;
+      if (previewLeft > 0) {
+        updatePreviewUI();
+      } else {
+        clearPreviewTimer();
+        endPreview();
+      }
+    }, 1000);
+  }
   function stageFor(index) {
     var s = STAGES[index];
+    clearPreviewTimer();
     stage = index; cols = s.cols; rows = s.rows; pairs = s.pairs;
     var picked = pickWords(pairs);
     cards = [];
     for (var i = 0; i < picked.length; i++) {
       var w = picked[i];
       var color = colorFor(w, i);
-      cards.push({ wid: w.id || w.word, word: w, color: color, up: false, matched: false, wrong: false });
-      cards.push({ wid: w.id || w.word, word: w, color: color, up: false, matched: false, wrong: false });
+      cards.push({ wid: w.id || w.word, word: w, color: color, up: true, matched: false, wrong: false });
+      cards.push({ wid: w.id || w.word, word: w, color: color, up: true, matched: false, wrong: false });
     }
     shuffle(cards);
-    focus = 0; firstIdx = -1; matchedCount = 0; stageMoves = 0; combo = 0; busy = false;
+    focus = 0; firstIdx = -1; matchedCount = 0; stageMoves = 0; combo = 0; busy = true;
     seqGen += 1; seq = null;
     hideWordPop();
     var flash = Q('stageFlash'); if (flash) flash.classList.remove('show');
+    phase = 'preview';
+    beginPreviewTime();
+    var psub = Q('pSub'); if (psub) psub.textContent = PREVIEW_SUB;
     renderGrid();
     updateStats();
-    phase = 'play';
+    startPreviewCountdown();
   }
 
   function startSentenceFor(word, my, state) {
@@ -664,6 +738,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
   }
 
   function finishGame() {
+    clearPreviewTimer();
     phase = 'done';
     if (timerId) { clearInterval(timerId); timerId = null; }
     busy = true;
@@ -789,11 +864,10 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
       sayLine('memory_welcome', 'WELCOME TO MEMORY FLIP!', '欢迎来到记忆翻牌！', { stay: 1200 });
       return;
     }
-    phase = 'play';
     stageFor(0);
     if (timerId) clearInterval(timerId);
     timerId = setInterval(tickTime, 500);
-    sayLine('memory_welcome', 'WELCOME TO MEMORY FLIP! FIND THE MATCHING PAIRS!', '欢迎来到记忆翻牌！翻出成对卡牌吧！', { stay: 1500 });
+    sayLine('memory_welcome', 'WELCOME TO MEMORY FLIP! MEMORIZE THE CARDS IN 10 SECONDS!', '欢迎来到记忆翻牌！10 秒记住每张牌的位置！', { stay: 1500 });
   };
 
   window.__dbg = function () {
@@ -801,7 +875,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
       phase: phase, stage: stage, cols: cols, rows: rows, pairs: pairs,
       matched: matchedCount, moves: stageMoves, combo: combo, focus: focus,
       earnedWanted: earnedWanted, earnedActual: earnedActual, points: points, minutes: minutes,
-      stars: stageStars.slice(), busy: busy, seq: !!seq,
+      stars: stageStars.slice(), busy: busy, seq: !!seq, preview: previewLeft, previewSec: PREVIEW_SEC,
       cards: cards.map(function (c) { return { wid: c.wid, up: !!c.up, matched: !!c.matched, word: c.word.word }; })
     };
   };
