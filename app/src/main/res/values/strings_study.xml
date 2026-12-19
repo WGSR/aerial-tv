@@ -69,7 +69,7 @@
     <string name="study_set_kid_term">Term range</string>
     <string name="study_set_kid_term_hint">All terms, first or second semester; empty terms are disabled.</string>
     <string name="study_set_kid_games">Open games</string>
-    <string name="study_set_kid_games_hint">Closed games are hidden from the child's arcade hall; at least one must stay open.</string>
+    <string name="study_set_kid_games_hint">Closed games are hidden from the child\'s arcade hall; at least one must stay open.</string>
     <string name="study_set_kid_games_last">At least one game must stay open.</string>
     <string name="study_set_kid_bank_note">Current bank: %1$s · %2$s · %3$d questions</string>
     <string name="study_term">Term</string>
