@@ -97,6 +97,25 @@ private fun StudyFlow(pkg: String?, label: String) {
     var won by remember { mutableStateOf(0) }
     var added by remember { mutableStateOf(0) }
 
+    // The arcade game paints its own full-screen cabinet; the Compose pages keep their padding.
+    val who = kid
+    val subj = subject
+    if (step == Step.Round && game.id == "monopoly" && who != null && subj != null) {
+        MonopolyArcadeScreen(
+            kidId = who.id,
+            kidName = who.name,
+            grade = who.grade,
+            subject = subj,
+            term = term,
+            onFinished = { correct, earned, wanted ->
+                won = wanted
+                added = earned
+                step = Step.Done
+            },
+            onBack = { step = Step.Game },
+        )
+        return
+    }
     Column(
         Modifier.fillMaxSize().background(Palette.Background).padding(horizontal = 40.dp, vertical = 28.dp),
     ) {
@@ -123,8 +142,9 @@ private fun StudyFlow(pkg: String?, label: String) {
                 term = term,
                 game = game,
                 onRoundDone = { correct ->
-                    won = correct * Study.MINUTES_PER_RIGHT + (correct / Study.STREAK_EVERY) * Study.STREAK_BONUS
-                    added = kid?.let { Study.grant(it.id, won) } ?: 0
+                    // Games pay points; points turn into watching minutes at the parent's rate.
+                    won = Study.roundPoints(correct)
+                    added = kid?.let { Study.grantPoints(it.id, won) } ?: 0
                     step = Step.Done
                 },
                 onBack = { step = Step.Game },
@@ -197,7 +217,7 @@ private fun WhoScreen(onPick: (Study.Kid) -> Unit, onCancel: () -> Unit) {
                     }
                     Spacer(Modifier.height(6.dp))
                     BasicText(
-                        stringResource(R.string.study_left, Study.minutesLeft(kid.id)),
+                        stringResource(R.string.study_wallet_who, Study.pointsOf(kid.id), Study.minutesLeft(kid.id)),
                         style = Type.Callout.copy(color = if (ps.focused) Palette.OnFocus else Palette.SecondaryLabel),
                     )
                 }
@@ -489,9 +509,15 @@ private fun DoneScreen(
         Spacer(Modifier.height(4.dp))
     }
     BasicText(
-        stringResource(R.string.study_left, kid?.let { Study.minutesLeft(it.id) } ?: 0),
+        stringResource(
+            R.string.study_done_wallet,
+            kid?.let { Study.pointsOf(it.id) } ?: 0,
+            kid?.let { Study.minutesLeft(it.id) } ?: 0,
+        ),
         style = Type.Callout,
     )
+    Spacer(Modifier.height(4.dp))
+    BasicText(stringResource(R.string.study_done_rate, Study.pointsPerMinute), style = Type.Caption.copy(color = Palette.SecondaryLabel))
     Spacer(Modifier.height(26.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         TextButton(

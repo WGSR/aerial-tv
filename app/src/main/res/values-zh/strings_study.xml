@@ -4,6 +4,7 @@
     <string name="study_who">谁在答题？</string>
     <string name="study_who_hint">两个孩子的分钟和题目分开记，互不影响。</string>
     <string name="study_left">今天还剩 %1$d 分钟</string>
+    <string name="study_wallet_who">%1$d 积分 · 可看 %2$d 分钟</string>
     <string name="study_cancel">取消</string>
     <string name="study_subject">选一门学科</string>
     <string name="study_answering">答题人：%1$s</string>
@@ -19,25 +20,25 @@
     <string name="study_next">下一题</string>
     <string name="study_finish">看结果</string>
     <string name="study_done_title">本轮结束</string>
-    <string name="study_done_earned">赢得 %1$d 分钟</string>
-    <string name="study_done_capped">今天的分钟已经攒满。</string>
+    <string name="study_done_earned">赢得 %1$d 积分</string>
+    <string name="study_done_capped">今天的积分已经攒满。</string>
     <string name="study_watch">开始看电视</string>
     <string name="study_watch_app">去看 %1$s</string>
     <string name="study_home">回到桌面</string>
 
     <!-- 学习门禁家长设置，以及守护计时器的常驻服务。 -->
     <string name="study_set_title">学习门禁</string>
-    <string name="study_set_hint">配额用完才拦：孩子答对题目赚分钟，没分钟了先答题再开 App。</string>
+    <string name="study_set_hint">配额用完才拦：玩游戏赚积分，积分按下面家长设定的比例换看电视时长。</string>
     <string name="study_set_scope">受控范围</string>
     <string name="study_set_scope_all">全部应用</string>
     <string name="study_set_scope_picked">仅所选应用</string>
     <string name="study_set_scope_hint">除系统设置和 Aerial 自己，其余 App 都要先看配额。</string>
     <string name="study_set_scope_picked_hint">只有右侧勾选的 App 受学习门禁限制。</string>
     <string name="study_set_quota">今日配额</string>
-    <string name="study_set_quota_hint">观看时每满 1 分钟从配额池扣 1 分钟，扣完自动拉回桌面。</string>
-    <string name="study_set_kid_stat">%1$s · 剩 %2$d 分钟 · 已得 %3$d/%4$d</string>
+    <string name="study_set_quota_hint">观看时每满 1 分钟按兑换比例扣积分，积分不够 1 分钟时自动拉回桌面。</string>
+    <string name="study_set_kid_stat">%1$s · %2$d 积分 · 可看 %3$d 分钟 · 已得 %4$d/%5$d 分钟</string>
     <string name="study_set_reset">清空今日配额</string>
-    <string name="study_set_reset_hint">把两个孩子今天的剩余分钟和已赚分钟都清零。</string>
+    <string name="study_set_reset_hint">把孩子今天的积分、可看分钟和已赚时长都清零。</string>
     <string name="study_set_reset_done">今天的配额已清零。</string>
     <string name="study_set_apps">受控应用（%1$d）</string>
     <string name="study_set_apps_hint">范围为「仅所选应用」时，只有勾选的 App 会被拦。</string>
@@ -101,4 +102,23 @@
     <string name="memory_play_again">再来一局</string>
     <string name="memory_next_level">换个难度</string>
     <string name="memory_preview_count">先记住牌的位置 · %1$d 秒</string>
+    <string name="study_done_wallet">积分余额 %1$d · 可看 %2$d 分钟</string>
+    <string name="study_done_rate">当前兑换：%1$d 积分 = 1 分钟（家长后台可调）</string>
+    <string name="study_set_rate">积分兑换比例</string>
+    <string name="study_set_rate_hint">多少积分换 1 分钟看电视，只在家长后台设置。</string>
+    <string name="study_set_rate_note">已改为 %1$d 积分 = 1 分钟。</string>
+    <string name="study_rate_chip">%1$d:1</string>
+    <string name="study_set_game_lang">游戏文字语言</string>
+    <string name="study_set_game_lang_hint">游戏厅里的文字语言，题目本身保持原样。</string>
+    <string name="study_set_game_lang_note">已切换游戏文字语言。</string>
+    <string name="study_lang_zh">中文</string>
+    <string name="study_lang_en">English</string>
+    <string name="study_set_voice">英文配音</string>
+    <string name="study_set_voice_hint">用英文播报游戏里的台词；需要盒子装有英文语音引擎，没有时自动静音跳过。</string>
+    <string name="study_set_voice_note">已切换英文配音。</string>
+    <string name="study_set_sfx">游戏音效</string>
+    <string name="study_set_sfx_hint">游戏厅音效与背景音乐。</string>
+    <string name="study_set_sfx_note">已切换游戏音效。</string>
+    <string name="study_on">开</string>
+    <string name="study_off">关</string>
 </resources>

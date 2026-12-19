@@ -112,6 +112,14 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
     val removed = stringResource(R.string.study_set_kid_removed)
     val lastKid = stringResource(R.string.study_set_kid_last)
     val gradeChanged = stringResource(R.string.study_set_kid_grade)
+    val langChanged = stringResource(R.string.study_set_game_lang_note)
+    val voiceNote = stringResource(R.string.study_set_voice_note)
+    val sfxNote = stringResource(R.string.study_set_sfx_note)
+    // Arcade options live in Study too; mirrors redraw the chips when a parent taps one.
+    var gameLang by remember { mutableStateOf(Study.gameLang) }
+    var voiceEn by remember { mutableStateOf(Study.voiceEnglish) }
+    var sfxOn by remember { mutableStateOf(Study.sfxOn) }
+    var rate by remember { mutableStateOf(Study.pointsPerMinute) }
     val context = androidx.compose.ui.platform.LocalContext.current
     var kids by remember { mutableStateOf(Study.kids) }
     var admin by remember { mutableStateOf(UninstallGuard.isActive(context)) }
@@ -153,11 +161,12 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
             }
             // Read out, tick by tick: the minutes are plain memory and not Compose state.
             for (kid in kids) {
-                val left = remember(tick) { Study.minutesLeft(kid.id) }
-                val earned = remember(tick) { Study.earnedToday(kid.id) }
+                val pts = remember(tick, rate) { Study.pointsOf(kid.id) }
+                val left = remember(tick, rate) { Study.minutesLeft(kid.id) }
+                val earned = remember(tick, rate) { Study.earnedToday(kid.id) }
                 SetupRow(R.string.study_set_quota, stringResource(R.string.study_set_quota_hint), { note = it }) {
                     BasicText(
-                        stringResource(R.string.study_set_kid_stat, kid.name, left, earned, Study.DAILY_CAP),
+                        stringResource(R.string.study_set_kid_stat, kid.name, pts, left, earned, Study.DAILY_CAP),
                         style = Type.Callout.copy(color = Palette.Label),
                         maxLines = 1,
                     )
@@ -212,6 +221,48 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
                             }
                         }
                     }
+                }
+            }
+            // Exchange rate: how many points a minute of watching costs. Parent-only, like the rest.
+            SetupRow(R.string.study_set_rate, stringResource(R.string.study_set_rate_hint), { note = it }) {
+                for (n in Study.RATE_CHOICES) {
+                    SmallChip(stringResource(R.string.study_rate_chip, n), rate == n) {
+                        if (rate != n) {
+                            Study.setPointsPerMinute(n)
+                            rate = Study.pointsPerMinute
+                            tick++
+                            note = context.getString(R.string.study_set_rate_note, rate)
+                        }
+                    }
+                }
+            }
+            // Arcade text language: Chinese or English, picked here by a parent.
+            SetupRow(R.string.study_set_game_lang, stringResource(R.string.study_set_game_lang_hint), { note = it }) {
+                SmallChip(stringResource(R.string.study_lang_zh), gameLang == "zh") {
+                    if (gameLang != "zh") {
+                        Study.setGameLang("zh"); gameLang = Study.gameLang; note = langChanged
+                    }
+                }
+                SmallChip(stringResource(R.string.study_lang_en), gameLang == "en") {
+                    if (gameLang != "en") {
+                        Study.setGameLang("en"); gameLang = Study.gameLang; note = langChanged
+                    }
+                }
+            }
+            SetupRow(R.string.study_set_voice, stringResource(R.string.study_set_voice_hint), { note = it }) {
+                SmallChip(stringResource(R.string.study_on), voiceEn) {
+                    if (!voiceEn) { Study.setVoiceEnglish(true); voiceEn = Study.voiceEnglish; note = voiceNote }
+                }
+                SmallChip(stringResource(R.string.study_off), !voiceEn) {
+                    if (voiceEn) { Study.setVoiceEnglish(false); voiceEn = Study.voiceEnglish; note = voiceNote }
+                }
+            }
+            SetupRow(R.string.study_set_sfx, stringResource(R.string.study_set_sfx_hint), { note = it }) {
+                SmallChip(stringResource(R.string.study_on), sfxOn) {
+                    if (!sfxOn) { Study.setSfxOn(true); sfxOn = Study.sfxOn; note = sfxNote }
+                }
+                SmallChip(stringResource(R.string.study_off), !sfxOn) {
+                    if (sfxOn) { Study.setSfxOn(false); sfxOn = Study.sfxOn; note = sfxNote }
                 }
             }
             SetupRow(R.string.study_set_reset, stringResource(R.string.study_set_reset_hint), { note = it }) {

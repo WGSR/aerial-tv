@@ -4,6 +4,7 @@
     <string name="study_who">Who is answering?</string>
     <string name="study_who_hint">Each child keeps their own minutes and questions.</string>
     <string name="study_left">%1$d min left today</string>
+    <string name="study_wallet_who">%1$d points · %2$d min</string>
     <string name="study_cancel">Cancel</string>
     <string name="study_subject">Pick a subject</string>
     <string name="study_answering">Answering: %1$s</string>
@@ -19,25 +20,25 @@
     <string name="study_next">Next</string>
     <string name="study_finish">See the result</string>
     <string name="study_done_title">Round done</string>
-    <string name="study_done_earned">You won %1$d minutes</string>
-    <string name="study_done_capped">Today\'s minutes are full.</string>
+    <string name="study_done_earned">You won %1$d points</string>
+    <string name="study_done_capped">Today\'s points are full.</string>
     <string name="study_watch">Start watching</string>
     <string name="study_watch_app">Watch %1$s</string>
     <string name="study_home">Back to Home</string>
 
     <!-- Study gate settings for a parent, and the service that keeps the counter alive. -->
     <string name="study_set_title">Study gate</string>
-    <string name="study_set_hint">Apps wait for questions once the minutes run out. Right answers earn more.</string>
+    <string name="study_set_hint">Apps wait for questions once the minutes run out. Games pay points; points buy watching minutes at the rate set below.</string>
     <string name="study_set_scope">Covered apps</string>
     <string name="study_set_scope_all">All apps</string>
     <string name="study_set_scope_picked">Only picked</string>
     <string name="study_set_scope_hint">Every app except Settings and Aerial itself waits for the minutes.</string>
     <string name="study_set_scope_picked_hint">Only the apps ticked on the right are gated.</string>
     <string name="study_set_quota">Today\'s minutes</string>
-    <string name="study_set_quota_hint">Watching takes a minute off the pool for every minute on screen; at zero Aerial comes back.</string>
-    <string name="study_set_kid_stat">%1$s · %2$d min left · earned %3$d/%4$d</string>
+    <string name="study_set_quota_hint">Watching takes points off the wallet at the rate below for every minute on screen; below one minute Aerial comes back.</string>
+    <string name="study_set_kid_stat">%1$s · %2$d pts · %3$d min · earned %4$d/%5$d min</string>
     <string name="study_set_reset">Clear today</string>
-    <string name="study_set_reset_hint">Sets both children\'s minutes left and earned today back to zero.</string>
+    <string name="study_set_reset_hint">Sets the children\'s points, minutes left and earned today back to zero.</string>
     <string name="study_set_reset_done">Today\'s minutes are cleared.</string>
     <string name="study_set_apps">Gated apps (%1$d)</string>
     <string name="study_set_apps_hint">When the scope is Only picked, only the ticked apps are gated.</string>
@@ -101,4 +102,23 @@
     <string name="memory_play_again">Play again</string>
     <string name="memory_next_level">Next difficulty</string>
     <string name="memory_preview_count">Memorize the cards · %1$d</string>
+    <string name="study_done_wallet">Points %1$d · %2$d min of watching</string>
+    <string name="study_done_rate">Exchange rate: %1$d points = 1 minute (a parent can change it)</string>
+    <string name="study_set_rate">Points per minute</string>
+    <string name="study_set_rate_hint">How many points buy one minute of watching. Only a parent can change it here.</string>
+    <string name="study_set_rate_note">Changed to %1$d points = 1 minute.</string>
+    <string name="study_rate_chip">%1$d:1</string>
+    <string name="study_set_game_lang">Game text</string>
+    <string name="study_set_game_lang_hint">Language of the text inside the arcade game. Questions keep their own language.</string>
+    <string name="study_set_game_lang_note">Game text language switched.</string>
+    <string name="study_lang_zh">中文</string>
+    <string name="study_lang_en">English</string>
+    <string name="study_set_voice">English voice</string>
+    <string name="study_set_voice_hint">Reads the English lines of the arcade game aloud. Needs an English text-to-speech engine on this device.</string>
+    <string name="study_set_voice_note">English voice switched.</string>
+    <string name="study_set_sfx">Sound effects</string>
+    <string name="study_set_sfx_hint">Arcade sound effects and background music.</string>
+    <string name="study_set_sfx_note">Sound effects switched.</string>
+    <string name="study_on">On</string>
+    <string name="study_off">Off</string>
 </resources>

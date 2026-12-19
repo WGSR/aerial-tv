@@ -32,13 +32,20 @@ object Study {
     /** Questions in a round. */
     const val ROUND = 10
 
-    /** What the round pays: a minute a right answer, and a bonus for a good streak. */
-    const val MINUTES_PER_RIGHT = 1
+    /**
+     * What the games pay: points for a right answer plus a bonus for a good streak. Points are the
+     * wallet; watching time is derived from them at [pointsPerMinute], which a parent sets in the
+     * study settings (10 points = 1 minute by default).
+     */
+    const val POINTS_PER_RIGHT = 10
     const val STREAK_EVERY = 5
-    const val STREAK_BONUS = 3
+    const val STREAK_BONUS = 30
 
-    /** A day cannot be earned past this, whatever the streak. */
+    /** A day cannot be earned past this many minutes' worth of points, whatever the streak. */
     const val DAILY_CAP = 60
+
+    /** Choices a parent has for the exchange rate, in points per minute of watching. */
+    val RATE_CHOICES = listOf(10, 20, 30)
 
     /** Continuous watching that calls for a break, and how long the break lasts. */
     const val SESSION_LIMIT_MS = 20 * 60_000L
@@ -47,9 +54,24 @@ object Study {
     /** Time away from the screen that counts as a break and starts the 20 minutes afresh. */
     const val BREAK_MS = 5 * 60_000L
 
-    private val left = HashMap<String, Int>()
-    private val earned = HashMap<String, Int>()
+    /** Today's points wallet per child, and the points earned today (for the daily cap). */
+    private val points = HashMap<String, Int>()
+    private val earnedPts = HashMap<String, Int>()
     private var day = ""
+
+    /** Exchange rate set by a parent: points needed for one minute of watching. */
+    var pointsPerMinute = 10
+        private set
+
+    /** Text language of the arcade game ("zh" or "en"); picked in the parent settings. */
+    var gameLang = "zh"
+        private set
+
+    /** English arcade announcer (TTS) and sound effects; both can be turned off by a parent. */
+    var voiceEnglish = true
+        private set
+    var sfxOn = true
+        private set
 
     /** Milliseconds watched in the current stretch, before the forced break. */
     private var sessionMs = 0L
@@ -87,9 +109,20 @@ object Study {
         gateAll = p.getBoolean("gate_all", true)
         listed = p.getString("listed", null)?.split('\n')?.filter { it.isNotEmpty() }?.toSet() ?: emptySet()
         day = p.getString("day", null) ?: ""
+        pointsPerMinute = p.getInt("rate", 10).let { if (it in 1..1000) it else 10 }
+        gameLang = if (p.getString("game_lang", "zh") == "en") "en" else "zh"
+        voiceEnglish = p.getBoolean("voice_en", true)
+        sfxOn = p.getBoolean("sfx_on", true)
         for (kid in kids) {
-            left[kid.id] = p.getInt("left_${kid.id}", 0)
-            earned[kid.id] = p.getInt("earned_${kid.id}", 0)
+            points[kid.id] = p.getInt("points_${kid.id}", 0)
+            earnedPts[kid.id] = p.getInt("earned_pts_${kid.id}", 0)
+        }
+        if (!p.getBoolean("points_migrated", false)) {
+            // Builds before points kept today's minutes directly: turn them into points once.
+            for (kid in kids) {
+                points[kid.id] = p.getInt("left_${kid.id}", 0) * pointsPerMinute
+                earnedPts[kid.id] = p.getInt("earned_${kid.id}", 0) * pointsPerMinute
+            }
         }
         sessionMs = p.getLong("session_ms", 0L)
         restLeftMs = p.getLong("rest_left_ms", 0L)
@@ -101,6 +134,8 @@ object Study {
         val boot = bootCount()
         if (boot >= 0 && p.getInt("session_boot", boot) != boot) sessionMs = 0L
         rollDay()
+        // Keep the one-off minute-to-points migration even when the day did not roll.
+        if (!p.getBoolean("points_migrated", false)) save()
     }
 
     private fun prefs() = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -117,10 +152,15 @@ object Study {
             .putInt("rest_boot", restBoot)
             .putLong("carry_ms", carryMs)
             .putInt("session_boot", bootCount())
+            .putInt("rate", pointsPerMinute)
+            .putString("game_lang", gameLang)
+            .putBoolean("voice_en", voiceEnglish)
+            .putBoolean("sfx_on", sfxOn)
+            .putBoolean("points_migrated", true)
             .apply {
                 for (kid in kids) {
-                    putInt("left_${kid.id}", left[kid.id] ?: 0)
-                    putInt("earned_${kid.id}", earned[kid.id] ?: 0)
+                    putInt("points_${kid.id}", points[kid.id] ?: 0)
+                    putInt("earned_pts_${kid.id}", earnedPts[kid.id] ?: 0)
                 }
             }
             .apply()
@@ -133,69 +173,97 @@ object Study {
         if (day == today) return
         day = today
         for (kid in kids) {
-            left[kid.id] = 0
-            earned[kid.id] = 0
+            points[kid.id] = 0
+            earnedPts[kid.id] = 0
         }
         carryMs = 0L
         save()
     }
 
+    /** Today's points wallet for [kid]. */
+    fun pointsOf(kid: String): Int {
+        rollDay()
+        return points[kid] ?: 0
+    }
+
+    /** Sum of all children's points: the gate's pool is shared, so watching spends from both. */
+    fun pointsTotal(): Int {
+        rollDay()
+        return kids.sumOf { points[it.id] ?: 0 }
+    }
+
+    /** Whole minutes of watching the points are worth at the parent's rate. */
     fun minutesLeft(kid: String): Int {
         rollDay()
-        return left[kid] ?: 0
+        return (points[kid] ?: 0) / pointsPerMinute
     }
 
     fun minutesLeft(): Int {
         rollDay()
-        return kids.sumOf { left[it.id] ?: 0 }
+        return pointsTotal() / pointsPerMinute
     }
 
+    /** Points earned today, divided by the rate: the minutes counted against the daily cap. */
     fun earnedToday(kid: String): Int {
         rollDay()
-        return earned[kid] ?: 0
+        return (earnedPts[kid] ?: 0) / pointsPerMinute
     }
 
-    /** Adds what a round won; the day's cap still holds. Returns the minutes actually added. */
-    fun grant(kid: String, minutes: Int): Int {
+    /** Raw points earned today (exact, before dividing by the rate), for the game's HUD counter. */
+    fun earnedPointsToday(kid: String): Int {
         rollDay()
-        if (minutes <= 0) return 0
-        val room = (DAILY_CAP - (earned[kid] ?: 0)).coerceAtLeast(0)
-        val added = minutes.coerceAtMost(room)
+        return earnedPts[kid] ?: 0
+    }
+
+    /** Points a plain 10-question game pays before the daily cap (right answers + streak bonus). */
+    fun roundPoints(correct: Int): Int =
+        correct * POINTS_PER_RIGHT + (correct / STREAK_EVERY) * STREAK_BONUS
+
+    /**
+     * Adds points the child earned in a game; the day's cap (in minutes' worth of points at the
+     * current rate) still holds. Returns the points actually added.
+     */
+    fun grantPoints(kid: String, pts: Int): Int {
+        rollDay()
+        if (pts <= 0) return 0
+        val capPts = DAILY_CAP * pointsPerMinute
+        val room = (capPts - (earnedPts[kid] ?: 0)).coerceAtLeast(0)
+        val added = pts.coerceAtMost(room)
         if (added <= 0) return 0
-        earned[kid] = (earned[kid] ?: 0) + added
-        left[kid] = (left[kid] ?: 0) + added
+        earnedPts[kid] = (earnedPts[kid] ?: 0) + added
+        points[kid] = (points[kid] ?: 0) + added
         save()
         return added
     }
 
-    /** Spends a minute of watching; Home Guard's tick in the Kids mode does not know about this. */
+    /** Spends [minutes] of watching from [kid]'s points (at the parent's rate). */
     fun spend(kid: String, minutes: Int) {
         if (minutes <= 0) return
-        left[kid] = ((left[kid] ?: 0) - minutes).coerceAtLeast(0)
+        points[kid] = ((points[kid] ?: 0) - minutes * pointsPerMinute).coerceAtLeast(0)
         save()
     }
 
     /**
-     * Spends watching minutes from whichever child has minutes left (the one with more first).
-     * The pool is shared at the gate, so watching takes from it the same way. Returns the minutes
-     * actually spent.
+     * Spends watching minutes from whichever child has points (the one with more first): watching
+     * takes [pointsPerMinute] points per minute off the pool. Returns the minutes actually spent.
      */
     fun spendAny(minutes: Int): Int {
         rollDay()
         if (minutes <= 0) return 0
-        var room = minutes
-        for (kid in kids.sortedByDescending { left[it.id] ?: 0 }) {
+        val target = minutes * pointsPerMinute
+        var room = target
+        for (kid in kids.sortedByDescending { points[it.id] ?: 0 }) {
             if (room <= 0) break
-            val have = left[kid.id] ?: 0
+            val have = points[kid.id] ?: 0
             val take = minOf(have, room)
             if (take > 0) {
-                left[kid.id] = have - take
+                points[kid.id] = have - take
                 room -= take
             }
         }
-        val spent = minutes - room
-        if (spent > 0) save()
-        return spent
+        val spentPts = target - room
+        if (spentPts > 0) save()
+        return spentPts / pointsPerMinute
     }
 
     /** Whether [pkg] is covered by the gate at all (before asking whether minutes are left). */
@@ -220,8 +288,8 @@ object Study {
         while (kids.any { it.id == "k$n" }) n++
         val kid = Kid("k$n", "档案$n", grade)
         kids = kids + kid
-        left[kid.id] = 0
-        earned[kid.id] = 0
+        points[kid.id] = 0
+        earnedPts[kid.id] = 0
         save()
         return kid
     }
@@ -244,9 +312,11 @@ object Study {
         if (!::app.isInitialized) return false
         if (kids.size <= 1 || kids.none { it.id == id }) return false
         kids = kids.filterNot { it.id == id }
-        left.remove(id)
-        earned.remove(id)
-        prefs().edit().remove("left_$id").remove("earned_$id").apply()
+        points.remove(id)
+        earnedPts.remove(id)
+        prefs().edit()
+            .remove("points_$id").remove("earned_pts_$id")
+            .remove("left_$id").remove("earned_$id").apply()
         save()
         Cards.forget(context, id)
         return true
@@ -266,14 +336,42 @@ object Study {
         save()
     }
 
-    /** A parent's reset: today's minutes, earned and left alike, start from zero again. */
+    /** A parent's reset: today's points, earned and left alike, start from zero again. */
     fun resetToday() {
         if (!::app.isInitialized) return
         rollDay()
         for (kid in kids) {
-            left[kid.id] = 0
-            earned[kid.id] = 0
+            points[kid.id] = 0
+            earnedPts[kid.id] = 0
         }
+        save()
+    }
+
+    /** A parent's pick for the text language of the arcade game: "zh" or "en". */
+    fun setGameLang(lang: String) {
+        if (!::app.isInitialized) return
+        gameLang = if (lang == "en") "en" else "zh"
+        save()
+    }
+
+    /** English arcade announcer on or off. */
+    fun setVoiceEnglish(on: Boolean) {
+        if (!::app.isInitialized) return
+        voiceEnglish = on
+        save()
+    }
+
+    /** Arcade sound effects (and background loop) on or off. */
+    fun setSfxOn(on: Boolean) {
+        if (!::app.isInitialized) return
+        sfxOn = on
+        save()
+    }
+
+    /** A parent's exchange rate: how many points buy one minute of watching. */
+    fun setPointsPerMinute(rate: Int) {
+        if (!::app.isInitialized) return
+        pointsPerMinute = rate.coerceIn(1, 1000)
         save()
     }
 

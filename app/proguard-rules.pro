@@ -6,3 +6,9 @@
 # Kept, the reference stays in a class that only API 34+ loads.
 -keep class androidx.activity.OnBackPressedDispatcher$Api34Impl { *; }
 -keep class androidx.activity.OnBackPressedDispatcher$Api33Impl { *; }
+
+# Arcade Monopoly (fork): the page calls this bridge by name through addJavascriptInterface.
+-keep class app.orchard.tv.ui.study.MonopolyBridge { *; }
+-keepclassmembers class app.orchard.tv.ui.study.MonopolyBridge {
+    @android.webkit.JavascriptInterface <methods>;
+}

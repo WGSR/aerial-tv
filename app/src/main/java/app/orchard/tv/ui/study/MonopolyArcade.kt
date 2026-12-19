@@ -1,0 +1,303 @@
+package app.orchard.tv.ui.study
+
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import android.view.KeyEvent
+import android.webkit.JavascriptInterface
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.nativeKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.viewinterop.AndroidView
+import app.orchard.tv.study.Cards
+import app.orchard.tv.study.Questions
+import app.orchard.tv.study.Study
+import org.json.JSONArray
+import org.json.JSONObject
+import java.util.concurrent.atomic.AtomicInteger
+
+/** One prepared question of an arcade round: options already shuffled, [answer] indexes them. */
+class ArcadeQuestion(
+    val id: String,
+    val stem: String,
+    val options: List<String>,
+    val answer: Int,
+    val explain: String,
+)
+
+/**
+ * The screen of the arcade Monopoly game (fork addition): a full-screen WebView running
+ * `assets/study/monopoly.html` over the cabinet artwork, driven by the TV remote through
+ * [MonopolyBridge]. Questions, points and the exchange rate come from the native side; the page
+ * only animates and asks.
+ */
+@Composable
+fun MonopolyArcadeScreen(
+    kidId: String,
+    kidName: String,
+    grade: Int,
+    subject: String?,
+    term: String?,
+    onFinished: (correct: Int, earned: Int, wanted: Int) -> Unit,
+    onBack: () -> Unit,
+) {
+    val context = LocalContext.current
+    val questions = remember(kidId, grade, subject, term) { prepareRound(context, kidId, grade, subject, term) }
+
+    if (questions.isEmpty()) {
+        LaunchedEffect(Unit) { onBack() }
+        return
+    }
+
+    val audio = remember { ArcadeAudio(context) }
+    DisposableEffect(Unit) { onDispose { audio.release() } }
+
+    val bridge = remember(questions) { MonopolyBridge(context, kidId, questions, audio) }
+    bridge.onFinished = onFinished
+
+    val webRef = remember { arrayOfNulls<WebView>(1) }
+    val focus = remember { FocusRequester() }
+
+    // Everything the page needs to configure itself; read once per round.
+    val configJson = remember(questions) { buildConfig(context, kidId, kidName, grade, questions) }
+
+    bridge.onStart = {
+        val code = "window.startGame(" + JSONObject.quote(configJson) + ");"
+        webRef[0]?.evaluateJavascript(code, null)
+    }
+
+    fun sendKey(code: String) {
+        webRef[0]?.evaluateJavascript("window.gameKey('$code');", null)
+    }
+
+    BackHandler { onBack() }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF070318))
+            .focusRequester(focus)
+            .onPreviewKeyEvent { event ->
+                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                val native = event.nativeKeyEvent
+                val code = when (native.keyCode) {
+                    KeyEvent.KEYCODE_DPAD_LEFT -> "left"
+                    KeyEvent.KEYCODE_DPAD_RIGHT -> "right"
+                    KeyEvent.KEYCODE_DPAD_UP -> "up"
+                    KeyEvent.KEYCODE_DPAD_DOWN -> "down"
+                    KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER,
+                    KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_SPACE -> "ok"
+                    else -> null
+                } ?: return@onPreviewKeyEvent false
+                if (native.repeatCount == 0) sendKey(code)
+                true
+            }
+            .focusable()
+            .pointerInput(Unit) {
+                detectTapGestures { runCatching { focus.requestFocus() } }
+            }
+    ) {
+        AndroidView(
+            modifier = Modifier.fillMaxSize(),
+            factory = { ctx ->
+                WebView(ctx).apply {
+                    setBackgroundColor(android.graphics.Color.rgb(7, 3, 24))
+                    isFocusable = false
+                    isFocusableInTouchMode = false
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = false
+                    settings.allowFileAccess = true
+                    settings.mediaPlaybackRequiresUserGesture = false
+                    webViewClient = WebViewClient()
+                    addJavascriptInterface(bridge, "Android")
+                    webRef[0] = this
+                    loadUrl("file:///android_asset/study/monopoly.html")
+                }
+            },
+            update = { webRef[0] = it },
+        )
+    }
+
+    LaunchedEffect(Unit) {
+        withFrameNanos { }
+        runCatching { focus.requestFocus() }
+        if (Study.sfxOn) audio.bgmStart()
+    }
+}
+
+/** Shuffles options of each drawn question and remembers where the right one went. */
+private fun prepareRound(context: Context, kidId: String, grade: Int, subject: String?, term: String?): List<ArcadeQuestion> {
+    if (subject == null) return emptyList()
+    val bank = Questions.bank(context, grade, subject, term)
+    if (bank.isEmpty()) return emptyList()
+    val picked = Cards.order(context, kidId, bank, System.currentTimeMillis(), Study.ROUND)
+    return picked.map { q ->
+        val order = q.options.indices.shuffled()
+        val answer = order.indexOf(q.answer).let { if (it < 0) 0 else it }
+        ArcadeQuestion(
+            id = q.id,
+            stem = q.stem,
+            options = order.map { q.options[it] },
+            answer = answer,
+            explain = q.explain,
+        )
+    }
+}
+
+/** The configuration handed to the page as `window.startGame(cfg)`. */
+private fun buildConfig(context: Context, kidId: String, kidName: String, grade: Int, questions: List<ArcadeQuestion>): String {
+    val root = JSONObject()
+    root.put("lang", Study.gameLang)
+    root.put("sfx", Study.sfxOn)
+    root.put("voice", Study.voiceEnglish)
+    root.put("kid", kidId)
+    root.put("grade", grade)
+    root.put("rate", Study.pointsPerMinute)
+    root.put("points", Study.pointsOf(kidId))
+    root.put("minutes", Study.minutesLeft())
+    root.put("earnedPoints", Study.earnedPointsToday(kidId))
+    root.put("kidName", kidName)
+    root.put("total", questions.size)
+    root.put("perRight", Study.POINTS_PER_RIGHT)
+    val arr = JSONArray()
+    for (q in questions) {
+        val o = JSONObject()
+        o.put("stem", q.stem)
+        o.put("answer", q.answer)
+        val opts = JSONArray()
+        for (t in q.options) opts.put(t)
+        o.put("options", opts)
+        o.put("explain", q.explain)
+        arr.put(o)
+    }
+    root.put("questions", arr)
+    return root.toString()
+}
+
+/**
+ * Bridges the page and the app. Lives on the JS bridge thread when the page calls it: answers are
+ * checked and paid here (where the question bank, the spaced repetition record and the points
+ * wallet live), the page is only told the result. Kept by the release build through the ProGuard
+ * rule for this class name and its `@JavascriptInterface` methods.
+ */
+class MonopolyBridge(
+    context: Context,
+    private val kidId: String,
+    private val questions: List<ArcadeQuestion>,
+    private val audio: ArcadeAudio,
+) {
+    private val app = context.applicationContext
+    private val main = Handler(Looper.getMainLooper())
+    private val correctCount = AtomicInteger(0)
+    private val earnedTotal = AtomicInteger(0)
+    private val wantedTotal = AtomicInteger(0)
+    private val recorded = BooleanArray(questions.size)
+    private val recordLock = Any()
+
+    @Volatile
+    var onStart: (() -> Unit)? = null
+
+    @Volatile
+    var onFinished: ((correct: Int, earned: Int, wanted: Int) -> Unit)? = null
+
+    /** The page has loaded and is waiting for its configuration. */
+    @JavascriptInterface
+    fun ready() {
+        main.postDelayed({ onStart?.invoke() }, 260)
+    }
+
+    @JavascriptInterface
+    fun sfx(name: String) {
+        audio.sfx(name)
+    }
+
+    @JavascriptInterface
+    fun speak(text: String) {
+        audio.speak(text)
+    }
+
+    @JavascriptInterface
+    fun bgm(on: Boolean) {
+        if (on) audio.bgmStart() else audio.bgmStop()
+    }
+
+    /**
+     * Checks the chosen option of question [index] and pays [basePoints] when it is right (plus
+     * the streak bonus every fifth right answer in a row). Returns a JSON string with `correct`,
+     * `answer`, `explain`, `gained`, `bonus`, `points`, `minutes`, `rate`.
+     */
+    @JavascriptInterface
+    fun submitAnswer(index: Int, choice: Int, basePoints: Int): String {
+        val q = questions.getOrNull(index)
+        val out = JSONObject()
+        if (q == null) {
+            out.put("correct", false)
+            out.put("answer", -1)
+            out.put("explain", "")
+            out.put("gained", 0)
+            out.put("bonus", 0)
+            out.put("points", 0)
+            out.put("minutes", 0)
+            out.put("rate", Study.pointsPerMinute)
+            return out.toString()
+        }
+        val right = choice == q.answer
+        val fresh = synchronized(recordLock) {
+            if (recorded[index]) false else {
+                recorded[index] = true
+                true
+            }
+        }
+        var gained = 0
+        var bonus = 0
+        if (fresh) {
+            runCatching { Cards.record(app, kidId, q.id, right, System.currentTimeMillis()) }
+            if (right) {
+                val count = correctCount.incrementAndGet()
+                val base = basePoints.coerceIn(0, 100)
+                bonus = if (count % Study.STREAK_EVERY == 0) Study.STREAK_BONUS else 0
+                wantedTotal.addAndGet(base + bonus)
+                gained = Study.grantPoints(kidId, base + bonus)
+                earnedTotal.addAndGet(gained)
+            }
+        }
+        out.put("correct", right)
+        out.put("answer", q.answer)
+        out.put("explain", q.explain)
+        out.put("gained", gained)
+        out.put("bonus", bonus)
+        out.put("points", Study.pointsOf(kidId))
+        out.put("minutes", Study.minutesLeft())
+        out.put("rate", Study.pointsPerMinute)
+        return out.toString()
+    }
+
+    /** The page has shown its result screen for the last question. */
+    @JavascriptInterface
+    fun finishRound() {
+        val c = correctCount.get()
+        val e = earnedTotal.get()
+        val w = wantedTotal.get()
+        main.post { onFinished?.invoke(c, e, w) }
+    }
+}
