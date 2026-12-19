@@ -53,6 +53,9 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.orchard.tv.R
 import app.orchard.tv.study.CardPacks
+import app.orchard.tv.study.Games
+import app.orchard.tv.study.Questions
+import app.orchard.tv.study.WordPacks
 import app.orchard.tv.apps.AppEntry
 import app.orchard.tv.study.Study
 import app.orchard.tv.guard.UninstallGuard
@@ -139,6 +142,14 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
             note = msg
         }
     }
+    var wordPacks by remember { mutableStateOf(WordPacks.list(context)) }
+    val wordPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val msg = runCatching { WordPacks.install(context, uri) }.getOrElse { context.getString(R.string.memory_pack_err_file) }
+            wordPacks = WordPacks.list(context)
+            note = msg
+        }
+    }
     var kids by remember { mutableStateOf(Study.kids) }
     var admin by remember { mutableStateOf(UninstallGuard.isActive(context)) }
     val adminEnabled = stringResource(R.string.study_set_admin_enabled)
@@ -209,36 +220,109 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
                 }
             }
             for (kid in kids) {
-                Row(
-                    Modifier.fillMaxWidth().height(46.dp).padding(start = 16.dp, end = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                val subj = Study.effectiveSubject(context, kid)
+                val termNow = Study.effectiveTerm(context, kid, subj)
+                val bankCount = remember(kid.grade, subj, termNow) { Questions.bank(context, kid.grade, subj, termNow).size }
+                val subjBank = stringResource(R.string.study_set_kid_bank_note, subjectName(subj), termLabel(termNow), bankCount)
+                Column(
+                    Modifier.fillMaxWidth().padding(bottom = 4.dp),
                 ) {
-                    BasicText(kid.name, style = Type.Body, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        SmallChip(Study.gradeLabel(2), kid.grade == 2) {
-                            Study.setKidGrade(kid.id, 2); kids = Study.kids; tick++; note = gradeChanged
-                        }
-                        SmallChip(Study.gradeLabel(6), kid.grade == 6) {
-                            Study.setKidGrade(kid.id, 6); kids = Study.kids; tick++; note = gradeChanged
-                        }
-                        Pressable(
-                            onClick = {
-                                if (Study.removeKid(context, kid.id)) {
-                                    kids = Study.kids; tick++; StudyWatch.poke(); note = removed
-                                } else note = lastKid
-                            },
-                            enabled = kids.size > 1,
-                            focusedScale = 1.06f,
-                        ) { state ->
-                            Box(
-                                Modifier.size(36.dp).clip(RoundedCornerShape(50))
-                                    .background(if (state.focused) Palette.Focus else Palette.Fill),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                GlyphIcon(Glyph.Trash, if (state.focused) Palette.OnFocus else Palette.TertiaryLabel, 16.dp)
+                    Row(
+                        Modifier.fillMaxWidth().height(42.dp).padding(start = 16.dp, end = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        BasicText(kid.name, style = Type.Body, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            SmallChip(Study.gradeLabel(2), kid.grade == 2) {
+                                Study.setKidGrade(kid.id, 2); Study.sanitizeKid(context, kid.id)
+                                kids = Study.kids; tick++; note = gradeChanged
+                            }
+                            SmallChip(Study.gradeLabel(6), kid.grade == 6) {
+                                Study.setKidGrade(kid.id, 6); Study.sanitizeKid(context, kid.id)
+                                kids = Study.kids; tick++; note = gradeChanged
+                            }
+                            Pressable(
+                                onClick = {
+                                    if (Study.removeKid(context, kid.id)) {
+                                        kids = Study.kids; tick++; StudyWatch.poke(); note = removed
+                                    } else note = lastKid
+                                },
+                                enabled = kids.size > 1,
+                                focusedScale = 1.06f,
+                            ) { state ->
+                                Box(
+                                    Modifier.size(32.dp).clip(RoundedCornerShape(50))
+                                        .background(if (state.focused) Palette.Focus else Palette.Fill),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    GlyphIcon(Glyph.Trash, if (state.focused) Palette.OnFocus else Palette.TertiaryLabel, 15.dp)
+                                }
                             }
                         }
                     }
+                    // Question-bank subject for this child.
+                    Row(
+                        Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 1.dp, bottom = 1.dp)
+                            .onFocusChanged { if (it.hasFocus) note = subjBank },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        BasicText(stringResource(R.string.study_set_kid_bank), style = Type.Caption, modifier = Modifier.width(62.dp), maxLines = 1)
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            for (sub in Questions.subjects[kid.grade].orEmpty()) {
+                                val avail = remember(kid.grade, sub) { Questions.has(context, kid.grade, sub) }
+                                TinyChip(subjectName(sub), sub == subj, enabled = avail) {
+                                    if (avail && sub != kid.subject) {
+                                        Study.setKidSubject(kid.id, sub); Study.sanitizeKid(context, kid.id)
+                                        kids = Study.kids; tick++
+                                        note = context.getString(R.string.study_set_kid_bank_note, subjectName(sub), termLabel(Study.kids.firstOrNull { it.id == kid.id }?.term ?: ""), Questions.bank(context, kid.grade, sub).size)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    // Semester range for this child's subject.
+                    Row(
+                        Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 1.dp, bottom = 1.dp)
+                            .onFocusChanged { if (it.hasFocus) note = subjBank },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        BasicText(stringResource(R.string.study_set_kid_term), style = Type.Caption, modifier = Modifier.width(62.dp), maxLines = 1)
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            for (t in listOf("", "上", "下")) {
+                                val avail = remember(kid.grade, subj, t) {
+                                    if (t.isEmpty()) Questions.bank(context, kid.grade, subj).isNotEmpty() else Questions.has(context, kid.grade, subj, t)
+                                }
+                                TinyChip(termLabel(t), termNow == t, enabled = avail) {
+                                    if (avail && kid.term != t) {
+                                        Study.setKidTerm(kid.id, t); Study.sanitizeKid(context, kid.id)
+                                        kids = Study.kids; tick++
+                                        note = context.getString(R.string.study_set_kid_bank_note, subjectName(subj), termLabel(t), if (t.isEmpty()) Questions.bank(context, kid.grade, subj).size else Questions.bank(context, kid.grade, subj, t).size)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    // Arcade cabinets opened for this child (at least one stays open).
+                    Row(
+                        Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 1.dp, bottom = 5.dp)
+                            .onFocusChanged { if (it.hasFocus) note = kidsHint },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        BasicText(stringResource(R.string.study_set_kid_games), style = Type.Caption, modifier = Modifier.width(62.dp), maxLines = 1)
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            for (g in Games.all) {
+                                val on = g.id in kid.games
+                                TinyChip(gameShort(g.id), on) {
+                                    if (Study.toggleKidGame(kid.id, g.id)) {
+                                        kids = Study.kids; tick++; note = kidsHint
+                                    } else {
+                                        note = context.getString(R.string.study_set_kid_games_last)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(1.dp).background(Palette.Hairline))
                 }
             }
             // Exchange rate: how many points a minute of watching costs. Parent-only, like the rest.
@@ -278,6 +362,20 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
                         CardPacks.delete(context, p.id)
                         packs = CardPacks.list(context)
                         note = context.getString(R.string.card_pack_deleted, p.name)
+                    }
+                }
+            }
+            // Custom Memory Flip word packs: upload a ZIP with pictures, words, sentences and audio.
+            SetupRow(R.string.study_set_memory_pack, stringResource(R.string.study_set_memory_pack_hint), { note = it }) {
+                WideButton(stringResource(R.string.memory_pack_upload), Glyph.Play) {
+                    runCatching { wordPicker.launch(arrayOf("application/zip", "application/octet-stream", "*/*")) }
+                        .onFailure { note = context.getString(R.string.memory_pack_err_file) }
+                }
+                for (p in wordPacks) {
+                    SmallChip(p.name + " ×", false) {
+                        WordPacks.delete(context, p.id)
+                        wordPacks = WordPacks.list(context)
+                        note = context.getString(R.string.memory_pack_deleted, p.name)
                     }
                 }
             }
@@ -365,8 +463,8 @@ private fun SetupRow(label: Int, hint: String?, note: (String?) -> Unit, first: 
 }
 
 @Composable
-private fun SmallChip(label: String, on: Boolean, focusRequester: FocusRequester? = null, onClick: () -> Unit) {
-    Pressable(onClick = onClick, focusRequester = focusRequester, focusedScale = 1.06f) { state ->
+private fun SmallChip(label: String, on: Boolean, focusRequester: FocusRequester? = null, enabled: Boolean = true, onClick: () -> Unit) {
+    Pressable(onClick = onClick, focusRequester = focusRequester, enabled = enabled, focusedScale = 1.06f) { state ->
         val bg by animateColorAsState(
             when {
                 state.focused -> Palette.Focus
@@ -385,6 +483,59 @@ private fun SmallChip(label: String, on: Boolean, focusRequester: FocusRequester
             BasicText(label, style = Type.Callout.copy(color = fg), maxLines = 1)
         }
     }
+}
+
+@Composable
+private fun TinyChip(label: String, on: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
+    Pressable(onClick = onClick, enabled = enabled, focusedScale = 1.04f) { state ->
+        val bg = when {
+            !enabled -> Palette.Fill.copy(alpha = 0.35f)
+            state.focused -> Palette.Focus
+            on -> Palette.FillStrong
+            else -> Palette.Fill
+        }
+        val fg = when {
+            !enabled -> Palette.TertiaryLabel.copy(alpha = 0.55f)
+            state.focused -> Palette.OnFocus
+            else -> Palette.Label
+        }
+        Row(
+            Modifier.clip(RoundedCornerShape(50)).background(bg).height(30.dp).padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            if (on) GlyphIcon(Glyph.Check, fg, 10.dp)
+            BasicText(label, style = Type.Caption.copy(color = fg), maxLines = 1)
+        }
+    }
+}
+
+/** Short game names so all six toggles fit the 480dp settings column. */
+private fun gameShort(id: String): String = when (id) {
+    "monopoly" -> "大富翁"
+    "tower" -> "塔防"
+    "match" -> "消消乐"
+    "cards" -> "卡牌"
+    "pet" -> "宠物"
+    "memory" -> "记忆"
+    else -> id
+}
+
+/** Subject labels match the question banks, which stay Chinese on every TV language. */
+private fun subjectName(key: String): String = when (key) {
+    "chinese" -> "语文"
+    "math" -> "数学"
+    "english" -> "英语"
+    "morality" -> "道法"
+    "science" -> "科学"
+    else -> key
+}
+
+private fun termLabel(term: String): String = when (term) {
+    "" -> "全部"
+    "上" -> "上册"
+    "下" -> "下册"
+    else -> term
 }
 
 @Composable

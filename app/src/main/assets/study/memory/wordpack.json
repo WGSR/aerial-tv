@@ -1,0 +1,209 @@
+{
+  "format": "aerial-word-pack",
+  "version": 1,
+  "id": "builtin",
+  "name": "内置主题词库",
+  "nameEn": "Built-in Starter Pack",
+  "words": [
+    {
+      "id": "cat",
+      "emoji": "🐱",
+      "word": "CAT",
+      "zh": "小猫",
+      "sentence": "A cat is sleeping on the sofa.",
+      "sentenceZh": "小猫正在沙发上睡觉。",
+      "wordAudio": "audio/cat_w.ogg",
+      "sentenceAudio": "audio/cat_s.ogg"
+    },
+    {
+      "id": "dog",
+      "emoji": "🐶",
+      "word": "DOG",
+      "zh": "小狗",
+      "sentence": "A dog is running in the park.",
+      "sentenceZh": "小狗正在公园里奔跑。",
+      "wordAudio": "audio/dog_w.ogg",
+      "sentenceAudio": "audio/dog_s.ogg"
+    },
+    {
+      "id": "rabbit",
+      "emoji": "🐰",
+      "word": "RABBIT",
+      "zh": "小兔",
+      "sentence": "A rabbit likes carrots.",
+      "sentenceZh": "小兔喜欢吃胡萝卜。",
+      "wordAudio": "audio/rabbit_w.ogg",
+      "sentenceAudio": "audio/rabbit_s.ogg"
+    },
+    {
+      "id": "bird",
+      "emoji": "🐦",
+      "word": "BIRD",
+      "zh": "小鸟",
+      "sentence": "A bird is singing in the tree.",
+      "sentenceZh": "小鸟在树上唱歌。",
+      "wordAudio": "audio/bird_w.ogg",
+      "sentenceAudio": "audio/bird_s.ogg"
+    },
+    {
+      "id": "fish",
+      "emoji": "🐟",
+      "word": "FISH",
+      "zh": "小鱼",
+      "sentence": "A fish is swimming in the water.",
+      "sentenceZh": "小鱼在水里游泳。",
+      "wordAudio": "audio/fish_w.ogg",
+      "sentenceAudio": "audio/fish_s.ogg"
+    },
+    {
+      "id": "bear",
+      "emoji": "🐻",
+      "word": "BEAR",
+      "zh": "小熊",
+      "sentence": "A bear is looking for honey.",
+      "sentenceZh": "小熊正在找蜂蜜。",
+      "wordAudio": "audio/bear_w.ogg",
+      "sentenceAudio": "audio/bear_s.ogg"
+    },
+    {
+      "id": "lion",
+      "emoji": "🦁",
+      "word": "LION",
+      "zh": "狮子",
+      "sentence": "The lion is the king of animals.",
+      "sentenceZh": "狮子是百兽之王。",
+      "wordAudio": "audio/lion_w.ogg",
+      "sentenceAudio": "audio/lion_s.ogg"
+    },
+    {
+      "id": "tiger",
+      "emoji": "🐯",
+      "word": "TIGER",
+      "zh": "老虎",
+      "sentence": "A tiger has orange fur and black stripes.",
+      "sentenceZh": "老虎有橙色皮毛和黑色条纹。",
+      "wordAudio": "audio/tiger_w.ogg",
+      "sentenceAudio": "audio/tiger_s.ogg"
+    },
+    {
+      "id": "panda",
+      "emoji": "🐼",
+      "word": "PANDA",
+      "zh": "熊猫",
+      "sentence": "A panda is eating bamboo.",
+      "sentenceZh": "熊猫正在吃竹子。",
+      "wordAudio": "audio/panda_w.ogg",
+      "sentenceAudio": "audio/panda_s.ogg"
+    },
+    {
+      "id": "monkey",
+      "emoji": "🐵",
+      "word": "MONKEY",
+      "zh": "猴子",
+      "sentence": "A monkey is climbing the tree.",
+      "sentenceZh": "猴子正在爬树。",
+      "wordAudio": "audio/monkey_w.ogg",
+      "sentenceAudio": "audio/monkey_s.ogg"
+    },
+    {
+      "id": "duck",
+      "emoji": "🦆",
+      "word": "DUCK",
+      "zh": "鸭子",
+      "sentence": "A duck is swimming in the pond.",
+      "sentenceZh": "鸭子正在池塘里游泳。",
+      "wordAudio": "audio/duck_w.ogg",
+      "sentenceAudio": "audio/duck_s.ogg"
+    },
+    {
+      "id": "frog",
+      "emoji": "🐸",
+      "word": "FROG",
+      "zh": "青蛙",
+      "sentence": "A frog can jump very high.",
+      "sentenceZh": "青蛙能跳得很高。",
+      "wordAudio": "audio/frog_w.ogg",
+      "sentenceAudio": "audio/frog_s.ogg"
+    },
+    {
+      "id": "horse",
+      "emoji": "🐴",
+      "word": "HORSE",
+      "zh": "小马",
+      "sentence": "A horse is running on the grass.",
+      "sentenceZh": "小马正在草地上奔跑。",
+      "wordAudio": "audio/horse_w.ogg",
+      "sentenceAudio": "audio/horse_s.ogg"
+    },
+    {
+      "id": "sheep",
+      "emoji": "🐑",
+      "word": "SHEEP",
+      "zh": "小羊",
+      "sentence": "A sheep is eating fresh grass.",
+      "sentenceZh": "小羊正在吃青草。",
+      "wordAudio": "audio/sheep_w.ogg",
+      "sentenceAudio": "audio/sheep_s.ogg"
+    },
+    {
+      "id": "apple",
+      "emoji": "🍎",
+      "word": "APPLE",
+      "zh": "苹果",
+      "sentence": "I eat an apple every day.",
+      "sentenceZh": "我每天吃一个苹果。",
+      "wordAudio": "audio/apple_w.ogg",
+      "sentenceAudio": "audio/apple_s.ogg"
+    },
+    {
+      "id": "banana",
+      "emoji": "🍌",
+      "word": "BANANA",
+      "zh": "香蕉",
+      "sentence": "The banana is yellow and sweet.",
+      "sentenceZh": "香蕉又黄又甜。",
+      "wordAudio": "audio/banana_w.ogg",
+      "sentenceAudio": "audio/banana_s.ogg"
+    },
+    {
+      "id": "orange",
+      "emoji": "🍊",
+      "word": "ORANGE",
+      "zh": "橙子",
+      "sentence": "This orange is juicy.",
+      "sentenceZh": "这个橙子多汁。",
+      "wordAudio": "audio/orange_w.ogg",
+      "sentenceAudio": "audio/orange_s.ogg"
+    },
+    {
+      "id": "cake",
+      "emoji": "🎂",
+      "word": "CAKE",
+      "zh": "蛋糕",
+      "sentence": "We share a birthday cake.",
+      "sentenceZh": "我们一起分享生日蛋糕。",
+      "wordAudio": "audio/cake_w.ogg",
+      "sentenceAudio": "audio/cake_s.ogg"
+    },
+    {
+      "id": "milk",
+      "emoji": "🥛",
+      "word": "MILK",
+      "zh": "牛奶",
+      "sentence": "I drink a glass of milk.",
+      "sentenceZh": "我喝一杯牛奶。",
+      "wordAudio": "audio/milk_w.ogg",
+      "sentenceAudio": "audio/milk_s.ogg"
+    },
+    {
+      "id": "sun",
+      "emoji": "☀️",
+      "word": "SUN",
+      "zh": "太阳",
+      "sentence": "The sun is bright today.",
+      "sentenceZh": "今天阳光明媚。",
+      "wordAudio": "audio/sun_w.ogg",
+      "sentenceAudio": "audio/sun_s.ogg"
+    }
+  ]
+}

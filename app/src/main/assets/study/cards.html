@@ -432,6 +432,38 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
 .vremote.collapsed .vpad,.vremote.collapsed .vq{display:none}
 .vremote.collapsed .vtoggle{position:static;height:34px;border-radius:17px}
 
+/* ===== 小豆 announcer marquee: lives inside the HUD bar, never covers gameplay ===== */
+.hud{overflow:hidden}
+.hudmask{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:26px;z-index:30;display:flex;align-items:center;gap:18px;padding:0 34px 8px;
+ background:linear-gradient(180deg,#2A1A72,#150C3B);border:1.5px solid rgba(255,209,102,.85);
+ box-shadow:0 0 36px rgba(255,180,50,.45),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -18px 28px rgba(0,0,0,.38);
+ animation:annIn .28s ease-out both}
+@keyframes annIn{0%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes annOut{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}
+.hudmask .minibot{position:relative;width:104px;height:98px;flex:none;margin-top:8px;animation:beanFloat 2.1s ease-in-out infinite alternate}
+.hudmask .minibot svg.bean{width:104px;height:98px;display:block;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,190,60,.55)) drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+.hudmask .minibot .mouthG{transform-origin:60px 71px;animation:beanTalk .32s ease-in-out infinite alternate}
+@keyframes beanTalk{0%{transform:scaleY(.5) scaleX(1.04)}100%{transform:scaleY(1.15) scaleX(.94)}}
+.hudmask .minibot .eyes{transform-origin:60px 58px;animation:beanBlink 3.4s infinite}
+@keyframes beanBlink{0%,91%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.08)}}
+@keyframes beanFloat{0%{transform:translateY(2px) rotate(-2.5deg) scale(.92)}100%{transform:translateY(-3px) rotate(2.5deg) scale(.92)}}
+.hudmask .minibot .name{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);height:23px;padding:0 10px;border-radius:999px;background:linear-gradient(145deg,#B8FF9A,#3EDC78);border:2px solid #F4FFE9;color:#0B3A1E;font-size:12px;font-weight:900;letter-spacing:1px;display:flex;align-items:center;white-space:nowrap;box-shadow:0 2px 0 #187A3C,0 0 12px rgba(120,255,150,.65);z-index:3}
+.hudmask .ann-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding-top:2px}
+.hudmask .ann-en{font-size:45px;font-weight:900;letter-spacing:1px;line-height:1.06;white-space:nowrap;
+ background:linear-gradient(180deg,#FFFDF0,#FFE45C 48%,#FFA51F 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #7A2E00) drop-shadow(0 0 18px rgba(255,180,50,.55))}
+.hudmask .ann-zh{max-width:100%;overflow:hidden;font-size:24px;font-weight:800;color:#BDEBFF;letter-spacing:1px;display:flex;align-items:center;gap:10px;white-space:nowrap;text-shadow:0 2px 0 rgba(0,40,80,.8)}
+.hudmask .ann-zh .apill{height:28px;padding:0 11px;border-radius:999px;background:linear-gradient(145deg,#FFE066,#FF9A1F);color:#4A1E00;font-size:15px;font-weight:900;border:2px solid #FFF7D6;box-shadow:0 2px 0 #9A4A00;display:inline-flex;align-items:center;white-space:nowrap}
+.hudmask .caret{display:inline-block;width:5px;height:.86em;margin-left:5px;vertical-align:-2px;background:#FFE066;box-shadow:0 0 12px rgba(255,220,90,.9);animation:caretBlink .48s steps(1) infinite}
+@keyframes caretBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.hudmask .ann-zh .caret{background:#8CFFE8;box-shadow:0 0 12px rgba(110,235,255,.9);width:4px}
+.hudmask .ann-zh .ztxt{display:inline-block;min-width:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hudmask .ann-wave{display:flex;align-items:center;gap:4px;height:54px;flex:none;padding:0 6px 4px}
+.hudmask .ann-wave i{width:6px;border-radius:4px;background:linear-gradient(180deg,#8CFFE8,#2ED8FF);box-shadow:0 0 10px rgba(70,220,255,.8);animation:wv .6s ease-in-out infinite alternate}
+.hudmask .ann-wave i:nth-child(1){height:18px;animation-delay:0s}.hudmask .ann-wave i:nth-child(2){height:36px;animation-delay:.1s}.hudmask .ann-wave i:nth-child(3){height:52px;animation-delay:.2s}.hudmask .ann-wave i:nth-child(4){height:30px;animation-delay:.3s}.hudmask .ann-wave i:nth-child(5){height:44px;animation-delay:.15s}.hudmask .ann-wave i:nth-child(6){height:22px;animation-delay:.25s}
+@keyframes wv{0%{transform:scaleY(.45);opacity:.55}100%{transform:scaleY(1);opacity:1}}
+.hudmask .ann-tag{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-bottom:4px;margin-left:2px}
+.hudmask .ann-tag b{font-family:monospace;font-size:13px;letter-spacing:2px;color:#FFE066;white-space:nowrap}
+.hudmask .ann-tag span{font-size:13px;font-weight:700;color:#BDEBFF;white-space:nowrap}
 </style></head><body>
 <div class="stage" id="stage">
   <div class="stars"></div><div class="floor" id="floor"></div><div class="horizon"></div>
@@ -728,7 +760,7 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
   function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
   function clearTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
   function sfx(name) { try { if (cfg && cfg.sfx && typeof Android !== 'undefined' && Android && Android.sfx) Android.sfx(name); } catch (e) {} }
-  function voice(key) { try { if (cfg && cfg.voice && typeof Android !== 'undefined' && Android && Android.voice) Android.voice(key); } catch (e) {} }
+  function voice(key) { try { if (cfg && cfg.voice && typeof Android !== 'undefined' && Android && Android.voice) Android.voice(key); } catch (e) {} try { if (window.Announcer) window.Announcer.onVoice(key); } catch (e) {} }
   function nativeCall(fn, args) {
     if (typeof Android === 'undefined' || !Android) return null;
     args = args || [];
@@ -759,6 +791,7 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
     var vz = Q('vozh');
     vz.textContent = (lang === 'zh') ? zh : '';
     vz.style.display = (lang === 'zh' && zh) ? 'block' : 'none';
+    window.__annEn = en; window.__annZh = zh;
     voice('cards_' + key);
   }
   function bump(id) {
@@ -1470,6 +1503,237 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
     requestAnimationFrame(ambient);
     nativeCall('ready', []);
   });
+})();
+/* 小豆 announcer (fork addition). Injected into the HUD of the lobby, Memory Flip and all five
+ * quiz cabinets. One visual marquee + typewriter; the actual voice is played natively through
+ * Android.voice OR, for Memory Flip word/sentence pairs, Android.speakPair. */
+(function () {
+  'use strict';
+  if (window.Announcer) return;
+
+  var BEAN_SVG = [
+    '<svg class="bean" viewBox="0 0 120 112" aria-hidden="true">',
+    '<defs><radialGradient id="annBeanBody" cx="36%" cy="24%" r="86%">',
+    '<stop offset="0" stop-color="#FFF9D6"/><stop offset=".42" stop-color="#FFD764"/><stop offset=".82" stop-color="#FFB13D"/><stop offset="1" stop-color="#FF9224"/>',
+    '</radialGradient><linearGradient id="annLeafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8FF8A"/><stop offset="1" stop-color="#2FCB63"/></linearGradient></defs>',
+    '<path d="M60 30 C60 22 59 17 61 10" stroke="#49C463" stroke-width="5" stroke-linecap="round" fill="none"/>',
+    '<path d="M60 25 C48 25 38 18 36 8 C49 6 58 13 60 25Z" fill="url(#annLeafG)" stroke="#2F9E4F" stroke-width="1.6"/>',
+    '<path d="M62 23 C73 23 84 17 87 7 C73 5 64 11 62 23Z" fill="url(#annLeafG)" stroke="#2F9E4F" stroke-width="1.6"/>',
+    '<circle cx="61" cy="8" r="4.6" fill="#FFF27E" stroke="#F2B300" stroke-width="1.6"/>',
+    '<ellipse cx="60" cy="104" rx="34" ry="5" fill="#000" opacity=".28"/>',
+    '<path d="M60 20 C88 20 106 42 106 67 C106 90 87 102 60 102 C33 102 14 90 14 67 C14 42 32 20 60 20Z" fill="url(#annBeanBody)" stroke="#FFFBE6" stroke-width="3.2"/>',
+    '<ellipse cx="15" cy="73" rx="7" ry="9" fill="#FFC24D" stroke="#FFF3C8" stroke-width="2"/>',
+    '<ellipse cx="105" cy="73" rx="7" ry="9" fill="#FFC24D" stroke="#FFF3C8" stroke-width="2"/>',
+    '<ellipse cx="42" cy="34" rx="15" ry="7" fill="#fff" opacity=".55" transform="rotate(-24 42 34)"/>',
+    '<g class="eyes"><ellipse cx="43" cy="58" rx="8.5" ry="10.5" fill="#3A1E12"/><ellipse cx="77" cy="58" rx="8.5" ry="10.5" fill="#3A1E12"/>',
+    '<circle cx="40" cy="54" r="3.6" fill="#fff"/><circle cx="46.5" cy="62" r="1.8" fill="#fff" opacity=".9"/>',
+    '<circle cx="74" cy="54" r="3.6" fill="#fff"/><circle cx="80.5" cy="62" r="1.8" fill="#fff" opacity=".9"/></g>',
+    '<ellipse cx="28" cy="72" rx="8" ry="4.5" fill="#FF7A9A" opacity=".55"/><ellipse cx="92" cy="72" rx="8" ry="4.5" fill="#FF7A9A" opacity=".55"/>',
+    '<g class="mouthG"><path d="M51 69 Q60 85 69 69 Q60 72 51 69Z" fill="#7A2A22" stroke="#5A1A12" stroke-width="1.5"/><ellipse cx="60" cy="77" rx="4.5" ry="2.8" fill="#FF8FA3"/></g>',
+    '</svg>'
+  ].join('');
+
+  var LADDER = [
+    { en: 'NICE!', zh: '答对啦！真棒！' },
+    { en: 'GOOD JOB!', zh: '做得好！继续保持！' },
+    { en: 'GREAT!', zh: '太棒了！连对 3 题！' },
+    { en: 'AWESOME!', zh: '太厉害了！连对 4 题！' },
+    { en: 'AMAZING!', zh: '太惊人了！连对 5 题！' },
+    { en: 'UNSTOPPABLE!', zh: '势不可挡！连对 6 题！' },
+    { en: 'LEGENDARY!', zh: '传说级连对！太厉害了！' }
+  ];
+
+  var PET_LINES = {
+    welcome: ['Welcome to Pet Paradise! Answer right to hatch and raise pets!', '欢迎来到宠物养成！答对就抽蛋、养宠物！'],
+    modes: ['Welcome back! Raise your pet, or hatch a new egg?', '欢迎回来！继续养宠物，还是再抽一颗蛋？'],
+    hatch: ['Three right answers hatch an egg! Let\'s go!', '答对 3 题就能敲开一颗蛋！加油！'],
+    grow: ['Time to feed your pet! Pick the right answer!', '喂宠物时间到！选对答案吧！'],
+    combo: ['Great combo! Your pet is so happy!', '连对啦！宠物超开心！'],
+    correct: ['Correct! Yummy! Your pet loved it!', '答对啦！真好吃，宠物很喜欢！'],
+    wrong: ['Oops! Wrong answer! Your pet feels a little sad!', '哎呀答错了，宠物有点难过！'],
+    hatch_ready: ['The egg is shaking! It is hatching!', '蛋在晃！要破壳啦！'],
+    ssr: ['Legendary S S R pet! Golden dragon!', '传说 SSR 宠物！金龙登场！'],
+    sr: ['Rare S R pet! Awesome!', '稀有 SR 宠物！太棒了！'],
+    r: ['A cute new friend!', '可爱的新伙伴！'],
+    dup: ['Duplicate pet! Star power up!', '重复孵化！宠物升星啦！'],
+    level: ['Level up! Your pet is growing!', '升级啦！宠物又长大了！'],
+    evolve: ['Amazing! Your pet evolved!', '太惊人了！宠物进化啦！'],
+    finish: ['Great job! Your pet is happy and stronger!', '太棒了！宠物又开心又强壮！']
+  };
+
+  var mask = null, enEl = null, zhEl = null, caretEn = null, caretZh = null, pillEl = null, tagB = null, tagS = null;
+  var token = 0, timers = [], streak = 0;
+
+  window.__annEn = '';
+  window.__annZh = '';
+
+  function ensureDom() {
+    if (mask && document.body && document.body.contains(mask)) return mask;
+    var hud = document.querySelector('.hud');
+    if (!hud) return null;
+    mask = document.createElement('div');
+    mask.className = 'hudmask';
+    mask.id = 'annMask';
+    mask.style.display = 'none';
+    mask.innerHTML =
+      '<div class="minibot">' + BEAN_SVG + '<div class="name">小豆</div></div>' +
+      '<div class="ann-txt">' +
+        '<div class="ann-en"><span id="annEn"></span><i class="caret" id="annCaretEn"></i></div>' +
+        '<div class="ann-zh"><span class="apill" id="annPill">🔊 小豆播报</span><span class="ztxt" id="annZh"></span><i class="caret" id="annCaretZh" style="display:none"></i></div>' +
+      '</div>' +
+      '<div class="ann-wave"><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+      '<div class="ann-tag"><b id="annTagB">VOICE · 播报中</b><span id="annTagS">打字机逐字显示 → 淡出</span></div>';
+    hud.appendChild(mask);
+    enEl = document.getElementById('annEn');
+    zhEl = document.getElementById('annZh');
+    caretEn = document.getElementById('annCaretEn');
+    caretZh = document.getElementById('annCaretZh');
+    pillEl = document.getElementById('annPill');
+    tagB = document.getElementById('annTagB');
+    tagS = document.getElementById('annTagS');
+    return mask;
+  }
+
+  function clearTimers() {
+    for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+    timers = [];
+  }
+
+  function typeLine(el, txt, i, speed, myTok, done) {
+    if (myTok !== token) return;
+    if (i <= txt.length) {
+      el.textContent = txt.slice(0, i);
+      if (i < txt.length) {
+        var t = setTimeout(function () { typeLine(el, txt, i + 1, speed, myTok, done); }, speed);
+        timers.push(t);
+      } else {
+        done();
+      }
+    }
+  }
+
+  function fitEn(text) {
+    if (!enEl) return;
+    var n = (text || '').length;
+    enEl.style.fontSize = n > 72 ? '22px' : (n > 58 ? '26px' : (n > 46 ? '32px' : (n > 34 ? '38px' : '45px')));
+  }
+
+  /**
+   * Shows one line in the HUD marquee: fade in, type English, then Chinese, hold, fade out.
+   * opts.autoHide=false keeps the marquee on screen after typing (used between word and sentence);
+   * opts.onShown fires when the fade-out starts; opts.onEnd fires after it ends.
+   */
+  function showLine(en, zh, opts) {
+    opts = opts || {};
+    if (!ensureDom()) return 0;
+    token += 1;
+    var myTok = token;
+    clearTimers();
+    mask.style.display = 'flex';
+    mask.style.opacity = '1';
+    mask.style.animation = 'none';
+    /* force reflow so the fade-in restarts */
+    void mask.offsetWidth;
+    mask.style.animation = 'annIn .28s ease-out both';
+    enEl.textContent = '';
+    zhEl.textContent = '';
+    caretEn.style.display = 'inline-block';
+    caretZh.style.display = 'none';
+    pillEl.textContent = opts.pill || '🔊 小豆播报';
+    tagB.textContent = opts.tag || 'VOICE · 播报中';
+    fitEn(en);
+    var enText = en || '', zhText = zh || '';
+    var stay = opts.stay == null ? 1450 : opts.stay;
+    var autoHide = opts.autoHide !== false;
+
+    function hold() {
+      if (myTok !== token) return;
+      caretZh.style.display = 'none';
+      if (!autoHide) return;
+      var t = setTimeout(function () {
+        if (myTok !== token) return;
+        mask.style.animation = 'annOut .35s ease-out forwards';
+        if (opts.onShown) opts.onShown();
+        var t2 = setTimeout(function () {
+          if (myTok !== token) return;
+          mask.style.display = 'none';
+          if (opts.onEnd) opts.onEnd();
+        }, 380);
+        timers.push(t2);
+      }, stay);
+      timers.push(t);
+    }
+
+    var t0 = setTimeout(function () {
+      if (myTok !== token) return;
+      if (!enText) { hold(); return; }
+      typeLine(enEl, enText, 0, 26, myTok, function () {
+        caretEn.style.display = 'none';
+        if (zhText) {
+          caretZh.style.display = 'inline-block';
+          typeLine(zhEl, zhText, 0, 32, myTok, hold);
+        } else {
+          hold();
+        }
+      });
+    }, 280);
+    timers.push(t0);
+    return myTok;
+  }
+
+  /** Hides the marquee (after optional delay); cancels any typing still in progress after delay. */
+  function hide(delayMs) {
+    if (!mask) return;
+    var t = setTimeout(function () {
+      if (!mask) return;
+      token += 1;
+      clearTimers();
+      mask.style.animation = 'annOut .35s ease-out forwards';
+      var t2 = setTimeout(function () { if (mask) mask.style.display = 'none'; }, 380);
+      timers.push(t2);
+    }, delayMs || 0);
+    timers.push(t);
+  }
+
+  function setStreak(n) { streak = Math.max(0, Math.min(7, n | 0)); }
+
+  /** Hook called by each game's voice(key) right after the native clip is requested. */
+  function onVoice(key) {
+    key = String(key || '');
+    var en = window.__annEn || '';
+    var zh = window.__annZh || '';
+    if (/_correct$/.test(key)) {
+      streak = Math.min(streak + 1, 7);
+      var l = LADDER[streak - 1];
+      showLine(l.en, l.zh, { pill: '🔥 连对 ×' + streak, tag: 'VOICE · 连对鼓励' });
+      return;
+    }
+    if (/_wrong$/.test(key)) {
+      streak = 0;
+      showLine(en, zh, { pill: '小豆提醒' });
+      return;
+    }
+    if (/_welcome$/.test(key) || /_finish$/.test(key)) streak = 0;
+    if (en || zh) showLine(en, zh, { pill: '🔊 小豆播报', stay: 1600 });
+  }
+
+  /** Pet Paradise passes short keys; look up the caption here, then speak. */
+  function showPet(key) {
+    var row = PET_LINES[key];
+    if (row) {
+      window.__annEn = row[0];
+      window.__annZh = row[1];
+    }
+  }
+
+  window.Announcer = {
+    showLine: showLine,
+    hide: hide,
+    onVoice: onVoice,
+    showPet: showPet,
+    setStreak: setStreak,
+    resetStreak: function () { streak = 0; }
+  };
 })();
 </script>
 </body></html>

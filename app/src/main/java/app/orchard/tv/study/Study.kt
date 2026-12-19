@@ -19,8 +19,19 @@ object Study {
     private var started = false
     private lateinit var app: Context
 
-    /** One child's profile: minutes, right answers and question cards stay apart per profile. */
-    data class Kid(val id: String, val name: String, val grade: Int)
+    /**
+     * One child's profile: minutes, right answers and question cards stay apart per profile.
+     * [subject] / [term] are the family's chosen question bank; [games] are the arcade cabinets
+     * the parent has opened for this child (at least one, all six by default).
+     */
+    data class Kid(
+        val id: String,
+        val name: String,
+        val grade: Int,
+        val subject: String = "math",
+        val term: String = Questions.TERM_ALL,
+        val games: Set<String> = Games.playable,
+    )
 
     /** Profiles the parent has kept; the two defaults are there until a parent edits them. */
     var kids: List<Kid> = listOf(Kid("g2", "二年级", 2), Kid("g6", "六年级", 6))
@@ -105,10 +116,15 @@ object Study {
         p.getString("kids", null)?.let { saved ->
             val parsed = saved.split('\n').mapNotNull { line ->
                 val parts = line.split('|')
-                if (parts.size != 3) return@mapNotNull null
+                if (parts.size < 3) return@mapNotNull null
                 val grade = parts[2].toIntOrNull() ?: return@mapNotNull null
                 if (parts[0].isEmpty() || parts[1].isEmpty() || grade !in listOf(2, 6)) return@mapNotNull null
-                Kid(parts[0], parts[1], grade)
+                // Older builds saved only id|name|grade: the new fields fall back to all games / math / all terms.
+                val subject = parts.getOrNull(3)?.takeIf { it.isNotEmpty() } ?: "math"
+                val term = parts.getOrNull(4)?.takeIf { it in Questions.terms || it.isEmpty() } ?: Questions.TERM_ALL
+                val games = parts.getOrNull(5)?.split(',')?.filter { it in Games.playable }?.toSet()
+                    ?.takeIf { it.isNotEmpty() } ?: Games.playable
+                Kid(parts[0], parts[1], grade, subject, term, games)
             }.distinctBy { it.id }.take(MAX_KIDS)
             if (parsed.isNotEmpty()) kids = parsed
         }
@@ -142,6 +158,8 @@ object Study {
         val boot = bootCount()
         if (boot >= 0 && p.getInt("session_boot", boot) != boot) sessionMs = 0L
         rollDay()
+        // Drop a bank the child's grade no longer has (e.g. after moving 六年级 English to 二年级).
+        kids = kids.map { sanitize(app, it) }
         // Keep the one-off minute-to-points migration even when the day did not roll.
         if (!p.getBoolean("points_migrated", false)) save()
     }
@@ -152,7 +170,10 @@ object Study {
         prefs().edit()
             .putBoolean("gate_all", gateAll)
             .putString("listed", listed.joinToString("\n"))
-            .putString("kids", kids.joinToString("\n") { "${it.id}|${it.name}|${it.grade}" })
+            .putString("kids", kids.joinToString("\n") { k ->
+                val order = Games.all.map { it.id }.filter { it in k.games }
+                "${k.id}|${k.name}|${k.grade}|${k.subject}|${k.term}|${order.joinToString(",")}"
+            })
             .putString("day", day)
             .putLong("session_ms", sessionMs)
             .putLong("rest_left_ms", restLeftMs)
@@ -309,10 +330,75 @@ object Study {
         if (!::app.isInitialized || grade !in listOf(2, 6)) return
         kids = kids.map { k ->
             if (k.id != id) k
-            else k.copy(grade = grade, name = if (k.name == gradeLabel(k.grade)) gradeLabel(grade) else k.name)
+            else {
+                val list = Questions.subjects[grade].orEmpty()
+                val subject = if (k.subject in list) k.subject else (list.firstOrNull { it == "math" } ?: list.firstOrNull() ?: k.subject)
+                k.copy(
+                    grade = grade,
+                    name = if (k.name == gradeLabel(k.grade)) gradeLabel(grade) else k.name,
+                    subject = subject,
+                )
+            }
         }
         save()
     }
+
+    /** The bank subject actually used for [kid]: their pick if this grade has it, else the first bank. */
+    fun effectiveSubject(context: Context, kid: Kid): String {
+        val avail = Questions.available(context, kid.grade)
+        return if (kid.subject in avail) kid.subject else (avail.firstOrNull { it == "math" } ?: avail.firstOrNull() ?: kid.subject)
+    }
+
+    /** The semester actually used for [kid]'s subject: their pick if it has questions, else all terms. */
+    fun effectiveTerm(context: Context, kid: Kid, subject: String): String =
+        if (kid.term.isEmpty() || Questions.has(context, kid.grade, subject, kid.term)) kid.term else Questions.TERM_ALL
+
+    /** Makes the stored subject and term valid for the current grade and bank. */
+    fun sanitize(context: Context, kid: Kid): Kid {
+        val subject = effectiveSubject(context, kid)
+        val term = effectiveTerm(context, kid, subject)
+        return if (subject == kid.subject && term == kid.term) kid else kid.copy(subject = subject, term = term)
+    }
+
+    /** Re-checks one child's bank after the grade or term changed. */
+    fun sanitizeKid(context: Context, id: String) {
+        if (!::app.isInitialized) return
+        kids = kids.map { if (it.id == id) sanitize(context, it) else it }
+        save()
+    }
+
+    /** Parent's pick of the question-bank subject for one child. */
+    fun setKidSubject(id: String, subject: String) {
+        if (!::app.isInitialized) return
+        kids = kids.map { if (it.id == id) it.copy(subject = subject) else it }
+        save()
+    }
+
+    /** Parent's pick of the semester range for one child: "", "上" or "下". */
+    fun setKidTerm(id: String, term: String) {
+        if (!::app.isInitialized) return
+        if (term != Questions.TERM_ALL && term !in Questions.terms) return
+        kids = kids.map { if (it.id == id) it.copy(term = term) else it }
+        save()
+    }
+
+    /**
+     * Opens or closes one arcade game for [id]. The last open game cannot be closed (returns false),
+     * so a child always has somewhere to play.
+     */
+    fun toggleKidGame(id: String, gameId: String): Boolean {
+        if (!::app.isInitialized || gameId !in Games.playable) return false
+        val kid = kids.firstOrNull { it.id == id } ?: return false
+        val has = gameId in kid.games
+        if (has && kid.games.size <= 1) return false
+        val next = if (has) kid.games - gameId else kid.games + gameId
+        kids = kids.map { if (it.id == id) it.copy(games = next) else it }
+        save()
+        return true
+    }
+
+    /** The arcade cabinets open to [kid], in the order the lobby shows them. */
+    fun enabledGames(kid: Kid): List<Game> = Games.all.filter { it.id in kid.games }
 
     /**
      * Removes a profile, its minutes and its question cards. The last profile cannot be removed:

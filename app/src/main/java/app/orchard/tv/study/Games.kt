@@ -12,13 +12,11 @@ object Games {
         Game("tower", "塔防答题", setOf("math", "chinese", "english", "science", "morality")),
         Game("match", "消消乐配对", setOf("math", "chinese", "english", "science", "morality")),
         Game("cards", "卡牌传说", setOf("math", "chinese", "english", "science", "morality")),
-        Game("pet", "宠物养成", setOf("science", "morality")),
+        Game("pet", "宠物养成", setOf("math", "chinese", "english", "science", "morality")),
+        Game("memory", "记忆翻牌", emptySet()),
     )
 
-    /**
-     * Games that are written and can be played now: all five, each with its own strip above the
-     * question. Memory Match moved out of the question games into its own MemoryActivity.
-     */
+    /** Games that are written and can be played now: the five quiz cabinets and Memory Flip. */
     val playable: Set<String> = all.map { it.id }.toSet()
 
     fun forSubject(subject: String): List<Game> =

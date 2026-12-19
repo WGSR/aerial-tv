@@ -82,7 +82,7 @@ class StudyActivity : ComponentActivity() {
     }
 }
 
-private enum class Step { Who, Subject, Game, Round, Done }
+private enum class Step { Who, Lobby, Round, Done }
 
 private enum class Picked { None, Right, Wrong }
 
@@ -91,46 +91,67 @@ private fun StudyFlow(pkg: String?, label: String) {
     val context = LocalContext.current
     var step by remember { mutableStateOf(Step.Who) }
     var kid by remember { mutableStateOf<Study.Kid?>(null) }
-    var subject by remember { mutableStateOf<String?>(null) }
-    var term by remember { mutableStateOf(Questions.TERM_ALL) }
-    var game by remember { mutableStateOf(Games.all.first()) }
+    var game by remember { mutableStateOf(Games.named("memory")) }
     var won by remember { mutableStateOf(0) }
     var added by remember { mutableStateOf(0) }
 
-    // The arcade game paints its own full-screen cabinet; the Compose pages keep their padding.
     val who = kid
-    val subj = subject
-    if (step == Step.Round && (game.id == "monopoly" || game.id == "tower" || game.id == "match" || game.id == "cards" || game.id == "pet") && who != null && subj != null) {
-        val onFinishedRound: (Int, Int, Int) -> Unit = { correct, earned, wanted ->
-            won = wanted
-            added = earned
-            step = Step.Done
+    val onFinishedRound: (Int, Int, Int) -> Unit = { correct, earned, wanted ->
+        won = wanted
+        added = earned
+        step = Step.Done
+    }
+
+    // Arcade Hall: the child picks a profile, then lands straight in the lobby (no subject / game menus).
+    if (step == Step.Lobby && who != null) {
+        LobbyArcadeScreen(
+            kidId = who.id,
+            kidName = who.name,
+            grade = who.grade,
+            onPick = { picked -> game = picked; step = Step.Round },
+            onExit = { (context as? Activity)?.finish() },
+        )
+        return
+    }
+
+    // The arcade cabinets paint their own full-screen stage; Compose pages keep their padding.
+    if (step == Step.Round && who != null) {
+        if (game.id == "memory") {
+            MemoryArcadeScreen(
+                kidId = who.id, kidName = who.name, grade = who.grade,
+                onFinished = onFinishedRound, onBack = { step = Step.Lobby },
+            )
+            return
         }
+        // Question bank comes from the parent's per-child setting; the game is only picked in the lobby.
+        val subj = Study.effectiveSubject(context, who)
+        val termNow = Study.effectiveTerm(context, who, subj)
+        val back: () -> Unit = { step = Step.Lobby }
         when (game.id) {
             "monopoly" -> MonopolyArcadeScreen(
                 kidId = who.id, kidName = who.name, grade = who.grade,
-                subject = subj, term = term,
-                onFinished = onFinishedRound, onBack = { step = Step.Game },
+                subject = subj, term = termNow,
+                onFinished = onFinishedRound, onBack = back,
             )
             "tower" -> TowerArcadeScreen(
                 kidId = who.id, kidName = who.name, grade = who.grade,
-                subject = subj, term = term,
-                onFinished = onFinishedRound, onBack = { step = Step.Game },
+                subject = subj, term = termNow,
+                onFinished = onFinishedRound, onBack = back,
             )
             "cards" -> CardsArcadeScreen(
                 kidId = who.id, kidName = who.name, grade = who.grade,
-                subject = subj, term = term,
-                onFinished = onFinishedRound, onBack = { step = Step.Game },
+                subject = subj, term = termNow,
+                onFinished = onFinishedRound, onBack = back,
             )
             "pet" -> PetArcadeScreen(
                 kidId = who.id, kidName = who.name, grade = who.grade,
-                subject = subj, term = term,
-                onFinished = onFinishedRound, onBack = { step = Step.Game },
+                subject = subj, term = termNow,
+                onFinished = onFinishedRound, onBack = back,
             )
             else -> MatchArcadeScreen(
                 kidId = who.id, kidName = who.name, grade = who.grade,
-                subject = subj, term = term,
-                onFinished = onFinishedRound, onBack = { step = Step.Game },
+                subject = subj, term = termNow,
+                onFinished = onFinishedRound, onBack = back,
             )
         }
         return
@@ -140,34 +161,11 @@ private fun StudyFlow(pkg: String?, label: String) {
     ) {
         when (step) {
             Step.Who -> WhoScreen(
-                onPick = { kid = it; step = Step.Subject },
+                onPick = { kid = it; step = Step.Lobby },
                 onCancel = { (context as? Activity)?.finish() },
             )
-            Step.Subject -> SubjectScreen(
-                kid = kid,
-                term = term,
-                onTerm = { term = it },
-                onPick = { subject = it; step = Step.Game },
-                onBack = { step = Step.Who },
-            )
-            Step.Game -> GameScreen(
-                subject = subject,
-                onPick = { game = it; step = Step.Round },
-                onBack = { step = Step.Subject },
-            )
-            Step.Round -> RoundScreen(
-                kid = kid,
-                subject = subject,
-                term = term,
-                game = game,
-                onRoundDone = { correct ->
-                    // Games pay points; points turn into watching minutes at the parent's rate.
-                    won = Study.roundPoints(correct)
-                    added = kid?.let { Study.grantPoints(it.id, won) } ?: 0
-                    step = Step.Done
-                },
-                onBack = { step = Step.Game },
-            )
+            Step.Lobby -> Unit
+            Step.Round -> Unit
             Step.Done -> DoneScreen(
                 kid = kid,
                 added = added,
@@ -243,12 +241,7 @@ private fun WhoScreen(onPick: (Study.Kid) -> Unit, onCancel: () -> Unit) {
             }
         }
     }
-    Spacer(Modifier.height(20.dp))
-    val context = LocalContext.current
-    TextButton(stringResource(R.string.study_memory_free), {
-        runCatching { context.startActivity(Intent(context, MemoryActivity::class.java)) }
-    })
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(24.dp))
     TextButton(stringResource(R.string.study_cancel), onCancel)
 }
 

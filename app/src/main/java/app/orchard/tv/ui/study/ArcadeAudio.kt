@@ -9,6 +9,7 @@ import android.os.Looper
 import android.util.Log
 import app.orchard.tv.R
 import app.orchard.tv.study.Study
+import kotlin.math.max
 
 /**
  * Cabinet audio for the arcade games (fork addition): short synthesized effects and the bundled
@@ -26,6 +27,15 @@ class ArcadeAudio(context: Context) {
     private var bgm: MediaPlayer? = null
     private var bgmTried = false
     private var released = false
+    private var voiceStream = 0
+    private var correctStreak = 0
+    private var seqPlayer: MediaPlayer? = null
+    private var seqToken = 0
+    @Volatile
+    private var seqPlaying = false
+    private val duckRestore = Runnable {
+        runCatching { bgm?.setVolume(BGM_BASE, BGM_BASE) }
+    }
 
     init {
         runCatching {
@@ -99,6 +109,20 @@ class ArcadeAudio(context: Context) {
             ids["vo_cards_dup"] = sp.load(app, R.raw.vo_cards_dup, 1)
             ids["vo_cards_wrong"] = sp.load(app, R.raw.vo_cards_wrong, 1)
             ids["vo_cards_finish"] = sp.load(app, R.raw.vo_cards_finish, 1)
+            // Encouragement ladder (1..7+ in a row), Arcade Hall and Memory Flip.
+            ids["vo_enc_nice"] = sp.load(app, R.raw.vo_enc_nice, 1)
+            ids["vo_enc_goodjob"] = sp.load(app, R.raw.vo_enc_goodjob, 1)
+            ids["vo_enc_great"] = sp.load(app, R.raw.vo_enc_great, 1)
+            ids["vo_enc_awesome"] = sp.load(app, R.raw.vo_enc_awesome, 1)
+            ids["vo_enc_amazing"] = sp.load(app, R.raw.vo_enc_amazing, 1)
+            ids["vo_enc_unstoppable"] = sp.load(app, R.raw.vo_enc_unstoppable, 1)
+            ids["vo_enc_legendary"] = sp.load(app, R.raw.vo_enc_legendary, 1)
+            ids["vo_lobby_welcome"] = sp.load(app, R.raw.vo_lobby_welcome, 1)
+            ids["vo_memory_welcome"] = sp.load(app, R.raw.vo_memory_welcome, 1)
+            ids["vo_memory_stage"] = sp.load(app, R.raw.vo_memory_stage, 1)
+            ids["vo_memory_match"] = sp.load(app, R.raw.vo_memory_match, 1)
+            ids["vo_memory_miss"] = sp.load(app, R.raw.vo_memory_miss, 1)
+            ids["vo_memory_finish"] = sp.load(app, R.raw.vo_memory_finish, 1)
         }.onFailure { Log.w(TAG, "sound pool unavailable", it) }
     }
 
@@ -112,13 +136,147 @@ class ArcadeAudio(context: Context) {
         runCatching { sp.play(id, vol, vol, 1, 0, 1f) }
     }
 
-    /** Plays a bundled English announcer clip, e.g. "cards_ssr" / "tower_correct". */
+    /**
+     * Plays a bundled English announcer clip, e.g. "cards_ssr" / "tower_correct". Consecutive
+     * right-answer lines ("*_correct") climb a seven-step encouragement ladder; a wrong answer
+     * resets it. Only one announcer voice plays at a time, and a Memory Flip word/sentence
+     * sequence owns the voice channel while it runs so the two never overlap.
+     */
     fun voice(key: String) {
         if (released || !Study.voiceEnglish || !Study.sfxOn) return
+        if (seqPlaying) return
         val sp = pool ?: return
-        val id = ids["vo_$key"] ?: return
+        val mapped = when {
+            key.endsWith("_correct") -> {
+                correctStreak = (correctStreak + 1).coerceAtMost(99)
+                LADDER[(correctStreak - 1).coerceIn(0, LADDER.lastIndex)]
+            }
+            key.endsWith("_wrong") -> {
+                correctStreak = 0
+                key
+            }
+            key.endsWith("_finish") || key.endsWith("_welcome") -> {
+                correctStreak = 0
+                key
+            }
+            else -> key
+        }
+        val id = ids["vo_$mapped"] ?: return
         if (id == 0) return
-        runCatching { sp.play(id, 1f, 1f, 2, 0, 1f) }
+        runCatching {
+            if (voiceStream != 0) sp.stop(voiceStream)
+            voiceStream = sp.play(id, 1f, 1f, 2, 0, 1f)
+        }
+        duck(2400L)
+    }
+
+    /** Stops the announcer clip that is currently sounding (Memory Flip takes over the channel). */
+    fun stopVoice() {
+        main.post {
+            val sp = pool ?: return@post
+            runCatching { if (voiceStream != 0) sp.stop(voiceStream) }
+            voiceStream = 0
+        }
+    }
+
+    /**
+     * Plays a Memory Flip match sequence: word clip then sentence clip, one MediaPlayer after the
+     * other. [onPart] is called on the main thread when each non-empty clip starts; [onDone] after
+     * the last clip ends. Empty entries are skipped (the page shows their subtitle without audio).
+     */
+    fun playSequence(paths: List<String>, onPart: (Int) -> Unit, onDone: () -> Unit) {
+        main.post {
+            if (released || !Study.sfxOn) { onDone(); return@post }
+            stopSeqLocked()
+            val sp = pool
+            if (sp != null && voiceStream != 0) runCatching { sp.stop(voiceStream) }
+            voiceStream = 0
+            seqToken += 1
+            val token = seqToken
+            seqPlaying = true
+            if (bgm?.isPlaying == true) duck(90000L)
+            playSeqAt(token, paths, 0, onPart, onDone)
+        }
+    }
+
+    private fun playSeqAt(token: Int, paths: List<String>, index: Int, onPart: (Int) -> Unit, onDone: () -> Unit) {
+        if (token != seqToken || released) return
+        if (index >= paths.size) {
+            seqPlaying = false
+            restoreDuck()
+            onDone()
+            return
+        }
+        val path = paths[index]
+        if (path.isEmpty()) {
+            playSeqAt(token, paths, index + 1, onPart, onDone)
+            return
+        }
+        onPart(index)
+        val mp = MediaPlayer()
+        seqPlayer = mp
+        try {
+            when {
+                path.startsWith("asset:") -> {
+                    val rel = path.removePrefix("asset:")
+                    val afd = app.assets.openFd(rel)
+                    afd.use { mp.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+                }
+                path.startsWith("file:") -> mp.setDataSource(path.removePrefix("file:"))
+                path.startsWith("/") -> mp.setDataSource(path)
+                else -> mp.setDataSource(path)
+            }
+            val attrs = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                .build()
+            mp.setAudioAttributes(attrs)
+            mp.setOnPreparedListener { player ->
+                if (token != seqToken || released) { runCatching { player.release() }; return@setOnPreparedListener }
+                runCatching { player.start() }
+                val dur = runCatching { player.duration }.getOrDefault(1500).toLong().coerceIn(600L, 12000L)
+                duck(max(dur + 350L, 1200L))
+            }
+            mp.setOnCompletionListener { player ->
+                runCatching { player.release() }
+                if (seqPlayer === player) seqPlayer = null
+                playSeqAt(token, paths, index + 1, onPart, onDone)
+            }
+            mp.setOnErrorListener { player, _, _ ->
+                runCatching { player.release() }
+                if (seqPlayer === player) seqPlayer = null
+                playSeqAt(token, paths, index + 1, onPart, onDone)
+                true
+            }
+            mp.prepareAsync()
+        } catch (t: Throwable) {
+            runCatching { mp.release() }
+            if (seqPlayer === mp) seqPlayer = null
+            playSeqAt(token, paths, index + 1, onPart, onDone)
+        }
+    }
+
+    private fun stopSeqLocked() {
+        seqToken += 1
+        val p = seqPlayer
+        seqPlayer = null
+        if (p != null) {
+            runCatching { if (p.isPlaying) p.stop() }
+            runCatching { p.release() }
+        }
+        seqPlaying = false
+        restoreDuck()
+    }
+
+    private fun duck(ms: Long) {
+        main.removeCallbacks(duckRestore)
+        runCatching { bgm?.setVolume(BGM_DUCK, BGM_DUCK) }
+        main.postDelayed(duckRestore, ms)
+    }
+
+    private fun restoreDuck() {
+        main.removeCallbacks(duckRestore)
+        runCatching { bgm?.setVolume(BGM_BASE, BGM_BASE) }
     }
 
     /** Kept for bridge compatibility; voice now comes from bundled clips via [voice]. */
@@ -136,7 +294,7 @@ class ArcadeAudio(context: Context) {
                     bgmTried = true
                     bgm = MediaPlayer.create(app, R.raw.arcade_bgm)
                     bgm?.isLooping = true
-                    bgm?.setVolume(0.2f, 0.2f)
+                    bgm?.setVolume(BGM_BASE, BGM_BASE)
                 }
                 val player = bgm ?: return@post
                 if (!player.isPlaying) player.start()
@@ -154,6 +312,8 @@ class ArcadeAudio(context: Context) {
     fun release() {
         if (released) return
         released = true
+        stopSeqLocked()
+        main.removeCallbacks(duckRestore)
         runCatching { bgm?.stop() }
         runCatching { bgm?.release() }
         bgm = null
@@ -163,5 +323,11 @@ class ArcadeAudio(context: Context) {
 
     companion object {
         private const val TAG = "ArcadeAudio"
+        private const val BGM_BASE = 0.2f
+        private const val BGM_DUCK = 0.05f
+        private val LADDER = listOf(
+            "enc_nice", "enc_goodjob", "enc_great", "enc_awesome",
+            "enc_amazing", "enc_unstoppable", "enc_legendary",
+        )
     }
 }

@@ -63,6 +63,15 @@
     <string name="study_set_kid_grade">Question bank switched for this profile.</string>
 
     <!-- Semester picker on the subject screen. -->
+    <!-- Per-child question bank and open arcade cabinets (v2.46). -->
+    <string name="study_set_kid_bank">Question bank</string>
+    <string name="study_set_kid_bank_hint">Pick the subject this child answers; subjects without a bank stay greyed out.</string>
+    <string name="study_set_kid_term">Term range</string>
+    <string name="study_set_kid_term_hint">All terms, first or second semester; empty terms are disabled.</string>
+    <string name="study_set_kid_games">Open games</string>
+    <string name="study_set_kid_games_hint">Closed games are hidden from the child's arcade hall; at least one must stay open.</string>
+    <string name="study_set_kid_games_last">At least one game must stay open.</string>
+    <string name="study_set_kid_bank_note">Current bank: %1$s · %2$s · %3$d questions</string>
     <string name="study_term">Term</string>
     <string name="study_term_all">All</string>
     <string name="study_term_first">Term 1</string>
@@ -142,4 +151,21 @@
     <string name="card_pack_err_image">A card image is missing or not jpg/png/webp.</string>
     <string name="card_pack_err_size">Pack is too large (max 40 MB total, 6 MB per file).</string>
     <string name="card_pack_err_limit">Up to 8 custom packs can be installed. Delete one first.</string>
+    <string name="study_set_memory_pack">Memory Flip word packs</string>
+    <string name="study_set_memory_pack_hint">Upload a ZIP word pack to add custom pictures, words, sentences and English audio to Memory Flip. See the word pack guide. The built-in bank always stays.</string>
+    <string name="memory_pack_upload">Upload word pack (ZIP)</string>
+    <string name="memory_pack_ok">Word pack installed: %1$s</string>
+    <string name="memory_pack_deleted">Word pack removed: %1$s</string>
+    <string name="memory_pack_err_file">Cannot open the selected file.</string>
+    <string name="memory_pack_err_zip">Not a valid ZIP file, or it contains unsafe paths.</string>
+    <string name="memory_pack_err_json">wordpack.json is missing or cannot be parsed.</string>
+    <string name="memory_pack_err_id">Invalid pack id (3-24 lowercase letters, digits or _).</string>
+    <string name="memory_pack_err_name">Pack name is empty or too long.</string>
+    <string name="memory_pack_err_count">A word pack must contain 4-80 words.</string>
+    <string name="memory_pack_err_word">A word is missing its word text or Chinese meaning, or the word is too long.</string>
+    <string name="memory_pack_err_audio">Audio file is missing or not ogg/mp3/wav/m4a.</string>
+    <string name="memory_pack_err_size">Pack is too large (max 40 MB total, 6 MB per file).</string>
+    <string name="memory_pack_err_limit">Up to 8 custom word packs can be installed. Delete one first.</string>
+    <string name="memory_bank_builtin">Built-in bank</string>
+    <string name="memory_bank_custom">Custom packs</string>
 </resources>

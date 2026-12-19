@@ -62,6 +62,15 @@
     <string name="study_set_kids_max">已满 3 个</string>
     <string name="study_set_kid_grade">已切换该档案的年级题库。</string>
 
+    <!-- Per-child question bank and open arcade cabinets (v2.46). -->
+    <string name="study_set_kid_bank">题库科目</string>
+    <string name="study_set_kid_bank_hint">家长设置这个孩子答题用的科目；没有题库的科目会置灰不可选。</string>
+    <string name="study_set_kid_term">学期范围</string>
+    <string name="study_set_kid_term_hint">可选全部、上册或下册；该学期没有题时不可选。</string>
+    <string name="study_set_kid_games">开放游戏</string>
+    <string name="study_set_kid_games_hint">关闭的游戏不会出现在孩子的游戏厅，布局自动按数量排列；至少保留 1 款。</string>
+    <string name="study_set_kid_games_last">至少要保留 1 款开放游戏。</string>
+    <string name="study_set_kid_bank_note">当前题库：%1$s · %2$s · 共 %3$d 题</string>
     <!-- Semester picker on the subject screen. -->
     <string name="study_term">学期</string>
     <string name="study_term_all">全部</string>
@@ -142,4 +151,21 @@
     <string name="card_pack_err_image">卡牌图片缺失，或不是 jpg/png/webp 格式。</string>
     <string name="card_pack_err_size">卡包过大（总大小上限 40MB，单文件 6MB）。</string>
     <string name="card_pack_err_limit">最多安装 8 个自定义卡包，请先删除一个。</string>
+    <string name="study_set_memory_pack">记忆翻牌词库</string>
+    <string name="study_set_memory_pack_hint">上传 ZIP 词包，为记忆翻牌添加自定义图片/单词/中文/例句和英文发音；格式见《翻牌词包制作说明》。内置词库始终保留。</string>
+    <string name="memory_pack_upload">上传词包（ZIP）</string>
+    <string name="memory_pack_ok">已安装翻牌词包：%1$s</string>
+    <string name="memory_pack_deleted">已删除翻牌词包：%1$s</string>
+    <string name="memory_pack_err_file">无法读取所选文件。</string>
+    <string name="memory_pack_err_zip">不是有效的 ZIP 文件，或包含不安全路径。</string>
+    <string name="memory_pack_err_json">缺少 wordpack.json 或格式无法解析。</string>
+    <string name="memory_pack_err_id">词包 id 不合法（3–24 位小写字母/数字/下划线）。</string>
+    <string name="memory_pack_err_name">词包名称为空或过长。</string>
+    <string name="memory_pack_err_count">词包里的单词数量必须为 4–80 个。</string>
+    <string name="memory_pack_err_word">某个单词缺少 word 或中文，或单词过长。</string>
+    <string name="memory_pack_err_audio">音频缺失或不是 ogg/mp3/wav/m4a 格式。</string>
+    <string name="memory_pack_err_size">词包过大（总大小上限 40MB，单文件 6MB）。</string>
+    <string name="memory_pack_err_limit">最多安装 8 个翻牌词包，请先删除一个。</string>
+    <string name="memory_bank_builtin">内置词库</string>
+    <string name="memory_bank_custom">自定义词包</string>
 </resources>

@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-family:"Noto Sans CJK SC","Noto Sans CJK JP",sans-serif;-webkit-font-smoothing:antialiased;color:#fff;user-select:none}
+.stage{position:relative;width:1920px;height:1080px;overflow:hidden;
+ background:
+  radial-gradient(1100px 660px at 12% 22%,rgba(60,220,230,.20),transparent 62%),
+  radial-gradient(1000px 680px at 88% 20%,rgba(130,110,255,.26),transparent 65%),
+  radial-gradient(900px 560px at 50% 106%,rgba(255,90,190,.16),transparent 60%),
+  linear-gradient(180deg,#0F1A44 0%,#0A0A2C 56%,#050216 100%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.65) 1px,transparent 1.5px),radial-gradient(rgba(160,240,255,.45) 1px,transparent 1.5px);background-size:130px 130px,210px 210px;background-position:0 0,52px 84px;opacity:.3}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);z-index:0}
+.orb.a{width:480px;height:480px;left:-150px;top:430px;background:rgba(60,220,230,.18)}
+.orb.b{width:600px;height:600px;right:-190px;top:-190px;background:rgba(110,120,255,.25)}
+.orb.c{width:420px;height:420px;left:700px;top:400px;background:rgba(255,170,90,.12)}
+.scan{position:absolute;inset:0;pointer-events:none;z-index:85;background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);mix-blend-mode:screen;opacity:.4}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:86;background:radial-gradient(ellipse at 50% 46%,transparent 54%,rgba(0,0,0,.46) 100%)}
+.frame{position:absolute;inset:12px;border-radius:32px;border:2px solid rgba(140,220,255,.34);box-shadow:inset 0 0 36px rgba(110,160,255,.18),0 0 32px rgba(80,190,255,.16);pointer-events:none;z-index:90}
+.frame:after{content:"";position:absolute;inset:6px;border-radius:26px;border:1px dashed rgba(170,225,255,.16)}
+
+/* HUD */
+.hud{position:absolute;left:40px;right:40px;top:24px;height:106px;border-radius:26px;padding:0 30px 10px;display:flex;align-items:center;z-index:40;
+ background:linear-gradient(180deg,rgba(32,34,104,.94),rgba(14,12,52,.95));border:1.5px solid rgba(110,200,255,.55);
+ box-shadow:0 0 36px rgba(70,170,255,.24),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -20px 30px rgba(0,0,0,.4)}
+.bulbs{position:absolute;left:24px;right:24px;bottom:6px;display:flex;justify-content:space-between;pointer-events:none}
+.bulb{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8cf,#ffc23d 55%,#ff7a00);box-shadow:0 0 10px #ffb020,0 0 18px rgba(255,150,0,.6);opacity:.28}
+.logo{display:flex;align-items:center;gap:14px;flex:none}
+.ic{width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,#8CFFE8,#20B8E8 55%,#6A5CFF);box-shadow:0 0 24px rgba(70,220,240,.7),inset 0 2px 0 rgba(255,255,255,.7),0 4px 0 #0A4A7A;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.ttl{display:flex;flex-direction:column;line-height:1.05;white-space:nowrap;flex:none}
+.ttl .line{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.ttl b{font-size:42px;font-weight:900;letter-spacing:2px;background:linear-gradient(180deg,#F2FFFE,#8FF2FF 42%,#FFD166 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #0A3A66) drop-shadow(0 0 16px rgba(90,220,255,.4))}
+.ttl em{font-style:normal;font-size:22px;font-weight:800;letter-spacing:3px;color:#FFB86B;text-shadow:0 0 14px rgba(255,160,60,.75),0 2px 0 rgba(110,40,0,.8)}
+.ttl i{font-style:normal;font-family:monospace;font-size:11px;letter-spacing:3px;color:#7DEBFF;margin-top:5px;text-shadow:0 0 10px rgba(60,220,255,.8)}
+.chip{flex:none;white-space:nowrap;height:46px;padding:0 18px;border-radius:999px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(140,220,255,.36);font-size:20px;font-weight:800;color:#DDF6FF;margin-left:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 16px rgba(70,180,255,.14);letter-spacing:.5px}
+.chip.combo{color:#FFD166;border-color:rgba(255,190,70,.65);background:linear-gradient(145deg,rgba(255,190,60,.24),rgba(255,90,0,.12));font-weight:900;box-shadow:0 0 22px rgba(255,150,30,.4),inset 0 1px 0 rgba(255,255,255,.16)}
+.hud .sp{flex:1}
+.kid{display:flex;align-items:center;gap:9px;margin-right:6px;flex:none;white-space:nowrap}
+.kid small{font-family:monospace;font-size:10px;color:#8FD9FF;letter-spacing:1px;line-height:1.4;text-align:right}
+.kid .who{display:flex;align-items:center;gap:8px;font-size:22px;color:#DCE6FF;font-weight:600;white-space:nowrap}
+.kid .who i{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#FFB84D,#FF7A00);border:2px solid #fff;box-shadow:0 0 14px rgba(255,150,40,.6),0 4px 10px rgba(0,0,0,.4);font-style:normal;display:flex;align-items:center;justify-content:center;font-size:17px;color:#3A1C00;font-weight:900}
+.pill{flex:none;display:flex;align-items:center;gap:9px;height:50px;padding:0 20px;border-radius:999px;font-size:23px;font-weight:800;margin-left:12px;white-space:nowrap}
+.pill.coins{background:linear-gradient(145deg,rgba(255,150,30,.34),rgba(255,90,0,.14));border:1.5px solid rgba(255,175,60,.85);color:#FFD27A;box-shadow:0 0 24px rgba(255,150,20,.36),inset 0 1px 0 rgba(255,255,255,.2)}
+.pill.coins .c{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C4,#FFB000 60%,#C56A00);box-shadow:inset 0 -2px 2px rgba(120,60,0,.55),0 0 10px rgba(255,190,60,.8);border:2px solid #FFE89A}
+.pill.watch{background:linear-gradient(145deg,rgba(60,190,255,.28),rgba(20,80,200,.14));border:1.5px solid rgba(100,215,255,.75);color:#BDEBFF;box-shadow:0 0 24px rgba(40,180,255,.32),inset 0 1px 0 rgba(255,255,255,.16)}
+.pill.watch .tv{width:24px;height:24px;border-radius:7px;background:linear-gradient(145deg,#8FE6FF,#2E7CFF);display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;padding-left:2px;box-shadow:0 0 10px rgba(60,180,255,.7)}
+
+/* left field */
+.field{position:absolute;left:44px;top:142px;width:1124px;height:838px;z-index:10}
+.ray{position:absolute;left:50%;top:50%;width:1150px;height:1150px;margin:-590px 0 0 -575px;border-radius:50%;background:radial-gradient(circle,rgba(90,220,255,.16) 0%,rgba(110,90,240,.12) 34%,transparent 62%);pointer-events:none}
+.boardback{position:absolute;left:238px;top:66px;width:648px;height:706px;border-radius:40px;background:linear-gradient(160deg,rgba(34,44,120,.72),rgba(16,12,60,.86));border:2px solid rgba(120,215,255,.42);box-shadow:inset 0 0 60px rgba(60,170,255,.18),0 30px 60px rgba(0,0,0,.5),0 0 46px rgba(60,180,255,.22)}
+.boardback:before{content:"";position:absolute;inset:12px;border-radius:32px;border:1.5px dashed rgba(160,225,255,.22)}
+.grid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;gap:14px;z-index:3}
+.grid.s1,.grid.s2{grid-template-columns:repeat(4,124px);grid-auto-rows:150px}
+.grid.s3{grid-template-columns:repeat(5,98px);grid-auto-rows:138px;gap:12px}
+.card{position:relative;perspective:800px;border-radius:18px;transition:transform .14s ease-out}
+.grid.s1 .card,.grid.s2 .card{width:124px;height:150px}
+.grid.s3 .card{width:98px;height:138px}
+.card .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.2,.8,.25,1)}
+.card.up .flip{transform:rotateY(180deg)}
+.card .inner{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.card .inner.bk{background:linear-gradient(155deg,#4A3AC8 0%,#2A1E86 45%,#160F56 100%);border:2.5px solid rgba(150,180,255,.6);box-shadow:0 9px 0 #0C0738,0 14px 20px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.25),inset 0 0 22px rgba(110,130,255,.35);display:flex;align-items:center;justify-content:center}
+.card .inner.bk:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 5px,transparent 5px 12px)}
+.card .inner.bk:after{content:"";position:absolute;inset:9px;border-radius:12px;border:2px solid rgba(255,210,120,.5);box-shadow:inset 0 0 14px rgba(255,190,80,.3)}
+.card .emblem{position:relative;z-index:2;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#FFF6C4,#FFC23D 52%,#E07800 100%);border:3px solid #FFF7D6;box-shadow:0 0 18px rgba(255,180,60,.8),inset 0 -4px 6px rgba(140,70,0,.5);display:flex;align-items:center;justify-content:center;font-size:28px;color:#5A2600}
+.grid.s3 .emblem{width:48px;height:48px;font-size:23px}
+.card .inner.fr{transform:rotateY(180deg);background:linear-gradient(160deg,var(--c1),var(--c2));border:2.5px solid rgba(255,255,255,.9);box-shadow:0 9px 0 rgba(0,0,0,.3),0 14px 20px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.card .inner.fr:before{content:"";position:absolute;left:-30%;top:-50%;width:160%;height:90%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.42),transparent);transform:rotate(-18deg)}
+.card .inner.fr .em{position:relative;z-index:2;font-size:56px;line-height:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.28))}
+.card .inner.fr .pic{position:relative;z-index:2;width:64px;height:64px;object-fit:contain;border-radius:12px;background:rgba(255,255,255,.18)}
+.card .inner.fr .w{position:relative;z-index:2;margin-top:3px;font-size:16px;font-weight:900;letter-spacing:.5px;color:#FFF9DC;text-shadow:0 2px 0 rgba(0,0,0,.35);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .inner.fr small{position:relative;z-index:2;margin-top:5px;font-size:14px;font-weight:900;letter-spacing:.5px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.28);white-space:nowrap}
+.grid.s3 .card .inner.fr .em{font-size:42px}
+.grid.s3 .card .inner.fr .pic{width:46px;height:46px}
+.grid.s3 .card .inner.fr .w{font-size:13px;margin-top:2px}
+.grid.s3 .card .inner.fr small{font-size:12px;margin-top:3px}
+.card.up.f-matched .inner.fr{border-color:#FFE066;box-shadow:0 5px 0 #8A4A00,0 0 30px rgba(255,190,60,.85),inset 0 2px 0 rgba(255,255,255,.55)}
+.card.up.f-matched .ok{position:absolute;right:-8px;top:-10px;width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#FFF1A8,#FFB01F);border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#5A2600;box-shadow:0 0 16px rgba(255,180,50,.9),0 4px 0 #9A4A00;z-index:5}
+.card.focus{transform:translateY(-5px) scale(1.04);z-index:6}
+.card.focus .inner.bk,.card.focus .inner.fr{outline:4px solid #FFE066;outline-offset:2px;box-shadow:0 0 38px rgba(255,190,60,.95),inset 0 2px 0 rgba(255,255,255,.5)}
+.card.focus:after{content:"▶";position:absolute;left:50%;bottom:-25px;transform:translateX(-50%);font-size:16px;color:#FFE066;text-shadow:0 0 12px rgba(255,190,60,.9);z-index:7}
+.card.up.f-matched.focus:after{display:none}
+.card.wrong .inner.fr{animation:shake .32s ease-in-out;border-color:#FF6A8A;box-shadow:0 0 26px rgba(255,70,120,.75)}
+@keyframes shake{0%,100%{transform:rotateY(180deg) translateX(0)}25%{transform:rotateY(180deg) translateX(-5px)}75%{transform:rotateY(180deg) translateX(5px)}}
+.starfly{position:absolute;z-index:30;font-size:24px;pointer-events:none;animation:starFly .85s ease-out forwards;text-shadow:0 0 10px rgba(255,220,90,.9)}
+@keyframes starFly{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(1.35) rotate(180deg);opacity:0}}
+.card.up.f-matched .inner.fr{animation:cardPop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes cardPop{0%{scale:1}40%{scale:1.13}70%{scale:1.04}100%{scale:1}}
+.wordpop{position:absolute;right:2px;top:50%;transform:translateY(-50%) scale(.7);z-index:40;width:212px;padding:16px 12px 14px;border-radius:22px;display:none;flex-direction:column;align-items:center;gap:3px;text-align:center;
+ background:linear-gradient(160deg,#382682,#140C40);border:2.5px solid #FFE066;box-shadow:0 0 38px rgba(255,180,50,.7),0 16px 34px rgba(0,0,0,.55);pointer-events:none}
+.wordpop.show{display:flex;animation:wpSideIn .38s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes wpSideIn{0%{opacity:0;transform:translateY(-50%) scale(.6)}70%{opacity:1;transform:translateY(-50%) scale(1.06)}100%{opacity:1;transform:translateY(-50%) scale(1)}}
+.wordpop .wp-em{font-size:58px;line-height:1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
+.wordpop .wp-pic{width:76px;height:76px;object-fit:contain;border-radius:14px;background:rgba(255,255,255,.15)}
+.wordpop .wp-w{font-size:34px;font-weight:900;letter-spacing:1px;color:#FFE066;text-shadow:0 3px 0 #7A2E00,0 0 20px rgba(255,190,50,.6);line-height:1.08;max-width:100%;overflow-wrap:anywhere}
+.wordpop .wp-z{font-size:20px;font-weight:800;color:#DDF6FF}
+.wordpop .wp-s{font-size:15px;font-weight:700;color:#FFE9A8;line-height:1.36;max-width:100%;margin-top:5px;padding-top:6px;border-top:1px dashed rgba(255,220,130,.4);overflow-wrap:anywhere}
+.stageflash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);z-index:50;display:none;flex-direction:column;align-items:center;gap:10px;padding:28px 54px;border-radius:30px;
+ background:linear-gradient(160deg,rgba(42,24,110,.98),rgba(14,10,52,.99));border:2.5px solid #FFE066;box-shadow:0 0 60px rgba(255,180,50,.7),0 24px 50px rgba(0,0,0,.6)}
+.stageflash.show{display:flex;animation:wpIn .35s ease-out both}
+.stageflash b{font-size:54px;font-weight:900;color:#FFE066;letter-spacing:2px;text-shadow:0 3px 0 #7A2E00}
+.stageflash span{font-size:26px;font-weight:800;color:#DDF6FF}
+.stageflash em{font-style:normal;font-size:38px;letter-spacing:6px;color:#FFD166}
+
+/* right panel */
+.panel{position:absolute;right:40px;top:142px;width:700px;height:838px;z-index:20;border-radius:36px;padding:24px 32px 18px;background:linear-gradient(160deg,rgba(30,34,92,.95),rgba(12,10,42,.97));border:1.5px solid rgba(110,200,255,.4);box-shadow:0 36px 76px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,255,255,.14),0 0 46px rgba(90,120,255,.22);display:flex;flex-direction:column;overflow:hidden}
+.ptag{align-self:flex-start;height:40px;padding:0 18px;border-radius:999px;display:flex;align-items:center;gap:8px;background:linear-gradient(145deg,rgba(255,190,60,.30),rgba(255,110,0,.12));border:1px solid rgba(255,190,70,.65);color:#FFD98A;font-size:19px;font-weight:800}
+.ptitle{margin-top:10px;font-size:42px;font-weight:900;line-height:1.2;color:#fff;text-shadow:0 4px 0 rgba(8,4,40,.85),0 0 24px rgba(120,200,255,.4)}
+.ptitle b{color:#8CFFE8}
+.psub{margin-top:4px;font-size:19px;font-weight:600;color:#C9C6FF}
+.stages{margin-top:12px;display:flex;gap:12px}
+.stg{flex:1;border-radius:20px;padding:9px 10px 8px;background:rgba(255,255,255,.06);border:1.5px solid rgba(180,200,255,.22);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.stg .no{font-family:monospace;font-size:12px;letter-spacing:1px;color:#9ADFFF;font-weight:900}
+.stg .gridico{display:grid;gap:3px;margin:3px 0 2px}
+.stg .gridico i{width:8px;height:8px;border-radius:2px;background:#FFD166;box-shadow:0 0 5px rgba(255,190,60,.5)}
+.stg .nm{font-size:17px;font-weight:900;color:#EDF4FF}
+.stg .pr{font-size:13px;font-weight:700;color:#B9B3E8}
+.stg .st{font-size:14px;letter-spacing:2px;color:#FFD166;line-height:1}
+.stg.done{background:linear-gradient(160deg,rgba(50,160,120,.24),rgba(20,70,70,.2));border-color:rgba(100,240,190,.5)}
+.stg.done .gridico i{background:#7CFFC4;box-shadow:0 0 6px rgba(80,240,180,.6)}
+.stg.now{background:linear-gradient(160deg,rgba(255,180,60,.24),rgba(120,70,200,.2));border:2.5px solid #FFE066;box-shadow:0 0 26px rgba(255,180,50,.45);transform:translateY(-2px)}
+.stg.now .no{color:#FFE066}
+.stg.next{opacity:.62}
+.stg .cur{position:absolute;right:10px;top:-9px;height:22px;padding:0 9px;border-radius:999px;background:linear-gradient(145deg,#FFE066,#FF8A00);color:#4A1E00;font-size:11px;font-weight:900;display:flex;align-items:center;box-shadow:0 0 14px rgba(255,180,50,.7)}
+.stats{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{border-radius:20px;padding:10px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:3px}
+.stat .k{font-size:15px;font-weight:700;color:#B9B3E8;display:flex;align-items:center;gap:6px}
+.stat .v{font-family:monospace;font-size:29px;font-weight:900;color:#8FF3FF;letter-spacing:1px;text-shadow:0 0 16px rgba(80,220,255,.55);line-height:1.1}
+.stat .v.gold{color:#FFE066;font-family:"Noto Sans CJK SC",sans-serif;text-shadow:0 0 16px rgba(255,190,50,.55)}
+.stat .v small{font-size:16px;font-family:"Noto Sans CJK SC",sans-serif;color:#C9C6FF}
+.score{margin-top:12px;border-radius:24px;padding:12px 18px;background:linear-gradient(145deg,rgba(60,200,150,.20),rgba(30,90,180,.14));border:1.5px solid rgba(100,240,190,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 26px rgba(60,220,160,.16);display:flex;align-items:center;gap:14px}
+.score .sc-ic{width:56px;height:56px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;font-size:29px;background:linear-gradient(145deg,#FFE9A8,#FF9A3D);border:2px solid #FFF4D0;box-shadow:0 4px 0 #9A4A00,0 0 18px rgba(255,170,60,.55)}
+.score .sc-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.score .sc-tx b{font-size:22px;font-weight:900;color:#FFE4A8}
+.score .sc-tx span{font-size:15px;font-weight:600;color:#D9D2FF;white-space:nowrap}
+.score .sc-xp{margin-left:auto;flex:none;text-align:right}
+.score .sc-xp b{display:block;font-size:38px;font-weight:900;color:#8CFFB9;text-shadow:0 0 20px rgba(80,240,150,.65);line-height:1}
+.score .sc-xp small{font-size:14px;font-weight:800;color:#BDEBD0}
+.rulebox{margin-top:12px;border-radius:20px;padding:11px 16px;background:rgba(255,255,255,.05);border:1px dashed rgba(180,215,255,.3);display:flex;flex-direction:column;gap:7px}
+.rulebox .rr{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;color:#C9C6FF}
+.rulebox .rr b{color:#FFE066;font-weight:900}
+.rulebox .rr .gold{color:#FFD166;letter-spacing:1px;font-size:18px}
+.rulebox .bank{font-size:13px;font-weight:700;color:#9FB6FF;line-height:1.4}
+.rulebox .bank b{color:#8CFFE8}
+.pfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px dashed rgba(200,220,255,.18);font-size:16px;font-weight:700;color:#B9B3E8;white-space:nowrap}
+.pfoot .earn{color:#8CFFB9;font-weight:900}
+.pfoot .kbd{height:30px;padding:0 10px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-family:monospace;font-size:12px;font-weight:900;color:#E9E4FF;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);box-shadow:0 3px 0 rgba(0,0,0,.4);margin:0 3px 0 0}
+.vhint{position:absolute;left:1152px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:monospace;font-size:12px;letter-spacing:4px;color:rgba(140,220,255,.35);z-index:5}
+@media (prefers-reduced-motion: reduce){.card .flip{transition:none}}/*noop*/
+/* ===== 小豆 announcer marquee: lives inside the HUD bar, never covers gameplay ===== */
+.hud{overflow:hidden}
+.hudmask{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:26px;z-index:30;display:flex;align-items:center;gap:18px;padding:0 34px 8px;
+ background:linear-gradient(180deg,#2A1A72,#150C3B);border:1.5px solid rgba(255,209,102,.85);
+ box-shadow:0 0 36px rgba(255,180,50,.45),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -18px 28px rgba(0,0,0,.38);
+ animation:annIn .28s ease-out both}
+@keyframes annIn{0%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes annOut{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}
+.hudmask .minibot{position:relative;width:104px;height:98px;flex:none;margin-top:8px;animation:beanFloat 2.1s ease-in-out infinite alternate}
+.hudmask .minibot svg.bean{width:104px;height:98px;display:block;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,190,60,.55)) drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+.hudmask .minibot .mouthG{transform-origin:60px 71px;animation:beanTalk .32s ease-in-out infinite alternate}
+@keyframes beanTalk{0%{transform:scaleY(.5) scaleX(1.04)}100%{transform:scaleY(1.15) scaleX(.94)}}
+.hudmask .minibot .eyes{transform-origin:60px 58px;animation:beanBlink 3.4s infinite}
+@keyframes beanBlink{0%,91%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.08)}}
+@keyframes beanFloat{0%{transform:translateY(2px) rotate(-2.5deg) scale(.92)}100%{transform:translateY(-3px) rotate(2.5deg) scale(.92)}}
+.hudmask .minibot .name{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);height:23px;padding:0 10px;border-radius:999px;background:linear-gradient(145deg,#B8FF9A,#3EDC78);border:2px solid #F4FFE9;color:#0B3A1E;font-size:12px;font-weight:900;letter-spacing:1px;display:flex;align-items:center;white-space:nowrap;box-shadow:0 2px 0 #187A3C,0 0 12px rgba(120,255,150,.65);z-index:3}
+.hudmask .ann-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding-top:2px}
+.hudmask .ann-en{font-size:45px;font-weight:900;letter-spacing:1px;line-height:1.06;white-space:nowrap;
+ background:linear-gradient(180deg,#FFFDF0,#FFE45C 48%,#FFA51F 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #7A2E00) drop-shadow(0 0 18px rgba(255,180,50,.55))}
+.hudmask .ann-zh{max-width:100%;overflow:hidden;font-size:24px;font-weight:800;color:#BDEBFF;letter-spacing:1px;display:flex;align-items:center;gap:10px;white-space:nowrap;text-shadow:0 2px 0 rgba(0,40,80,.8)}
+.hudmask .ann-zh .apill{height:28px;padding:0 11px;border-radius:999px;background:linear-gradient(145deg,#FFE066,#FF9A1F);color:#4A1E00;font-size:15px;font-weight:900;border:2px solid #FFF7D6;box-shadow:0 2px 0 #9A4A00;display:inline-flex;align-items:center;white-space:nowrap}
+.hudmask .caret{display:inline-block;width:5px;height:.86em;margin-left:5px;vertical-align:-2px;background:#FFE066;box-shadow:0 0 12px rgba(255,220,90,.9);animation:caretBlink .48s steps(1) infinite}
+@keyframes caretBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.hudmask .ann-zh .caret{background:#8CFFE8;box-shadow:0 0 12px rgba(110,235,255,.9);width:4px}
+.hudmask .ann-zh .ztxt{display:inline-block;min-width:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hudmask .ann-wave{display:flex;align-items:center;gap:4px;height:54px;flex:none;padding:0 6px 4px}
+.hudmask .ann-wave i{width:6px;border-radius:4px;background:linear-gradient(180deg,#8CFFE8,#2ED8FF);box-shadow:0 0 10px rgba(70,220,255,.8);animation:wv .6s ease-in-out infinite alternate}
+.hudmask .ann-wave i:nth-child(1){height:18px;animation-delay:0s}.hudmask .ann-wave i:nth-child(2){height:36px;animation-delay:.1s}.hudmask .ann-wave i:nth-child(3){height:52px;animation-delay:.2s}.hudmask .ann-wave i:nth-child(4){height:30px;animation-delay:.3s}.hudmask .ann-wave i:nth-child(5){height:44px;animation-delay:.15s}.hudmask .ann-wave i:nth-child(6){height:22px;animation-delay:.25s}
+@keyframes wv{0%{transform:scaleY(.45);opacity:.55}100%{transform:scaleY(1);opacity:1}}
+.hudmask .ann-tag{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-bottom:4px;margin-left:2px}
+.hudmask .ann-tag b{font-family:monospace;font-size:13px;letter-spacing:2px;color:#FFE066;white-space:nowrap}
+.hudmask .ann-tag span{font-size:13px;font-weight:700;color:#BDEBFF;white-space:nowrap}
+</style></head><body>
+
+<div class="stage" id="stage">
+  <div class="stars"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+  <div class="hud" id="hud">
+    <div class="logo">
+      <div class="ic">🧠</div>
+      <div class="ttl">
+        <div class="line"><b>记忆翻牌</b><em>MEMORY FLIP</em></div>
+        <i>MATCH · WORDS · WIN</i>
+      </div>
+    </div>
+    <div class="chip" id="chipLevel">🎴 第 1 / 3 关 · 4×3</div>
+    <div class="chip combo" id="chipCombo" style="display:none">🔥 连配 ×0</div>
+    <div class="sp"></div>
+    <div class="kid"><small>KID<br>PROFILE</small><div class="who" id="kidWho"><i>?</i>小小</div></div>
+    <div class="pill coins"><span class="c"></span><span id="hudPoints">0</span></div>
+    <div class="pill watch"><span class="tv">▶</span><span id="hudMinutes">0</span> 分钟</div>
+    <div class="bulbs" id="bulbs"></div>
+  </div>
+
+  <div class="field" id="field">
+    <div class="ray"></div>
+    <div class="boardback"></div>
+    <div class="grid s1" id="grid"></div>
+    <div class="wordpop" id="wordPop"></div>
+    <div class="stageflash" id="stageFlash"></div>
+  </div>
+
+  <div class="panel">
+    <div class="ptag" id="pTag">🎴 第 1 关 · 4×3 新手局</div>
+    <div class="ptitle">翻出成对卡牌，<b>连配加分</b>！</div>
+    <div class="psub">记住位置翻出配对：读完单词再读例句，还能赚积分</div>
+    <div class="stages" id="stages"></div>
+    <div class="stats">
+      <div class="stat"><div class="k">⏱ 用时</div><div class="v" id="stTime">00:00</div></div>
+      <div class="stat"><div class="k">👣 本关步数</div><div class="v" id="stMoves">0 步</div></div>
+      <div class="stat"><div class="k">🧩 已配对</div><div class="v gold" id="stPairs">0 <small>/ 6 对</small></div></div>
+    </div>
+    <div class="score">
+      <div class="sc-ic">🪙</div>
+      <div class="sc-tx">
+        <b>本轮已赚积分</b>
+        <span>配对 +10 · 连配 ×2 +5 · ×3 +10 · ×4+ +15</span>
+      </div>
+      <div class="sc-xp">
+        <b id="scPoints">+0</b>
+        <small id="scLeft">可看时长 0 分钟</small>
+      </div>
+    </div>
+    <div class="rulebox">
+      <div class="rr"><span>⏱ 积分兑换</span><b id="scRate">10 积分 = 1 分钟</b></div>
+      <div class="rr"><span>🏅 每关星级</span><span class="gold">步数越少 ★ 越多</span></div>
+      <div class="rr"><span>🔤 卡片朗读</span><span>单词 → 例句 · 独占语音通道</span></div>
+      <div class="bank">配对成功时：<b>小豆只同步字幕不出声</b>，先读单词再读例句，不和播报员抢音；词库当前共 <b id="cardBankCount">0</b> 个词。</div>
+    </div>
+    <div class="pfoot">
+      <span><span class="kbd">←</span><span class="kbd">→</span><span class="kbd">↑</span><span class="kbd">↓</span>移动 <span class="kbd">OK</span>翻牌 <span class="kbd">Q</span>退出</span>
+      <span class="earn">配对 +10 积分</span>
+    </div>
+  </div>
+
+  <div class="vhint">MEMORY CABINET · 6TH GAME</div>
+  <div class="scan"></div><div class="vig"></div><div class="frame"></div>
+</div>
+
+<script>
+/* Memory Flip (记忆翻牌) – 3-stage arcade cabinet. Cards show picture + English word + Chinese.
+ * Matching a pair speaks the word then the example sentence through one audio channel (native
+ * MemoryBridge.speakPair), while 小豆 only mirrors the subtitle (no announcer voice overlap). */
+(function () {
+  'use strict';
+  var STAGES = [
+    { cols: 4, rows: 3, pairs: 6, label: '4×3 新手局', stage: 'STAGE 1' },
+    { cols: 4, rows: 4, pairs: 8, label: '4×4 进阶局', stage: 'STAGE 2' },
+    { cols: 5, rows: 4, pairs: 10, label: '5×4 大师局', stage: 'STAGE 3' }
+  ];
+  var COLORS = [
+    ['#FFB86B', '#FF7A3D'], ['#7CD8FF', '#4A7CFF'], ['#FF9EE0', '#C05CFF'],
+    ['#8CFFD6', '#1FB8A8'], ['#FFE066', '#FF9A1F'], ['#B8A4FF', '#6A5CFF'],
+    ['#FF9AA8', '#E0457B'], ['#8CF0A8', '#26A65B'], ['#FFC58A', '#E07A2E'], ['#9AE6FF', '#2B8CFF']
+  ];
+  var cfg = null, words = [], phase = 'boot';
+  var stage = 0, cols = 4, rows = 3, pairs = 6;
+  var cards = [], els = [], focus = 0, firstIdx = -1;
+  var matchedCount = 0, stageMoves = 0, combo = 0;
+  var stageStars = [0, 0, 0];
+  var earnedWanted = 0, earnedActual = 0, points = 0, minutes = 0;
+  var startedAt = 0, timerId = null, busy = false;
+  var seq = null, seqGen = 0, popTimer = null;
+
+  function Q(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function nativeCall(fn, args) {
+    if (typeof Android === 'undefined' || !Android) return null;
+    args = args || [];
+    try {
+      if (typeof Android[fn] !== 'function') return null;
+      if (args.length === 0) return Android[fn]();
+      if (args.length === 1) return Android[fn](args[0]);
+      if (args.length === 2) return Android[fn](args[0], args[1]);
+      if (args.length === 3) return Android[fn](args[0], args[1], args[2]);
+      return Android[fn].apply(Android, args);
+    } catch (e) { return null; }
+  }
+  function sfx(name) { if (cfg && cfg.sfx) nativeCall('sfx', [name]); }
+  function sayLine(key, en, zh, opts) {
+    window.__annEn = en; window.__annZh = zh;
+    if (cfg && cfg.voice) nativeCall('voice', [key]);
+    try { if (window.Announcer) window.Announcer.onVoice(key); } catch (e) {}
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function fitStage() {
+    var s = Q('stage');
+    if (!s) return;
+    var de = document.documentElement;
+    var vw = Math.min(window.innerWidth || de.clientWidth || 1920, de.clientWidth || 1920);
+    var vh = Math.min(window.innerHeight || de.clientHeight || 1080, de.clientHeight || 1080);
+    var k = Math.min(vw / 1920, vh / 1080);
+    if (!(k > 0)) k = 1;
+    var DW = Math.max(1920, vw / k);
+    s.style.width = DW + 'px';
+    s.style.height = '1080px';
+    s.style.left = Math.max(0, (vw - DW * k) / 2) + 'px';
+    s.style.top = Math.max(0, (vh - 1080 * k) / 2) + 'px';
+    s.style.transform = 'scale(' + k + ')';
+    s.style.transformOrigin = '0 0';
+  }
+  function makeBulbs() {
+    var b = Q('bulbs'); if (!b || b.children.length) return;
+    var html = '';
+    for (var i = 0; i < 36; i++) html += '<span class="bulb" style="opacity:' + (i % 3 === 0 ? 1 : .28) + '"></span>';
+    b.innerHTML = html;
+  }
+  function updateHud() {
+    if (!cfg) return;
+    var who = Q('kidWho');
+    if (who) who.innerHTML = '<i>' + esc((cfg.kidName || '?').slice(0, 1)) + '</i>' + esc(cfg.kidName || '');
+    Q('hudPoints').textContent = String(points);
+    Q('hudMinutes').textContent = String(minutes);
+    var cl = Q('chipLevel');
+    if (cl) cl.textContent = '🎴 第 ' + (stage + 1) + ' / 3 关 · ' + cols + '×' + rows;
+    var cc = Q('chipCombo');
+    if (cc) {
+      cc.style.display = combo > 0 ? 'flex' : 'none';
+      cc.textContent = '🔥 连配 ×' + combo;
+    }
+  }
+  function fmtTime(sec) {
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function tickTime() {
+    if (!startedAt) return;
+    var sec = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+    var el = Q('stTime'); if (el) el.textContent = fmtTime(sec);
+  }
+  function updateStats() {
+    var stMoves = Q('stMoves'); if (stMoves) stMoves.textContent = stageMoves + ' 步';
+    var stPairs = Q('stPairs'); if (stPairs) stPairs.innerHTML = matchedCount + ' <small>/ ' + pairs + ' 对</small>';
+    var sc = Q('scPoints'); if (sc) sc.textContent = '+' + earnedWanted;
+    var sl = Q('scLeft'); if (sl) sl.textContent = '可看时长 ' + minutes + ' 分钟';
+    updateHud();
+    updatePanel();
+    tickTime();
+  }
+  function starsHtml(n, total) {
+    var s = '';
+    for (var i = 0; i < total; i++) s += i < n ? '★' : '☆';
+    return s;
+  }
+  function updatePanel() {
+    var st = STAGES[stage];
+    var tag = Q('pTag'); if (tag) tag.textContent = '🎴 第 ' + (stage + 1) + ' 关 · ' + st.label;
+    var stagesEl = Q('stages');
+    if (!stagesEl) return;
+    var html = '';
+    for (var i = 0; i < STAGES.length; i++) {
+      var s = STAGES[i];
+      var cls = i < stage ? 'done' : (i === stage ? 'now' : 'next');
+      var ico = '';
+      for (var k = 0; k < s.cols * s.rows; k++) ico += '<i></i>';
+      var stTxt = i < stage ? starsHtml(stageStars[i], 3) : (i === stage ? '···' : '★★★');
+      html += '<div class="stg ' + cls + '">' +
+        (i === stage ? '<div class="cur">进行中</div>' : '') +
+        '<div class="no">' + s.stage + '</div>' +
+        '<div class="gridico" style="grid-template-columns:repeat(' + s.cols + ',8px)">' + ico + '</div>' +
+        '<div class="nm">' + s.cols + ' × ' + s.rows + '</div>' +
+        '<div class="pr">' + s.pairs + ' 对 · ' + (i === 0 ? '新手局' : (i === 1 ? '进阶局' : '大师局')) + '</div>' +
+        '<div class="st" style="' + (i === stage ? 'color:#9A96C8' : '') + '">' + stTxt + '</div>' +
+        '</div>';
+    }
+    stagesEl.innerHTML = html;
+  }
+
+  function colorFor(word, index) {
+    var h = 0, s = (word.id || word.word || '') + index;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) & 0xffff;
+    return COLORS[h % COLORS.length];
+  }
+  function pickWords(n) {
+    var pool = shuffle(words.slice());
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(pool[i % pool.length]);
+    return out;
+  }
+  function cardFace(c) {
+    var w = c.word;
+    var media = w.img ? '<img class="pic" src="' + esc(w.img) + '" alt="">' : '<span class="em">' + esc(w.emoji || '🔤') + '</span>';
+    return media + '<b class="w">' + esc(w.word) + '</b><small>' + esc(w.zh) + '</small>';
+  }
+  function renderGrid() {
+    var grid = Q('grid');
+    if (!grid) return;
+    grid.className = 'grid s' + (stage + 1);
+    var html = '';
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      html += '<div class="card" data-idx="' + i + '" style="--c1:' + c.color[0] + ';--c2:' + c.color[1] + '">' +
+        '<div class="flip">' +
+          '<div class="inner bk"><span class="emblem">★</span></div>' +
+          '<div class="inner fr">' + cardFace(c) + '<span class="ok">✓</span></div>' +
+        '</div></div>';
+    }
+    grid.innerHTML = html;
+    els = [];
+    var nodes = grid.querySelectorAll('.card');
+    for (var j = 0; j < nodes.length; j++) {
+      els.push(nodes[j]);
+      (function (idx) {
+        nodes[idx].onclick = function () {
+          if (phase !== 'play' || busy) return;
+          if (focus !== idx) { focus = idx; paintFocus(); sfx('focus'); return; }
+          flipCard(idx);
+        };
+      })(j);
+    }
+    paintFocus();
+  }
+  function paintFocus() {
+    for (var i = 0; i < els.length; i++) {
+      if (els[i]) els[i].classList.toggle('focus', i === focus);
+    }
+  }
+  function paintCard(i) {
+    var el = els[i], c = cards[i];
+    if (!el || !c) return;
+    el.classList.toggle('up', !!c.up);
+    el.classList.toggle('f-matched', !!c.matched);
+    el.classList.toggle('wrong', !!c.wrong);
+  }
+
+  function clearPopTimer() {
+    if (popTimer) { clearTimeout(popTimer); popTimer = null; }
+  }
+  function showWordPop(word) {
+    var el = Q('wordPop'); if (!el) return;
+    clearPopTimer();
+    var media = word.img ? '<img class="wp-pic" src="' + esc(word.img) + '" alt="">' : '<div class="wp-em">' + esc(word.emoji || '🔤') + '</div>';
+    el.innerHTML = media + '<div class="wp-w">' + esc(word.word) + '</div><div class="wp-z">' + esc(word.zh) + '</div>' +
+      '<div class="wp-s">' + esc(word.sentence) + '</div>';
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    popTimer = setTimeout(hideWordPop, 9000);
+  }
+  function hideWordPop() {
+    clearPopTimer();
+    var el = Q('wordPop'); if (el) el.classList.remove('show');
+  }
+
+  function burstStars(idx) {
+    var el = els[idx]; if (!el) return;
+    var field = Q('field'); if (!field) return;
+    var r = el.getBoundingClientRect(), fr = field.getBoundingClientRect();
+    var cx = r.left - fr.left + r.width / 2;
+    var cy = r.top - fr.top + r.height / 2;
+    var syms = ['✦', '★', '✨', '✦', '★', '✨'];
+    for (var i = 0; i < 10; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'starfly';
+      sp.textContent = syms[i % syms.length];
+      sp.style.left = (cx - 12) + 'px';
+      sp.style.top = (cy - 12) + 'px';
+      var ang = (Math.PI * 2 * i) / 10 + Math.random() * 0.5;
+      var dist = 70 + Math.random() * 90;
+      sp.style.setProperty('--tx', Math.cos(ang) * dist + 'px');
+      sp.style.setProperty('--ty', Math.sin(ang) * dist + 'px');
+      sp.style.animationDelay = (i * 12) + 'ms';
+      field.appendChild(sp);
+      (function (node) { setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 1000); })(sp);
+    }
+  }
+
+  function stageFor(index) {
+    var s = STAGES[index];
+    stage = index; cols = s.cols; rows = s.rows; pairs = s.pairs;
+    var picked = pickWords(pairs);
+    cards = [];
+    for (var i = 0; i < picked.length; i++) {
+      var w = picked[i];
+      var color = colorFor(w, i);
+      cards.push({ wid: w.id || w.word, word: w, color: color, up: false, matched: false, wrong: false });
+      cards.push({ wid: w.id || w.word, word: w, color: color, up: false, matched: false, wrong: false });
+    }
+    shuffle(cards);
+    focus = 0; firstIdx = -1; matchedCount = 0; stageMoves = 0; combo = 0; busy = false;
+    seqGen += 1; seq = null;
+    hideWordPop();
+    var flash = Q('stageFlash'); if (flash) flash.classList.remove('show');
+    renderGrid();
+    updateStats();
+    phase = 'play';
+  }
+
+  function startSentenceFor(word, my, state) {
+    if (my !== seqGen || state.sentenceStarted) return;
+    state.sentenceStarted = true;
+    try {
+      if (window.Announcer) {
+        window.Announcer.showLine(word.sentence, word.sentenceZh, {
+          pill: '📖 EXAMPLE · 例句', tag: 'VOICE · 单词 + 例句', stay: 1100,
+          onEnd: function () {
+            if (my !== seqGen) return;
+            state.visualDone = true;
+            maybeFinishSeq(state);
+          }
+        });
+      } else {
+        state.visualDone = true;
+        maybeFinishSeq(state);
+      }
+    } catch (e) { state.visualDone = true; maybeFinishSeq(state); }
+  }
+  function maybeFinishSeq(state) {
+    if (state.finished) return;
+    if (!state.visualDone || !state.audioDone) return;
+    state.finished = true;
+    hideWordPop();
+    seq = null;
+    if (state.timer) clearTimeout(state.timer);
+    setTimeout(function () {
+      busy = false;
+      afterMatchSequence();
+    }, 260);
+  }
+  function playWordSequence(word, done) {
+    seqGen += 1;
+    var my = seqGen;
+    var state = { sentenceStarted: false, audioDone: false, visualDone: false, finished: false, timer: null, done: done, word: word };
+    seq = state;
+    showWordPop(word);
+    try {
+      if (window.Announcer) {
+        window.Announcer.showLine(word.word, word.zh, {
+          pill: '🔊 ' + word.word + ' · 单词 + 例句', tag: 'VOICE · 单词 + 例句', autoHide: false
+        });
+      }
+    } catch (e) {}
+    var wa = word.wordAudio || '', sa = word.sentenceAudio || '';
+    if (wa || sa) {
+      nativeCall('speakPair', [wa, sa]);
+      // Safety fallback if the native callback never arrives.
+      state.timer = setTimeout(function () {
+        if (my !== seqGen || state.finished) return;
+        state.audioDone = true;
+        if (!state.sentenceStarted) startSentenceFor(word, my, state);
+        else maybeFinishSeq(state);
+      }, 5200);
+    } else {
+      state.audioDone = true;
+      setTimeout(function () {
+        if (my !== seqGen || state.finished) return;
+        startSentenceFor(word, my, state);
+      }, 900);
+    }
+  }
+  /** Called from the native MemoryBridge when a word/sentence clip starts/ends. */
+  window.memoryAudio = function (evIndex) {
+    var state = seq;
+    if (!state || state.finished) return;
+    var my = seqGen;
+    if (evIndex === 0) {
+      if (window.Announcer) {
+        try {
+          window.Announcer.showLine(state.word.word, state.word.zh, {
+            pill: '🔊 ' + state.word.word + ' · 单词 + 例句', tag: 'VOICE · 单词 + 例句', autoHide: false
+          });
+        } catch (e) {}
+      }
+    } else if (evIndex === 1) {
+      startSentenceFor(state.word, my, state);
+    } else if (evIndex === 2) {
+      state.audioDone = true;
+      if (!state.sentenceStarted) {
+        startSentenceFor(state.word, my, state);
+      } else {
+        maybeFinishSeq(state);
+      }
+    }
+  };
+
+  function stageStarsFor(moves, pairCount) {
+    var three = pairCount + Math.ceil(pairCount / 3);
+    if (moves <= three) return 3;
+    if (moves <= pairCount * 2) return 2;
+    return 1;
+  }
+
+  function onMatch(wordA) {
+    var word = cards[firstIdx].word;
+    combo += 1;
+    var base = 10;
+    var bonus = combo === 2 ? 5 : (combo === 3 ? 10 : (combo >= 4 ? 15 : 0));
+    var gain = base + bonus;
+    cards[firstIdx].matched = true;
+    cards[firstIdx].up = true;
+    cards[firstIdx].wrong = false;
+    // The second card is the one that was just clicked; firstIdx holds it until reset.
+    var a = firstIdx, b = matchedSecondIdx;
+    if (b >= 0) { cards[b].matched = true; cards[b].up = true; cards[b].wrong = false; }
+    matchedCount += 1;
+    paintCard(a); if (b >= 0) paintCard(b);
+    burstStars(a); if (b >= 0) burstStars(b);
+    sfx(combo >= 3 ? 'legend' : 'correct');
+    earnedWanted += gain;
+    var raw = nativeCall('addPoints', [gain]);
+    var res = null;
+    try { res = raw ? (typeof raw === 'string' ? JSON.parse(raw) : raw) : null; } catch (e) { res = null; }
+    if (res && typeof res.points === 'number') {
+      points = res.points; minutes = res.minutes;
+      earnedActual += (res.gained || 0);
+    } else {
+      points += gain;
+      minutes = Math.floor(points / (cfg.rate || 10));
+      earnedActual += gain;
+    }
+    firstIdx = -1; matchedSecondIdx = -1;
+    updateStats();
+    playWordSequence(word);
+  }
+  var matchedSecondIdx = -1;
+
+  function afterMatchSequence() {
+    updateStats();
+    if (matchedCount >= pairs) {
+      stageStars[stage] = stageStarsFor(stageMoves, pairs);
+      updatePanel();
+      phase = 'between';
+      busy = true;
+      sfx('fanfare');
+      var flash = Q('stageFlash');
+      if (flash) {
+        flash.innerHTML = '<b>' + (stage < STAGES.length - 1 ? 'STAGE CLEAR!' : 'ALL CLEAR!') + '</b>' +
+          '<span>第 ' + (stage + 1) + ' 关完成 · ' + starsHtml(stageStars[stage], 3) + '</span>' +
+          '<em>' + starsHtml(stageStars[stage], 3).split('').join(' ') + '</em>';
+        flash.classList.add('show');
+      }
+      if (stage < STAGES.length - 1) {
+        sayLine('memory_stage', 'STAGE CLEAR! GET READY FOR THE NEXT STAGE!', '过关啦！准备进入下一关！', { stay: 1500 });
+        setTimeout(function () {
+          if (phase !== 'between') return;
+          if (flash) flash.classList.remove('show');
+          stageFor(stage + 1);
+        }, 2300);
+      } else {
+        if (flash) flash.classList.remove('show');
+        finishGame();
+      }
+    } else {
+      busy = false;
+      phase = 'play';
+    }
+  }
+
+  function finishGame() {
+    phase = 'done';
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    busy = true;
+    var totalStars = stageStars[0] + stageStars[1] + stageStars[2];
+    var sec = startedAt ? Math.max(0, Math.floor((Date.now() - startedAt) / 1000)) : 0;
+    var best = totalStars + '★ · ' + fmtTime(sec);
+    try { if (window.localStorage) window.localStorage.setItem('memory_best_v1', best); } catch (e) {}
+    var flash = Q('stageFlash');
+    if (flash) {
+      flash.innerHTML = '<b>ALL CLEAR!</b><span>总星数 ' + totalStars + ' / 9 · 用时 ' + fmtTime(sec) + '</span><em>' + starsHtml(totalStars, 9) + '</em>';
+      flash.classList.add('show');
+    }
+    var extra = 0;
+    try {
+      if (window.Announcer) {
+        window.Announcer.showLine('MEMORY FLIP COMPLETE! WHAT A GREAT MEMORY!', '记忆翻牌全部通关！你的记忆力真棒！', {
+          pill: '🏆 ALL CLEAR', stay: 1600,
+          onEnd: function () {}
+        });
+      }
+    } catch (e) {}
+    if (cfg && cfg.voice) nativeCall('voice', ['memory_finish']);
+    setTimeout(function () { nativeCall('finishRound', []); }, 2100);
+  }
+
+  function onMiss() {
+    combo = 0;
+    updateHud();
+    stageMoves += 0; // moves already counted on second flip
+    cards[firstIdx].wrong = true;
+    cards[firstIdx].up = true;
+    var b = matchedSecondIdx;
+    if (b >= 0) { cards[b].wrong = true; cards[b].up = true; }
+    paintCard(firstIdx); if (b >= 0) paintCard(b);
+    sfx('wrong');
+    sayLine('memory_miss', 'NOT A PAIR! TRY AGAIN!', '不是一对！再试一次！', { stay: 900 });
+    var a = firstIdx;
+    setTimeout(function () {
+      if (a >= 0 && cards[a]) { cards[a].up = false; cards[a].wrong = false; paintCard(a); }
+      if (b >= 0 && cards[b]) { cards[b].up = false; cards[b].wrong = false; paintCard(b); }
+      firstIdx = -1; matchedSecondIdx = -1;
+      busy = false;
+      phase = 'play';
+      updateStats();
+    }, 1100);
+  }
+
+  function flipCard(idx) {
+    if (phase !== 'play' || busy) return;
+    var c = cards[idx];
+    if (!c || c.up || c.matched) return;
+    c.up = true;
+    paintCard(idx);
+    sfx('flip');
+    if (firstIdx < 0) {
+      firstIdx = idx;
+      return;
+    }
+    matchedSecondIdx = idx;
+    stageMoves += 1;
+    busy = true;
+    updateStats();
+    var a = firstIdx;
+    if (cards[a].wid === cards[idx].wid) {
+      onMatch(cards[idx].word);
+    } else {
+      phase = 'compare';
+      onMiss();
+      phase = 'compare';
+    }
+  }
+
+  // Arrow key navigation wraps around in both directions.
+  function moveFocus(code) {
+    if (phase !== 'play' || busy) return;
+    var n = cards.length;
+    if (!n) return;
+    var next = focus;
+    if (code === 'left') next = (focus - 1 + n) % n;
+    else if (code === 'right') next = (focus + 1) % n;
+    else if (code === 'up') next = (focus - cols + n) % n;
+    else if (code === 'down') next = (focus + cols) % n;
+    if (next !== focus) { focus = next; paintFocus(); sfx('focus'); }
+  }
+
+  window.gameKey = function (code) {
+    if (code === 'q' || code === 'back' || code === 'escape') {
+      nativeCall('exitGame', []);
+      return;
+    }
+    if (phase === 'play' && !busy && (code === 'ok' || code === 'enter')) {
+      flipCard(focus);
+      return;
+    }
+    moveFocus(code);
+  };
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') moveFocus('left');
+    else if (e.key === 'ArrowRight') moveFocus('right');
+    else if (e.key === 'ArrowUp') moveFocus('up');
+    else if (e.key === 'ArrowDown') moveFocus('down');
+    else if (e.key === 'Enter' || e.key === ' ') { if (phase === 'play' && !busy) flipCard(focus); }
+    else if (e.key === 'q' || e.key === 'Q' || e.key === 'Escape') window.gameKey('q');
+  });
+  window.addEventListener('resize', fitStage);
+
+  window.startGame = function (json) {
+    try { cfg = typeof json === 'string' ? JSON.parse(json) : json; } catch (e) { cfg = {}; }
+    words = (cfg.words || []).filter(function (w) { return w && w.word && w.zh; });
+    points = cfg.points || 0;
+    minutes = cfg.minutes || 0;
+    earnedWanted = 0; earnedActual = 0;
+    stageStars = [0, 0, 0];
+    startedAt = Date.now();
+    makeBulbs();
+    fitStage();
+    var sl = Q('scRate'); if (sl) sl.textContent = (cfg.rate || 10) + ' 积分 = 1 分钟 · 兑换比例家长可调';
+    var cbc = Q('cardBankCount');
+    if (cbc) cbc.textContent = String(words.length);
+    if (!words.length) {
+      phase = 'empty';
+      sayLine('memory_welcome', 'WELCOME TO MEMORY FLIP!', '欢迎来到记忆翻牌！', { stay: 1200 });
+      return;
+    }
+    phase = 'play';
+    stageFor(0);
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(tickTime, 500);
+    sayLine('memory_welcome', 'WELCOME TO MEMORY FLIP! FIND THE MATCHING PAIRS!', '欢迎来到记忆翻牌！翻出成对卡牌吧！', { stay: 1500 });
+  };
+
+  window.__dbg = function () {
+    return {
+      phase: phase, stage: stage, cols: cols, rows: rows, pairs: pairs,
+      matched: matchedCount, moves: stageMoves, combo: combo, focus: focus,
+      earnedWanted: earnedWanted, earnedActual: earnedActual, points: points, minutes: minutes,
+      stars: stageStars.slice(), busy: busy, seq: !!seq,
+      cards: cards.map(function (c) { return { wid: c.wid, up: !!c.up, matched: !!c.matched, word: c.word.word }; })
+    };
+  };
+
+  phase = 'boot';
+  setTimeout(function () { nativeCall('ready', []); fitStage(); }, 40);
+})();
+/* 小豆 announcer (fork addition). Injected into the HUD of the lobby, Memory Flip and all five
+ * quiz cabinets. One visual marquee + typewriter; the actual voice is played natively through
+ * Android.voice OR, for Memory Flip word/sentence pairs, Android.speakPair. */
+(function () {
+  'use strict';
+  if (window.Announcer) return;
+
+  var BEAN_SVG = [
+    '<svg class="bean" viewBox="0 0 120 112" aria-hidden="true">',
+    '<defs><radialGradient id="annBeanBody" cx="36%" cy="24%" r="86%">',
+    '<stop offset="0" stop-color="#FFF9D6"/><stop offset=".42" stop-color="#FFD764"/><stop offset=".82" stop-color="#FFB13D"/><stop offset="1" stop-color="#FF9224"/>',
+    '</radialGradient><linearGradient id="annLeafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8FF8A"/><stop offset="1" stop-color="#2FCB63"/></linearGradient></defs>',
+    '<path d="M60 30 C60 22 59 17 61 10" stroke="#49C463" stroke-width="5" stroke-linecap="round" fill="none"/>',
+    '<path d="M60 25 C48 25 38 18 36 8 C49 6 58 13 60 25Z" fill="url(#annLeafG)" stroke="#2F9E4F" stroke-width="1.6"/>',
+    '<path d="M62 23 C73 23 84 17 87 7 C73 5 64 11 62 23Z" fill="url(#annLeafG)" stroke="#2F9E4F" stroke-width="1.6"/>',
+    '<circle cx="61" cy="8" r="4.6" fill="#FFF27E" stroke="#F2B300" stroke-width="1.6"/>',
+    '<ellipse cx="60" cy="104" rx="34" ry="5" fill="#000" opacity=".28"/>',
+    '<path d="M60 20 C88 20 106 42 106 67 C106 90 87 102 60 102 C33 102 14 90 14 67 C14 42 32 20 60 20Z" fill="url(#annBeanBody)" stroke="#FFFBE6" stroke-width="3.2"/>',
+    '<ellipse cx="15" cy="73" rx="7" ry="9" fill="#FFC24D" stroke="#FFF3C8" stroke-width="2"/>',
+    '<ellipse cx="105" cy="73" rx="7" ry="9" fill="#FFC24D" stroke="#FFF3C8" stroke-width="2"/>',
+    '<ellipse cx="42" cy="34" rx="15" ry="7" fill="#fff" opacity=".55" transform="rotate(-24 42 34)"/>',
+    '<g class="eyes"><ellipse cx="43" cy="58" rx="8.5" ry="10.5" fill="#3A1E12"/><ellipse cx="77" cy="58" rx="8.5" ry="10.5" fill="#3A1E12"/>',
+    '<circle cx="40" cy="54" r="3.6" fill="#fff"/><circle cx="46.5" cy="62" r="1.8" fill="#fff" opacity=".9"/>',
+    '<circle cx="74" cy="54" r="3.6" fill="#fff"/><circle cx="80.5" cy="62" r="1.8" fill="#fff" opacity=".9"/></g>',
+    '<ellipse cx="28" cy="72" rx="8" ry="4.5" fill="#FF7A9A" opacity=".55"/><ellipse cx="92" cy="72" rx="8" ry="4.5" fill="#FF7A9A" opacity=".55"/>',
+    '<g class="mouthG"><path d="M51 69 Q60 85 69 69 Q60 72 51 69Z" fill="#7A2A22" stroke="#5A1A12" stroke-width="1.5"/><ellipse cx="60" cy="77" rx="4.5" ry="2.8" fill="#FF8FA3"/></g>',
+    '</svg>'
+  ].join('');
+
+  var LADDER = [
+    { en: 'NICE!', zh: '答对啦！真棒！' },
+    { en: 'GOOD JOB!', zh: '做得好！继续保持！' },
+    { en: 'GREAT!', zh: '太棒了！连对 3 题！' },
+    { en: 'AWESOME!', zh: '太厉害了！连对 4 题！' },
+    { en: 'AMAZING!', zh: '太惊人了！连对 5 题！' },
+    { en: 'UNSTOPPABLE!', zh: '势不可挡！连对 6 题！' },
+    { en: 'LEGENDARY!', zh: '传说级连对！太厉害了！' }
+  ];
+
+  var PET_LINES = {
+    welcome: ['Welcome to Pet Paradise! Answer right to hatch and raise pets!', '欢迎来到宠物养成！答对就抽蛋、养宠物！'],
+    modes: ['Welcome back! Raise your pet, or hatch a new egg?', '欢迎回来！继续养宠物，还是再抽一颗蛋？'],
+    hatch: ['Three right answers hatch an egg! Let\'s go!', '答对 3 题就能敲开一颗蛋！加油！'],
+    grow: ['Time to feed your pet! Pick the right answer!', '喂宠物时间到！选对答案吧！'],
+    combo: ['Great combo! Your pet is so happy!', '连对啦！宠物超开心！'],
+    correct: ['Correct! Yummy! Your pet loved it!', '答对啦！真好吃，宠物很喜欢！'],
+    wrong: ['Oops! Wrong answer! Your pet feels a little sad!', '哎呀答错了，宠物有点难过！'],
+    hatch_ready: ['The egg is shaking! It is hatching!', '蛋在晃！要破壳啦！'],
+    ssr: ['Legendary S S R pet! Golden dragon!', '传说 SSR 宠物！金龙登场！'],
+    sr: ['Rare S R pet! Awesome!', '稀有 SR 宠物！太棒了！'],
+    r: ['A cute new friend!', '可爱的新伙伴！'],
+    dup: ['Duplicate pet! Star power up!', '重复孵化！宠物升星啦！'],
+    level: ['Level up! Your pet is growing!', '升级啦！宠物又长大了！'],
+    evolve: ['Amazing! Your pet evolved!', '太惊人了！宠物进化啦！'],
+    finish: ['Great job! Your pet is happy and stronger!', '太棒了！宠物又开心又强壮！']
+  };
+
+  var mask = null, enEl = null, zhEl = null, caretEn = null, caretZh = null, pillEl = null, tagB = null, tagS = null;
+  var token = 0, timers = [], streak = 0;
+
+  window.__annEn = '';
+  window.__annZh = '';
+
+  function ensureDom() {
+    if (mask && document.body && document.body.contains(mask)) return mask;
+    var hud = document.querySelector('.hud');
+    if (!hud) return null;
+    mask = document.createElement('div');
+    mask.className = 'hudmask';
+    mask.id = 'annMask';
+    mask.style.display = 'none';
+    mask.innerHTML =
+      '<div class="minibot">' + BEAN_SVG + '<div class="name">小豆</div></div>' +
+      '<div class="ann-txt">' +
+        '<div class="ann-en"><span id="annEn"></span><i class="caret" id="annCaretEn"></i></div>' +
+        '<div class="ann-zh"><span class="apill" id="annPill">🔊 小豆播报</span><span class="ztxt" id="annZh"></span><i class="caret" id="annCaretZh" style="display:none"></i></div>' +
+      '</div>' +
+      '<div class="ann-wave"><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+      '<div class="ann-tag"><b id="annTagB">VOICE · 播报中</b><span id="annTagS">打字机逐字显示 → 淡出</span></div>';
+    hud.appendChild(mask);
+    enEl = document.getElementById('annEn');
+    zhEl = document.getElementById('annZh');
+    caretEn = document.getElementById('annCaretEn');
+    caretZh = document.getElementById('annCaretZh');
+    pillEl = document.getElementById('annPill');
+    tagB = document.getElementById('annTagB');
+    tagS = document.getElementById('annTagS');
+    return mask;
+  }
+
+  function clearTimers() {
+    for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+    timers = [];
+  }
+
+  function typeLine(el, txt, i, speed, myTok, done) {
+    if (myTok !== token) return;
+    if (i <= txt.length) {
+      el.textContent = txt.slice(0, i);
+      if (i < txt.length) {
+        var t = setTimeout(function () { typeLine(el, txt, i + 1, speed, myTok, done); }, speed);
+        timers.push(t);
+      } else {
+        done();
+      }
+    }
+  }
+
+  function fitEn(text) {
+    if (!enEl) return;
+    var n = (text || '').length;
+    enEl.style.fontSize = n > 72 ? '22px' : (n > 58 ? '26px' : (n > 46 ? '32px' : (n > 34 ? '38px' : '45px')));
+  }
+
+  /**
+   * Shows one line in the HUD marquee: fade in, type English, then Chinese, hold, fade out.
+   * opts.autoHide=false keeps the marquee on screen after typing (used between word and sentence);
+   * opts.onShown fires when the fade-out starts; opts.onEnd fires after it ends.
+   */
+  function showLine(en, zh, opts) {
+    opts = opts || {};
+    if (!ensureDom()) return 0;
+    token += 1;
+    var myTok = token;
+    clearTimers();
+    mask.style.display = 'flex';
+    mask.style.opacity = '1';
+    mask.style.animation = 'none';
+    /* force reflow so the fade-in restarts */
+    void mask.offsetWidth;
+    mask.style.animation = 'annIn .28s ease-out both';
+    enEl.textContent = '';
+    zhEl.textContent = '';
+    caretEn.style.display = 'inline-block';
+    caretZh.style.display = 'none';
+    pillEl.textContent = opts.pill || '🔊 小豆播报';
+    tagB.textContent = opts.tag || 'VOICE · 播报中';
+    fitEn(en);
+    var enText = en || '', zhText = zh || '';
+    var stay = opts.stay == null ? 1450 : opts.stay;
+    var autoHide = opts.autoHide !== false;
+
+    function hold() {
+      if (myTok !== token) return;
+      caretZh.style.display = 'none';
+      if (!autoHide) return;
+      var t = setTimeout(function () {
+        if (myTok !== token) return;
+        mask.style.animation = 'annOut .35s ease-out forwards';
+        if (opts.onShown) opts.onShown();
+        var t2 = setTimeout(function () {
+          if (myTok !== token) return;
+          mask.style.display = 'none';
+          if (opts.onEnd) opts.onEnd();
+        }, 380);
+        timers.push(t2);
+      }, stay);
+      timers.push(t);
+    }
+
+    var t0 = setTimeout(function () {
+      if (myTok !== token) return;
+      if (!enText) { hold(); return; }
+      typeLine(enEl, enText, 0, 26, myTok, function () {
+        caretEn.style.display = 'none';
+        if (zhText) {
+          caretZh.style.display = 'inline-block';
+          typeLine(zhEl, zhText, 0, 32, myTok, hold);
+        } else {
+          hold();
+        }
+      });
+    }, 280);
+    timers.push(t0);
+    return myTok;
+  }
+
+  /** Hides the marquee (after optional delay); cancels any typing still in progress after delay. */
+  function hide(delayMs) {
+    if (!mask) return;
+    var t = setTimeout(function () {
+      if (!mask) return;
+      token += 1;
+      clearTimers();
+      mask.style.animation = 'annOut .35s ease-out forwards';
+      var t2 = setTimeout(function () { if (mask) mask.style.display = 'none'; }, 380);
+      timers.push(t2);
+    }, delayMs || 0);
+    timers.push(t);
+  }
+
+  function setStreak(n) { streak = Math.max(0, Math.min(7, n | 0)); }
+
+  /** Hook called by each game's voice(key) right after the native clip is requested. */
+  function onVoice(key) {
+    key = String(key || '');
+    var en = window.__annEn || '';
+    var zh = window.__annZh || '';
+    if (/_correct$/.test(key)) {
+      streak = Math.min(streak + 1, 7);
+      var l = LADDER[streak - 1];
+      showLine(l.en, l.zh, { pill: '🔥 连对 ×' + streak, tag: 'VOICE · 连对鼓励' });
+      return;
+    }
+    if (/_wrong$/.test(key)) {
+      streak = 0;
+      showLine(en, zh, { pill: '小豆提醒' });
+      return;
+    }
+    if (/_welcome$/.test(key) || /_finish$/.test(key)) streak = 0;
+    if (en || zh) showLine(en, zh, { pill: '🔊 小豆播报', stay: 1600 });
+  }
+
+  /** Pet Paradise passes short keys; look up the caption here, then speak. */
+  function showPet(key) {
+    var row = PET_LINES[key];
+    if (row) {
+      window.__annEn = row[0];
+      window.__annZh = row[1];
+    }
+  }
+
+  window.Announcer = {
+    showLine: showLine,
+    hide: hide,
+    onVoice: onVoice,
+    showPet: showPet,
+    setStreak: setStreak,
+    resetStreak: function () { streak = 0; }
+  };
+})();
+</script>
+</body></html>
