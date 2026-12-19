@@ -532,7 +532,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#02010A}
     vz.style.display = (lang === 'zh' && zh) ? 'block' : 'none';
     speak(en);
   }
-  /** The cabinet is drawn at a fixed 1920x1080; on smaller screens (phones) shrink it whole. */
+  /**
+   * Adaptive cabinet: the design is 1920x1080 and scales whole to any viewport. Wider screens
+   * (20:9 phones, 21:9 TVs) stretch the stage past 1920 design px so it fills the screen edge to
+   * edge instead of leaving black bars; the extra width is shared evenly around the board and the
+   * side panel, and the HUD/sub-bar stretch with it. A 16:9 TV stays exactly 1920x1080 at 1:1.
+   */
   function fitStage() {
     var s = Q('stage');
     if (!s) return;
@@ -540,13 +545,28 @@ html,body{width:100%;height:100%;overflow:hidden;background:#02010A}
     var vh = window.innerHeight || document.documentElement.clientHeight || 1080;
     var k = Math.min(vw / 1920, vh / 1080);
     if (!(k > 0)) k = 1;
-    s.style.width = '1920px';
+    var fullW = vw / k;
+    var DW = fullW > 1920.5 ? fullW : 1920;
+    var extra = DW - 1920;
+    var eL = Math.round(extra * 0.33);
+    var eR = Math.round(extra * 0.33);
+    s.style.width = DW.toFixed(2) + 'px';
     s.style.height = '1080px';
-    s.style.left = Math.round((vw - 1920 * k) / 2) + 'px';
-    s.style.top = Math.round((vh - 1080 * k) / 2) + 'px';
+    s.style.left = Math.max(0, (vw - DW * k) / 2) + 'px';
+    s.style.top = Math.max(0, (vh - 1080 * k) / 2) + 'px';
     s.style.transform = 'scale(' + k + ')';
     s.style.transformOrigin = '0 0';
     window.__stageScale = k;
+    window.__stageW = DW;
+    var bw = document.querySelector('.boardwrap');
+    var pn = Q('panel');
+    var st = Q('sticker');
+    if (bw) bw.style.left = (44 + eL) + 'px';
+    if (pn) pn.style.right = (40 + eR) + 'px';
+    if (st) st.style.left = (360 + eL) + 'px';
+    // READY stays in the optical centre of the whole composition (board + panel).
+    var rd = Q('ready');
+    if (rd) rd.style.left = ((44 + eL + 1124 + (DW - 40 - eR - 700)) / 2) + 'px';
   }
   function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
   function lerp(a, b, t) { return a + (b - a) * t; }
