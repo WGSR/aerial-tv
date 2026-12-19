@@ -179,6 +179,8 @@ internal fun buildConfig(context: Context, kidId: String, kidName: String, grade
     root.put("kidName", kidName)
     root.put("total", questions.size)
     root.put("perRight", Study.POINTS_PER_RIGHT)
+    root.put("ssrRate", Study.cardSsrRate)
+    root.put("srRate", Study.cardSrRate)
     val arr = JSONArray()
     for (q in questions) {
         val o = JSONObject()

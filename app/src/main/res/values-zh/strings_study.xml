@@ -121,4 +121,10 @@
     <string name="study_set_sfx_note">已切换游戏音效。</string>
     <string name="study_on">开</string>
     <string name="study_off">关</string>
+    <string name="study_set_card_rate">抽卡概率（卡牌传说）</string>
+    <string name="study_set_card_rate_hint">卡牌传说里 SSR 与 SR 的出货概率，R 占剩余；每轮第 10 抽保底 SR 及以上。只在家长后台设置。</string>
+    <string name="study_set_card_rate_note">抽卡概率：SSR %1$d%% · SR %2$d%% · R %3$d%%。</string>
+    <string name="study_card_preset_std">3% / 15%</string>
+    <string name="study_card_preset_friendly">5% / 20%</string>
+    <string name="study_card_preset_rare">1% / 8%</string>
 </resources>

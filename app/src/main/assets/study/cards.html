@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+@font-face{font-family:'Pixel';src:url(data:font/woff2;base64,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) format('woff2')}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#050214;font-family:"Noto Sans CJK SC","Noto Sans CJK JP",sans-serif;-webkit-font-smoothing:antialiased;color:#fff;user-select:none}
+.px{font-family:'Pixel','DejaVu Sans Mono',monospace;letter-spacing:1px}
+.stage{position:relative;width:1920px;height:1080px;overflow:hidden;
+ background:
+  radial-gradient(1100px 640px at 16% 26%,rgba(255,40,160,.20),transparent 62%),
+  radial-gradient(900px 620px at 86% 24%,rgba(40,120,255,.26),transparent 65%),
+  radial-gradient(900px 520px at 52% 104%,rgba(0,220,255,.16),transparent 60%),
+  linear-gradient(180deg,#0C0834 0%,#070421 55%,#040214 100%);}
+.stars{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.6) 1px,transparent 1.4px),radial-gradient(rgba(160,225,255,.45) 1px,transparent 1.4px);background-size:130px 130px,210px 210px;background-position:0 0,50px 80px;opacity:.32}
+.floor{position:absolute;left:-15%;right:-15%;bottom:-14%;height:44%;transform:perspective(760px) rotateX(74deg);transform-origin:50% 100%;
+ background-image:linear-gradient(rgba(255,70,180,.42) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(60,220,255,.34) 1.5px,transparent 1.5px);
+ background-size:100% 64px,86px 100%;background-position:0 0,0 0;
+ -webkit-mask-image:linear-gradient(to top,#000 25%,transparent 96%);opacity:.55;z-index:1}
+.horizon{position:absolute;left:0;right:0;top:62%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,70,190,.55) 30%,rgba(80,220,255,.55) 70%,transparent);filter:blur(1px);z-index:1;opacity:.7}
+.orb{position:absolute;border-radius:50%;filter:blur(50px);z-index:0}
+.orb.a{width:420px;height:420px;left:-140px;top:460px;background:rgba(255,40,160,.20)}
+.orb.b{width:520px;height:520px;right:-150px;top:-150px;background:rgba(70,110,255,.24)}
+.orb.c{width:320px;height:320px;left:760px;top:690px;background:rgba(0,210,255,.14)}
+.scan{position:absolute;inset:0;pointer-events:none;z-index:85;background:repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px);mix-blend-mode:screen;opacity:.55}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:86;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.46) 100%)}
+.frame{position:absolute;inset:12px;border-radius:32px;border:2px solid rgba(120,220,255,.30);box-shadow:inset 0 0 36px rgba(80,160,255,.16),0 0 32px rgba(255,50,170,.16);pointer-events:none;z-index:90}
+.frame:after{content:"";position:absolute;inset:6px;border-radius:26px;border:1px dashed rgba(255,110,200,.16)}
+
+/* ===== HUD ===== */
+.hud{position:absolute;left:40px;right:40px;top:24px;height:106px;border-radius:26px;padding:0 30px 10px;display:flex;align-items:center;z-index:40;
+ background:linear-gradient(180deg,rgba(36,18,92,.94),rgba(15,9,46,.95));
+ border:1.5px solid rgba(255,90,190,.55);
+ box-shadow:0 0 36px rgba(255,50,170,.24),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -20px 30px rgba(0,0,0,.4)}
+.bulbs{position:absolute;left:24px;right:24px;bottom:6px;display:flex;justify-content:space-between;pointer-events:none}
+.bulb{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8cf,#ffc23d 55%,#ff7a00);box-shadow:0 0 10px #ffb020,0 0 18px rgba(255,150,0,.6);opacity:.22}
+.logo{display:flex;align-items:center;gap:14px;flex:none}
+.ic{width:54px;height:54px;border-radius:15px;background:linear-gradient(145deg,#FFE066,#FF8A00);box-shadow:0 0 24px rgba(255,160,30,.7),inset 0 2px 0 rgba(255,255,255,.7),0 4px 0 #9a4a00;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;color:#4B2200;flex:none}
+.ttl{display:flex;flex-direction:column;line-height:1.05;white-space:nowrap;flex:none}
+.ttl .line{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.ttl b{font-size:42px;font-weight:900;letter-spacing:2px;background:linear-gradient(180deg,#FFF8DC,#FFD25C 55%,#FF9A1F);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #7a2e00) drop-shadow(0 0 16px rgba(255,170,40,.4))}
+.ttl em{font-style:normal;font-size:24px;font-weight:800;letter-spacing:2px;color:#7DEBFF;text-shadow:0 0 14px rgba(60,220,255,.75),0 2px 0 rgba(0,60,110,.8)}
+.ttl i{font-style:normal;font-family:'Pixel';font-size:10px;letter-spacing:3px;color:#FF7CCB;margin-top:5px;text-shadow:0 0 10px rgba(255,80,190,.8)}
+.chip{flex:none;white-space:nowrap;height:46px;padding:0 18px;border-radius:999px;display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(130,210,255,.36);font-size:21px;font-weight:700;color:#D9ECFF;margin-left:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 16px rgba(50,180,255,.14)}
+.chip.stagechip{color:#8FF3FF;letter-spacing:1px}
+.hud .sp{flex:1}
+.kid{display:flex;align-items:center;gap:9px;margin-right:12px;flex:none;white-space:nowrap}
+.kid small{font-family:'Pixel';font-size:9px;color:#FF9AD8;letter-spacing:1px;line-height:1.4;text-align:right;text-shadow:0 0 8px rgba(255,80,190,.7)}
+.kid .who{display:flex;align-items:center;gap:8px;font-size:22px;color:#DCE6FF;font-weight:600;white-space:nowrap}
+.kid .who i{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#FFB84D,#FF7A00);border:2px solid #fff;box-shadow:0 0 14px rgba(255,150,40,.6),0 4px 10px rgba(0,0,0,.4);font-style:normal;display:flex;align-items:center;justify-content:center;font-size:17px;color:#3A1C00;font-weight:900}
+.pill{flex:none;display:flex;align-items:center;gap:9px;height:50px;padding:0 20px;border-radius:999px;font-size:23px;font-weight:800;margin-left:12px;white-space:nowrap}
+.pill.star{background:linear-gradient(145deg,rgba(255,210,90,.22),rgba(255,140,0,.1));border:1px solid rgba(255,195,70,.6);color:#FFD166;box-shadow:0 0 20px rgba(255,170,40,.22),inset 0 1px 0 rgba(255,255,255,.18)}
+.pill.coins{background:linear-gradient(145deg,rgba(255,150,30,.34),rgba(255,90,0,.14));border:1.5px solid rgba(255,175,60,.85);color:#FFD27A;box-shadow:0 0 24px rgba(255,150,20,.36),inset 0 1px 0 rgba(255,255,255,.2)}
+.pill.coins .c{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C4,#FFB000 60%,#C56A00);box-shadow:inset 0 -2px 2px rgba(120,60,0,.55),0 0 10px rgba(255,190,60,.8);border:2px solid #FFE89A}
+.pill.watch{background:linear-gradient(145deg,rgba(60,190,255,.28),rgba(20,80,200,.14));border:1.5px solid rgba(100,215,255,.75);color:#BDEBFF;box-shadow:0 0 24px rgba(40,180,255,.32),inset 0 1px 0 rgba(255,255,255,.16)}
+.pill.watch .tv{width:24px;height:24px;border-radius:7px;background:linear-gradient(145deg,#8FE6FF,#2E7CFF);display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;padding-left:2px;box-shadow:0 0 10px rgba(60,180,255,.7)}
+
+/* ===== CARD STAGE ===== */
+.fieldwrap{position:absolute;left:44px;top:140px;width:1124px;height:842px;perspective:1900px;z-index:10}
+.fglow{position:absolute;left:70px;top:140px;width:980px;height:660px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,60,180,.24),rgba(120,70,255,.2) 46%,rgba(0,200,255,.12) 64%,transparent 78%);filter:blur(18px)}
+.fshadow{position:absolute;left:100px;top:120px;width:900px;height:620px;border-radius:52px;background:rgba(0,0,0,.7);filter:blur(32px)}
+.boardtag{position:absolute;left:92px;top:24px;height:34px;padding:0 16px;border-radius:999px;background:rgba(12,8,44,.85);border:1px solid rgba(255,110,200,.5);display:flex;align-items:center;gap:8px;font-family:'Pixel';font-size:11px;letter-spacing:2px;color:#FF9AD8;box-shadow:0 0 18px rgba(255,60,170,.3),inset 0 1px 0 rgba(255,255,255,.14);z-index:5}
+.boardtag b{color:#8FF3FF;font-weight:400}
+
+.ritual{position:absolute;left:272px;top:412px;width:560px;height:230px;border-radius:50%;transform:rotateX(72deg);transform-origin:50% 50%;
+ background:conic-gradient(from 0deg,rgba(255,80,190,.5),rgba(110,220,255,.5),rgba(255,225,100,.45),rgba(170,100,255,.5),rgba(255,80,190,.5));
+ -webkit-mask-image:radial-gradient(ellipse,transparent 40%,#000 42%,#000 62%,transparent 64%);filter:blur(1px) drop-shadow(0 0 24px rgba(255,120,220,.7));opacity:.9;z-index:1}
+.ritual2{position:absolute;left:332px;top:440px;width:440px;height:176px;border-radius:50%;border:2px dashed rgba(160,235,255,.55);transform:rotateX(72deg);box-shadow:0 0 26px rgba(90,220,255,.45),inset 0 0 26px rgba(90,220,255,.3);z-index:1}
+.lightcol{position:absolute;left:428px;top:86px;width:250px;height:720px;background:linear-gradient(180deg,rgba(255,245,200,0),rgba(255,235,160,.22) 30%,rgba(255,160,230,.28) 72%,rgba(255,255,255,.05));clip-path:polygon(34% 0,66% 0,100% 100%,0 100%);filter:blur(10px);z-index:1;opacity:.85}
+
+.raysbehind{position:absolute;left:290px;top:58px;width:520px;height:520px;border-radius:50%;z-index:2;
+ background:repeating-conic-gradient(from 12deg,rgba(255,240,170,.55) 0 7deg,transparent 7deg 22deg);
+ -webkit-mask-image:radial-gradient(circle,transparent 8%,#000 26%,#000 50%,transparent 72%);filter:drop-shadow(0 0 20px rgba(255,210,120,.55));opacity:.7}
+.halo{position:absolute;left:322px;top:94px;width:450px;height:450px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,110,.35) 0%,rgba(180,90,255,.22) 46%,transparent 70%);filter:blur(10px);z-index:2}
+
+.bigcard{position:absolute;left:370px;top:126px;width:356px;height:494px;transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(6deg) rotateZ(-1.2deg);z-index:6}
+.bc-edge{position:absolute;inset:0;border-radius:28px;background:linear-gradient(145deg,#7A4A00,#3A1870 55%,#0E2A54);transform:translateZ(-16px);filter:brightness(.65)}
+.bc-edge2{position:absolute;inset:0;border-radius:28px;background:linear-gradient(145deg,#C8922A,#7A3BC8 55%,#2A5C9E);transform:translateZ(-8px);filter:brightness(.8)}
+.bc-frame{position:absolute;inset:0;border-radius:28px;background:conic-gradient(from 210deg,#FFE45C,#FF8ADF,#6FE8FF,#B58CFF,#FFE45C);
+ box-shadow:0 0 0 2px rgba(255,255,255,.8),0 34px 54px rgba(0,0,0,.68),0 0 58px rgba(255,120,220,.55),0 0 110px rgba(255,200,60,.4);transform:translateZ(0)}
+.bc-inner{position:absolute;inset:7px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 34%,#6A45E8 0%,#321A96 44%,#160B4E 100%);border:1px solid rgba(255,255,255,.4)}
+.bc-inner:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.07) 0 4deg,transparent 4deg 14deg);-webkit-mask-image:radial-gradient(circle at 50% 36%,transparent 12%,#000 46%,transparent 74%);opacity:.7}
+.bc-inner:after{content:"";position:absolute;left:-40%;top:-30%;width:70%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);transform:rotate(22deg);mix-blend-mode:screen}
+.bc-ring{position:absolute;left:50%;top:190px;width:224px;height:224px;margin:-112px 0 0 -112px;border-radius:50%;border:3px solid rgba(255,228,140,.8);box-shadow:0 0 26px rgba(255,210,110,.7),inset 0 0 26px rgba(255,210,110,.45)}
+.bc-ring.r2{width:176px;height:176px;margin:-88px 0 0 -88px;border:2px dashed rgba(140,235,255,.8);box-shadow:0 0 18px rgba(90,220,255,.55)}
+.bc-art{position:absolute;left:0;right:0;top:64px;height:260px;display:flex;align-items:center;justify-content:center;font-size:176px;font-weight:900;line-height:1;
+ background:linear-gradient(180deg,#FFFBE0 0%,#FFE066 34%,#FF9A1F 62%,#FF5AB4 100%);-webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 6px 0 #4A1470) drop-shadow(0 0 26px rgba(255,220,120,.85));transform:translateZ(10px)}
+.bc-rarity{position:absolute;left:16px;top:16px;padding:6px 12px 4px;border-radius:10px;font-family:'Pixel';font-size:15px;letter-spacing:1px;color:#4A1500;
+ background:linear-gradient(180deg,#FFF3A8,#FFC12E);border:2px solid #fff;box-shadow:0 3px 0 #8A4200,0 0 16px rgba(255,200,60,.75)}
+.bc-stars{position:absolute;right:14px;top:16px;font-size:21px;letter-spacing:1px;color:#FFE45C;text-shadow:0 2px 0 #7A2E00,0 0 12px rgba(255,210,90,.9)}
+.bc-name{position:absolute;left:14px;right:14px;bottom:46px;text-align:center}
+.bc-name b{display:block;font-size:38px;font-weight:900;letter-spacing:4px;color:#fff;text-shadow:0 3px 0 rgba(20,6,70,.9),0 0 18px rgba(255,200,110,.85)}
+.bc-name span{display:block;margin-top:3px;font-family:'Pixel';font-size:9px;letter-spacing:2px;color:#FFD98A}
+.bc-no{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;font-family:'Pixel';font-size:9px;letter-spacing:1px;color:rgba(215,230,255,.75)}
+.bc-glowring{position:absolute;inset:-16px;border-radius:36px;border:2px solid rgba(255,255,255,.45);box-shadow:0 0 34px rgba(255,220,140,.65),inset 0 0 24px rgba(255,180,240,.4);transform:translateZ(24px);pointer-events:none}
+
+.ssrbanner{position:absolute;left:248px;top:96px;z-index:12;transform:rotate(-7deg);padding:10px 22px 7px;border-radius:14px;
+ background:linear-gradient(180deg,#FFFBE0,#FFE45C 46%,#FF9A1F);border:3px solid #FFF7D0;color:#4A1500;
+ box-shadow:0 0 0 4px #ff3da6,0 7px 0 rgba(0,0,0,.42),0 0 34px rgba(255,200,60,.8);display:flex;align-items:center;gap:10px}
+.ssrbanner b{font-family:'Pixel';font-size:22px;letter-spacing:1px;text-shadow:0 2px 0 rgba(255,255,255,.5)}
+.ssrbanner span{font-size:21px;font-weight:900}
+.newtag{position:absolute;left:712px;top:112px;z-index:12;transform:rotate(8deg);padding:8px 16px 5px;border-radius:12px;font-family:'Pixel';font-size:16px;letter-spacing:1px;color:#04243E;background:linear-gradient(180deg,#C8FAFF,#5FD6FF);border:2px solid #fff;box-shadow:0 5px 0 #16629A,0 0 22px rgba(80,220,255,.75);animation:newPulse 1.4s ease-in-out infinite alternate}
+@keyframes newPulse{0%{filter:brightness(1);transform:rotate(8deg) scale(1)}100%{filter:brightness(1.25);transform:rotate(8deg) scale(1.08)}}
+
+.sparkle{position:absolute;z-index:10;font-size:26px;color:#FFF3B0;text-shadow:0 0 14px rgba(255,220,120,.95),0 0 26px rgba(255,140,230,.7);animation:twinkle 1.6s ease-in-out infinite alternate}
+@keyframes twinkle{0%{opacity:.25;transform:scale(.7) rotate(0)}100%{opacity:1;transform:scale(1.15) rotate(30deg)}}
+
+/* gacha pack */
+.pack{position:absolute;left:78px;top:452px;width:176px;height:250px;z-index:8;transform:rotateY(16deg) rotateZ(-11deg);transform-style:preserve-3d}
+.pack .pk{position:absolute;inset:0;border-radius:18px;background:linear-gradient(160deg,#4B2BD6 0%,#2A1680 46%,#140A44 100%);border:2px solid rgba(255,150,230,.65);
+ box-shadow:0 22px 34px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,255,255,.22),0 0 30px rgba(255,60,180,.35);overflow:hidden}
+.pack .pk:before{content:"";position:absolute;left:-30%;top:-40%;width:80%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(24deg)}
+.pack .pk:after{content:"";position:absolute;inset:10px;border-radius:12px;border:1px dashed rgba(255,200,130,.55)}
+.pack .pk i{position:absolute;left:0;right:0;top:36px;text-align:center;font-style:normal;font-size:66px;filter:drop-shadow(0 4px 0 rgba(60,10,90,.9)) drop-shadow(0 0 18px rgba(255,210,110,.8))}
+.pack .pk b{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:34px;font-weight:900;letter-spacing:3px;background:linear-gradient(180deg,#FFF8DC,#FFD25C 55%,#FF9A1F);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5A1A70)}
+.pack .pk span{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-family:'Pixel';font-size:10px;letter-spacing:2px;color:#9FF3FF}
+.pack .toplight{position:absolute;left:-10px;right:-10px;top:-34px;height:60px;background:linear-gradient(180deg,transparent,rgba(255,240,180,.85));clip-path:polygon(18% 100%,34% 0,50% 100%,66% 0,82% 100%);filter:blur(2px) drop-shadow(0 0 16px rgba(255,230,140,.9));opacity:.9}
+
+/* album rail */
+.album{position:absolute;right:14px;top:56px;width:192px;z-index:9}
+.albumhd{height:38px;border-radius:999px;background:rgba(12,8,44,.88);border:1px solid rgba(120,220,255,.5);display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Pixel';font-size:11px;letter-spacing:1px;color:#8FF3FF;box-shadow:0 0 16px rgba(60,200,255,.3),inset 0 1px 0 rgba(255,255,255,.14)}
+.albumhd b{color:#FFE45C;font-weight:400}
+.mini{position:relative;width:142px;height:194px;margin:14px auto 0;border-radius:16px;transform-style:preserve-3d;transform:rotateY(-8deg) rotateZ(1.4deg)}
+.mini .mf{position:absolute;inset:0;border-radius:16px;box-shadow:0 16px 24px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.55),0 0 22px rgba(120,180,255,.28)}
+.mini .mi{position:absolute;inset:4px;border-radius:12px;background:radial-gradient(circle at 50% 36%,#3D2AA6,#1A1050 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.mini .mi i{font-style:normal;font-size:58px;font-weight:900;line-height:1;margin-top:-22px;background:linear-gradient(180deg,#FFFBE0,#FFE066 40%,#FF9A1F);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(20,6,70,.9)) drop-shadow(0 0 14px rgba(255,220,130,.7))}
+.mini .mi b{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:14px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(10,4,40,.9);white-space:nowrap}
+.mini .mi em{position:absolute;left:0;right:0;bottom:13px;text-align:center;font-style:normal;font-family:'Pixel';font-size:7px;letter-spacing:.5px;color:#FFD98A;white-space:nowrap}
+.mini .rt{position:absolute;left:8px;top:8px;z-index:2;padding:3px 7px 2px;border-radius:6px;font-family:'Pixel';font-size:9px;letter-spacing:1px;border:1.5px solid #fff}
+.mini.r .mf{background:linear-gradient(145deg,#9FD8FF,#3B7BD8)}
+.mini.r .rt{background:#3B7BD8;color:#fff}
+.mini.sr .mf{background:linear-gradient(145deg,#FFD6F6,#B25CFF)}
+.mini.sr .rt{background:#B25CFF;color:#fff}
+.mini.ssr .mf{background:conic-gradient(from 210deg,#FFE45C,#FF8ADF,#6FE8FF,#FFE45C);box-shadow:0 16px 24px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.8),0 0 28px rgba(255,190,90,.7)}
+.mini.ssr .rt{background:linear-gradient(180deg,#FFF3A8,#FFB51F);color:#4A1500}
+.mini.ssr .mi{background:radial-gradient(circle at 50% 36%,#5A3AD8,#2A1680 48%,#140A44 100%)}
+.mini .newdot{position:absolute;right:-8px;top:-8px;z-index:3;font-family:'Pixel';font-size:8px;padding:4px 7px 3px;border-radius:8px;background:linear-gradient(180deg,#FFE45C,#FF9A1F);border:2px solid #fff;color:#4A1500;box-shadow:0 0 14px rgba(255,200,60,.8);transform:rotate(8deg)}
+.album .more{margin-top:12px;text-align:center;font-size:15px;font-weight:700;color:rgba(200,220,255,.65)}
+
+/* ===== QUESTION PANEL ===== */
+.panel{position:absolute;right:40px;top:142px;width:700px;height:838px;z-index:20;border-radius:36px;padding:32px 34px;background:linear-gradient(160deg,rgba(30,26,82,.9),rgba(11,10,38,.94));border:1.5px solid rgba(255,110,200,.36);box-shadow:0 36px 76px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,255,255,.14),0 0 46px rgba(80,120,255,.2);backdrop-filter:blur(16px);display:flex;flex-direction:column;overflow:hidden}
+.qwrap{display:flex;flex-direction:column;height:100%;flex:1 1 auto;min-height:0;position:relative}
+.qtag{display:inline-flex;align-items:center;align-self:flex-start;height:44px;padding:0 18px;border-radius:999px;background:linear-gradient(145deg,rgba(255,190,60,.32),rgba(255,110,0,.14));border:1px solid rgba(255,190,70,.65);color:#FFD98A;font-size:21px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.qstem{margin-top:18px;font-size:54px;line-height:1.26;font-weight:900;letter-spacing:.5px;color:#fff;text-shadow:0 4px 0 rgba(8,4,40,.85),0 0 24px rgba(120,160,255,.35)}
+.opts{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:17px 17px}
+.opt{height:102px;border-radius:22px;background:linear-gradient(160deg,rgba(52,62,130,.8),rgba(22,26,70,.86));border:1.5px solid rgba(140,190,255,.26);display:flex;align-items:center;gap:13px;padding:0 16px;font-size:30px;font-weight:800;box-shadow:0 8px 0 rgba(4,4,20,.8),0 14px 22px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.14);position:relative;overflow:hidden}
+.opt .lbl{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;flex:none;background:rgba(255,255,255,.14);color:#DCE8FF;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 8px rgba(0,0,0,.3)}
+.opt .otxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt .suit{position:absolute;right:12px;top:6px;font-size:20px;opacity:.28}
+.opt.focus{background:linear-gradient(160deg,#FFF6D8 0%,#FFE27A 54%,#FFB03A 100%);color:#2E1200;border:2px solid #FFF4C8;transform:translateY(-4px) scale(1.025);box-shadow:0 10px 0 #9A4A00,0 22px 36px rgba(255,150,20,.38),0 0 44px rgba(255,200,60,.65),inset 0 2px 0 rgba(255,255,255,.75);z-index:2}
+.opt.focus .lbl{background:linear-gradient(145deg,#FF6A86,#D8183E);color:#fff;border:2px solid #FFE6EC;box-shadow:0 4px 0 #7A0C24,0 0 14px rgba(255,90,130,.65)}
+.opt.focus:before{content:"";position:absolute;left:-30%;top:-80%;width:70%;height:250%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(22deg)}
+.opt .sparkle{position:absolute;font-size:22px;color:#fff;text-shadow:0 0 12px rgba(255,220,120,.95)}
+.opt.focus .sparkle{right:12px;top:8px}
+
+.rules{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.rule{display:flex;align-items:center;gap:12px;min-height:56px;padding:7px 16px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(160,190,255,.16);font-size:21px;font-weight:700;color:#E2EAFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.rule .k{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;box-shadow:0 4px 8px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35)}
+.rule.ok .k{background:linear-gradient(145deg,#7CFFA4,#16B654);color:#043312}
+.rule.bad .k{background:linear-gradient(145deg,#FF9BB5,#E03B63);color:#3A0010}
+.rule b{color:#FFD166}
+.rule.ok b{color:#8CFFB9}.rule.bad b{color:#FFB0C2}
+.qfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:700;color:rgba(206,220,255,.8);padding-bottom:10px}
+.qfoot b{color:#FFD166;font-weight:900}
+.hintbar{height:78px;border-radius:24px;background:linear-gradient(180deg,#FFD25C 0%,#FF9A1F 55%,#F57A00 100%);border:2px solid #FFE9A8;display:flex;align-items:center;justify-content:center;gap:14px;font-size:29px;font-weight:900;color:#3B1600;letter-spacing:1px;box-shadow:0 8px 0 #9A4400,0 16px 32px rgba(255,130,0,.35),inset 0 2px 0 rgba(255,255,255,.65);flex:none}
+.hintbar .okkey{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF5E7A,#D21B3C);border:2px solid #fff;box-shadow:0 4px 0 #7E0B20,inset 0 2px 0 rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;flex:none}
+
+/* ===== VOICE BAR ===== */
+.subbar{position:absolute;left:44px;right:40px;bottom:16px;height:62px;z-index:50;border-radius:18px;padding:0 22px;display:flex;align-items:center;gap:16px;background:linear-gradient(180deg,rgba(24,14,72,.92),rgba(10,6,34,.95));border:1.5px solid rgba(255,90,190,.45);box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12),0 0 26px rgba(255,50,170,.14)}
+.eqlabel{font-family:'Pixel';font-size:10px;letter-spacing:2px;color:#8FF3FF;opacity:.85}
+.eq{display:flex;align-items:flex-end;gap:3px;height:30px}
+.eq span{width:4px;border-radius:2px;background:linear-gradient(180deg,#7DEBFF,#FF5AB4);display:block}
+.vbadge{height:36px;padding:0 14px;border-radius:999px;background:linear-gradient(145deg,#FFD25C,#FF8A1F);color:#3B1600;font-weight:900;font-size:17px;display:flex;align-items:center;gap:6px;flex:none;box-shadow:0 0 16px rgba(255,160,40,.45)}
+.vbadge b{font-family:'Pixel';font-size:12px;letter-spacing:1px}
+.voiceline{font-size:27px;font-weight:900;color:#fff;letter-spacing:.3px;text-shadow:0 0 12px rgba(120,200,255,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.voiceline:before{content:"“";color:#FF7CCB}
+.voiceline:after{content:"”";color:#FF7CCB}
+.vozh{font-size:20px;font-weight:600;color:rgba(205,220,255,.72);white-space:nowrap;margin-left:auto;overflow:hidden;text-overflow:ellipsis}
+
+
+/* ===== v2: anime character card art ===== */
+.bigcard{left:306px;top:122px;width:380px;height:520px;transform:rotateY(-15deg) rotateX(6deg) rotateZ(-1.5deg)}
+.bc-art{display:none}
+.bc-ring{display:none}
+.bc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;z-index:0}
+.bc-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,8,70,0) 0%,rgba(20,8,70,0) 46%,rgba(14,5,56,.55) 62%,rgba(10,3,44,.92) 80%,rgba(8,2,36,.98) 100%)}
+.bc-vig{position:absolute;inset:0;z-index:1;box-shadow:inset 0 0 46px rgba(12,4,54,.85),inset 0 0 0 2px rgba(255,236,170,.55);border-radius:22px}
+.bc-rarity{position:absolute;left:12px;top:12px;z-index:3;padding:5px 12px 4px;border-radius:10px;font-family:'Pixel';font-size:14px;letter-spacing:2px;background:linear-gradient(180deg,#FFF6B8,#FFB51F 55%,#F57A00);color:#4A1500;border:2px solid #fff;box-shadow:0 4px 0 #8A3E00,0 0 18px rgba(255,200,60,.85)}
+.bc-stars{top:auto;bottom:112px;left:0;right:0;text-align:center;font-size:22px;z-index:3}
+.bc-name{left:10px;right:10px;bottom:40px;z-index:3}
+.bc-name b{font-size:40px;letter-spacing:5px;text-shadow:0 3px 0 rgba(20,6,70,.95),0 0 20px rgba(255,200,110,.9),0 0 40px rgba(255,150,220,.5)}
+.bc-no{left:16px;right:16px;bottom:13px;z-index:3}
+.bc-set{position:absolute;left:0;right:0;bottom:132px;z-index:3;text-align:center;font-size:17px;font-weight:800;letter-spacing:3px;color:#FFE9A8;text-shadow:0 2px 0 rgba(20,6,70,.9),0 0 10px rgba(255,180,60,.8)}
+.bc-set i{font-style:normal;font-family:'Pixel';font-size:8px;letter-spacing:2px;display:block;margin-top:3px;color:#9FEFFF}
+
+/* album 2x3 */
+.album{right:0;top:40px;width:404px}
+.albumgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px 12px;margin-top:12px;padding:0 6px}
+.mini{width:188px;height:236px;margin:0;border-radius:16px;transform:rotateY(-7deg) rotateZ(1deg);transition:.2s}
+.mini .mf{inset:0;border-radius:16px}
+.mini .mi{inset:4px;border-radius:12px;display:block;background:#140A44}
+.mini .mi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;z-index:0}
+.mini .mi .mshade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,4,50,0) 42%,rgba(10,4,50,.62) 66%,rgba(8,2,36,.96) 90%)}
+.mini .mi b{position:absolute;left:0;right:0;bottom:26px;z-index:2;text-align:center;font-size:15px;font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 2px 0 rgba(10,4,40,.95),0 0 10px rgba(255,200,120,.5);white-space:nowrap}
+.mini .mi em{position:absolute;left:0;right:0;bottom:10px;z-index:2;text-align:center;font-style:normal;font-family:'Pixel';font-size:7px;letter-spacing:.5px;color:#FFD98A;white-space:nowrap}
+.mini .rt{left:8px;top:8px;z-index:3}
+.mini .settag{position:absolute;left:8px;bottom:10px;z-index:3;top:auto;right:auto;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:1px;padding:3px 8px 2px;border-radius:999px;background:rgba(12,6,50,.78);border:1px solid rgba(255,220,140,.6);color:#FFE9A8;box-shadow:none;white-space:nowrap}
+.mini.ssr .mi b{bottom:28px}
+.mini.ssr .mi em{bottom:12px}
+.mini.ssr .rt{box-shadow:0 0 10px rgba(255,200,60,.8)}
+.mini.sr .mf{background:linear-gradient(145deg,#FFD6F6,#B25CFF)}
+.mini.r .mf{background:linear-gradient(145deg,#9FD8FF,#3B7BD8)}
+.album .more{margin-top:12px}
+.seriessep{position:absolute;left:44px;top:62px;z-index:9;display:flex;gap:8px;align-items:center}
+.serieschip{font-size:15px;font-weight:800;padding:6px 13px;border-radius:999px;background:rgba(18,10,64,.78);border:1px solid rgba(150,190,255,.32);color:#DAE6FF;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.serieschip.on{background:linear-gradient(180deg,#FFE36E,#FFA21F);color:#3B1600;border-color:#FFF1B8;box-shadow:0 0 16px rgba(255,180,60,.55)}
+.pack{left:22px;top:640px;width:220px}
+.ssrbanner{top:130px;left:236px}
+.mini .mi em{display:none}
+.mini .mi b{bottom:36px;font-size:16px}
+.mini .settag{bottom:11px}
+.album .more{margin-top:8px}
+
+
+/* ===== interactive additions (Card Legend) ===== */
+html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;background:#050214}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.qwrap.hidden{opacity:0;transform:translateX(50px) scale(.97);pointer-events:none;display:none!important}
+.pill{transition:transform .18s ease-out}
+.pill.coins.bump,.pill.watch.bump{transform:scale(1.13)}
+
+/* live stage: 3D flip card */
+.bigcard{left:306px;top:122px;width:380px;height:520px;transform:rotateY(-15deg) rotateX(6deg) rotateZ(-1.5deg);perspective:1400px;z-index:6;transition:filter .45s ease}
+.bc-art{display:none}
+.flip3d{position:absolute;inset:7px;border-radius:22px;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.25,1.15,.4,1);transform:rotateY(0deg);z-index:2}
+.bigcard.flipped .flip3d{transform:rotateY(180deg)}
+.bigcard.noanim .flip3d{transition:none!important}
+.face{position:absolute;inset:0;border-radius:22px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(255,255,255,.42);background:radial-gradient(circle at 50% 34%,#6A45E8 0%,#321A96 44%,#160B4E 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.face.front{transform:rotateY(180deg)}
+.bc-back{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 36%,#6A3FE6 0%,#34189E 44%,#12083E 100%)}
+.bc-back:before{content:"";position:absolute;inset:12px;border-radius:15px;border:2px dashed rgba(255,214,140,.6);box-shadow:inset 0 0 28px rgba(255,120,230,.35)}
+.bc-back:after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.08) 0 5deg,transparent 5deg 18deg);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0 34%,transparent 68%)}
+.bc-back .bk-orn{position:relative;z-index:2;font-size:104px;line-height:1;color:#FFE45C;text-shadow:0 0 26px rgba(255,210,90,.95),0 5px 0 #7A2E00,0 0 60px rgba(255,120,230,.7)}
+.bc-back .bk-ring{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:3px solid rgba(255,220,140,.75);box-shadow:0 0 26px rgba(255,200,90,.65),inset 0 0 26px rgba(255,200,90,.35)}
+.bc-back .bk-ring.r2{width:186px;height:186px;margin:-93px 0 0 -93px;border:2px dashed rgba(150,230,255,.75);box-shadow:0 0 18px rgba(90,220,255,.5)}
+.bc-back .bk-name{position:relative;z-index:2;margin-top:22px;font-size:30px;font-weight:900;letter-spacing:6px;background:linear-gradient(180deg,#FFF8DC,#FFD25C 55%,#FF9A1F);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5A1A70)}
+.bc-back .bk-en{position:relative;z-index:2;margin-top:6px;font-family:'Pixel';font-size:10px;letter-spacing:3px;color:#9FF3FF}
+.bc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;z-index:0}
+.bc-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,8,70,0) 0%,rgba(20,8,70,0) 42%,rgba(14,5,56,.5) 58%,rgba(10,3,44,.9) 76%,rgba(8,2,36,.98) 100%)}
+.bc-vig{position:absolute;inset:0;z-index:1;border-radius:22px;box-shadow:inset 0 0 46px rgba(12,4,54,.82),inset 0 0 0 2px rgba(255,236,170,.5);pointer-events:none}
+.bc-rarity{position:absolute;left:12px;top:12px;z-index:3;padding:5px 12px 4px;border-radius:10px;font-family:'Pixel';font-size:14px;letter-spacing:2px;background:linear-gradient(180deg,#FFF6B8,#FFB51F 55%,#F57A00);color:#4A1500;border:2px solid #fff;box-shadow:0 4px 0 #8A3E00,0 0 18px rgba(255,200,60,.85)}
+.bc-stars{top:auto;bottom:106px;left:0;right:0;text-align:center;font-size:22px;z-index:3;letter-spacing:2px}
+.bc-name{left:10px;right:10px;bottom:38px;z-index:3}
+.bc-name b{display:block;font-size:40px;font-weight:900;letter-spacing:5px;color:#fff;text-shadow:0 3px 0 rgba(20,6,70,.95),0 0 20px rgba(255,200,110,.9),0 0 40px rgba(255,150,220,.5)}
+.bc-name span{display:block;margin-top:3px;font-family:'Pixel';font-size:9px;letter-spacing:2px;color:#FFD98A}
+.bc-set{position:absolute;left:0;right:0;bottom:128px;z-index:3;text-align:center;font-size:16px;font-weight:800;letter-spacing:2px;color:#FFE9A8;text-shadow:0 2px 0 rgba(20,6,70,.9),0 0 10px rgba(255,180,60,.8);white-space:nowrap}
+.bc-no{left:16px;right:16px;bottom:13px;z-index:3;display:flex;justify-content:space-between;font-family:'Pixel';font-size:9px;letter-spacing:1px;color:rgba(215,230,255,.78)}
+.bc-glowring{z-index:5}
+.bigcard.r-ssr .bc-glowring{border-color:#fff;box-shadow:0 0 42px rgba(255,220,140,.85),0 0 98px rgba(255,120,230,.6),inset 0 0 26px rgba(255,180,240,.5)}
+.bigcard.r-sr .bc-glowring{border-color:#EBCBFF;box-shadow:0 0 36px rgba(190,120,255,.78),0 0 70px rgba(150,90,255,.4),inset 0 0 22px rgba(190,120,255,.4)}
+.bigcard.r-r .bc-glowring{border-color:#C6E6FF;box-shadow:0 0 30px rgba(90,170,255,.68),inset 0 0 20px rgba(90,170,255,.3)}
+.bigcard.r-ssr .bc-edge{background:linear-gradient(145deg,#FFE07A,#FF7AD9 50%,#4CD6FF)}
+.bigcard.r-ssr .bc-edge2{background:linear-gradient(145deg,#FFF0A8,#FF9AE6 55%,#8FE8FF)}
+.bigcard.r-sr .bc-edge{background:linear-gradient(145deg,#7A3BC8,#3A1A6E)}
+.bigcard.r-sr .bc-edge2{background:linear-gradient(145deg,#C084FF,#7A3BC8)}
+.bigcard.r-r .bc-edge{background:linear-gradient(145deg,#1A4A8E,#102A54)}
+.bigcard.r-r .bc-edge2{background:linear-gradient(145deg,#4A9AFF,#2A6CC8)}
+.bigcard.r-sr .bc-rarity{background:linear-gradient(180deg,#FFE2FB,#C77DFF);color:#fff;border-color:#F6E6FF;box-shadow:0 4px 0 #4A148C,0 0 18px rgba(190,120,255,.85)}
+.bigcard.r-r .bc-rarity{background:linear-gradient(180deg,#E2F3FF,#4A9AFF);color:#fff;border-color:#F0F8FF;box-shadow:0 4px 0 #0E3A8E,0 0 18px rgba(90,170,255,.85)}
+.crack{position:absolute;inset:0;z-index:6;display:none;pointer-events:none;background:
+ linear-gradient(58deg,transparent 47.4%,rgba(255,255,255,.92) 48%,rgba(255,255,255,.92) 48.8%,transparent 49.4%),
+ linear-gradient(-32deg,transparent 43.4%,rgba(255,225,235,.88) 44%,rgba(255,225,235,.88) 44.8%,transparent 45.4%),
+ linear-gradient(120deg,transparent 61.4%,rgba(255,255,255,.78) 62%,rgba(255,255,255,.78) 62.6%,transparent 63.2%),
+ linear-gradient(168deg,transparent 52.6%,rgba(255,210,225,.7) 53.2%,transparent 53.8%),
+ radial-gradient(circle at 46% 42%,rgba(0,0,0,.55) 0 4%,transparent 9%),
+ radial-gradient(circle at 62% 58%,rgba(0,0,0,.45) 0 3%,transparent 8%)}
+.bigcard.broken{filter:grayscale(.88) brightness(.58);animation:cardShake .52s ease-in-out}
+@keyframes cardShake{0%,100%{margin-left:0}18%{margin-left:-14px;transform:rotateY(-15deg) rotateX(6deg) rotateZ(-4deg)}40%{margin-left:12px;transform:rotateY(-15deg) rotateX(6deg) rotateZ(1deg)}62%{margin-left:-8px}80%{margin-left:5px}}
+
+/* reveal flash + particles */
+.flash{position:absolute;left:230px;top:52px;width:540px;height:660px;border-radius:44px;z-index:11;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.98) 0%,rgba(255,240,170,.6) 36%,transparent 70%)}
+.stage.reveal-ssr .flash{animation:flashSsr .85s ease-out}
+.stage.reveal-sr .flash{animation:flashSr .62s ease-out}
+@keyframes flashSsr{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@keyframes flashSr{0%{opacity:0}22%{opacity:.8}100%{opacity:0}}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:40}
+.fxspark{position:absolute;border-radius:50%;box-shadow:0 0 12px rgba(255,230,150,.9);animation:fxOut .86s ease-out forwards}
+@keyframes fxOut{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
+.stage.ssr-mode .raysbehind{opacity:1;animation:raysTurn 10s linear infinite}
+.stage.ssr-mode .halo{opacity:1;transform:scale(1.12)}
+.stage.ssr-mode .lightcol{opacity:1}
+.raysbehind,.halo,.lightcol{transition:opacity .5s ease,transform .6s ease}
+.raysbehind{opacity:.55}.halo{opacity:.6}.lightcol{opacity:.55}
+@keyframes raysTurn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* banners & tags */
+.ssrbanner.hide,.newtag.hide{display:none}
+.ssrbanner{transition:opacity .2s}
+.ssrbanner b{font-size:22px}
+.ssrbanner.r-sr{background:linear-gradient(180deg,#FBE8FF,#D89AFF 48%,#8A3BFF);border-color:#F6E6FF;color:#2A0A54;box-shadow:0 0 0 4px #6FE8FF,0 7px 0 rgba(30,8,70,.6),0 16px 34px rgba(0,0,0,.5),0 0 44px rgba(170,100,255,.65);top:130px;left:236px}
+.ssrbanner.r-r{background:linear-gradient(180deg,#E8F6FF,#8FD0FF 48%,#2E7CFF);border-color:#EFF8FF;color:#04204E;box-shadow:0 0 0 4px #FFE45C,0 7px 0 rgba(8,30,70,.6),0 16px 34px rgba(0,0,0,.5),0 0 44px rgba(90,170,255,.6);top:130px;left:236px}
+.ssrbanner.bad{background:linear-gradient(180deg,#FFD6DE,#FF6B8A 48%,#D42A4A);border-color:#FFE2E8;color:#4A0008;box-shadow:0 0 0 4px #3A0A1E,0 7px 0 rgba(60,0,16,.6),0 16px 34px rgba(0,0,0,.5),0 0 44px rgba(255,70,110,.6);top:130px;left:236px}
+.newtag{transition:opacity .2s}
+.newtag.dup{background:linear-gradient(180deg,#FFE9C8,#FFB05C);border-color:#fff;color:#4A1E00;box-shadow:0 5px 0 #8A3E00,0 0 22px rgba(255,160,60,.75);animation:none}
+
+/* live album (3 x 4 grid for the 10 cards of the selected series) */
+.album{right:0;top:44px;width:404px}
+.albumgrid{display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:11px 9px;margin-top:10px;padding:0;width:404px}
+.albumgrid .mini{width:124px;height:156px;margin:0;transform:rotateY(-6deg) rotateZ(.6deg);border-radius:14px}
+.albumgrid .mini .mf{inset:0;border-radius:14px}
+.albumgrid .mini .mi{inset:3px;border-radius:11px}
+.albumgrid .mini .mi img{object-position:50% 20%}
+.albumgrid .mini .mi b{position:absolute;left:0;right:0;bottom:8px;z-index:2;text-align:center;font-size:12px;font-weight:800;letter-spacing:.5px;color:#fff;text-shadow:0 2px 0 rgba(10,4,40,.95),0 0 8px rgba(255,200,120,.4);white-space:nowrap;overflow:hidden}
+.albumgrid .mini .mi em{display:none}
+.albumgrid .mini .rt{left:5px;top:5px;z-index:3;font-size:7px;padding:2px 5px 1px;border-width:1px;border-radius:5px}
+.albumgrid .mini .newdot{right:-6px;top:-6px;font-size:7px;padding:3px 5px 2px}
+.mini.unowned .mf{background:rgba(42,52,112,.85)!important;box-shadow:0 10px 16px rgba(0,0,0,.5),0 0 0 1.5px rgba(140,170,255,.32)!important}
+.mini.unowned .mi{background:radial-gradient(circle at 50% 38%,#262056,#121034 72%)}
+.mini.unowned .mi .qmark{position:absolute;left:0;right:0;top:38px;text-align:center;font-size:46px;font-weight:900;color:rgba(160,180,255,.28)}
+.mini.unowned .mi b{bottom:10px;font-size:12px;color:rgba(200,215,255,.5)!important;text-shadow:none!important;letter-spacing:2px}
+.mini.unowned .rt{opacity:.72}
+.albumgrid .mini.ssr.owned .mi{box-shadow:inset 0 0 0 2px rgba(255,235,170,.65)}
+.album .more{margin-top:8px;font-size:14px}
+.seriessep{left:44px;top:62px}
+.serieschip{cursor:pointer;transition:transform .15s ease,box-shadow .15s}
+.serieschip.on{transform:scale(1.06)}
+.bigcard{transition:filter .45s ease}
+.lang-en .serieschip{font-family:'Pixel';font-size:10px;letter-spacing:.5px}
+.lang-en .pack .pk b{font-size:19px;letter-spacing:1px}
+.lang-en .albumhd{font-family:'Pixel';font-size:9px;letter-spacing:.5px}
+.lang-en .albumgrid .mini .mi b{font-family:'Noto Sans CJK SC',sans-serif;font-size:10px}
+.lang-en .qtag{font-family:'Pixel';font-size:16px;letter-spacing:.5px}
+.lang-en .qstem{font-size:42px}
+.lang-en .rule{font-size:17px}
+.lang-en .qfoot{font-size:16px}
+.lang-en .opt{font-size:26px}
+.lang-en .hintbar{font-family:'Pixel';font-size:18px;letter-spacing:.5px}
+.winwrap.ssr .wjack{background:linear-gradient(180deg,#FFF6B8,#FFD25C 45%,#FF8ADF)!important;box-shadow:0 0 0 4px #6FE8FF,0 6px 0 rgba(0,0,0,.35),0 0 34px rgba(255,210,90,.8)!important}
+/* option feedback */
+.opt.correct{background:linear-gradient(160deg,#6CFF98,#16B654)!important;color:#043312!important;border-color:#C8FFD8!important;transform:translateY(-4px) scale(1.04)!important;box-shadow:0 9px 0 rgba(4,60,22,.85),0 20px 40px rgba(30,220,110,.45),0 0 54px rgba(60,255,150,.65)!important}
+.opt.correct .lbl{filter:none}
+.opt.wrong{background:linear-gradient(160deg,#FF7A8E,#D42A4A)!important;color:#3A0008!important;border-color:#FFC9D2!important;transform:translateY(-4px) scale(1.02)!important;box-shadow:0 9px 0 rgba(60,4,14,.85),0 0 44px rgba(255,70,110,.55)!important;animation:opt-shake .34s}
+@keyframes opt-shake{0%,100%{margin-left:0}25%{margin-left:-10px}50%{margin-left:8px}75%{margin-left:-5px}}
+.panel.shake{animation:panelShake .45s}
+@keyframes panelShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-12px) rotate(-.3deg)}38%{transform:translateX(10px) rotate(.3deg)}58%{transform:translateX(-7px)}78%{transform:translateX(5px)}}
+
+/* result overlay inside the panel (shared cabinet style) */
+.winwrap{position:absolute;inset:32px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .4s;z-index:5}
+.winwrap.hidden{opacity:0;pointer-events:none;display:none!important}
+.wjack{font-family:'Pixel';font-size:18px;letter-spacing:2px;color:#4A1500;background:linear-gradient(180deg,#FFE45C,#FF9A1F);padding:9px 22px 7px;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 4px #ff3da6,0 6px 0 rgba(0,0,0,.35),0 0 26px rgba(255,200,40,.55);margin-bottom:14px;transform:rotate(-4deg)}
+.wbadge{min-height:46px;padding:8px 20px;border-radius:999px;background:linear-gradient(145deg,rgba(80,240,140,.3),rgba(20,170,80,.14));border:1px solid rgba(100,255,170,.65);color:#8CFFB9;font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px;box-shadow:0 0 22px rgba(40,230,120,.3);text-align:center;justify-content:center}
+.lang-en .wbadge{font-family:'Pixel';font-size:12px}
+.wbig{margin-top:18px;font-size:128px;line-height:1;font-weight:900;letter-spacing:-2px;font-family:'Noto Sans CJK SC';background:linear-gradient(180deg,#FFF7D6,#FFC14D 55%,#FF8A00);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 0 #7A2E00) drop-shadow(0 12px 30px rgba(255,150,0,.45))}
+.wbig span{font-size:38px;margin-left:10px;letter-spacing:1px;font-weight:900}
+.lang-en .wbig{font-family:'Pixel';font-size:92px;letter-spacing:-2px}
+.lang-en .wbig span{font-family:'Pixel';font-size:26px}
+.wline{margin-top:14px;font-size:23px;font-weight:500;color:rgba(212,224,255,.85)}
+.wex{margin-top:18px;width:100%;max-width:580px;border-radius:20px;padding:16px 20px;background:rgba(255,255,255,.06);border:1px solid rgba(160,190,255,.25);display:flex;align-items:center;justify-content:space-between;font-size:21px;font-weight:700;gap:8px}
+.wex .lft{display:flex;align-items:center;gap:8px;color:#FFC45C}
+.wex .pset{font-size:14px;font-weight:700;color:#FFB0E0;border:1px solid rgba(255,120,210,.5);background:rgba(255,80,190,.12);border-radius:999px;padding:3px 9px}
+.wex b{color:#9FE6FF}
+.lang-en .wex{font-size:16px}
+.lang-en .wex .pset{font-size:11px}
+.wbtn{margin-top:24px;height:78px;width:100%;max-width:580px;border-radius:24px;background:linear-gradient(180deg,#FFD25C,#FF8A1F);border:2px solid #FFE9A8;color:#3B1600;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 7px 0 #9A4400,0 14px 30px rgba(255,130,0,.32),inset 0 2px 0 rgba(255,255,255,.6)}
+.lang-en .wbtn{font-family:'Pixel';font-size:16px}
+.wexplain{margin-top:16px;width:100%;max-width:620px;border-radius:18px;padding:14px 22px;background:rgba(255,255,255,.06);border:1px solid rgba(160,190,255,.25);font-size:22px;line-height:1.45;font-weight:600;color:#DCE8FF;display:none;text-align:center}
+.lang-en .wexplain{font-size:17px}
+.winwrap.show-explain .wexplain{display:block}
+.winwrap.show-explain .wbig{font-size:86px;margin-top:10px}
+.lang-en .winwrap.show-explain .wbig{font-size:64px}
+.winwrap.bad .wjack{background:linear-gradient(180deg,#FF9BB5,#FF3D7A);box-shadow:0 0 0 4px #ffd23d,0 6px 0 rgba(0,0,0,.35),0 0 26px rgba(255,80,140,.55)}
+.winwrap.bad .wbadge{background:linear-gradient(145deg,rgba(255,110,140,.3),rgba(190,30,70,.14));border-color:rgba(255,140,170,.7);color:#FFC2D2;max-width:620px;white-space:normal;padding:9px 22px;line-height:1.35}
+.winwrap.bad .wbig{background:linear-gradient(180deg,#FFE1E8,#FF8FA8 55%,#E0405E);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 0 #6A1024) drop-shadow(0 12px 30px rgba(255,80,120,.4))}
+
+/* READY overlay */
+.ready{position:absolute;z-index:75;left:50%;top:46%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;pointer-events:none;padding:34px 74px 30px;border-radius:34px;background:radial-gradient(ellipse at center,rgba(8,4,32,.9) 0%,rgba(8,4,32,.72) 58%,rgba(8,4,32,0) 82%)}
+.ready b{font-family:'Pixel';font-size:76px;color:#FFF36B;letter-spacing:3px;white-space:nowrap;text-shadow:0 6px 0 #C2187A,0 0 40px rgba(255,220,60,.9),0 0 90px rgba(255,60,170,.7)}
+.ready span{margin-top:12px;font-size:28px;font-weight:900;color:#9FF3FF;text-shadow:0 0 18px rgba(60,220,255,.9),0 2px 0 rgba(0,50,90,.8);letter-spacing:3px}
+
+/* English typography tweaks */
+.lang-en .qtag{font-family:'Pixel';font-size:18px;letter-spacing:.5px}
+.lang-en .qstem{font-size:44px}
+.lang-en .rule{font-size:18px}
+.lang-en .qfoot{font-size:17px}
+.lang-en .opt{font-size:27px}
+.lang-en .hintbar{font-family:'Pixel';font-size:19px;letter-spacing:.5px}
+
+/* Virtual remote: shown only on touch phones so the test build can act like a TV remote. */
+.vremote{display:none;position:fixed;right:14px;bottom:14px;z-index:200;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.vpad{position:relative;width:138px;height:138px;border-radius:50%;background:radial-gradient(circle at 40% 30%,rgba(44,34,110,.92),rgba(10,8,36,.94));border:2px solid rgba(255,90,190,.65);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 22px rgba(255,60,170,.28),inset 0 1px 0 rgba(255,255,255,.18);opacity:.92}
+.vbtn{position:absolute;border:0;outline:0;padding:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#3A3290,#1C1750);color:#EAF2FF;border-radius:12px;box-shadow:0 3px 0 rgba(4,4,20,.9),inset 0 1px 0 rgba(255,255,255,.22);font-family:'Pixel','Noto Sans CJK SC',sans-serif;cursor:pointer}
+.vbtn:active,.vbtn.down{transform:translateY(2px);box-shadow:0 1px 0 rgba(4,4,20,.9);filter:brightness(1.25)}
+.vup{left:49px;top:5px;width:40px;height:36px;font-size:15px}
+.vdown{left:49px;bottom:5px;width:40px;height:36px;font-size:15px}
+.vleft{left:5px;top:49px;width:36px;height:40px;font-size:15px}
+.vright{right:5px;top:49px;width:36px;height:40px;font-size:15px}
+.vok{left:43px;top:43px;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#FFD25C,#FF8A1F);color:#3B1600;font-family:'Pixel';font-size:15px;box-shadow:0 4px 0 #8E3E00,0 0 18px rgba(255,150,40,.5),inset 0 2px 0 rgba(255,255,255,.45)}
+.vok:active,.vok.down{transform:translateY(2px);box-shadow:0 2px 0 #8E3E00}
+.vq{position:absolute;left:-52px;bottom:6px;width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#FF7FB8,#C62A74);color:#fff;font-family:'Pixel';font-size:14px;box-shadow:0 3px 0 #6E0F3C,0 0 16px rgba(255,70,170,.45)}
+.vtoggle{position:absolute;right:0;top:-34px;height:28px;padding:0 12px;border-radius:14px;background:linear-gradient(180deg,#2A246E,#141038);border:1.5px solid rgba(120,220,255,.6);color:#9FF3FF;font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer}
+.vremote.collapsed .vpad,.vremote.collapsed .vq{display:none}
+.vremote.collapsed .vtoggle{position:static;height:34px;border-radius:17px}
+
+</style></head><body>
+<div class="stage" id="stage">
+  <div class="stars"></div><div class="floor" id="floor"></div><div class="horizon"></div>
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+  <div class="hud" id="hud">
+    <div class="logo"><div class="ic" id="logoChar">卡</div>
+      <div class="ttl">
+        <div class="line"><b id="titleMain">卡牌传说</b><em id="titleSub">传说卡牌馆</em></div>
+        <i class="px" id="titleEn">CARD DRAW · LEGEND DECK</i>
+      </div>
+    </div>
+    <div class="chip stagechip px" id="stageChip">第 1 / 10 抽</div>
+    <div class="sp"></div>
+    <div class="kid"><small class="px" id="playerLbl">PLAYER 1</small><div class="who"><i id="kidChar">明</i><span id="kidName">小明</span></div></div>
+    <div class="pill star">★ <span id="starCnt">0</span></div>
+    <div class="pill coins" id="coinPill"><span class="c"></span><span id="coinCnt">0</span> <span id="coinLabel">积分</span></div>
+    <div class="pill watch" id="watchPill"><span class="tv">▶</span><span id="watchPre">可看</span> <span id="watchCnt">0</span> <span id="watchPost">分钟</span></div>
+    <div class="bulbs" id="bulbs"></div>
+  </div>
+
+  <div class="fieldwrap">
+    <div class="fglow"></div><div class="fshadow"></div>
+    <div class="boardtag" id="boardtag">CARD ALBUM · <b>卡牌图鉴</b> · 0 / 10</div>
+    <div class="seriessep" id="seriessep"></div>
+    <div class="ritual"></div>
+    <div class="ritual2"></div>
+    <div class="lightcol"></div>
+    <div class="halo"></div>
+    <div class="raysbehind"></div>
+    <div id="sparkles"></div>
+    <div class="flash"></div>
+    <div class="fx" id="fx"></div>
+
+    <div class="pack" id="pack">
+      <div class="toplight"></div>
+      <div class="pk"><i>✦</i><b id="packName">国风仙侠</b><span id="packSub">GACHA PACK</span></div>
+    </div>
+
+    <div class="ssrbanner hide" id="ssrBanner"><b id="bannerR">SSR</b><span id="bannerTxt">传说卡降临！</span></div>
+    <div class="newtag hide" id="newTag">NEW!</div>
+
+    <div class="bigcard" id="bigcard">
+      <div class="bc-edge"></div>
+      <div class="bc-edge2"></div>
+      <div class="flip3d" id="flip3d">
+        <div class="face back">
+          <div class="bc-back">
+            <div class="bk-ring"></div><div class="bk-ring r2"></div>
+            <div class="bk-orn">✦</div>
+            <div class="bk-name">卡牌传说</div>
+            <div class="bk-en">CARD LEGEND</div>
+          </div>
+        </div>
+        <div class="face front">
+          <img class="bc-img" id="bcImg" alt="">
+          <div class="bc-shade"></div><div class="bc-vig"></div>
+          <div class="bc-rarity" id="bcRarity">SSR</div>
+          <div class="bc-stars" id="bcStars">★★★★★</div>
+          <div class="bc-set" id="bcSet"></div>
+          <div class="bc-name"><b id="bcName"></b><span id="bcEn"></span></div>
+          <div class="bc-no"><span id="bcNo"></span><span>LEGEND</span></div>
+          <div class="crack" id="crack"></div>
+        </div>
+      </div>
+      <div class="bc-glowring"></div>
+    </div>
+
+    <div class="album">
+      <div class="albumhd" id="albumHd">ALBUM · <b>图鉴 0/10</b></div>
+      <div class="albumgrid" id="albumGrid"></div>
+      <div class="more" id="albumMore">抽到新卡自动入库 · 重复卡转积分</div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel">
+    <div class="qwrap" id="qView">
+      <div class="qtag" id="qtag">第 1 抽 · 卡牌传说 +10 积分</div>
+      <div class="qstem" id="qstem"></div>
+      <div class="opts" id="opts">
+        <div class="opt ob0" id="optA"><span class="lbl">A</span><span class="otxt"></span></div>
+        <div class="opt ob1" id="optB"><span class="lbl">B</span><span class="otxt"></span></div>
+        <div class="opt ob2" id="optC"><span class="lbl">C</span><span class="otxt"></span></div>
+        <div class="opt ob3" id="optD"><span class="lbl">D</span><span class="otxt"></span></div>
+      </div>
+      <div class="rules">
+        <div class="rule ok"><span class="k">✓</span><span id="ruleOk">答对 → 抽卡翻牌，新卡入库，<b>+10 积分</b></span></div>
+        <div class="rule bad"><span class="k">✕</span><span id="ruleBad">答错 → 卡牌破碎，<b>本轮重抽</b>，下一题再来</span></div>
+      </div>
+      <div class="qfoot"><span id="qfootL">方向键选择 · OK 抽卡翻牌</span><span id="qfootR">SSR 3% · SR 15% · 10 抽保底</span></div>
+      <div class="hintbar"><span class="okkey">OK</span><span id="hintText">抽卡翻牌</span> <span class="px" style="font-size:15px;letter-spacing:1px" id="hintPx">DRAW CARD!</span></div>
+    </div>
+    <div id="winView" class="winwrap hidden">
+      <div class="wjack px" id="wjack">JACKPOT!</div>
+      <div class="wbadge" id="wbadge">✓ 抽到 SSR · 星辉麒麟 入库！</div>
+      <div class="wbig" id="wbig">+10<span>积分</span></div>
+      <div class="wline" id="wline">新卡已收入图鉴！积分已到账，可兑换看电视时长</div>
+      <div class="wexplain" id="wexplain"></div>
+      <div class="wex"><span class="lft"><span id="wexL">10 积分 = 1 分钟</span><span class="pset" id="wexNote">家长后台可调</span></span><b id="wexR">可看时长 12 → 13 分钟</b></div>
+      <div class="wbtn" id="wbtn"><span id="wbtnText">下一抽</span></div>
+    </div>
+  </div>
+
+  <div class="ready" id="ready"><b>READY?</b><span id="readySub">国风仙侠 · 按 OK 开始抽卡</span></div>
+
+  <div class="subbar" id="subbar">
+    <span class="eqlabel px">SFX</span>
+    <div class="eq" id="eq"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="vbadge"><b>EN</b><span id="vbadgeLbl">配音</span></div>
+    <div class="voiceline" id="voiceline">Welcome to Card Legend!</div>
+    <div class="vozh" id="vozh">欢迎来到卡牌传说！</div>
+  </div>
+
+  <div class="scan"></div><div class="vig"></div><div class="frame"></div>
+</div>
+<div class="vremote" id="vremote" aria-hidden="true">
+  <button class="vtoggle" id="vkToggle" type="button">收起</button>
+  <div class="vpad">
+    <button class="vbtn vup" id="vkUp" type="button">▲</button>
+    <button class="vbtn vleft" id="vkLeft" type="button">◀</button>
+    <button class="vbtn vok" id="vkOk" type="button">OK</button>
+    <button class="vbtn vright" id="vkRight" type="button">▶</button>
+    <button class="vbtn vdown" id="vkDown" type="button">▼</button>
+  </div>
+  <button class="vbtn vq" id="vkQ" type="button">Q</button>
+</div>
+
+<script>
+/**
+ * Card Legend (卡牌传说) – interactive controller for the approved 1920x1080 cabinet design.
+ * 10 questions = 10 draws. The left side is a real gacha showcase: a 3D card that flips, a pack,
+ * a 6-series selector and a 10-slot collection album persisted in localStorage.
+ * A right answer draws a card (SSR 3% / SR 15% / R 82%, 10-draw SR+ pity), flips it, adds a new
+ * card to the album or converts a duplicate into bonus points (R +2 / SR +5 / SSR +10) passed to
+ * the shared bridge as part of basePoints; a wrong answer shatters the card and the next question
+ * draws again. Points / wallet / exchange rate all go through the native bridge (MonopolyBridge).
+ */
+(function () {
+  'use strict';
+
+  /* ---------- 60-card catalog: 6 series x 10 (SSR 1 / SR 3 / R 6) ---------- */
+  var SERIES = [
+    { id: 'xianxia', zh: '国风仙侠', en: 'CHINESE FANTASY', cards: [
+      ['星辉麒麟', 'STARLIGHT QILIN', 'SSR'], ['青鸾剑姬', 'AZURE LUAN BLADE', 'SR'], ['白泽书生', 'BAI ZE SCHOLAR', 'SR'], ['赤焰凤翎', 'CRIMSON PHOENIX', 'SR'],
+      ['云纹道童', 'CLOUD TAOIST BOY', 'R'], ['竹影剑客', 'BAMBOO SWORDSMAN', 'R'], ['灵狐少女', 'SPIRIT FOX GIRL', 'R'], ['丹青画师', 'INK PAINTER', 'R'], ['玄龟长老', 'BLACK TORTOISE ELDER', 'R'], ['桃花仙子', 'PEACH BLOSSOM FAIRY', 'R']
+    ]},
+    { id: 'magic', zh: '魔法学院', en: 'MAGIC ACADEMY', cards: [
+      ['星语魔女', 'STAR WITCH', 'SSR'], ['雷电学长', 'THUNDER SENIOR', 'SR'], ['冰霜学姐', 'FROST SENIOR', 'SR'], ['图书精灵', 'LIBRARY SPRITE', 'SR'],
+      ['魔药学徒', 'POTION APPRENTICE', 'R'], ['扫帚骑手', 'BROOM RIDER', 'R'], ['占星少女', 'ASTROLOGY GIRL', 'R'], ['猫耳使魔', 'CAT FAMILIAR', 'R'], ['符文学徒', 'RUNE APPRENTICE', 'R'], ['钟楼守卫', 'CLOCK TOWER GUARD', 'R']
+    ]},
+    { id: 'mecha', zh: '未来机甲', en: 'FUTURE MECHA', cards: [
+      ['苍穹机神', 'SKY MECHA GOD', 'SSR'], ['赤隼突击', 'RED FALCON STRIKER', 'SR'], ['蓝鲸重装', 'BLUE WHALE HEAVY', 'SR'], ['紫电狙击', 'PURPLE BOLT SNIPER', 'SR'],
+      ['新手机师', 'ROOKIE PILOT', 'R'], ['维修少女', 'MECH MECHANIC GIRL', 'R'], ['无人侦察机', 'RECON DRONE', 'R'], ['轨道工程师', 'ORBIT ENGINEER', 'R'], ['护盾守卫', 'SHIELD GUARD', 'R'], ['训练机兵', 'TRAINING BOT', 'R']
+    ]},
+    { id: 'cyber', zh: '赛博忍者', en: 'CYBER NINJA', cards: [
+      ['霓虹影忍', 'NEON SHINOBI', 'SSR'], ['电光剑客', 'VOLTAGE SAMURAI', 'SR'], ['数据巫女', 'DATA SHRINE MAIDEN', 'SR'], ['暗影双刀', 'SHADOW TWIN BLADES', 'SR'],
+      ['街头黑客', 'STREET HACKER', 'R'], ['快递骑手', 'CYBER COURIER', 'R'], ['机械柴犬', 'ROBO SHIBA', 'R'], ['酒吧调酒师', 'NEON BARTENDER', 'R'], ['义体医生', 'RIPPER DOC', 'R'], ['无人机小忍', 'DRONE NINJA', 'R']
+    ]},
+    { id: 'martial', zh: '热血武道', en: 'HOT-BLOOD MARTIAL', cards: [
+      ['焚天武神', 'INFERNO MARTIAL GOD', 'SSR'], ['烈焰龙拳', 'BLAZE DRAGON FIST', 'SR'], ['风雷腿王', 'STORM KICKER', 'SR'], ['玄铁武僧', 'IRON MONK', 'SR'],
+      ['武道学徒', 'KARATE KID', 'R'], ['双截少女', 'NUNCHAKU GIRL', 'R'], ['太极少年', 'TAI CHI BOY', 'R'], ['铁拳师兄', 'IRON FIST SENIOR', 'R'], ['拳击少女', 'BOXING GIRL', 'R'], ['柔道少年', 'JUDO BOY', 'R']
+    ]},
+    { id: 'idol', zh: '校园偶像', en: 'SCHOOL IDOL', cards: [
+      ['星河歌姬', 'GALAXY DIVA', 'SSR'], ['星梦偶像', 'DREAM IDOL', 'SR'], ['电音舞姬', 'ELECTRO DANCER', 'SR'], ['樱花吉他手', 'SAKURA GUITARIST', 'SR'],
+      ['乐队鼓手', 'BAND DRUMMER', 'R'], ['应援少女', 'CHEER GIRL', 'R'], ['钢琴学妹', 'PIANO JUNIOR', 'R'], ['广播部员', 'BROADCAST CLUB', 'R'], ['摄影学长', 'PHOTO SENIOR', 'R'], ['舞台剧王子', 'STAGE PRINCE', 'R']
+    ]}
+  ];
+  var DUP_BONUS = { R: 2, SR: 5, SSR: 10 };
+  var STAR_N = { R: 3, SR: 4, SSR: 5 };
+  var RAR_ZH = { SSR: 'SSR 传说', SR: 'SR 稀有', R: 'R 普通' };
+  var RAR_EN = { SSR: 'SSR LEGEND', SR: 'SR RARE', R: 'R COMMON' };
+  var RAR_COL = { SSR: '#FFE45C', SR: '#D9A6FF', R: '#8FD0FF' };
+  var OPT_SUITS = ['♠', '♥', '♦', '♣'];
+  var OWN_KEY = 'cards_owned_v1';
+
+  var TXT = {
+    zh: {
+      titleMain: '卡牌传说', titleSub: '传说卡牌馆', titleEn: 'CARD DRAW · LEGEND DECK', logoChar: '卡',
+      coinLabel: '积分', watchPre: '可看', watchPost: '分钟', player: 'PLAYER 1',
+      readySub: function (s) { return s + ' · 按 OK 开始抽卡'; },
+      stage: function (a, b, s) { return '第 ' + a + ' / ' + b + ' 抽 · ' + s; },
+      boardTag: function (n) { return 'CARD ALBUM · <b>卡牌图鉴</b> · ' + n + ' / 10'; },
+      qtag: function (n, p) { return '第 ' + n + ' 抽 · 卡牌传说 +' + p + ' 积分'; },
+      ruleOk: function (p) { return '答对 → 抽卡翻牌，新卡入库，<b>+' + p + ' 积分</b>'; },
+      ruleBad: '答错 → 卡牌破碎，<b>本轮重抽</b>，下一题再来',
+      qfootL: '方向键选择 · OK 抽卡翻牌',
+      qfootR: function (a, b) { return 'SSR ' + a + '% · SR ' + b + '% · 10 抽保底'; },
+      hint: '抽卡翻牌', hintPx: 'DRAW CARD!',
+      bannerSsr: '传说卡降临！', bannerSsrDup: '传说卡再临！',
+      bannerSr: '稀有卡入手！', bannerSrDup: '稀有卡再临！',
+      bannerR: '卡牌入库！', bannerRDup: '卡牌再临！', bannerBad: '卡牌破碎…',
+      newTag: 'NEW!', dupTag: '重复',
+      albumHead: function (n) { return 'ALBUM · <b>图鉴 ' + n + '/10</b>'; },
+      albumMore: '抽到新卡自动入库 · 重复卡转积分',
+      packSub: 'GACHA PACK',
+      wjackOk: 'JACKPOT!', wjackBad: 'OOPS!', wjackSsr: 'LEGEND!',
+      wbadgeOkNew: function (r, n) { return '✓ 抽到 ' + r + ' · ' + n + ' 入库！'; },
+      wbadgeOkDup: function (r, n, b) { return '✓ 抽到 ' + r + ' · ' + n + '（重复 → +' + b + ' 积分）'; },
+      wbadgeOkFull: function (r, n) { return '✓ 抽到 ' + r + ' · ' + n + ' · 今日积分已满'; },
+      wbadgeBad: function (s) { return '✗ 卡牌破碎 · 正确答案：' + s; },
+      wbigOk: function (g) { return '+' + g + '<span>积分</span>'; },
+      wbigBad: '+0<span>积分</span>',
+      wlineNew: function (n) { return '新卡「' + n + '」已收入图鉴！积分已到账，可兑换看电视时长'; },
+      wlineDup: function (n, b) { return '重复卡「' + n + '」自动转化 +' + b + ' 积分，已一起到账！'; },
+      wlineCap: '今天的积分额度已满，明天继续来抽卡！',
+      wlineBad: '答错卡牌破碎，本轮重抽！下一题扳回来！',
+      wlineBonus: function (b) { return '连对 5 题奖励 +' + b + ' 积分，已一起到账！'; },
+      wexRate: function (r) { return r + ' 积分 = 1 分钟'; },
+      wexNote: '家长后台可调',
+      wexROk: function (a, b) { return '可看时长 ' + a + ' → ' + b + ' 分钟'; },
+      wexRBad: function (a) { return '可看时长 ' + a + ' 分钟'; },
+      wbtnNext: '下一抽', wbtnLast: '看本轮战果',
+      vbLbl: '配音', remoteHide: '收起', remoteShow: '遥控',
+      lines: {
+        welcome: { en: 'Welcome to Card Legend! Answer right and draw a card!', zh: '欢迎来到卡牌传说！答对抽卡翻牌！' },
+        level: { en: 'Draw number %d! Find the right answer!', zh: '第 %d 抽！选出正确答案！' },
+        ssr: { en: 'Legendary S S R! %s descends!', zh: 'SSR 传说卡降临！%s！' },
+        sr: { en: 'Rare card! %s joins your collection!', zh: 'SR 稀有卡入手！%s！' },
+        r: { en: 'Nice draw! %s is yours!', zh: '抽到卡牌！%s 入库！' },
+        dup: { en: 'Duplicate card! Converted into bonus points!', zh: '重复卡转化为积分！' },
+        wrong: { en: 'Wrong answer! The card shattered! Draw again next question!', zh: '答错了！卡牌破碎，下一题再抽！' },
+        finish: { en: 'Card Legend complete! You earned %d points!', zh: '卡牌传说通关！一共赚了 %d 积分！' }
+      }
+    },
+    en: {
+      titleMain: 'CARD LEGEND', titleSub: 'LEGEND DECK', titleEn: 'ARCADE EDITION', logoChar: 'C',
+      coinLabel: 'PTS', watchPre: 'WATCH', watchPost: 'MIN', player: 'PLAYER 1',
+      readySub: function (s) { return s + ' · PRESS OK TO DRAW'; },
+      stage: function (a, b, s) { return 'DRAW ' + a + ' / ' + b + ' · ' + s; },
+      boardTag: function (n) { return 'CARD ALBUM · <b>COLLECTION</b> · ' + n + ' / 10'; },
+      qtag: function (n, p) { return 'DRAW ' + n + ' · CARD LEGEND +' + p + ' PTS'; },
+      ruleOk: function (p) { return 'RIGHT → flip a card, collect it, <b>+' + p + ' PTS</b>'; },
+      ruleBad: 'WRONG → card shatters, <b>draw again</b> next question',
+      qfootL: 'D-PAD SELECT · OK DRAW CARD',
+      qfootR: function (a, b) { return 'SSR ' + a + '% · SR ' + b + '% · PITY AT 10'; },
+      hint: 'DRAW CARD', hintPx: 'DRAW CARD!',
+      bannerSsr: 'SSR LEGEND ARRIVES!', bannerSsrDup: 'SSR LEGEND AGAIN!',
+      bannerSr: 'SR RARE CARD!', bannerSrDup: 'SR RARE AGAIN!',
+      bannerR: 'CARD COLLECTED!', bannerRDup: 'CARD AGAIN!', bannerBad: 'CARD SHATTERED…',
+      newTag: 'NEW!', dupTag: 'DUP',
+      albumHead: function (n) { return 'ALBUM · <b>COLLECTED ' + n + '/10</b>'; },
+      albumMore: 'New cards join the album · duplicates give points',
+      packSub: 'GACHA PACK',
+      wjackOk: 'JACKPOT!', wjackBad: 'OOPS!', wjackSsr: 'LEGEND!',
+      wbadgeOkNew: function (r, n) { return '✓ ' + r + ' · ' + n + ' COLLECTED!'; },
+      wbadgeOkDup: function (r, n, b) { return '✓ ' + r + ' · ' + n + ' (DUP → +' + b + ' PTS)'; },
+      wbadgeOkFull: function (r, n) { return '✓ ' + r + ' · ' + n + ' · DAILY POINTS FULL'; },
+      wbadgeBad: function (s) { return '✗ CARD SHATTERED · ANSWER: ' + s; },
+      wbigOk: function (g) { return '+' + g + '<span>PTS</span>'; },
+      wbigBad: '+0<span>PTS</span>',
+      wlineNew: function (n) { return 'New card "' + n + '" joined the album! Points are added for TV time.'; },
+      wlineDup: function (n, b) { return 'Duplicate "' + n + '" converted to +' + b + ' PTS!'; },
+      wlineCap: 'Daily points are full. Come back tomorrow!',
+      wlineBad: 'Wrong answer! The card shattered! Try the next draw!',
+      wlineBonus: function (b) { return '5-streak bonus +' + b + ' PTS added too!'; },
+      wexRate: function (r) { return r + ' PTS = 1 MIN'; },
+      wexNote: 'SET BY PARENTS',
+      wexROk: function (a, b) { return 'TV TIME ' + a + ' → ' + b + ' MIN'; },
+      wexRBad: function (a) { return 'TV TIME ' + a + ' MIN'; },
+      wbtnNext: 'NEXT DRAW', wbtnLast: 'SEE RESULTS',
+      vbLbl: 'VOICE', remoteHide: 'HIDE', remoteShow: 'PAD',
+      lines: {
+        welcome: { en: 'Welcome to Card Legend! Answer right and draw a card!', zh: '欢迎来到卡牌传说！答对抽卡翻牌！' },
+        level: { en: 'Draw number %d! Find the right answer!', zh: '第 %d 抽！选出正确答案！' },
+        ssr: { en: 'Legendary S S R! %s descends!', zh: 'SSR 传说卡降临！%s！' },
+        sr: { en: 'Rare card! %s joins your collection!', zh: 'SR 稀有卡入手！%s！' },
+        r: { en: 'Nice draw! %s is yours!', zh: '抽到卡牌！%s 入库！' },
+        dup: { en: 'Duplicate card! Converted into bonus points!', zh: '重复卡转化为积分！' },
+        wrong: { en: 'Wrong answer! The card shattered! Draw again next question!', zh: '答错了！卡牌破碎，下一题再抽！' },
+        finish: { en: 'Card Legend complete! You earned %d points!', zh: '卡牌传说通关！一共赚了 %d 积分！' }
+      }
+    }
+  };
+
+  var cfg = null, lang = 'zh', T = TXT.zh, questions = [], idx = 0;
+  var correct = 0, stars = 0, totalGained = 0, points = 0, minutes = 0, rate = 10;
+  var phase = 'boot', focus = 0, busy = false, currentBase = 10;
+  var optEls = [], bulbEls = [];
+  var seriesIdx = 0, owned = {}, roundNew = {}, drawNo = 0, srPlusCount = 0;
+  var ssrRate = 3, srRate = 15;
+  var lastRarity = '', lastGained = 0, lastBonus = 0, lastNew = false, lastDup = 0, totalDraws = 0, totalSsr = 0;
+  var runToken = 0, timers = [];
+  var RAR_NAME = function (r) { return lang === 'zh' ? RAR_ZH[r] : RAR_EN[r]; };
+
+  function Q(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function sleep(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+  function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+  function clearTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+  function sfx(name) { try { if (cfg && cfg.sfx && typeof Android !== 'undefined' && Android && Android.sfx) Android.sfx(name); } catch (e) {} }
+  function speak(text) { try { if (cfg && cfg.voice && typeof Android !== 'undefined' && Android && Android.speak) Android.speak(text); } catch (e) {} }
+  function nativeCall(fn, args) {
+    if (typeof Android === 'undefined' || !Android) return null;
+    args = args || [];
+    try {
+      if (typeof Android[fn] !== 'function') return null;
+      // Direct member calls: real WebView bridge methods reject `.apply(null, ...)` with Illegal invocation.
+      if (args.length === 0) return Android[fn]();
+      if (args.length === 1) return Android[fn](args[0]);
+      if (args.length === 2) return Android[fn](args[0], args[1]);
+      if (args.length === 3) return Android[fn](args[0], args[1], args[2]);
+      return Android[fn].apply(Android, args);
+    } catch (e) {
+      if (window.console && console.warn) console.warn('nativeCall ' + fn + ': ' + e);
+      return null;
+    }
+  }
+  function fmt(s, list) {
+    var i = 0;
+    return String(s).replace(/%[ds]/g, function () { var v = list[i++]; return v == null ? '' : String(v); });
+  }
+  function capLine(key, a, b) {
+    var base = T.lines[key];
+    if (!base) return;
+    var args = [a, b];
+    var en = fmt(base.en, args);
+    var zh = fmt(base.zh, args);
+    Q('voiceline').textContent = en;
+    var vz = Q('vozh');
+    vz.textContent = (lang === 'zh') ? zh : '';
+    vz.style.display = (lang === 'zh' && zh) ? 'block' : 'none';
+    speak(en);
+  }
+  function bump(id) {
+    var el = Q(id); if (!el) return;
+    el.classList.add('bump');
+    setTimeout(function () { el.classList.remove('bump'); }, 220);
+  }
+  function curSeries() { return SERIES[seriesIdx] || SERIES[0]; }
+  function cardKey(si, ci) { return SERIES[si].id + '_' + (ci + 1); }
+  function cardImg(si, ci) { return 'cards/' + SERIES[si].id + '_' + (ci < 9 ? '0' : '') + (ci + 1) + '.jpg'; }
+  function ownedCount(si) {
+    var n = 0;
+    for (var c = 0; c < 10; c++) if (owned[cardKey(si, c)]) n++;
+    return n;
+  }
+  function loadOwned() {
+    owned = {};
+    try {
+      var raw = window.localStorage ? window.localStorage.getItem(OWN_KEY) : null;
+      if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') owned = o; }
+    } catch (e) { owned = {}; }
+  }
+  function saveOwned() {
+    try { if (window.localStorage) window.localStorage.setItem(OWN_KEY, JSON.stringify(owned)); } catch (e) {}
+  }
+
+  /* ---------- adaptive cabinet (same rules as the other arcade games; 16:9 = exact 1920x1080) ---------- */
+  function fitStage() {
+    var s = Q('stage');
+    if (!s) return;
+    var de = document.documentElement;
+    var vw = Math.min(window.innerWidth || de.clientWidth || 1920, de.clientWidth || 1920);
+    var vh = Math.min(window.innerHeight || de.clientHeight || 1080, de.clientHeight || 1080);
+    var k = Math.min(vw / 1920, vh / 1080);
+    if (!(k > 0)) k = 1;
+    var fullW = vw / k;
+    var DW = fullW > 1920.5 ? fullW : 1920;
+    var extra = DW - 1920;
+    var eL = Math.round(extra * 0.33);
+    var eR = Math.round(extra * 0.33);
+    s.style.width = DW.toFixed(2) + 'px';
+    s.style.height = '1080px';
+    s.style.left = Math.max(0, (vw - DW * k) / 2) + 'px';
+    s.style.top = Math.max(0, (vh - 1080 * k) / 2) + 'px';
+    s.style.transform = 'scale(' + k + ')';
+    s.style.transformOrigin = '0 0';
+    window.__stageScale = k;
+    window.__stageW = DW;
+    var fw = document.querySelector('.fieldwrap');
+    var pn = Q('panel');
+    if (fw) fw.style.left = (44 + eL) + 'px';
+    if (pn) pn.style.right = (40 + eR) + 'px';
+    var rd = Q('ready');
+    if (rd) rd.style.left = ((44 + eL + 1124 + (DW - 40 - eR - 700)) / 2) + 'px';
+  }
+
+  /* ---------- gacha draw ---------- */
+  function rollDraw() {
+    var s = curSeries();
+    var drawIndex = drawNo + 1; // 1..10 within this round
+    var r = Math.random() * 100;
+    var rarity;
+    var pity = (drawIndex >= 10 && srPlusCount === 0);
+    if (pity) {
+      var denom = ssrRate + srRate;
+      var cut = denom > 0 ? (ssrRate / denom) * 100 : 20;
+      rarity = (r < cut) ? 'SSR' : 'SR';
+    } else if (r < ssrRate) rarity = 'SSR';
+    else if (r < ssrRate + srRate) rarity = 'SR';
+    else rarity = 'R';
+    var pool = [];
+    for (var c = 0; c < 10; c++) if (s.cards[c][2] === rarity) pool.push(c);
+    if (!pool.length) { rarity = 'R'; for (c = 0; c < 10; c++) if (s.cards[c][2] === 'R') pool.push(c); }
+    var ci = pool[Math.floor(Math.random() * pool.length)];
+    var key = cardKey(seriesIdx, ci);
+    var isNew = !owned[key];
+    var dupBonus = isNew ? 0 : (DUP_BONUS[rarity] || 0);
+    return { seriesIdx: seriesIdx, ci: ci, key: key, cn: s.cards[ci][0], en: s.cards[ci][1], rarity: rarity, isNew: isNew, dupBonus: dupBonus, pity: pity };
+  }
+  function commitDraw(d) {
+    drawNo++;
+    totalDraws++;
+    if (d.rarity === 'SR' || d.rarity === 'SSR') srPlusCount++;
+    if (d.rarity === 'SSR') totalSsr++;
+    if (d.isNew) { owned[d.key] = 1; roundNew[d.key] = 1; saveOwned(); }
+  }
+
+  /* ---------- stage rendering ---------- */
+  function renderChips() {
+    var box = Q('seriessep');
+    if (!box) return;
+    var html = '';
+    for (var i = 0; i < SERIES.length; i++) {
+      html += '<span class="serieschip' + (i === seriesIdx ? ' on' : '') + '" data-i="' + i + '">' + esc(lang === 'zh' ? SERIES[i].zh : SERIES[i].en) + '</span>';
+    }
+    box.innerHTML = html;
+    var chips = box.querySelectorAll('.serieschip');
+    for (var j = 0; j < chips.length; j++) {
+      (function (el) {
+        el.addEventListener('click', function () {
+          if (phase !== 'ready') return;
+          var i = parseInt(el.getAttribute('data-i'), 10);
+          if (i !== seriesIdx) selectSeries(i);
+        });
+      })(chips[j]);
+    }
+  }
+  function renderAlbum() {
+    var s = curSeries();
+    var grid = Q('albumGrid');
+    if (!grid) return;
+    var html = '';
+    for (var c = 0; c < 10; c++) {
+      var key = cardKey(seriesIdx, c);
+      var have = !!owned[key];
+      var rar = s.cards[c][2];
+      var cls = rar.toLowerCase();
+      if (have) {
+        html += '<div class="mini ' + cls + ' owned" data-key="' + key + '">' +
+          '<div class="mf"></div><div class="mi"><img src="' + cardImg(seriesIdx, c) + '" alt=""><div class="mshade"></div><b>' + esc(lang === 'zh' ? s.cards[c][0] : s.cards[c][1]) + '</b></div>' +
+          '<span class="rt">' + rar + '</span>' + (roundNew[key] ? '<span class="newdot">NEW</span>' : '') + '</div>';
+      } else {
+        html += '<div class="mini ' + cls + ' unowned" data-key="' + key + '">' +
+          '<div class="mf"></div><div class="mi"><span class="qmark">?</span><b>???</b></div>' +
+          '<span class="rt">' + rar + '</span></div>';
+      }
+    }
+    grid.innerHTML = html;
+    Q('albumHd').innerHTML = T.albumHead(ownedCount(seriesIdx));
+    Q('albumMore').textContent = T.albumMore;
+    var bt = Q('boardtag');
+    if (bt) bt.innerHTML = T.boardTag(ownedCount(seriesIdx));
+  }
+  function renderSeries() {
+    var s = curSeries();
+    renderChips();
+    renderAlbum();
+    var pn = Q('packName');
+    if (pn) pn.textContent = lang === 'zh' ? s.zh : s.en;
+    var rs = Q('readySub');
+    if (rs) rs.textContent = T.readySub(lang === 'zh' ? s.zh : s.en);
+    updateHUD();
+  }
+  function selectSeries(i) {
+    var n = SERIES.length;
+    seriesIdx = ((i % n) + n) % n;
+    sfx('focus');
+    try { if (window.localStorage) window.localStorage.setItem('cards_series_v1', curSeries().id); } catch (e) {}
+    renderSeries();
+  }
+  function setBigcardFront(d) {
+    Q('bcImg').src = cardImg(d.seriesIdx, d.ci);
+    Q('bcRarity').textContent = d.rarity;
+    Q('bcStars').textContent = '★★★★★'.slice(0, STAR_N[d.rarity] || 3);
+    Q('bcName').textContent = d.cn;
+    Q('bcEn').textContent = d.en;
+    Q('bcNo').textContent = 'No. ' + (d.ci < 9 ? '0' : '') + (d.ci + 1) + ' / 10';
+    Q('bcSet').textContent = (lang === 'zh' ? SERIES[d.seriesIdx].zh : SERIES[d.seriesIdx].en) + ' · ' + RAR_NAME(d.rarity);
+    var bc = Q('bigcard');
+    bc.classList.remove('r-ssr', 'r-sr', 'r-r', 'broken');
+    bc.classList.add('r-' + d.rarity.toLowerCase());
+    var cn = Q('crack');
+    if (cn) cn.style.display = 'none';
+  }
+  function hideBanners() {
+    var b = Q('ssrBanner');
+    if (b) b.className = 'ssrbanner hide';
+    var nt = Q('newTag');
+    if (nt) nt.className = 'newtag hide';
+    var st = Q('stage');
+    if (st) st.classList.remove('ssr-mode', 'sr-mode', 'reveal-ssr', 'reveal-sr');
+  }
+  function resetCardFace() {
+    var bc = Q('bigcard');
+    bc.classList.add('noanim');
+    bc.className = 'bigcard noanim';
+    void bc.offsetWidth;
+    bc.classList.remove('noanim');
+    hideBanners();
+    var img = Q('bcImg');
+    if (img) img.removeAttribute('src');
+    var cn = Q('crack');
+    if (cn) cn.style.display = 'none';
+  }
+  function spawnSparkles(n, color) {
+    var fx = Q('fx');
+    if (!fx) return;
+    var cx = 306 + 380 / 2, cy = 122 + 520 / 2; // bigcard centre inside fieldwrap
+    for (var i = 0; i < n; i++) {
+      (function (i) {
+        var sp = document.createElement('span');
+        sp.className = 'fxspark';
+        var ang = (i / n) * Math.PI * 2 + Math.random() * 0.5;
+        var rad = 150 + Math.random() * 130;
+        var sz = 8 + Math.floor(Math.random() * 10);
+        sp.style.left = cx + 'px';
+        sp.style.top = cy + 'px';
+        sp.style.width = sz + 'px'; sp.style.height = sz + 'px';
+        sp.style.background = i % 3 === 0 ? '#FFFFFF' : color;
+        sp.style.setProperty('--dx', (rad * Math.cos(ang)).toFixed(0) + 'px');
+        sp.style.setProperty('--dy', (rad * 0.8 * Math.sin(ang)).toFixed(0) + 'px');
+        fx.appendChild(sp);
+        setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 900);
+      })(i);
+    }
+  }
+  function showBannerFor(d) {
+    var b = Q('ssrBanner');
+    if (!b) return;
+    b.className = 'ssrbanner r-' + d.rarity.toLowerCase() + (d.rarity === 'SSR' ? '' : ' ' + d.rarity.toLowerCase());
+    Q('bannerR').textContent = d.rarity;
+    var txt;
+    if (d.rarity === 'SSR') txt = d.isNew ? T.bannerSsr : T.bannerSsrDup;
+    else if (d.rarity === 'SR') txt = d.isNew ? T.bannerSr : T.bannerSrDup;
+    else txt = d.isNew ? T.bannerR : T.bannerRDup;
+    Q('bannerTxt').textContent = txt;
+    var nt = Q('newTag');
+    if (nt) {
+      if (d.isNew) { nt.className = 'newtag'; nt.textContent = T.newTag; }
+      else { nt.className = 'newtag dup'; nt.textContent = T.dupTag; }
+    }
+    var st = Q('stage');
+    st.classList.remove('ssr-mode', 'sr-mode', 'reveal-ssr', 'reveal-sr');
+    void st.offsetWidth;
+    if (d.rarity === 'SSR') { st.classList.add('ssr-mode', 'reveal-ssr'); spawnSparkles(22, '#FFE45C'); }
+    else if (d.rarity === 'SR') { st.classList.add('sr-mode', 'reveal-sr'); spawnSparkles(12, '#E0B0FF'); }
+    else spawnSparkles(6, '#9FD8FF');
+  }
+  function updateHUD() {
+    var s = curSeries();
+    Q('stageChip').textContent = T.stage(Math.min(idx + 1, questions.length || 10), questions.length || 10, lang === 'zh' ? s.zh : s.en);
+    Q('coinCnt').textContent = points;
+    Q('watchCnt').textContent = minutes;
+    Q('starCnt').textContent = stars;
+    var bt = Q('boardtag');
+    if (bt) bt.innerHTML = T.boardTag(ownedCount(seriesIdx));
+  }
+  function applyLang() {
+    document.documentElement.classList.toggle('lang-en', lang === 'en');
+    Q('logoChar').textContent = T.logoChar;
+    Q('titleMain').textContent = T.titleMain;
+    Q('titleSub').textContent = T.titleSub;
+    Q('titleEn').textContent = T.titleEn;
+    Q('coinLabel').textContent = T.coinLabel;
+    Q('watchPre').textContent = T.watchPre;
+    Q('watchPost').textContent = T.watchPost;
+    Q('playerLbl').textContent = T.player;
+    Q('vbadgeLbl').textContent = T.vbLbl;
+    Q('hintText').textContent = T.hint;
+    Q('hintPx').textContent = T.hintPx;
+    Q('packSub').textContent = T.packSub;
+    applyQuestionChrome();
+    renderSeries();
+  }
+  function applyQuestionChrome() {
+    Q('qtag').textContent = T.qtag(idx + 1, currentBase);
+    Q('ruleOk').innerHTML = T.ruleOk(currentBase);
+    Q('ruleBad').innerHTML = T.ruleBad;
+    Q('qfootL').textContent = T.qfootL;
+    Q('qfootR').innerHTML = T.qfootR(ssrRate, srRate);
+    Q('hintText').textContent = T.hint;
+    Q('hintPx').textContent = T.hintPx;
+  }
+  function refreshFocus() {
+    for (var i = 0; i < optEls.length; i++) optEls[i].classList.toggle('focus', i === focus);
+  }
+  function loadQuestion() {
+    var q = questions[idx];
+    if (!q) return;
+    var letters = ['A', 'B', 'C', 'D'];
+    Q('qstem').textContent = q.stem || '';
+    for (var i = 0; i < optEls.length; i++) {
+      var el = optEls[i];
+      el.className = 'opt ob' + i;
+      el.style.display = 'flex';
+      if (i < (q.options || []).length) {
+        el.innerHTML = '<span class="lbl">' + letters[i] + '</span><span class="otxt">' + esc(q.options[i]) + '</span><span class="suit">' + OPT_SUITS[i] + '</span>';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+    focus = 0;
+    refreshFocus();
+  }
+  function showQuestionView() {
+    var qv = Q('qView'), wv = Q('winView');
+    wv.classList.add('hidden');
+    qv.classList.remove('hidden');
+    qv.style.opacity = '1';
+  }
+
+  /* ---------- round flow ---------- */
+  function startLevel() {
+    clearTimers();
+    runToken++;
+    Q('fx').innerHTML = '';
+    resetCardFace();
+    showQuestionView();
+    applyQuestionChrome();
+    loadQuestion();
+    renderAlbum();
+    phase = 'question';
+    busy = false;
+    updateHUD();
+    sfx('whoosh');
+    capLine('level', idx + 1);
+  }
+
+  function submit() {
+    if (phase !== 'question' || busy) return;
+    busy = true;
+    phase = 'fx';
+    runToken++;
+    var token = runToken;
+    var q = questions[idx];
+    var choice = focus;
+    sfx('click');
+    // Pre-roll the card so a duplicate's bonus can ride along with the answer's base points.
+    var draw = rollDraw();
+    var baseSend = currentBase + (draw.dupBonus || 0);
+    var raw = nativeCall('submitAnswer', [idx, choice, baseSend]);
+    var res = null;
+    if (typeof raw === 'string') { try { res = JSON.parse(raw); } catch (e) { res = null; } }
+    if (!res || typeof res.correct !== 'boolean') {
+      var right = choice === (typeof q.answer === 'number' ? q.answer : -1);
+      var g0 = right ? baseSend : 0;
+      if (right) { points += g0; }
+      res = { correct: right, answer: q.answer, explain: q.explain || '', gained: g0, bonus: 0, points: points, minutes: Math.floor(points / rate), rate: rate };
+    }
+    var gained = typeof res.gained === 'number' ? res.gained : 0;
+    var bonus = typeof res.bonus === 'number' ? res.bonus : 0;
+    var ans = typeof res.answer === 'number' ? res.answer : (typeof q.answer === 'number' ? q.answer : 0);
+    if (typeof res.points === 'number') points = res.points;
+    if (typeof res.minutes === 'number') minutes = res.minutes;
+    if (typeof res.rate === 'number' && res.rate > 0) rate = res.rate;
+    if (res.correct && gained > 0) totalGained += gained;
+
+    for (var i = 0; i < optEls.length; i++) optEls[i].classList.remove('focus');
+    if (optEls[ans]) optEls[ans].classList.add('correct');
+    if (!res.correct && optEls[choice]) optEls[choice].classList.add('wrong');
+    if (res.correct && gained > 0) bump('coinPill');
+
+    if (res.correct) {
+      correct++; stars++;
+      commitDraw(draw);
+      lastRarity = draw.rarity; lastGained = gained; lastBonus = bonus; lastNew = draw.isNew; lastDup = draw.dupBonus || 0;
+      updateHUD();
+      runReveal(draw, token).then(function () {
+        if (token !== runToken) return;
+        renderAlbum();
+        showResult(res, gained, bonus, ans, draw, token);
+      });
+    } else {
+      lastRarity = ''; lastGained = 0; lastBonus = bonus; lastNew = false; lastDup = 0;
+      runBreak(q, token).then(function () {
+        if (token !== runToken) return;
+        setTimeout(function () {
+          if (token !== runToken) return;
+          showResult(res, gained, bonus, ans, null, token);
+        }, 520);
+      });
+    }
+  }
+
+  async function runReveal(d, token) {
+    var s = SERIES[d.seriesIdx];
+    // put the drawn card on the front face while the back is still showing
+    setBigcardFront(d);
+    var bc = Q('bigcard');
+    sfx('flip');
+    await sleep(40);
+    if (token !== runToken) return;
+    bc.classList.add('flipped');
+    await sleep(430);
+    if (token !== runToken) return;
+    showBannerFor(d);
+    if (d.rarity === 'SSR') { sfx('legend'); capLine('ssr', d.en); }
+    else if (d.rarity === 'SR') { sfx('correct'); capLine(d.isNew ? 'sr' : 'dup', d.isNew ? d.en : null); }
+    else { sfx(d.isNew ? 'hop' : 'flip', d.isNew ? d.en : null); capLine(d.isNew ? 'r' : 'dup', d.isNew ? d.en : null); }
+    if (d.dupBonus > 0) later(function () { sfx('hop'); }, 520);
+    await sleep(d.rarity === 'SSR' ? 1500 : 900);
+    if (token !== runToken) return;
+  }
+
+  async function runBreak(q, token) {
+    var s = curSeries();
+    // pick a random card face to show cracked (not added to owned)
+    var ci = Math.floor(Math.random() * 10);
+    var fake = { seriesIdx: seriesIdx, ci: ci, cn: s.cards[ci][0], en: s.cards[ci][1], rarity: s.cards[ci][2] };
+    setBigcardFront(fake);
+    var bc = Q('bigcard');
+    sfx('flip');
+    sfx('wrong');
+    var panel = Q('panel');
+    if (panel) { panel.classList.add('shake'); setTimeout(function () { panel.classList.remove('shake'); }, 480); }
+    await sleep(40);
+    if (token !== runToken) return;
+    bc.classList.add('flipped');
+    await sleep(430);
+    if (token !== runToken) return;
+    bc.classList.add('broken');
+    var cn = Q('crack');
+    if (cn) cn.style.display = 'block';
+    var b = Q('ssrBanner');
+    if (b) { b.className = 'ssrbanner bad'; Q('bannerR').textContent = '✕'; Q('bannerTxt').textContent = T.bannerBad; }
+    sfx('boom');
+    capLine('wrong');
+    spawnSparkles(8, '#FF7A9A');
+    await sleep(520);
+  }
+
+  function showResult(res, gained, bonus, ans, draw, token) {
+    if (token !== runToken) return;
+    var q = questions[idx];
+    var wv = Q('winView');
+    var letters = ['A', 'B', 'C', 'D'];
+    wv.classList.remove('hidden', 'bad', 'show-explain', 'ssr');
+    wv.classList.toggle('bad', !res.correct);
+    wv.classList.toggle('show-explain', !res.correct);
+    wv.classList.toggle('ssr', !!(res.correct && draw && draw.rarity === 'SSR'));
+    Q('qView').classList.add('hidden');
+    var isLast = idx >= questions.length - 1;
+    var explainEl = Q('wexplain');
+    explainEl.textContent = '';
+    if (res.correct && draw) {
+      var rarName = RAR_NAME(draw.rarity);
+      var cardName = lang === 'zh' ? draw.cn : draw.en;
+      Q('wjack').textContent = draw.rarity === 'SSR' ? T.wjackSsr : T.wjackOk;
+      if (gained > 0) {
+        Q('wbadge').textContent = draw.isNew ? T.wbadgeOkNew(rarName, cardName) : T.wbadgeOkDup(rarName, cardName, draw.dupBonus);
+        Q('wbig').innerHTML = T.wbigOk(gained);
+        Q('wline').textContent = draw.isNew ? T.wlineNew(cardName) : T.wlineDup(cardName, draw.dupBonus);
+      } else {
+        Q('wbadge').textContent = T.wbadgeOkFull(rarName, cardName);
+        Q('wbig').innerHTML = T.wbigOk(0);
+        Q('wline').textContent = T.wlineCap;
+      }
+    } else {
+      Q('wjack').textContent = T.wjackBad;
+      var ansTxt = '';
+      if (typeof res.answer === 'number' && q && q.options && q.options[res.answer] != null) ansTxt = q.options[res.answer];
+      Q('wbadge').textContent = T.wbadgeBad(ansTxt ? (letters[res.answer] + '. ' + ansTxt) : (letters[res.answer] || 'A'));
+      Q('wbig').innerHTML = T.wbigBad;
+      Q('wline').textContent = T.wlineBad;
+      explainEl.textContent = res.explain || q.explain || '';
+    }
+    var beforeMin = Math.max(0, Math.floor(((typeof res.points === 'number' ? res.points : points) - Math.max(0, gained)) / rate));
+    Q('wexL').textContent = T.wexRate(rate);
+    Q('wexNote').textContent = T.wexNote;
+    if (res.correct && gained > 0) Q('wexR').textContent = T.wexROk(beforeMin, minutes);
+    else Q('wexR').textContent = T.wexRBad(minutes);
+    Q('wbtnText').textContent = isLast ? T.wbtnLast : T.wbtnNext;
+    wv.style.opacity = '0';
+    wv.style.transform = 'scale(.92)';
+    wv.style.transition = 'none';
+    requestAnimationFrame(function () {
+      wv.style.transition = 'opacity .35s ease-out, transform .35s cubic-bezier(.2,1.4,.4,1)';
+      wv.style.opacity = '1';
+      wv.style.transform = 'scale(1)';
+    });
+    phase = 'result';
+    busy = false;
+    sfx('click');
+  }
+
+  function nextFromResult() {
+    if (phase !== 'result' || busy) return;
+    busy = true;
+    if (idx >= questions.length - 1) { endRound(); return; }
+    idx++;
+    startLevel();
+  }
+  function endRound() {
+    phase = 'end';
+    clearTimers();
+    Q('fx').innerHTML = '';
+    sfx('fanfare');
+    capLine('finish', totalGained);
+    setTimeout(function () { nativeCall('finishRound', []); }, 1200);
+  }
+
+  function beginGame() {
+    if (phase !== 'ready') return;
+    var rd = Q('ready');
+    rd.style.transition = 'opacity .25s';
+    rd.style.opacity = '0';
+    setTimeout(function () { rd.style.display = 'none'; rd.style.opacity = '1'; rd.style.transition = ''; }, 230);
+    sfx('click');
+    startLevel();
+  }
+
+  /* ---------- keys & taps ---------- */
+  window.gameKey = function (k) {
+    if (!T) return;
+    if (phase === 'ready') {
+      if (k === 'ok') beginGame();
+      else if (k === 'left') selectSeries(seriesIdx - 1);
+      else if (k === 'right') selectSeries(seriesIdx + 1);
+      return;
+    }
+    if (phase === 'question') {
+      if (k === 'left' || k === 'right') {
+        var n = focus ^ 1;
+        var q = questions[idx];
+        if (!q || n < (q.options || []).length) { focus = n; refreshFocus(); sfx('focus'); }
+      } else if (k === 'up' || k === 'down') {
+        var m = focus ^ 2;
+        var q2 = questions[idx];
+        if (!q2 || m < (q2.options || []).length) { focus = m; refreshFocus(); sfx('focus'); }
+      } else if (k === 'ok') {
+        submit();
+      }
+      return;
+    }
+    if (phase === 'result') { if (k === 'ok') nextFromResult(); return; }
+  };
+
+  /* ---------- lifecycle ---------- */
+  window.__dbg = function () {
+    return { phase: phase, idx: idx, focus: focus, points: points, minutes: minutes, correct: correct, stars: stars, totalGained: totalGained, rate: rate, busy: busy,
+      series: curSeries().id, owned: ownedCount(seriesIdx), drawNo: drawNo, srPlus: srPlusCount, lastRarity: lastRarity, lastGained: lastGained, lastNew: lastNew, lastDup: lastDup,
+      totalDraws: totalDraws, totalSsr: totalSsr, flipped: Q('bigcard').classList.contains('flipped') };
+  };
+
+  window.startGame = function (json) {
+    try { cfg = (typeof json === 'string') ? JSON.parse(json) : json; } catch (e) { return; }
+    if (!cfg) return;
+    clearTimers();
+    lang = cfg.lang === 'en' ? 'en' : 'zh';
+    T = TXT[lang];
+    if (window.__remoteLabel) window.__remoteLabel();
+    questions = cfg.questions || [];
+    rate = cfg.rate > 0 ? cfg.rate : 10;
+    points = cfg.points || 0;
+    minutes = cfg.minutes || 0;
+    ssrRate = typeof cfg.ssrRate === 'number' && cfg.ssrRate > 0 ? cfg.ssrRate : 3;
+    srRate = typeof cfg.srRate === 'number' && cfg.srRate > 0 ? cfg.srRate : 15;
+    idx = 0; correct = 0; stars = 0; totalGained = 0; focus = 0;
+    currentBase = 10; busy = false; phase = 'ready';
+    drawNo = 0; srPlusCount = 0; roundNew = {};
+    lastRarity = ''; lastGained = 0; lastBonus = 0; lastNew = false; lastDup = 0; totalDraws = 0; totalSsr = 0;
+    runToken++;
+    loadOwned();
+    var savedSeries = null;
+    try { savedSeries = window.localStorage ? window.localStorage.getItem('cards_series_v1') : null; } catch (e2) {}
+    seriesIdx = 0;
+    if (savedSeries) { for (var si = 0; si < SERIES.length; si++) if (SERIES[si].id === savedSeries) seriesIdx = si; }
+    Q('fx').innerHTML = '';
+    Q('kidName').textContent = cfg.kidName || '';
+    Q('kidChar').textContent = (cfg.kidName || '?').charAt(0);
+    fitStage();
+    resetCardFace();
+    applyLang();
+    showQuestionView();
+    loadQuestion();
+    updateHUD();
+    var rd = Q('ready');
+    rd.style.display = 'flex';
+    rd.style.opacity = '1';
+    rd.style.transition = '';
+    sfx('ready');
+    capLine('welcome');
+  };
+
+  /* ---------- ambient animation ---------- */
+  var lastBulb = 0, bulbPhase = 0;
+  function ambient(now) {
+    if (!lastBulb || now - lastBulb > 110) {
+      lastBulb = now; bulbPhase = 1 - bulbPhase;
+      for (var i = 0; i < bulbEls.length; i++) {
+        var on = ((i + bulbPhase) % 3 === 0);
+        bulbEls[i].style.opacity = on ? '1' : '0.2';
+        bulbEls[i].style.boxShadow = on ? '0 0 12px #ffb020,0 0 22px rgba(255,150,0,.75)' : '0 0 6px rgba(255,160,0,.3)';
+      }
+    }
+    var floor = Q('floor');
+    if (floor) floor.style.backgroundPosition = '0 ' + ((now * 0.012) % 64).toFixed(1) + 'px, 0 0';
+    var eqs = document.querySelectorAll('#eq span');
+    for (var e = 0; e < eqs.length; e++) {
+      var h = 8 + Math.abs(Math.sin(now / 190 + e * 1.3)) * 18 + Math.abs(Math.sin(now / 94 + e * 0.7)) * 6;
+      eqs[e].style.height = h.toFixed(0) + 'px';
+    }
+    requestAnimationFrame(ambient);
+  }
+  function buildBulbs() {
+    var bulbsEl = Q('bulbs');
+    bulbsEl.innerHTML = '';
+    bulbEls = [];
+    for (var i = 0; i < 36; i++) {
+      var b = document.createElement('span'); b.className = 'bulb';
+      bulbsEl.appendChild(b); bulbEls.push(b);
+    }
+  }
+  function buildSparkles() {
+    var box = Q('sparkles');
+    if (!box) return;
+    var pts = [[300, 210, 0], [690, 250, .4], [340, 520, .8], [720, 470, .2], [262, 380, .6], [760, 340, .9], [610, 600, .5]];
+    var html = '';
+    for (var i = 0; i < pts.length; i++) {
+      html += '<span class="sparkle" style="left:' + pts[i][0] + 'px;top:' + pts[i][1] + 'px;animation-delay:' + pts[i][2] + 's">✦</span>';
+    }
+    box.innerHTML = html;
+  }
+
+  /* ---------- virtual remote for touch phones ---------- */
+  function setupRemote() {
+    var vr = Q('vremote');
+    if (!vr) return;
+    var coarse = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    var show = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || !!coarse
+      || /Mobile/i.test(navigator.userAgent || '');
+    if (location.search.indexOf('remote=1') >= 0) show = true;
+    vr.style.display = show ? 'block' : 'none';
+    if (!show) return;
+    var tg = Q('vkToggle');
+    function labelToggle() {
+      if (!tg) return;
+      var collapsed = vr.classList.contains('collapsed');
+      tg.textContent = collapsed ? T.remoteShow : T.remoteHide;
+    }
+    function press(id, code) {
+      var el = Q(id);
+      if (!el) return;
+      el.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        el.classList.add('down');
+        setTimeout(function () { el.classList.remove('down'); }, 110);
+        if (code === 'q') nativeCall('exitGame', []);
+        else window.gameKey(code);
+      });
+      el.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    }
+    press('vkUp', 'up'); press('vkDown', 'down'); press('vkLeft', 'left'); press('vkRight', 'right');
+    press('vkOk', 'ok'); press('vkQ', 'q');
+    if (tg) {
+      tg.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        vr.classList.toggle('collapsed');
+        labelToggle();
+      });
+    }
+    window.__remoteLabel = labelToggle;
+    labelToggle();
+  }
+
+  window.addEventListener('resize', function () { fitStage(); });
+  window.addEventListener('orientationchange', function () { setTimeout(fitStage, 60); });
+  window.addEventListener('load', function () {
+    fitStage();
+    optEls = [Q('optA'), Q('optB'), Q('optC'), Q('optD')];
+    buildBulbs();
+    buildSparkles();
+    setupRemote();
+    // touch / mouse shortcuts (remote keys arrive through window.gameKey)
+    document.addEventListener('click', function () { if (phase === 'ready') beginGame(); });
+    Q('winView').addEventListener('click', function () { if (phase === 'result') nextFromResult(); });
+    for (var i = 0; i < optEls.length; i++) {
+      (function (i) {
+        optEls[i].addEventListener('click', function () {
+          if (phase !== 'question' || busy) return;
+          focus = i; refreshFocus(); submit();
+        });
+      })(i);
+    }
+    requestAnimationFrame(ambient);
+    nativeCall('ready', []);
+  });
+})();
+</script>
+</body></html>

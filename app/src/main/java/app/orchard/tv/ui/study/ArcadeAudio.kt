@@ -50,6 +50,8 @@ class ArcadeAudio(context: Context) {
             ids["laser"] = sp.load(app, R.raw.arcade_laser, 1)
             ids["boom"] = sp.load(app, R.raw.arcade_boom, 1)
             ids["fanfare"] = sp.load(app, R.raw.arcade_fanfare, 1)
+            ids["flip"] = sp.load(app, R.raw.arcade_flip, 1)
+            ids["legend"] = sp.load(app, R.raw.arcade_legend, 1)
         }.onFailure { Log.w(TAG, "sound pool unavailable", it) }
 
         runCatching {

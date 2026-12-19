@@ -63,6 +63,12 @@ object Study {
     var pointsPerMinute = 10
         private set
 
+    /** Card Legend gacha rates in percent set by a parent (R is the remainder). */
+    var cardSsrRate = 3
+        private set
+    var cardSrRate = 15
+        private set
+
     /** Text language of the arcade game ("zh" or "en"); picked in the parent settings. */
     var gameLang = "zh"
         private set
@@ -111,6 +117,8 @@ object Study {
         day = p.getString("day", null) ?: ""
         pointsPerMinute = p.getInt("rate", 10).let { if (it in 1..1000) it else 10 }
         gameLang = if (p.getString("game_lang", "zh") == "en") "en" else "zh"
+        cardSsrRate = p.getInt("card_ssr", 3).let { if (it in 0..40) it else 3 }
+        cardSrRate = p.getInt("card_sr", 15).let { if (it in 0..90) it else 15 }
         voiceEnglish = p.getBoolean("voice_en", true)
         sfxOn = p.getBoolean("sfx_on", true)
         for (kid in kids) {
@@ -154,6 +162,8 @@ object Study {
             .putInt("session_boot", bootCount())
             .putInt("rate", pointsPerMinute)
             .putString("game_lang", gameLang)
+            .putInt("card_ssr", cardSsrRate)
+            .putInt("card_sr", cardSrRate)
             .putBoolean("voice_en", voiceEnglish)
             .putBoolean("sfx_on", sfxOn)
             .putBoolean("points_migrated", true)
@@ -351,6 +361,14 @@ object Study {
     fun setGameLang(lang: String) {
         if (!::app.isInitialized) return
         gameLang = if (lang == "en") "en" else "zh"
+        save()
+    }
+
+    /** Card Legend gacha rates (SSR %, SR %; R is 100 - SSR - SR). */
+    fun setCardRates(ssr: Int, sr: Int) {
+        if (!::app.isInitialized) return
+        cardSsrRate = ssr.coerceIn(0, 40)
+        cardSrRate = sr.coerceIn(0, 90)
         save()
     }
 

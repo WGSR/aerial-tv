@@ -11,7 +11,7 @@ object Games {
         Game("monopoly", "大富翁", setOf("math", "chinese", "english", "science", "morality")),
         Game("tower", "塔防答题", setOf("math", "chinese", "english", "science", "morality")),
         Game("match", "消消乐配对", setOf("math", "chinese", "english", "science", "morality")),
-        Game("cards", "抽卡集卡", setOf("science", "math")),
+        Game("cards", "卡牌传说", setOf("math", "chinese", "english", "science", "morality")),
         Game("pet", "宠物养成", setOf("science", "morality")),
     )
 

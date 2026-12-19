@@ -115,11 +115,18 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
     val langChanged = stringResource(R.string.study_set_game_lang_note)
     val voiceNote = stringResource(R.string.study_set_voice_note)
     val sfxNote = stringResource(R.string.study_set_sfx_note)
+    val cardPresets = listOf(
+        Triple(3, 15, stringResource(R.string.study_card_preset_std)),
+        Triple(5, 20, stringResource(R.string.study_card_preset_friendly)),
+        Triple(1, 8, stringResource(R.string.study_card_preset_rare)),
+    )
     // Arcade options live in Study too; mirrors redraw the chips when a parent taps one.
     var gameLang by remember { mutableStateOf(Study.gameLang) }
     var voiceEn by remember { mutableStateOf(Study.voiceEnglish) }
     var sfxOn by remember { mutableStateOf(Study.sfxOn) }
     var rate by remember { mutableStateOf(Study.pointsPerMinute) }
+    var cardSsr by remember { mutableStateOf(Study.cardSsrRate) }
+    var cardSr by remember { mutableStateOf(Study.cardSrRate) }
     val context = androidx.compose.ui.platform.LocalContext.current
     var kids by remember { mutableStateOf(Study.kids) }
     var admin by remember { mutableStateOf(UninstallGuard.isActive(context)) }
@@ -232,6 +239,19 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
                             rate = Study.pointsPerMinute
                             tick++
                             note = context.getString(R.string.study_set_rate_note, rate)
+                        }
+                    }
+                }
+            }
+            // Card Legend gacha rates: SSR / SR percentages; R takes the rest. Parent-only.
+            SetupRow(R.string.study_set_card_rate, stringResource(R.string.study_set_card_rate_hint), { note = it }) {
+                for (preset in cardPresets) {
+                    SmallChip(preset.third, cardSsr == preset.first && cardSr == preset.second) {
+                        if (cardSsr != preset.first || cardSr != preset.second) {
+                            Study.setCardRates(preset.first, preset.second)
+                            cardSsr = Study.cardSsrRate
+                            cardSr = Study.cardSrRate
+                            note = context.getString(R.string.study_set_card_rate_note, cardSsr, cardSr, 100 - cardSsr - cardSr)
                         }
                     }
                 }
