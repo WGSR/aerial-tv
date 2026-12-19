@@ -74,6 +74,7 @@ class PhoneServer private constructor(private val context: Context, private val 
             ) return json(state().put("saved", false).put("kidsLocked", true))
             when {
                 path == "/" -> newFixedLengthResponse(Response.Status.OK, "text/html; charset=utf-8", page())
+                path == "/setup" -> newFixedLengthResponse(Response.Status.OK, "text/html; charset=utf-8", setupPage())
                 session.method == Method.POST && path == "/api/kids/unlock" -> {
                     val ok = pinOk(form(session)["pin"])
                     json(state().put("saved", ok).put("pinRight", ok))
@@ -243,6 +244,94 @@ class PhoneServer private constructor(private val context: Context, private val 
             Log.w(TAG, "request failed", it)
             text(Response.Status.INTERNAL_ERROR, "error")
         }
+    }
+
+    /**
+     * A small self-contained page served by the TV itself for the "Set as home" QR code. The
+     * upstream QR opened aerial.qust.me, which is unreachable on many home networks; this page
+     * needs no internet at all and carries this TV's address and package name already filled in.
+     */
+    private fun setupPage(): String {
+        val pkg = context.packageName
+        val ip = lanAddress(context) ?: "电视IP"
+        val connect = "adb connect " + ip + ":5555"
+        val cmds = connect + "\n" +
+            "adb shell pm grant " + pkg + " android.permission.WRITE_SECURE_SETTINGS\n" +
+            "adb shell appops set " + pkg + " GET_USAGE_STATS allow\n" +
+            "adb shell appops set " + pkg + " SYSTEM_ALERT_WINDOW allow\n" +
+            "adb shell cmd package set-home-activity --user 0 " + pkg + "/.MainActivity"
+        val verify = "adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME -c android.intent.category.DEFAULT\n" +
+            "adb shell input keyevent KEYCODE_HOME"
+        val prompt = "请帮我把电视上已安装的 Aerial Study（包名 " + pkg + "）设为开机进入的桌面，并保持 ADB 常开。\n" +
+            "电视 IP：" + ip + "\n" +
+            "请在我的电脑上亲自运行下面的 ADB 命令，不要只把步骤告诉我：\n" + cmds + "\n" +
+            "最后运行下面的验收命令，把原始输出贴给我：\n" + verify + "\n" +
+            "需要我在电视上操作时提醒我。"
+        return """
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让 Aerial Study 接管主屏幕</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 40px;background:#101018;color:#f5f5fa;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:680px;margin:0 auto}
+h1{font-size:22px;margin:0 0 8px}
+h2{font-size:17px;margin:26px 0 8px;color:#ffd27a}
+p{margin:8px 0;color:#c9c9d6}
+.note{background:#1c2530;border-left:3px solid #5dd6ff;padding:10px 12px;border-radius:8px;color:#d9ecf5;font-size:14px}
+pre{background:#1b1b26;border:1px solid #2e2e40;border-radius:10px;padding:12px;overflow:auto;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;color:#e8e8f2}
+button{margin-top:8px;background:#ff9f43;color:#1a1200;border:0;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:600}
+button:active{opacity:.75}
+ol{padding-left:22px;color:#c9c9d6}
+li{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>让 Aerial Study 接管主屏幕</h1>
+<p>本页面由电视直接提供，不需要外网。手机和电视连同一个 Wi-Fi 即可。</p>
+<div class="note">只装了 APK 时，按主页键、开机和待机后可能还是原来的桌面。下面任选一种方式把剩下的设置做完。</div>
+
+<h2>一、直接在电视上操作</h2>
+<ol>
+<li>在电视上进入 控制中心 → 设为主屏幕。</li>
+<li>打开「打开桌面守护」（无障碍），确认「选择默认桌面」已选中 Aerial Study。</li>
+<li>设置「待机后自动回来」，给通知使用权。</li>
+</ol>
+
+<h2>二、在电脑上用 ADB（推荐）</h2>
+<p>电脑和电视连同一个网络，电视已开启 USB/网络调试（端口 5555）。在 macOS / Linux 终端或 Windows PowerShell 中运行：</p>
+<pre id="cmds">"""+cmds+"""</pre>
+<button onclick="copy('cmds',this)">复制命令</button>
+
+<h2>三、交给 AI Agent（最省事）</h2>
+<p>复制下面这段，发给能在电脑上运行命令的 Agent：</p>
+<pre id="prompt">"""+prompt+"""</pre>
+<button onclick="copy('prompt',this)">复制提示词</button>
+
+<h2>四、验收</h2>
+<pre id="verify">"""+verify+"""</pre>
+<script>
+function copy(id, btn){
+  var t = document.getElementById(id).textContent;
+  var done = function(){ var o = btn.textContent; btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = o; }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done, function(){ fallback(t, done); });
+  } else { fallback(t, done); }
+}
+function fallback(t, done){
+  var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select();
+  try { document.execCommand('copy'); done(); } catch(e){}
+  document.body.removeChild(a);
+}
+</script>
+</main>
+</body>
+</html>
+""".trimIndent()
     }
 
     private fun page(): String = context.assets.open("web/index.html").bufferedReader().use { it.readText() }
