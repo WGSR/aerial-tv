@@ -2,6 +2,7 @@ package app.orchard.tv.study
 
 import android.content.Context
 import android.net.Uri
+import app.orchard.tv.R
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
