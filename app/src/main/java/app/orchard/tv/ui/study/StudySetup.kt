@@ -185,7 +185,7 @@ private fun SmallChip(label: String, on: Boolean, focusRequester: FocusRequester
 }
 
 @Composable
-private fun WideButton(label: String, glyph: Glyph?, onClick: () -> Unit) {
+private fun WideButton(label: String, glyph: Glyph, onClick: () -> Unit) {
     Pressable(onClick = onClick, focusedScale = 1.04f) { state ->
         val bg by animateColorAsState(if (state.focused) Palette.Focus else Palette.FillStrong, tween(140, easing = Motion.EaseOut), label = "study-button")
         val fg = if (state.focused) Palette.OnFocus else Palette.Label
