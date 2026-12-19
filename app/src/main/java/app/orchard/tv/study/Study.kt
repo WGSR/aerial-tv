@@ -120,6 +120,36 @@ object Study {
         save()
     }
 
+    /**
+     * Spends watching minutes from whichever child has minutes left (the one with more first).
+     * The pool is shared at the gate, so watching takes from it the same way. Returns the minutes
+     * actually spent.
+     */
+    fun spendAny(minutes: Int): Int {
+        rollDay()
+        if (minutes <= 0) return 0
+        var room = minutes
+        for (kid in kids.sortedByDescending { left[it.id] ?: 0 }) {
+            if (room <= 0) break
+            val have = left[kid.id] ?: 0
+            val take = minOf(have, room)
+            if (take > 0) {
+                left[kid.id] = have - take
+                room -= take
+            }
+        }
+        val spent = minutes - room
+        if (spent > 0) save()
+        return spent
+    }
+
+    /** Whether [pkg] is covered by the gate at all (before asking whether minutes are left). */
+    fun isGated(context: Context, pkg: String): Boolean {
+        init(context)
+        if (pkg == context.packageName) return false
+        return gated(pkg)
+    }
+
     private fun gated(pkg: String): Boolean = if (gateAll) true else pkg in listed
 
     /**
