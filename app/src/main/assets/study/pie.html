@@ -89,24 +89,48 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
 
 /* ===== falling pies ===== */
 .playfield{position:absolute;left:0;top:336px;width:1920px;height:744px;z-index:10;overflow:visible;pointer-events:none}
+.playfield.front{z-index:35}
 #pies{position:absolute;inset:0}
 /* staging hint: shown while the pies wait at the top for the player to press OK */
 .drop-hint{position:absolute;left:50%;top:286px;transform:translate(-50%,8px);z-index:24;display:flex;align-items:center;gap:10px;padding:9px 24px;border-radius:999px;background:linear-gradient(180deg,rgba(42,26,114,.95),rgba(21,12,59,.95));border:2px solid rgba(255,209,102,.92);color:#FFF4D0;font-size:22px;font-weight:900;letter-spacing:1px;box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 22px rgba(255,180,50,.32);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
 .drop-hint b{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 11px;border-radius:10px;background:linear-gradient(145deg,#FFD25C,#FF8A1F);color:#3B1600;font-family:'Pixel','Noto Sans CJK SC',sans-serif;font-size:17px;box-shadow:0 3px 0 #8E3E00}
 .drop-hint.show{opacity:1;transform:translate(-50%,0);animation:dropHintPulse 1.05s ease-in-out infinite alternate}
 @keyframes dropHintPulse{0%{box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 16px rgba(255,180,50,.25)}100%{box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 32px rgba(255,200,90,.62)}}
-.pie{--rot:0deg;position:absolute;left:0;top:0;width:232px;height:232px;will-change:transform;filter:drop-shadow(0 20px 22px rgba(0,0,0,.42))}
-.pie .art{width:100%;height:100%;display:block;transform:rotate(var(--rot));transform-origin:50% 50%}
-.pie .word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:46px;font-weight:900;letter-spacing:.5px;color:#4A1E00;line-height:1.06;white-space:normal;text-align:center;max-width:90%;word-break:normal;overflow-wrap:break-word;isolation:isolate;text-shadow:0 2px 0 rgba(255,244,214,.55);
- padding:5px 8px;border-radius:24px;
- background:radial-gradient(ellipse at 50% 45%,rgba(255,249,226,.98) 0%,rgba(255,242,202,.94) 52%,rgba(255,234,178,.62) 78%,rgba(255,234,178,0) 100%)}
-.pie.caught{transition:transform .26s cubic-bezier(.45,0,.8,.5),opacity .26s ease-in;opacity:0;z-index:25}
-.pie.poof{transition:transform .2s ease-in,opacity .2s ease-in;opacity:0;z-index:5}
-.pie .steam{position:absolute;left:50%;top:-28px;transform:translateX(-50%);display:flex;gap:18px;opacity:.7;pointer-events:none}
-.pie .steam i{width:16px;height:30px;border-left:3px solid rgba(255,246,226,.72);border-radius:50%;filter:blur(.8px);display:block}
-.pie .steam i:nth-child(1){transform:rotate(12deg) translateY(6px);height:24px}
-.pie .steam i:nth-child(2){height:36px;transform:rotate(-8deg)}
-.pie .steam i:nth-child(3){height:26px;transform:rotate(10deg) translateY(8px)}
+/* ===== blind box row (burger-box blind boxes) ===== */
+.blind-box{--rot:0deg;position:absolute;left:0;top:0;width:250px;height:226px;will-change:transform;filter:drop-shadow(0 16px 18px rgba(0,0,0,.42));z-index:16}
+.blind-box .boxsvg{width:100%;height:100%;display:block;transform:rotate(var(--rot));transform-origin:50% 55%}
+.blind-box .word{position:absolute;left:50%;top:70.3%;transform:translate(-50%,-50%);width:150px;max-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:46px;font-weight:900;letter-spacing:.3px;color:#552208;line-height:1.04;white-space:normal;word-break:break-word;overflow-wrap:anywhere;pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.blind-box .float-idx{position:absolute;left:16px;top:10px;width:30px;height:30px;border-radius:50%;background:#3D1406;color:#FFE08A;font:900 17px/30px monospace;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.3);opacity:.92}
+.blind-box.poof{transition:transform .18s ease-in,opacity .18s ease-in;opacity:0;z-index:5}
+.blind-box.vanish{transition:transform .18s ease-in,opacity .18s ease-in;opacity:0;transform-origin:50% 50%}
+
+/* ===== open box + random food drop effects ===== */
+.box-fx{position:absolute;inset:0;pointer-events:none;z-index:50}
+.box-fx .open-box-fx{position:absolute;top:16px;width:300px;height:291px;transform:translateX(-50%);filter:drop-shadow(0 18px 24px rgba(0,0,0,.48));animation:boxPop .26s cubic-bezier(.3,1.55,.6,1) both}
+.box-fx .open-box-fx .boxsvg{width:100%;height:100%;display:block;position:relative;z-index:2}
+.box-fx .open-box-fx .rays{position:absolute;left:50%;top:48%;width:430px;height:430px;transform:translate(-50%,-58%);border-radius:50%;z-index:0;pointer-events:none}
+.box-fx .open-box-fx .rays.good{background:radial-gradient(circle,rgba(255,224,128,.62),rgba(255,190,80,.22) 42%,transparent 70%);animation:raysPulse .6s ease-out both}
+.box-fx .open-box-fx .rays.bad{background:radial-gradient(circle,rgba(150,255,120,.46),rgba(130,100,255,.18) 45%,transparent 72%);animation:raysPulse .6s ease-out both}
+@keyframes boxPop{0%{opacity:0;transform:translateX(-50%) translateY(26px) scale(.62)}65%{opacity:1;transform:translateX(-50%) translateY(-6px) scale(1.06)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes raysPulse{0%{opacity:0;transform:translate(-50%,-58%) scale(.5)}70%{opacity:1;transform:translate(-50%,-58%) scale(1.08)}100%{opacity:.9;transform:translate(-50%,-58%) scale(1)}}
+.box-fx .open-tag{position:absolute;left:calc(100% + 12px);top:102px;padding:7px 17px;border-radius:999px;font-size:20px;font-weight:900;letter-spacing:1px;white-space:nowrap;z-index:4;box-shadow:0 6px 14px rgba(0,0,0,.4);transform:rotate(2deg)}
+.box-fx .open-tag.left{left:auto;right:calc(100% + 12px);transform:rotate(-2deg)}
+.box-fx .open-tag.good{background:linear-gradient(180deg,#FFF6CF,#FFC84D);color:#6A2400;border:2.5px solid #FFFBE4}
+.box-fx .open-tag.good b{color:#C42A12;font-size:23px;margin-left:5px}
+.box-fx .open-tag.bad{background:linear-gradient(180deg,#245C39,#143A26);color:#DFFFD0;border:2.5px solid #9CFF8A}
+.box-fx .open-tag.bad b{color:#FFE066;font-size:23px;margin-left:5px}
+.box-fx .drop-food{position:absolute;top:300px;width:160px;height:160px;z-index:6;will-change:transform,opacity;filter:drop-shadow(0 16px 16px rgba(0,0,0,.42));transform:rotate(var(--rot))}
+.box-fx .drop-food svg{width:100%;height:100%;display:block}
+.box-fx .drop-food .speed{position:absolute;left:50%;top:-52px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;opacity:.85}
+.box-fx .drop-food .speed i{display:block;width:6px;height:22px;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.8))}
+.box-fx .drop-food.bad .speed i{background:linear-gradient(180deg,rgba(180,255,150,0),rgba(180,255,150,.85))}
+.box-fx .drop-food .speed i:nth-child(2){opacity:.55;transform:scaleX(.8)}
+.box-fx .drop-food .speed i:nth-child(3){opacity:.35;transform:scaleX(.6)}
+.box-fx .drop-food.falling{transition:transform .36s cubic-bezier(.42,0,.88,.56);transform:translate3d(0,var(--fallY,226px),0) rotate(var(--rot2,8deg))}
+.box-fx .drop-food.spawn svg{animation:foodSpawn .12s ease-out both}
+@keyframes foodSpawn{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+.box-fx .drop-food.eaten{transition:transform .13s ease-in,opacity .13s ease-in;opacity:0;transform:translate3d(0,calc(var(--fallY,226px) + 12px),0) rotate(var(--rot2,8deg)) scale(.25)}
+
 .floater{position:absolute;z-index:36;font-family:monospace;font-weight:900;font-size:40px;color:#FFE066;text-shadow:0 3px 0 #7A2E00,0 0 18px rgba(255,190,60,.8);pointer-events:none;white-space:nowrap;animation:floatUp .95s ease-out forwards;transform:translate(-50%,-50%)}
 .floater.bad{color:#FF8FA8;text-shadow:0 3px 0 #5A0E22,0 0 18px rgba(255,90,120,.8)}
 .floater small{display:block;text-align:center;font-family:"Noto Sans CJK SC",sans-serif;font-size:18px;color:#FFF3C4;letter-spacing:1px;margin-top:2px}
@@ -128,6 +152,56 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
 .catcher .side-arrow.l{left:-64px}
 .catcher .side-arrow.r{right:-64px}
 .catcher .side-arrow:active{transform:scale(.92)}
+/* ===== kitten moods: happy chewing / sick puking ===== */
+.catcher .cat-happy-layer,.catcher .cat-sick-layer{display:none}
+.catcher .mood-fx{position:absolute;inset:0;display:none;pointer-events:none;z-index:4}
+.catcher.happy .cat-open-mouth{display:none}
+.catcher.happy .cat-happy-layer{display:block}
+.catcher.happy .happy-fx{display:block}
+.catcher.sick .cat-eyes{opacity:0}
+.catcher.sick .cat-sick-layer{display:block}
+.catcher.sick .sick-fx{display:block}
+.catcher.happy{filter:drop-shadow(0 16px 16px rgba(0,0,0,.4)) drop-shadow(0 0 34px rgba(255,200,90,.5))}
+.catcher.happy svg.cat{animation:catHappyBounce .76s cubic-bezier(.34,1.45,.64,1) both}
+@keyframes catHappyBounce{0%{transform:scale(1,1) translateY(0)}22%{transform:scale(1.08,.9) translateY(5px)}45%{transform:scale(.95,1.07) translateY(-10px)}65%{transform:scale(1.04,.95) translateY(2px)}82%{transform:scale(.98,1.03) translateY(-4px)}100%{transform:scale(1,1) translateY(0)}}
+.catcher.sick{filter:drop-shadow(0 16px 16px rgba(0,0,0,.4)) drop-shadow(0 0 30px rgba(130,255,130,.32))}
+.catcher.sick svg.cat{animation:catSickShake .44s ease-in-out 2 both}
+@keyframes catSickShake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-8px) rotate(-1.6deg)}40%{transform:translateX(7px) rotate(1.4deg)}60%{transform:translateX(-5px) rotate(-1deg)}80%{transform:translateX(4px) rotate(.8deg)}}
+.catcher.sick .puke{transform-origin:160px 260px;animation:pukeSpray .5s cubic-bezier(.25,1.4,.5,1) both}
+@keyframes pukeSpray{0%{transform:scale(.12) rotate(10deg);opacity:0}55%{opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.catcher.happy .say{background:linear-gradient(180deg,#FFFDF4,#FFE9B0)}
+.catcher.sick .say{background:linear-gradient(180deg,#E9FFE2,#B9F0A8);border-color:#2F7A3B;color:#1C5128}
+.catcher.sick .say:after{background:#B9F0A8;border-color:#2F7A3B}
+.happy-fx .heart,.happy-fx .star,.happy-fx .chew,.happy-fx .spark{position:absolute;animation:fxPop .55s cubic-bezier(.34,1.56,.64,1) both;--r:0deg}
+@keyframes fxPop{0%{opacity:0;transform:rotate(var(--r,0deg)) translateY(16px) scale(.3)}70%{opacity:1;transform:rotate(var(--r,0deg)) translateY(-5px) scale(1.12)}100%{opacity:1;transform:rotate(var(--r,0deg)) translateY(0) scale(1)}}
+.happy-fx .heart{filter:drop-shadow(0 5px 9px rgba(0,0,0,.3))}
+.happy-fx .h1{left:-45px;top:26px;width:72px;height:72px;--r:-16deg}
+.happy-fx .h2{left:452px;top:46px;width:52px;height:52px;--r:14deg;animation-delay:.1s}
+.happy-fx .h3{left:35px;top:-42px;width:44px;height:44px;--r:10deg;animation-delay:.18s}
+.happy-fx .star{filter:drop-shadow(0 0 12px rgba(255,230,120,.7))}
+.happy-fx .s1{left:405px;top:-56px;width:56px;height:56px;--r:12deg;animation-delay:.06s}
+.happy-fx .s2{left:-3px;top:128px;width:40px;height:40px;--r:-10deg;animation-delay:.16s}
+.happy-fx .s3{left:452px;top:154px;width:36px;height:36px;--r:18deg;animation-delay:.24s}
+.happy-fx .chew{font-size:28px;font-weight:900;color:#FFD25C;text-shadow:0 3px 0 #7A2E00,0 0 16px rgba(255,190,60,.6)}
+.happy-fx .c1{left:343px;top:114px;--r:-12deg}
+.happy-fx .c2{left:390px;top:144px;--r:8deg;font-size:24px;color:#FFE9A8;animation-delay:.2s}
+.happy-fx .c3{left:420px;top:104px;--r:15deg;font-size:20px;color:#FFF2C8;animation-delay:.32s}
+.happy-fx .spark{font-size:30px;color:#FFF2A8;text-shadow:0 0 14px rgba(255,230,120,.9);animation-delay:.14s}
+.happy-fx .sp1{left:-73px;top:-24px;--r:0deg}
+.happy-fx .sp2{left:486px;top:-14px;--r:18deg}
+.happy-fx .sp3{left:285px;top:-24px;font-size:22px;--r:-12deg}
+.sick-fx .shake-line{position:absolute;filter:drop-shadow(0 0 10px rgba(140,255,110,.4));animation:shakeLine .32s ease-in-out infinite alternate}
+@keyframes shakeLine{0%{opacity:.45;transform:translateX(-4px)}100%{opacity:1;transform:translateX(4px)}}
+.sick-fx .sl1{left:-225px;top:92px;width:90px;height:180px}
+.sick-fx .sl2{left:438px;top:122px;width:64px;height:130px;transform:rotate(180deg)}
+.sick-fx .comic-vomit{position:absolute;left:var(--comic-left,-201px);top:54px;font-size:46px;font-weight:900;color:#C8FF7A;letter-spacing:4px;white-space:nowrap;transform:rotate(-12deg);text-shadow:0 5px 0 #174D24,0 0 22px rgba(140,255,110,.6);-webkit-text-stroke:2px #1A5E2A;animation:vomitPop .45s cubic-bezier(.25,1.5,.5,1) both}
+@keyframes vomitPop{0%{opacity:0;transform:rotate(-12deg) scale(.4)}65%{opacity:1;transform:rotate(-12deg) scale(1.12)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
+.sick-fx .stink{position:absolute;font-size:64px;font-weight:900;color:#A9FF8A;opacity:.8;transform:rotate(90deg);animation:stinkFloat .5s ease-in-out infinite alternate}
+.sick-fx .st1{left:446px;top:-14px}
+.sick-fx .st2{left:472px;top:58px;font-size:44px;color:#FFE066;animation-delay:.2s}
+@keyframes stinkFloat{0%{opacity:.35;transform:rotate(90deg) translateY(5px)}100%{opacity:.9;transform:rotate(90deg) translateY(-5px)}}
+.sick-fx .sweat{position:absolute;width:44px;height:58px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));animation:fxPop .4s ease-out both}
+.sick-fx .sw1{left:-79px;top:76px}
 
 /* footer */
 .foot{position:absolute;left:70px;right:70px;bottom:20px;height:46px;display:flex;align-items:center;justify-content:space-between;z-index:40}
@@ -325,6 +399,237 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
    </g>
  </symbol>
 </svg>
+<svg width="0" height="0" style="position:absolute;left:-9999px" aria-hidden="true"><defs>
+<symbol id="boxArt" viewBox="0 0 260 232">
+  <defs>
+    <linearGradient id="bxLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A45"/><stop offset=".55" stop-color="#F25A2C"/><stop offset="1" stop-color="#C9331B"/></linearGradient>
+    <linearGradient id="bxBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE28A"/><stop offset=".55" stop-color="#FFC64F"/><stop offset="1" stop-color="#EE9A22"/></linearGradient>
+    <pattern id="bxChk" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#FFF6E0"/><rect width="12" height="12" fill="#E94A2C"/><rect x="12" y="12" width="12" height="12" fill="#E94A2C"/></pattern>
+  </defs>
+  <ellipse cx="130" cy="220" rx="104" ry="13" fill="rgba(0,0,0,.36)"/>
+  <!-- lid -->
+  <path d="M22 112 C22 62 48 24 86 18 L174 18 C212 24 238 62 238 112 L238 122 L22 122 Z" fill="url(#bxLid)" stroke="#7C2A12" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M39 100 C42 64 63 35 91 29 L169 29 C197 35 218 64 221 100" fill="none" stroke="#FFC38A" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <!-- sesame / sparkle dots on lid -->
+  <circle cx="78" cy="62" r="3.2" fill="#FFE7C2" opacity=".8"/><circle cx="182" cy="56" r="3" fill="#FFE7C2" opacity=".7"/><circle cx="198" cy="82" r="2.4" fill="#FFE7C2" opacity=".6"/>
+  <path d="M62 84 l7 -5 l7 5 M182 84 l7 -5 l7 5" stroke="#FFD7A8" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/>
+  <!-- checkered paper band -->
+  <rect x="27" y="98" width="206" height="24" rx="4" fill="url(#bxChk)" stroke="#7C2A12" stroke-width="4"/>
+  <!-- front tray -->
+  <path d="M20 116 L240 116 L227 194 C225 204 216 210 205 210 L55 210 C44 210 35 204 33 194 Z" fill="url(#bxBody)" stroke="#7C3A10" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M38 126 L42 192" stroke="#FFF3C4" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <path d="M222 126 L218 192" stroke="#C77410" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+  <!-- label plate for the option word -->
+  <rect x="48" y="130" width="164" height="66" rx="18" fill="#FFF9E8" stroke="#B94A22" stroke-width="4"/>
+  <rect x="55" y="137" width="150" height="52" rx="13" fill="none" stroke="#F0A34A" stroke-width="2" stroke-dasharray="7 6"/>
+  <!-- blind box seal -->
+  <g transform="translate(206 40) rotate(10)">
+    <circle cx="0" cy="0" r="25" fill="#FFE066" stroke="#A94700" stroke-width="4.5"/>
+    <circle cx="0" cy="0" r="18" fill="none" stroke="#FFF7CC" stroke-width="2.6" stroke-dasharray="5 5"/>
+    <text x="0" y="11" text-anchor="middle" font-size="34" font-weight="900" font-family="Arial Black, sans-serif" fill="#B73810">?</text>
+  </g>
+  <g transform="translate(213 76) rotate(-8)">
+    <rect x="-30" y="-11" width="60" height="22" rx="11" fill="#FFF3D0" stroke="#A94700" stroke-width="3"/>
+    <text x="0" y="6" text-anchor="middle" font-size="13" font-weight="900" fill="#B73810" letter-spacing="1">盲盒</text>
+  </g>
+  <!-- little burger stamp on lid left -->
+  <g transform="translate(70 43) rotate(-6)">
+    <path d="M-21 0 C-21 -14 -10 -21 0 -21 C10 -21 21 -14 21 0 Z" fill="#FFD36B" stroke="#7C2A12" stroke-width="3.5"/>
+    <rect x="-23" y="0" width="46" height="7" rx="3.5" fill="#7ED957" stroke="#2F7C2A" stroke-width="2.5"/>
+    <rect x="-21" y="7" width="42" height="9" rx="4.5" fill="#8C4A16" stroke="#552508" stroke-width="2.5"/>
+    <path d="M-20 16 L20 16 C20 24 12 28 0 28 C-12 28 -20 24 -20 16 Z" fill="#FFD36B" stroke="#7C2A12" stroke-width="3.5"/>
+  </g>
+</symbol>
+<symbol id="boxOpenArt" viewBox="0 0 260 252">
+  <defs>
+    <linearGradient id="bxoLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#D23B1E"/></linearGradient>
+    <linearGradient id="bxoBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE28A"/><stop offset="1" stop-color="#EE9A22"/></linearGradient>
+    <pattern id="bxoChk" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#FFF6E0"/><rect width="12" height="12" fill="#E94A2C"/><rect x="12" y="12" width="12" height="12" fill="#E94A2C"/></pattern>
+  </defs>
+  <ellipse cx="130" cy="236" rx="104" ry="12" fill="rgba(0,0,0,.34)"/>
+  <!-- opened lid standing behind -->
+  <path d="M24 128 C22 76 44 34 82 18 L178 18 C216 34 238 76 236 128 Z" fill="url(#bxoLid)" stroke="#7C2A12" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M45 118 C48 82 64 52 92 38 L168 38 C196 52 212 82 215 118 Z" fill="#5B1620" stroke="#7C2A12" stroke-width="4"/>
+  <path d="M45 118 C48 82 64 52 92 38 L168 38 C196 52 212 82 215 118" fill="none" stroke="#FFD36B" stroke-width="3.5" stroke-dasharray="8 7" opacity=".85"/>
+  <text x="130" y="98" text-anchor="middle" font-size="66" font-weight="900" font-family="Arial Black, sans-serif" fill="#FFD25C" opacity=".65">?</text>
+  <!-- tray -->
+  <path d="M20 128 L240 128 L228 210 C226 222 216 228 204 228 L56 228 C44 228 34 222 32 210 Z" fill="url(#bxoBody)" stroke="#7C3A10" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- dark opening -->
+  <ellipse cx="130" cy="142" rx="94" ry="18" fill="#3C0C18" stroke="#7C3A10" stroke-width="4"/>
+  <ellipse cx="130" cy="142" rx="80" ry="12" fill="#1F050B" opacity=".8"/>
+  <rect x="34" y="112" width="192" height="18" rx="4" fill="url(#bxoChk)" stroke="#7C2A12" stroke-width="4"/>
+  <path d="M38 146 L44 208" stroke="#FFF3C4" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <path d="M222 146 L216 208" stroke="#C77410" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+</symbol>
+
+ <symbol id="foodApple" viewBox="0 0 200 200">
+  <defs><radialGradient id="apFill" cx="42%" cy="34%" r="72%"><stop offset="0" stop-color="#FFB347"/><stop offset=".7" stop-color="#E06A1C"/><stop offset="1" stop-color="#B7440E"/></radialGradient>
+  <pattern id="apLat" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="none"/><path d="M0 14 H28 M14 0 V28" stroke="#FFD776" stroke-width="10"/><path d="M0 14 H28 M14 0 V28" stroke="#A64A0E" stroke-width="2" opacity=".35"/></pattern></defs>
+  <ellipse cx="100" cy="180" rx="66" ry="11" fill="rgba(0,0,0,.3)"/>
+  <circle cx="100" cy="102" r="80" fill="#B85913" stroke="#74340B" stroke-width="6"/>
+  <circle cx="100" cy="96" r="76" fill="#F4B23D" stroke="#8A4512" stroke-width="6"/>
+  <circle cx="100" cy="96" r="72" fill="none" stroke="#FFE09A" stroke-width="12" stroke-dasharray="1 17" stroke-linecap="round"/>
+  <circle cx="100" cy="96" r="60" fill="url(#apFill)" stroke="#8A3A0B" stroke-width="4"/>
+  <circle cx="100" cy="96" r="58" fill="url(#apLat)" opacity=".92"/>
+  <circle cx="100" cy="96" r="60" fill="none" stroke="#8A3A0B" stroke-width="4"/>
+  <path d="M100 160 C62 142 40 108 44 78" fill="none" stroke="#FFE9B0" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+  <path d="M128 36 C142 16 162 14 170 18 C166 34 150 46 128 44 Z" fill="#62C94D" stroke="#2F7C2A" stroke-width="4"/><path d="M129 42 L160 24" stroke="#2F7C2A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M132 120 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0" fill="none"/>
+  <ellipse cx="138" cy="126" rx="16" ry="7" fill="#FFD6A0" opacity=".75" transform="rotate(-14 138 126)"/>
+ </symbol>
+ <symbol id="foodStrawberry" viewBox="0 0 200 200">
+  <defs><radialGradient id="sbCream" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".75" stop-color="#FFE8C8"/><stop offset="1" stop-color="#F5BE8C"/></radialGradient>
+  <radialGradient id="sbBerry" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#FF6B7F"/><stop offset=".65" stop-color="#E8294B"/><stop offset="1" stop-color="#A91232"/></radialGradient></defs>
+  <ellipse cx="100" cy="180" rx="66" ry="11" fill="rgba(0,0,0,.3)"/>
+  <circle cx="100" cy="102" r="80" fill="#D58A3D" stroke="#74340B" stroke-width="6"/>
+  <circle cx="100" cy="96" r="76" fill="#F6BD62" stroke="#8A4512" stroke-width="6"/>
+  <circle cx="100" cy="96" r="72" fill="none" stroke="#FFE7B4" stroke-width="12" stroke-dasharray="1 17" stroke-linecap="round"/>
+  <circle cx="100" cy="96" r="62" fill="url(#sbCream)" stroke="#B76A2C" stroke-width="4"/>
+  <!-- cream rosettes -->
+  <path d="M48 110 C58 86 78 82 98 94 C118 82 138 86 152 108 C136 128 116 124 100 112 C84 126 62 130 48 110 Z" fill="#FFFDF7" stroke="#DDA66D" stroke-width="3.5" opacity=".95"/>
+  <path d="M60 124 Q100 144 140 122" fill="none" stroke="#E8B27A" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  <!-- strawberries -->
+  <g>
+   <path d="M100 74 C124 56 146 68 144 92 C142 116 118 136 100 146 C82 136 58 116 56 92 C54 68 76 56 100 74 Z" fill="url(#sbBerry)" stroke="#8E0E2B" stroke-width="4"/>
+   <path d="M100 74 L84 60 L96 64 L100 48 L108 64 L122 58 L112 76 Z" fill="#5ED05A" stroke="#257D2A" stroke-width="3.5" stroke-linejoin="round"/>
+   <g fill="#FFE9A8"><ellipse cx="80" cy="94" rx="2.6" ry="4"/><ellipse cx="102" cy="104" rx="2.6" ry="4"/><ellipse cx="122" cy="92" rx="2.6" ry="4"/><ellipse cx="90" cy="116" rx="2.6" ry="4"/><ellipse cx="112" cy="122" rx="2.6" ry="4"/></g>
+   <ellipse cx="84" cy="82" rx="7" ry="4" fill="#fff" opacity=".55" transform="rotate(-24 84 82)"/>
+  </g>
+  <circle cx="60" cy="100" r="13" fill="url(#sbBerry)" stroke="#8E0E2B" stroke-width="3"/><circle cx="60" cy="86" r="5" fill="#5ED05A"/>
+  <circle cx="142" cy="100" r="13" fill="url(#sbBerry)" stroke="#8E0E2B" stroke-width="3"/><circle cx="142" cy="86" r="5" fill="#5ED05A"/>
+  <path d="M54 150 C64 138 76 132 88 134" fill="none" stroke="#FFE9C8" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+ </symbol>
+ <symbol id="foodBlueberry" viewBox="0 0 200 200">
+  <defs><radialGradient id="bbFill" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#8E7BFF"/><stop offset=".55" stop-color="#4C3CD6"/><stop offset="1" stop-color="#241A78"/></radialGradient>
+  <radialGradient id="bbBerry" cx="34%" cy="28%" r="80%"><stop offset="0" stop-color="#9DA7FF"/><stop offset=".55" stop-color="#4A50D8"/><stop offset="1" stop-color="#1C1A66"/></radialGradient></defs>
+  <ellipse cx="100" cy="180" rx="66" ry="11" fill="rgba(0,0,0,.3)"/>
+  <circle cx="100" cy="102" r="80" fill="#B5651A" stroke="#74340B" stroke-width="6"/>
+  <circle cx="100" cy="96" r="76" fill="#F2B44A" stroke="#8A4512" stroke-width="6"/>
+  <circle cx="100" cy="96" r="72" fill="none" stroke="#FFE09A" stroke-width="12" stroke-dasharray="1 17" stroke-linecap="round"/>
+  <circle cx="100" cy="96" r="62" fill="url(#bbFill)" stroke="#2A1C66" stroke-width="4"/>
+  <path d="M54 82 C68 56 98 46 124 52" fill="none" stroke="#C0C8FF" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+  <g stroke="#1C165C" stroke-width="3">
+   <circle cx="80" cy="82" r="15" fill="url(#bbBerry)"/><circle cx="110" cy="74" r="14" fill="url(#bbBerry)"/><circle cx="132" cy="96" r="13" fill="url(#bbBerry)"/>
+   <circle cx="68" cy="112" r="13" fill="url(#bbBerry)"/><circle cx="96" cy="106" r="15" fill="url(#bbBerry)"/><circle cx="122" cy="124" r="13" fill="url(#bbBerry)"/><circle cx="80" cy="138" r="12" fill="url(#bbBerry)"/>
+  </g>
+  <g fill="#C8CEFF" opacity=".7"><circle cx="75" cy="76" r="3.5"/><circle cx="105" cy="68" r="3.3"/><circle cx="128" cy="90" r="3"/><circle cx="64" cy="106" r="3"/><circle cx="92" cy="100" r="3.6"/></g>
+  <path d="M96 66 l6 -4 l6 4 l-3 7 l-6 0 Z" fill="#53C95A" stroke="#277A2D" stroke-width="2.5"/>
+  <g fill="#FFD25C"><circle cx="74" cy="148" r="3"/><circle cx="142" cy="74" r="2.6"/><circle cx="144" cy="136" r="3"/></g>
+ </symbol>
+ <symbol id="foodChocolate" viewBox="0 0 200 200">
+  <defs><radialGradient id="chFill" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#A6633F"/><stop offset=".55" stop-color="#6B321A"/><stop offset="1" stop-color="#35150A"/></radialGradient></defs>
+  <ellipse cx="100" cy="180" rx="66" ry="11" fill="rgba(0,0,0,.3)"/>
+  <circle cx="100" cy="102" r="80" fill="#9C561C" stroke="#5B2A0B" stroke-width="6"/>
+  <circle cx="100" cy="96" r="76" fill="#E3A03B" stroke="#7A3C0D" stroke-width="6"/>
+  <circle cx="100" cy="96" r="72" fill="none" stroke="#FFD89A" stroke-width="12" stroke-dasharray="1 17" stroke-linecap="round"/>
+  <circle cx="100" cy="96" r="62" fill="url(#chFill)" stroke="#3A180B" stroke-width="4"/>
+  <!-- lava rim and gold drizzle -->
+  <path d="M50 86 Q78 62 118 70 Q148 76 154 102" fill="none" stroke="#FFC857" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8"/>
+  <path d="M58 126 Q76 146 104 146 Q134 146 146 122" fill="#4A1E0E" stroke="#2C0E05" stroke-width="3.5"/>
+  <g stroke="#A35A36" stroke-width="3">
+   <rect x="78" y="70" width="30" height="30" rx="6" fill="#5C2714" transform="rotate(-10 93 85)"/>
+   <rect x="106" y="96" width="28" height="28" rx="6" fill="#4A1D0F" transform="rotate(12 120 110)"/>
+   <rect x="66" y="104" width="26" height="26" rx="6" fill="#6A311B" transform="rotate(-14 79 117)"/>
+  </g>
+  <g fill="none" stroke="#FFD48A" stroke-width="3.5" stroke-linecap="round"><path d="M82 78 l12 8 M114 104 l10 7 M72 112 l10 5"/></g>
+  <path d="M130 66 C140 56 152 56 158 62 C152 72 140 76 130 74 Z" fill="#4FA84C" stroke="#255F2A" stroke-width="3"/>
+  <g fill="#FFE2A0"><circle cx="146" cy="132" r="3"/><circle cx="70" cy="78" r="2.6"/><circle cx="132" cy="84" r="2.4"/></g>
+ </symbol>
+ <symbol id="foodPumpkin" viewBox="0 0 200 200">
+  <defs><radialGradient id="pkFill" cx="40%" cy="32%" r="78%"><stop offset="0" stop-color="#FFC45C"/><stop offset=".6" stop-color="#F78D1F"/><stop offset="1" stop-color="#C95A0A"/></radialGradient></defs>
+  <ellipse cx="100" cy="180" rx="66" ry="11" fill="rgba(0,0,0,.3)"/>
+  <circle cx="100" cy="102" r="80" fill="#B9661B" stroke="#74340B" stroke-width="6"/>
+  <circle cx="100" cy="96" r="76" fill="#F1B04A" stroke="#8A4512" stroke-width="6"/>
+  <circle cx="100" cy="96" r="72" fill="none" stroke="#FFE09A" stroke-width="12" stroke-dasharray="1 17" stroke-linecap="round"/>
+  <circle cx="100" cy="96" r="62" fill="url(#pkFill)" stroke="#8A3A0B" stroke-width="4"/>
+  <path d="M100 96 C96 78 72 72 62 88 C52 108 70 130 100 96 C128 128 150 110 142 86 C134 68 108 76 100 96 C106 116 126 132 100 144 C72 134 64 112 100 96" fill="none" stroke="#FFE2A0" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <!-- cream dollop + pumpkin wedge -->
+  <path d="M100 60 C112 46 130 48 134 62 C136 74 120 82 102 78 C86 82 72 74 74 62 C78 50 92 48 100 60 Z" fill="#FFFDF4" stroke="#D5A36A" stroke-width="3.5"/>
+  <path d="M100 66 C104 56 114 54 118 60 C114 68 106 70 100 66 Z" fill="#FFF4D8" opacity=".7"/>
+  <path d="M134 118 C150 112 160 122 158 136 C154 148 138 148 132 138 C128 130 130 122 134 118 Z" fill="#FF9A2E" stroke="#B7560A" stroke-width="3.5"/>
+  <g fill="#FFE2A0"><circle cx="66" cy="118" r="3"/><circle cx="140" cy="88" r="2.6"/><circle cx="88" cy="148" r="2.8"/></g>
+ </symbol>
+ <symbol id="foodPeach" viewBox="0 0 200 200">
+  <defs><radialGradient id="pcFill" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#FFD0A8"/><stop offset=".55" stop-color="#FF8D82"/><stop offset="1" stop-color="#E25364"/></radialGradient></defs>
+  <ellipse cx="100" cy="180" rx="66" ry="11" fill="rgba(0,0,0,.3)"/>
+  <circle cx="100" cy="102" r="80" fill="#B9661B" stroke="#74340B" stroke-width="6"/>
+  <circle cx="100" cy="96" r="76" fill="#F4BB53" stroke="#8A4512" stroke-width="6"/>
+  <circle cx="100" cy="96" r="72" fill="none" stroke="#FFE4A4" stroke-width="12" stroke-dasharray="1 17" stroke-linecap="round"/>
+  <circle cx="100" cy="96" r="62" fill="url(#pcFill)" stroke="#9B3345" stroke-width="4"/>
+  <!-- peach slices fan -->
+  <g stroke="#C44155" stroke-width="3.5" stroke-linejoin="round">
+   <path d="M62 114 C64 88 88 68 112 72 C100 92 84 108 62 114 Z" fill="#FFE0B8"/>
+   <path d="M78 130 C82 102 108 84 134 88 C122 110 102 126 78 130 Z" fill="#FFD1A2"/>
+   <path d="M96 140 C104 114 130 98 152 106 C140 126 118 138 96 140 Z" fill="#FFC08E"/>
+  </g>
+  <g fill="#E25364"><circle cx="82" cy="96" r="3"/><circle cx="102" cy="110" r="3"/><circle cx="124" cy="120" r="3"/></g>
+  <path d="M132 56 C142 42 158 40 166 46 C158 58 146 66 132 64 Z" fill="#57C957" stroke="#2A7A2F" stroke-width="3.5"/><path d="M134 62 L158 50" stroke="#2A7A2F" stroke-width="2.8" stroke-linecap="round"/>
+  <g fill="#FFF6D0"><circle cx="68" cy="146" r="3"/><circle cx="146" cy="76" r="2.6"/></g>
+ </symbol>
+ <symbol id="foodBitter" viewBox="0 0 200 200">
+  <defs><linearGradient id="btG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BE85A"/><stop offset=".55" stop-color="#4DBB3A"/><stop offset="1" stop-color="#237A2C"/></linearGradient></defs>
+  <ellipse cx="100" cy="180" rx="58" ry="10" fill="rgba(0,0,0,.3)"/>
+  <path d="M138 42 C170 62 174 116 144 154 C120 184 74 186 52 158 C34 134 42 96 68 72 C90 52 116 38 138 42 Z" fill="url(#btG)" stroke="#1C5B22" stroke-width="6"/>
+  <path d="M118 52 C94 86 80 126 78 172 M142 70 C122 104 108 138 100 176 M92 60 C74 84 62 116 60 144" fill="none" stroke="#2E8A32" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+  <g fill="#C9FF8A" stroke="#2E8A32" stroke-width="3"><circle cx="106" cy="84" r="8"/><circle cx="132" cy="104" r="8"/><circle cx="86" cy="122" r="8"/><circle cx="112" cy="142" r="8"/><circle cx="70" cy="98" r="7"/></g>
+  <path d="M142 40 C154 30 168 30 176 38 C164 46 152 48 142 46 Z" fill="#3F9A3B" stroke="#1C5B22" stroke-width="3.5"/>
+  <path d="M34 58 q-12 14 -4 28 M26 96 q-10 16 0 30" fill="none" stroke="#B8FF8A" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+ </symbol>
+ <symbol id="foodLemon" viewBox="0 0 200 200">
+  <defs><radialGradient id="lmG" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#FFF59A"/><stop offset=".55" stop-color="#FFD93B"/><stop offset="1" stop-color="#E9A500"/></radialGradient></defs>
+  <ellipse cx="100" cy="178" rx="62" ry="11" fill="rgba(0,0,0,.3)"/>
+  <path d="M32 108 C28 74 56 44 100 40 C144 44 172 74 168 108 C172 142 144 168 100 172 C56 168 28 142 32 108 Z" fill="url(#lmG)" stroke="#9A6500" stroke-width="6"/>
+  <path d="M22 108 Q10 104 16 120 Q22 132 36 128 Z" fill="#FFE45C" stroke="#9A6500" stroke-width="4.5"/>
+  <path d="M178 108 Q190 104 184 120 Q178 132 164 128 Z" fill="#FFE45C" stroke="#9A6500" stroke-width="4.5"/>
+  <path d="M48 104 C62 66 100 52 134 62" fill="none" stroke="#FFFDE0" stroke-width="8" stroke-linecap="round" opacity=".72"/>
+  <path d="M100 44 C110 28 128 22 140 28 C134 42 118 50 100 48 Z" fill="#5CCF58" stroke="#287C2D" stroke-width="4"/>
+  <path d="M152 58 l8 -10 M158 76 l12 -4 M158 142 l10 8" stroke="#FFE066" stroke-width="6" stroke-linecap="round"/>
+  <!-- sour shock marks -->
+  <path d="M44 52 L30 36 M58 38 L52 18 M74 28 L74 8" stroke="#FF5B6E" stroke-width="7" stroke-linecap="round"/>
+  <path d="M104 94 q10 -12 20 0 q-10 12 -20 0 Z M112 122 q10 -12 20 0 q-10 12 -20 0 Z" fill="#FFF6C4" stroke="#C98A00" stroke-width="3.5"/>
+ </symbol>
+ <symbol id="foodChili" viewBox="0 0 200 200">
+  <defs><linearGradient id="clG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A4D"/><stop offset=".55" stop-color="#E62828"/><stop offset="1" stop-color="#9E0A1C"/></linearGradient></defs>
+  <ellipse cx="100" cy="182" rx="58" ry="10" fill="rgba(0,0,0,.3)"/>
+  <!-- flames -->
+  <path d="M34 148 C16 122 30 96 46 84 C42 108 58 116 58 96 C68 118 56 148 34 148 Z" fill="#FFB02E" stroke="#D86700" stroke-width="4"/>
+  <path d="M160 152 C180 122 172 92 154 78 C160 102 142 114 142 94 C132 118 140 146 160 152 Z" fill="#FFB02E" stroke="#D86700" stroke-width="4"/>
+  <path d="M100 46 C126 54 148 82 150 112 C150 142 132 164 112 170 C128 148 126 122 110 104 C100 92 88 82 78 76 C88 62 94 54 100 46 Z" fill="url(#clG)" stroke="#6E0614" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M98 170 C70 166 46 142 44 112 C52 130 72 142 90 142 C82 152 90 166 98 170 Z" fill="#B31222" stroke="#6E0614" stroke-width="5"/>
+  <path d="M108 62 C126 74 138 94 140 112" fill="none" stroke="#FFC1A8" stroke-width="7" stroke-linecap="round" opacity=".65"/>
+  <path d="M100 52 L80 34 L96 36 L104 16 L112 36 L128 30 L118 52 Z" fill="#58C64F" stroke="#246F27" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#FFE066" stroke="#D86700" stroke-width="2.5"><circle cx="32" cy="62" r="6"/><circle cx="168" cy="56" r="6"/><circle cx="24" cy="106" r="4"/></g>
+ </symbol>
+ <symbol id="foodWasabi" viewBox="0 0 200 200">
+  <defs><radialGradient id="wsG" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#D6FF7A"/><stop offset=".55" stop-color="#7BD83D"/><stop offset="1" stop-color="#2E8C2B"/></radialGradient></defs>
+  <ellipse cx="100" cy="178" rx="64" ry="11" fill="rgba(0,0,0,.3)"/>
+  <!-- leaf platter -->
+  <path d="M26 140 C48 116 152 116 174 140 C160 170 128 180 100 180 C72 180 40 170 26 140 Z" fill="#3AA65A" stroke="#1D6236" stroke-width="5"/>
+  <path d="M42 148 C74 162 126 162 158 148" fill="none" stroke="#8CEB9A" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <!-- wasabi cone -->
+  <path d="M100 38 C126 54 154 104 156 136 C142 158 58 158 44 136 C46 104 74 54 100 38 Z" fill="url(#wsG)" stroke="#1F6322" stroke-width="6"/>
+  <path d="M100 42 C110 76 122 114 128 144 M100 42 C90 76 78 114 72 144 M100 42 C100 82 100 118 100 148" fill="none" stroke="#E7FFC0" stroke-width="4.5" stroke-linecap="round" opacity=".55"/>
+  <path d="M84 60 C90 48 110 48 116 60" fill="none" stroke="#FFF7D0" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+  <!-- spicy fumes -->
+  <path d="M44 64 q-16 14 0 28 M30 38 q-14 10 0 22 M160 64 q16 14 0 28 M174 38 q14 10 0 22" fill="none" stroke="#FFE066" stroke-width="7" stroke-linecap="round"/>
+  <path d="M62 108 L58 100 M58 100 L52 104 M58 100 L66 96 M140 104 L136 96 M136 96 L130 100 M136 96 L144 92" stroke="#FFF6C4" stroke-width="4.5" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="foodStinky" viewBox="0 0 200 200">
+  <defs><linearGradient id="stG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A77A4F"/><stop offset="1" stop-color="#4E3120"/></linearGradient></defs>
+  <ellipse cx="100" cy="178" rx="62" ry="11" fill="rgba(0,0,0,.3)"/>
+  <!-- skewer -->
+  <rect x="94" y="34" width="10" height="146" rx="5" fill="#D9B07C" stroke="#6B451F" stroke-width="3.5"/>
+  <!-- tofu cubes -->
+  <g stroke="#2E1C10" stroke-width="5">
+   <path d="M46 74 L100 58 L148 78 L94 96 Z" fill="#B88B5C"/><path d="M46 74 L94 96 L94 126 L46 104 Z" fill="url(#stG)"/><path d="M94 96 L148 78 L148 108 L94 126 Z" fill="#6B4528"/>
+   <path d="M58 122 L108 106 L156 126 L104 144 Z" fill="#B08356"/><path d="M58 122 L104 144 L104 172 L58 150 Z" fill="url(#stG)"/><path d="M104 144 L156 126 L156 154 L104 172 Z" fill="#6B4528"/>
+  </g>
+  <g fill="#3A2412"><circle cx="72" cy="106" r="4"/><circle cx="84" cy="118" r="3"/><circle cx="126" cy="96" r="3.5"/><circle cx="132" cy="112" r="4"/><circle cx="76" cy="138" r="3.5"/><circle cx="86" cy="152" r="4"/><circle cx="132" cy="140" r="3.5"/></g>
+  <!-- green stink clouds -->
+  <path d="M36 62 C22 48 38 30 54 38 C50 20 74 14 84 30 C96 16 116 24 112 42 C132 32 150 46 140 64 C156 74 148 94 130 92" fill="none" stroke="#9CFF6A" stroke-width="7" stroke-linecap="round"/>
+  <path d="M58 46 q10 -10 20 0 M92 38 q10 -10 20 0 M42 84 q8 -8 16 0" fill="none" stroke="#5BD86A" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+  <g fill="#8CFF6A" opacity=".85"><circle cx="34" cy="118" r="4"/><circle cx="162" cy="88" r="4"/><circle cx="166" cy="60" r="3"/><circle cx="28" cy="92" r="3"/></g>
+ </symbol></defs></svg>
 
 <div class="stage" id="stage">
 
@@ -368,7 +673,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       </svg></div>
       <div class="ptxt">
         <div class="mode" id="qMode">🥧 准备开烤 · READY</div>
-        <div class="stem" id="qStem">按 <span class="en">OK</span> 开始接馅饼！</div>
+        <div class="stem" id="qStem">按 <span class="en">OK</span> 开始摆盲盒！</div>
       </div>
       <div class="tip">
         <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
@@ -377,12 +682,29 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       </div>
     </div>
 
-    <div class="playfield"><div id="pies"></div><div class="drop-hint" id="dropHint"><span>👀 摆好位置啦？按</span><b>OK</b><span>放馅饼！</span></div></div>
+    <div class="playfield" id="playfield"><div id="pies"></div><div id="boxFx" class="box-fx"></div><div class="drop-hint" id="dropHint"><span>👀 摆好位置啦？按</span><b>OK</b><span>放盲盒！</span></div></div>
 
     <div class="catcher" id="catcher">
       <div class="side-arrow l">‹</div>
       <div class="side-arrow r">›</div>
       <div class="say" id="catSay">请给我一口饭！</div>
+      <div class="mood-fx happy-fx">
+        <svg class="heart h1" viewBox="0 0 100 100"><path d="M50 86 C14 62 8 38 24 24 C36 14 48 20 50 32 C52 20 64 14 76 24 C92 38 86 62 50 86 Z" fill="#FF6B9E" stroke="#FFE0EC" stroke-width="5"/></svg>
+        <svg class="heart h2" viewBox="0 0 100 100"><path d="M50 86 C14 62 8 38 24 24 C36 14 48 20 50 32 C52 20 64 14 76 24 C92 38 86 62 50 86 Z" fill="#FF8FB8" stroke="#FFF0F6" stroke-width="5"/></svg>
+        <svg class="heart h3" viewBox="0 0 100 100"><path d="M50 86 C14 62 8 38 24 24 C36 14 48 20 50 32 C52 20 64 14 76 24 C92 38 86 62 50 86 Z" fill="#FFD25C" stroke="#FFF7D6" stroke-width="5"/></svg>
+        <svg class="star s1" viewBox="0 0 100 100"><path d="M50 6 L62 36 L94 38 L68 58 L77 90 L50 72 L23 90 L32 58 L6 38 L38 36 Z" fill="#FFE066" stroke="#FFF8CC" stroke-width="5" stroke-linejoin="round"/></svg>
+        <svg class="star s2" viewBox="0 0 100 100"><path d="M50 6 L62 36 L94 38 L68 58 L77 90 L50 72 L23 90 L32 58 L6 38 L38 36 Z" fill="#7DEBFF" stroke="#E4FCFF" stroke-width="5" stroke-linejoin="round"/></svg>
+        <svg class="star s3" viewBox="0 0 100 100"><path d="M50 6 L62 36 L94 38 L68 58 L77 90 L50 72 L23 90 L32 58 L6 38 L38 36 Z" fill="#FFB13D" stroke="#FFF0C8" stroke-width="5" stroke-linejoin="round"/></svg>
+        <span class="chew c1">嚼</span><span class="chew c2">嚼</span><span class="chew c3">嚼</span>
+        <span class="spark sp1">✦</span><span class="spark sp2">✦</span><span class="spark sp3">✦</span>
+      </div>
+      <div class="mood-fx sick-fx">
+        <svg class="shake-line sl1" viewBox="0 0 100 100"><path d="M18 10 Q42 30 16 50 Q42 70 16 90 M52 10 Q76 30 50 50 Q76 70 50 90" fill="none" stroke="#B8FF8A" stroke-width="8" stroke-linecap="round"/></svg>
+        <svg class="shake-line sl2" viewBox="0 0 100 100"><path d="M22 10 Q44 30 22 50 Q44 70 22 90" fill="none" stroke="#FFE066" stroke-width="7" stroke-linecap="round"/></svg>
+        <div class="comic-vomit" id="sickComic">呕——！</div>
+        <span class="stink st1">≈</span><span class="stink st2">≈</span>
+        <svg class="sweat sw1" viewBox="0 0 60 80"><path d="M30 6 C10 34 8 54 30 72 C52 54 50 34 30 6 Z" fill="#A9EFFF" stroke="#4AB9E8" stroke-width="4"/></svg>
+      </div>
       <svg class="cat" viewBox="0 0 440 360">
       <defs>
         <linearGradient id="furG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAEFDF"/><stop offset="1" stop-color="#EFDAC1"/></linearGradient>
@@ -423,17 +745,19 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       <path d="M86 196 L36 184 M84 214 L28 214 M88 232 L40 244" fill="none" stroke="#6B452D" stroke-width="3.8" stroke-linecap="round" opacity=".9"/>
       <path d="M354 196 L404 184 M356 214 L412 214 M352 232 L400 244" fill="none" stroke="#6B452D" stroke-width="3.8" stroke-linecap="round" opacity=".9"/>
 
+      <g class="cat-eyes">
       <!-- happy squinted eyes -->
       <path d="M132 132 Q158 112 184 132" fill="none" stroke="#4A2C1B" stroke-width="8.5" stroke-linecap="round"/>
       <path d="M256 132 Q282 112 308 132" fill="none" stroke="#4A2C1B" stroke-width="8.5" stroke-linecap="round"/>
       <path d="M138 122 Q152 112 166 114" fill="none" stroke="#4A2C1B" stroke-width="4" stroke-linecap="round" opacity=".55"/>
       <path d="M274 114 Q288 112 302 122" fill="none" stroke="#4A2C1B" stroke-width="4" stroke-linecap="round" opacity=".55"/>
-
+      </g>
       <!-- nose -->
       <path d="M207 137 Q220 130 233 137 Q232 151 220 156 Q208 151 207 137 Z" fill="#EF8C95" stroke="#5B3A24" stroke-width="4.5" stroke-linejoin="round"/>
       <ellipse cx="214" cy="139" rx="4.2" ry="2.2" fill="#fff" opacity=".65" transform="rotate(-20 214 139)"/>
       <path d="M220 156 L220 165" stroke="#5B3A24" stroke-width="4.5" stroke-linecap="round"/>
 
+      <g class="cat-open-mouth">
       <!-- giant 2D open mouth -->
       <path d="M220 162 C286 162 318 196 318 236 C318 286 274 316 220 316 C166 316 122 286 122 236 C122 196 154 162 220 162 Z" fill="url(#catMouth)" stroke="#5B3A24" stroke-width="6.5"/>
       <path d="M220 174 C272 174 302 202 302 236 C302 274 268 300 220 300 C172 300 138 274 138 236 C138 202 168 174 220 174 Z" fill="#2B080B" opacity=".48"/>
@@ -444,6 +768,40 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       <ellipse cx="220" cy="290" rx="57" ry="25" fill="url(#catTongue)" stroke="#B53B52" stroke-width="4"/>
       <path d="M220 270 L220 302" stroke="#C64962" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
       <ellipse cx="198" cy="282" rx="19" ry="6" fill="#FFD4DB" opacity=".55" transform="rotate(-10 198 282)"/>
+      </g>
+
+      <!-- happy chewing mouth -->
+      <g class="cat-happy-layer">
+        <ellipse cx="146" cy="252" rx="34" ry="24" fill="#F7E3CA" opacity=".55"/>
+        <ellipse cx="294" cy="252" rx="34" ry="24" fill="#F7E3CA" opacity=".55"/>
+        <path d="M168 238 Q192 270 220 242 Q248 270 272 238" fill="none" stroke="#5B3A24" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M202 246 Q220 284 238 246 Q220 256 202 246 Z" fill="#FF8FA3" stroke="#C24962" stroke-width="4"/>
+        <ellipse cx="112" cy="208" rx="26" ry="13" fill="#FF7E99" opacity=".62"/>
+        <ellipse cx="328" cy="208" rx="26" ry="13" fill="#FF7E99" opacity=".62"/>
+        <path d="M164 286 Q178 296 196 292 M276 286 Q262 296 244 292" fill="none" stroke="#D8B792" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+        <path d="M156 274 l8 7 M176 292 l6 8 M284 274 l-8 7 M264 292 l-6 8" stroke="#FFD25C" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <!-- sick / puke overlays -->
+      <g class="cat-sick-layer">
+        <path d="M70 186 C68 112 132 70 220 70 C308 70 372 112 370 186 C370 268 306 324 220 324 C134 324 70 268 70 186 Z" fill="#8CFF9E" opacity=".22"/>
+        <g stroke="#3E2416" stroke-width="10" stroke-linecap="round">
+          <path d="M136 112 L184 150 M184 112 L136 150"/>
+          <path d="M256 112 L304 150 M304 112 L256 150"/>
+        </g>
+        <path d="M106 176 Q96 194 108 206 Q120 192 106 176 Z" fill="#9FE8FF" stroke="#3FA9D6" stroke-width="3.5"/>
+        <path d="M334 176 Q324 194 336 206 Q348 192 334 176 Z" fill="#9FE8FF" stroke="#3FA9D6" stroke-width="3.5"/>
+        <path d="M206 286 Q220 342 234 286 Z" fill="#FF8FA3" stroke="#B53B52" stroke-width="4"/>
+        <g class="puke">
+          <path d="M168 262 C122 286 70 300 18 294 C58 258 108 238 158 240 Z" fill="#8CFF6A" stroke="#36A03A" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M154 252 C112 268 66 278 32 280" fill="none" stroke="#D4FF9E" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+          <circle cx="14" cy="316" r="15" fill="#A9FF7A" stroke="#36A03A" stroke-width="4"/>
+          <circle cx="52" cy="336" r="10" fill="#8CFF6A" stroke="#36A03A" stroke-width="3.5"/>
+          <circle cx="16" cy="250" r="9" fill="#B8FF8A" stroke="#36A03A" stroke-width="3.5"/>
+          <circle cx="74" cy="224" r="7" fill="#8CFF6A" stroke="#36A03A" stroke-width="3"/>
+          <circle cx="32" cy="190" r="6" fill="#B8FF8A" stroke="#36A03A" stroke-width="3"/>
+        </g>
+        <path d="M346 250 q16 -14 0 -28 q-16 -14 0 -28 M380 236 q16 -14 0 -28 q-16 -14 0 -28" fill="none" stroke="#9CFFA8" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+      </g>
 
       <!-- paws resting at bottom -->
       <ellipse cx="150" cy="340" rx="38" ry="20" fill="#FFF8ED" stroke="#5B3A24" stroke-width="5.5"/>
@@ -453,7 +811,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     </div>
 
     <div class="foot">
-      <div class="keys"><span class="kbd">←</span><span class="kbd">→</span>移动小馋猫 <span class="kbd">OK</span>放饼 / 张嘴 <span class="kbd">Q</span>退出</div>
+      <div class="keys"><span class="kbd">←</span><span class="kbd">→</span>移动小馋猫 <span class="kbd">OK</span>放盒 / 张嘴 <span class="kbd">Q</span>退出</div>
       <div class="hint">接错或漏掉 <b>扣 1 颗心</b> · 错词自动进入 <b>错词本</b></div>
     </div>
     <div class="scan"></div><div class="vig"></div><div class="frame"></div>
@@ -545,13 +903,32 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
   var FEEDBACK_BAD = 1500;
   var MAX_LIVES = 3;
   var MOUTH_Y = 606;          // playfield coordinates of the kitten's mouth centre
-  var CATCH_TOP = 476;        // pie centre y where it starts touching the mouth
-  var CATCH_BOTTOM = 694;     // beyond this the correct pie is a miss
+  var CATCH_TOP = 476;        // box centre y where it starts touching the mouth
+  var CATCH_BOTTOM = 694;     // beyond this the correct box is a miss
   var CATCH_DX = 132;
   var CAT_MIN = 306, CAT_MAX = 1614, CAT_STEP = 170;
-  var HOLD_Y = 136;           // staging row: pies slide in here and wait for OK before dropping
+  var HOLD_Y = 141;           // staging row: blind boxes slide in here and wait for OK
   var ENTER_SEC = 0.46;       // slide-in time from behind the prompt to the staging row
   var FALL_MIN = 118, FALL_MAX = 128; // slower drop (px/s) after pressing OK
+  var BOX_W = 250, BOX_H = 226;
+  var DROP_START_TOP = 300;   // playfield y where the food emerges from the opened box
+  var FEED_DROP_MS = 360;     // food fall time from box opening to mouth
+  var FEED_SPAWN_MS = 30;     // tiny beat so the box pop is visible before the food falls
+  var TASTY_FOODS = [
+    { sym: 'foodApple', name: '苹果派' },
+    { sym: 'foodStrawberry', name: '草莓奶油派' },
+    { sym: 'foodBlueberry', name: '蓝莓爆浆派' },
+    { sym: 'foodChocolate', name: '巧克力熔岩派' },
+    { sym: 'foodPumpkin', name: '南瓜芝士派' },
+    { sym: 'foodPeach', name: '蜜桃酥皮派' }
+  ];
+  var PRANK_FOODS = [
+    { sym: 'foodBitter', name: '苦瓜' },
+    { sym: 'foodLemon', name: '超酸柠檬' },
+    { sym: 'foodChili', name: '魔鬼辣椒' },
+    { sym: 'foodWasabi', name: '怪味芥末' },
+    { sym: 'foodStinky', name: '臭臭豆腐' }
+  ];
 
   var cfg = null;
   var baseQ = [], roundQ = [], qPos = 0, curQ = null, qResolved = false;
@@ -564,6 +941,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
   var catX = 960, targetX = 960;
   var activePies = [], swayT = 0;
   var roundTimers = [], fbTimer = null, audioHideTimer = null, annSeq = 0;
+  var feedToken = 0, feedTimers = [], feedState = null;
+  var lastTastySym = null, lastPrankSym = null;
   var resultFocus = 0, resultButtons = [];
   var lastTs = 0, chompLock = 0;
 
@@ -615,6 +994,43 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
   function clearAudioHide() {
     if (audioHideTimer) { clearTimeout(audioHideTimer); audioHideTimer = null; }
   }
+  function clearFeedTimers() {
+    for (var i = 0; i < feedTimers.length; i++) clearTimeout(feedTimers[i]);
+    feedTimers = [];
+  }
+  function feedLater(fn, ms) {
+    var id = setTimeout(fn, ms);
+    feedTimers.push(id);
+    return id;
+  }
+  function pickFood(list, lastSym) {
+    if (!list || !list.length) return null;
+    var pick = list[Math.floor(Math.random() * list.length)];
+    if (list.length > 1 && lastSym && pick.sym === lastSym) {
+      var idx = list.indexOf(pick);
+      pick = list[(idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length];
+    }
+    return pick;
+  }
+  function setCatMood(mood) {
+    var c = Q('catcher'); if (!c) return;
+    c.classList.remove('happy', 'sick', 'chomp', 'oops');
+    if (mood) {
+      void c.offsetWidth;
+      if (mood === 'sick') {
+        c.style.setProperty('--comic-left', Math.max(-201, 239 - catX).toFixed(0) + 'px');
+      }
+      c.classList.add(mood);
+    }
+  }
+  function clearFeedFx() {
+    feedToken++;
+    clearFeedTimers();
+    var fx = Q('boxFx'); if (fx) fx.innerHTML = '';
+    setCatMood('');
+    var pf = Q('playfield'); if (pf) pf.classList.remove('front');
+    feedState = null;
+  }
 
   function fitStage() {
     var s = Q('stage');
@@ -658,15 +1074,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     for (var i = 0; i < text.length; i++) units += text.charCodeAt(i) > 255 ? 1 : 0.56;
     return units;
   }
-  function pieFont(text) {
+  function boxFont(text) {
     var units = textUnits(text);
-    if (units <= 2.2) return 56;
-    if (units <= 3.8) return 46;
-    if (units <= 5.4) return 38;
-    if (units <= 7.2) return 32;
-    if (units <= 9.6) return 27;
-    if (units <= 12.5) return 23;
-    return 19;
+    if (units <= 2.2) return 50;
+    if (units <= 4.2) return 38;
+    if (units <= 5.5) return 28;
+    if (units <= 8) return 24;
+    if (units <= 12) return 21;
+    return 18;
   }
 
   /* ---------- HUD / prompt ---------- */
@@ -696,11 +1111,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     if (kind) { void p.offsetWidth; p.classList.add(kind); }
   }
   function renderReadyPrompt() {
-    Q('qMode').textContent = '🥧 准备开烤 · READY';
+    Q('qMode').textContent = '🎁 准备开盲盒 · READY';
     var st = Q('qStem');
     st.className = 'stem';
-    st.innerHTML = '按 <span class="en">OK</span> 开始摆馅饼！';
-    Q('qSub').textContent = '← → 移动 · 摆好再按 OK 放饼';
+    st.innerHTML = '按 <span class="en">OK</span> 开始摆盲盒！';
+    Q('qSub').textContent = '← → 移动 · 摆好再按 OK 放盒';
     Q('qCount').textContent = 'READY';
   }
   function renderPrompt(q) {
@@ -714,7 +1129,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     var plen = stem.replace(/_{2,}/g, '___').length;
     st.className = 'stem' + (plen > 56 ? ' xlong' : (plen > 30 ? ' long' : ''));
     st.innerHTML = formatStem(q);
-    Q('qSub').textContent = '← → 移动 · 按 OK 放饼';
+    Q('qSub').textContent = '← → 移动 · 按 OK 放盲盒';
     Q('qCount').textContent = 'QUESTION ' + (qPos + 1) + ' / ' + roundQ.length;
   }
 
@@ -730,6 +1145,69 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     void c.offsetWidth;
     c.classList.add(cls);
     setTimeout(function () { if (c) c.classList.remove(cls); }, ms || 380);
+  }
+  function landCatMood(kind, food, reason) {
+    if (kind === 'good') {
+      setCatMood('happy');
+      setSay('哇！是' + food.name + '！');
+      sfx('munch');
+      setTimeout(function () { sfx('correct'); }, 90);
+    } else {
+      setCatMood('sick');
+      setSay(reason === 'miss' ? ('呕——！漏掉啦，是' + food.name + '！') : ('呕——！' + food.name + '好难吃！'));
+      sfx('wrong');
+    }
+  }
+  function spawnFeedFx(kind, food, onLand) {
+    if (!food) return;
+    feedToken++;
+    clearFeedTimers();
+    var fx = Q('boxFx');
+    var pf = Q('playfield');
+    if (pf) pf.classList.add('front');
+    feedState = { kind: kind, food: food, landed: false };
+    if (fx) fx.innerHTML = '';
+    if (!fx) return;
+    var my = feedToken;
+    var good = kind === 'good';
+    var bx = document.createElement('div');
+    bx.className = 'open-box-fx';
+    bx.style.left = clamp(catX, 160, 1760) + 'px';
+    bx.innerHTML = '<div class="rays ' + (good ? 'good' : 'bad') + '"></div>' +
+      '<svg class="boxsvg" viewBox="0 0 260 252"><use href="#boxOpenArt"/></svg>' +
+      '<div class="open-tag ' + (good ? 'good' : 'bad') + (catX > 1250 ? ' left' : '') + '">' +
+      (good ? '开盒：' : '整蛊：') + '<b>' + esc(food.name) + '</b></div>';
+    fx.appendChild(bx);
+    var sz = good ? 160 : 144;
+    var drop = document.createElement('div');
+    drop.className = 'drop-food ' + (good ? 'good' : 'bad') + ' spawn';
+    drop.style.width = sz + 'px';
+    drop.style.height = sz + 'px';
+    drop.style.left = (clamp(catX, 160, 1760) - sz / 2).toFixed(1) + 'px';
+    drop.style.top = DROP_START_TOP + 'px';
+    drop.style.setProperty('--rot', good ? '-8deg' : '8deg');
+    drop.style.setProperty('--rot2', good ? '8deg' : '-10deg');
+    var fallY = (MOUTH_Y - sz / 2) - DROP_START_TOP;
+    drop.style.setProperty('--fallY', fallY.toFixed(1) + 'px');
+    drop.innerHTML = '<svg viewBox="0 0 200 200"><use href="#' + food.sym + '"/></svg>' +
+      '<div class="speed"><i></i><i></i><i></i></div>';
+    fx.appendChild(drop);
+    // Open the box, let the random food drop from it, then land in the kitten's mouth.
+    feedLater(function () {
+      if (my !== feedToken) return;
+      drop.classList.remove('spawn');
+      drop.classList.add('falling');
+    }, FEED_SPAWN_MS);
+    feedLater(function () {
+      if (my !== feedToken) return;
+      drop.classList.add('eaten');
+      if (feedState) feedState.landed = true;
+      landCatMood(kind, food, feedState ? feedState.reason : null);
+      if (onLand) onLand();
+      feedLater(function () {
+        if (drop.parentNode) drop.parentNode.removeChild(drop);
+      }, 170);
+    }, FEED_SPAWN_MS + FEED_DROP_MS);
   }
   function pulseHearts() {
     var h = Q('hearts'); if (!h) return;
@@ -759,27 +1237,28 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     activePies = [];
   }
   function updatePieEl(p) {
-    p.x = p.baseX + Math.sin(swayT * 1.25 + p.phase) * 7;
-    p.el.style.transform = 'translate3d(' + (p.x - p.size / 2).toFixed(1) + 'px,' + (p.y - p.size / 2).toFixed(1) + 'px,0)';
+    p.x = p.baseX + Math.sin(swayT * 1.25 + p.phase) * 6;
+    p.el.style.transform = 'translate3d(' + (p.x - p.w / 2).toFixed(1) + 'px,' + (p.y - p.h / 2).toFixed(1) + 'px,0)';
   }
   function poofPie(p) {
     if (!p || !p.alive) return;
     p.alive = false;
     p.el.classList.add('poof');
-    p.el.style.transform = 'translate3d(' + (p.x - p.size / 2).toFixed(1) + 'px,' + (p.y - p.size / 2).toFixed(1) + 'px,0) scale(.82)';
+    p.el.style.transform = 'translate3d(' + (p.x - p.w / 2).toFixed(1) + 'px,' + (p.y - p.h / 2).toFixed(1) + 'px,0) scale(.8)';
   }
   function setDropHint(on) {
     var h = Q('dropHint');
     if (h) h.classList.toggle('show', !!on);
   }
   function spawnWave() {
+    clearFeedFx();
     phase = 'aim'; qResolved = false; aimSettled = false; aimQueued = false;
     curQ = roundQ[qPos];
     renderPrompt(curQ);
     flashPrompt(null);
     clearPiesDom();
     swayT = 0;
-    setSay('摆好位置按 OK 放饼！');
+    setSay('摆好位置按 OK 放盒！');
     setDropHint(true);
     var q = curQ;
     var n = optsOf(q).length;
@@ -794,27 +1273,24 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     var spots = shuffle(lanes.slice());
     var root = Q('pies');
     for (var opt = 0; opt < n; opt++) {
-      var size = 232;
-      var x = spots[opt] + (Math.random() * 44 - 22);
-      var startY = -130 - (opt % 2) * 26;
-      var holdY = HOLD_Y + (opt % 2) * 10;
+      var x = spots[opt] + (Math.random() * 36 - 18);
+      var startY = -210 - (opt % 2) * 26;
+      var holdY = HOLD_Y + (opt % 2) * 8;
       var speed = FALL_MIN + Math.random() * (FALL_MAX - FALL_MIN);
-      var rot = (Math.random() * 14 - 7);
+      var rot = (Math.random() * 11 - 5.5);
       var el = document.createElement('div');
-      el.className = 'pie';
+      el.className = 'blind-box';
       el.setAttribute('data-opt', String(opt));
-      el.style.width = size + 'px';
-      el.style.height = size + 'px';
+      el.style.width = BOX_W + 'px';
+      el.style.height = BOX_H + 'px';
       el.style.setProperty('--rot', rot.toFixed(1) + 'deg');
-      el.innerHTML = '<div class="steam"><i></i><i></i><i></i></div>' +
-        '<svg class="art" viewBox="0 0 260 260"><use href="#pieArt"/></svg>' +
-        '<div class="word"></div>';
+      el.innerHTML = '<svg class="boxsvg" viewBox="0 0 260 232"><use href="#boxArt"/></svg>' +
+        '<div class="word"></div><div class="float-idx">' + opt + '</div>';
       var w = el.querySelector('.word');
       w.textContent = optsOf(q)[opt];
-      w.style.fontSize = pieFont(w.textContent) + 'px';
-      w.style.whiteSpace = textUnits(w.textContent) <= 5.4 ? 'nowrap' : 'normal';
+      w.style.fontSize = boxFont(w.textContent) + 'px';
       var p = { opt: opt, x: x, baseX: x, y: startY, startY: startY, holdY: holdY, enter: 0,
-        speed: speed, size: size, el: el, alive: true, phase: Math.random() * 6.283 };
+        speed: speed, w: BOX_W, h: BOX_H, el: el, alive: true, phase: Math.random() * 6.283 };
       updatePieEl(p);
       root.appendChild(el);
       activePies.push(p);
@@ -850,6 +1326,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     if (phase !== 'aim' || !aimSettled) return;
     phase = 'play';
     setDropHint(false);
+    var pf = Q('playfield'); if (pf) pf.classList.add('front');
     var sub = Q('qSub');
     if (sub) sub.textContent = '← → 移动 · 按 OK 张嘴接饼';
     setSay('开饭啦！');
@@ -960,24 +1437,20 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
 
     for (var i = 0; i < activePies.length; i++) {
       var p = activePies[i];
-      if (!p.alive) continue;
-      if (p === pie) {
-        p.alive = false;
-        p.el.classList.add('caught');
-        p.el.style.transform = 'translate3d(' + (catX - p.size / 2).toFixed(1) + 'px,' + (MOUTH_Y - p.size / 2).toFixed(1) + 'px,0) scale(.22)';
-      } else {
-        poofPie(p);
-      }
+      if (p && p.alive) poofPie(p);
     }
-    catAnim('chomp', 300);
-    setSay('接住啦！');
+    var food = pickFood(TASTY_FOODS, lastTastySym);
+    if (food) lastTastySym = food.sym;
+    setSay('接住啦！开盒！');
     flashPrompt('ok');
-    pulseCombo();
-    floater(catX, 800, '+' + gain + (combo > 1 ? '<small>连击 ×' + combo + '</small>' : ''), false);
     updateHUD();
-    sfx('munch');
-    setTimeout(function () { sfx('correct'); }, 90);
+    sfx('crack');
     showCorrectAnnounce(q);
+    var comboAtLand = combo;
+    spawnFeedFx('good', food, function () {
+      pulseCombo();
+      floater(catX, 800, '+' + gain + (comboAtLand > 1 ? '<small>连击 ×' + comboAtLand + '</small>' : ''), false);
+    });
 
     var isLast = (qPos + 1 >= roundQ.length);
     fbTimer = later(function () {
@@ -985,7 +1458,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       if (isLast) { endRound('done'); return; }
       qPos += 1;
       spawnWave();
-    }, isLast ? 1050 : FEEDBACK_OK);
+    }, isLast ? 1250 : FEEDBACK_OK);
   }
 
   function resolveWrong(reason, pie) {
@@ -1013,13 +1486,17 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       if (p && p.alive) poofPie(p);
     }
     setDropHint(false);
-    catAnim('oops', 420);
-    setSay(reason === 'miss' ? '好可惜…' : '呸呸！');
+    setSay(reason === 'miss' ? '哎呀漏掉啦！' : '咦？开错了！');
     flashPrompt('bad');
-    pulseHearts();
-    floater(catX, 800, '−1 ❤', true);
     updateHUD();
-    sfx('wrong');
+    sfx('crack');
+    var prank = pickFood(PRANK_FOODS, lastPrankSym);
+    if (prank) lastPrankSym = prank.sym;
+    spawnFeedFx('bad', prank, function () {
+      pulseHearts();
+      floater(catX, 800, '−1 ❤', true);
+    });
+    if (feedState) feedState.reason = reason;
 
     annSeq++;
     clearAudioHide();
@@ -1164,6 +1641,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     qResolved = true;
     clearRoundTimers();
     clearAudioHide();
+    clearFeedFx();
     clearPiesDom();
     setDropHint(false);
     if (window.Announcer && window.Announcer.hide) window.Announcer.hide(0);
@@ -1178,12 +1656,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
   function resetRoundState(maxSec) {
     clearRoundTimers();
     clearAudioHide();
+    clearFeedFx();
     clearPiesDom();
     lives = MAX_LIVES; score = 0; combo = 0; maxCombo = 0; bestAnswer = '';
     correctCount = 0; wrongList = []; newWords = []; earnedRound = 0;
     roundMax = maxSec; timeLeft = maxSec;
     qPos = 0; curQ = null; qResolved = false; aimSettled = false; aimQueued = false;
     setDropHint(false);
+    lastTastySym = null; lastPrankSym = null;
     catX = 960; targetX = 960; chompLock = 0; swayT = 0;
     updateCatcher(true);
     updateHUD();
@@ -1359,6 +1839,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       catX: catX, targetX: targetX,
       aimSettled: aimSettled,
       dropHint: !!(Q('dropHint') && Q('dropHint').classList.contains('show')),
+      front: !!(Q('playfield') && Q('playfield').classList.contains('front')),
+      feedKind: feedState ? feedState.kind : null,
+      feedFood: feedState ? feedState.food.name : null,
+      feedLanded: !!(feedState && feedState.landed),
+      catMood: (function () { var c = Q('catcher'); return c && c.classList.contains('happy') ? 'happy' : (c && c.classList.contains('sick') ? 'sick' : ''); })(),
       pies: activePies.filter(function (p) { return p.alive; }).map(function (p) {
         return { opt: p.opt, x: +p.x.toFixed(1), y: +p.y.toFixed(1), holdY: p.holdY, speed: +p.speed.toFixed(1), correct: !!(curQ && p.opt === curQ.answer) };
       }),
@@ -1382,7 +1867,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     p.phase = 0;
     swayT = 0;
     p.x = +x;
-    p.el.style.transform = 'translate3d(' + (p.x - p.size / 2).toFixed(1) + 'px,' + (p.y - p.size / 2).toFixed(1) + 'px,0)';
+    p.el.style.transform = 'translate3d(' + (p.x - p.w / 2).toFixed(1) + 'px,' + (p.y - p.h / 2).toFixed(1) + 'px,0)';
     return true;
   };
   window.__dbgLetMiss = function () {
