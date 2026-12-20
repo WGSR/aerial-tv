@@ -28,7 +28,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
-import app.orchard.tv.study.ArcadeQuestion
 import app.orchard.tv.study.Cards
 import app.orchard.tv.study.Questions
 import app.orchard.tv.study.Study
