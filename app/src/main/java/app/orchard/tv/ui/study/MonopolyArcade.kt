@@ -80,7 +80,7 @@ fun MonopolyArcadeScreen(
     val focus = remember { FocusRequester() }
 
     // Everything the page needs to configure itself; read once per round.
-    val configJson = remember(questions) { buildConfig(context, kidId, kidName, grade, subject, questions) }
+    val configJson = remember(questions) { buildConfig(context, kidId, kidName, grade, questions, subject) }
 
     bridge.onStart = {
         val code = "window.startGame(" + JSONObject.quote(configJson) + ");"
@@ -170,7 +170,7 @@ internal fun prepareRound(context: Context, kidId: String, grade: Int, subject: 
 }
 
 /** The configuration handed to the page as `window.startGame(cfg)`. */
-internal fun buildConfig(context: Context, kidId: String, kidName: String, grade: Int, subject: String?, questions: List<ArcadeQuestion>): String {
+internal fun buildConfig(context: Context, kidId: String, kidName: String, grade: Int, questions: List<ArcadeQuestion>, subject: String? = null): String {
     val root = JSONObject()
     root.put("subject", subject ?: "math")
     root.put("lang", Study.gameLang)
