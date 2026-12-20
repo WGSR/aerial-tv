@@ -340,6 +340,26 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
 .hudmask .ann-tag{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-bottom:4px;margin-left:2px}
 .hudmask .ann-tag b{font-family:monospace;font-size:13px;letter-spacing:2px;color:#FFE066;white-space:nowrap}
 .hudmask .ann-tag span{font-size:13px;font-weight:700;color:#BDEBFF;white-space:nowrap}
+
+/* ===== Shared test-build virtual remote =====
+   Added by announcer_game.js only to pages that do not ship their own remote (Lobby, Memory,
+   Pie Rain). Hidden on TVs; visible on touch phones / ?remote=1. Set VIRTUAL_REMOTE_ENABLED=false
+   in announcer_game.js for the final release build to drop every virtual remote. */
+.vremote{display:none;position:fixed;right:14px;bottom:14px;z-index:200;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.vpad{position:relative;width:138px;height:138px;border-radius:50%;background:radial-gradient(circle at 40% 30%,rgba(44,34,110,.92),rgba(10,8,36,.94));border:2px solid rgba(255,90,190,.65);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 22px rgba(255,60,170,.28),inset 0 1px 0 rgba(255,255,255,.18);opacity:.92}
+.vbtn{position:absolute;border:0;outline:0;padding:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#3A3290,#1C1750);color:#EAF2FF;border-radius:12px;box-shadow:0 3px 0 rgba(4,4,20,.9),inset 0 1px 0 rgba(255,255,255,.22);font-family:'Pixel','Noto Sans CJK SC',sans-serif;cursor:pointer}
+.vbtn:active,.vbtn.down{transform:translateY(2px);box-shadow:0 1px 0 rgba(4,4,20,.9);filter:brightness(1.25)}
+.vup{left:49px;top:5px;width:40px;height:36px;font-size:15px}
+.vdown{left:49px;bottom:5px;width:40px;height:36px;font-size:15px}
+.vleft{left:5px;top:49px;width:36px;height:40px;font-size:15px}
+.vright{right:5px;top:49px;width:36px;height:40px;font-size:15px}
+.vok{left:43px;top:43px;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#FFD25C,#FF8A1F);color:#3B1600;font-family:'Pixel';font-size:15px;box-shadow:0 4px 0 #8E3E00,0 0 18px rgba(255,150,40,.5),inset 0 2px 0 rgba(255,255,255,.45)}
+.vok:active,.vok.down{transform:translateY(2px);box-shadow:0 2px 0 #8E3E00}
+.vq{position:absolute;left:-52px;bottom:6px;width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#FF7FB8,#C62A74);color:#fff;font-family:'Pixel';font-size:14px;box-shadow:0 3px 0 #6E0F3C,0 0 16px rgba(255,70,170,.45)}
+.vtoggle{position:absolute;right:0;top:-34px;height:28px;padding:0 12px;border-radius:14px;background:linear-gradient(180deg,#2A246E,#141038);border:1.5px solid rgba(120,220,255,.6);color:#9FF3FF;font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer}
+.vremote.collapsed .vpad,.vremote.collapsed .vq{display:none}
+.vremote.collapsed .vtoggle{position:static;height:34px;border-radius:17px}
+
 </style></head><body>
 <div class="stage" id="stage">
   <div class="stars"></div>
@@ -1297,6 +1317,11 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
   'use strict';
   if (window.Announcer) return;
 
+  /* Test-build virtual remote (d-pad + OK + Q) for phones without a physical TV remote.
+   * Flip VIRTUAL_REMOTE_ENABLED to false and rebuild the pages to strip the virtual keys from
+   * every cabinet (the five older pages remove their own remote too). */
+  var VIRTUAL_REMOTE_ENABLED = true;
+
   var BEAN_SVG = [
     '<svg class="bean" viewBox="0 0 120 112" aria-hidden="true">',
     '<defs><radialGradient id="annBeanBody" cx="36%" cy="24%" r="86%">',
@@ -1520,6 +1545,65 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;backgrou
     setStreak: setStreak,
     resetStreak: function () { streak = 0; }
   };
+
+  /* ---------- shared virtual remote (Lobby / Memory Flip / Pie Rain) ---------- */
+  function setupVirtualRemote() {
+    var existing = document.getElementById('vremote');
+    if (!VIRTUAL_REMOTE_ENABLED) {
+      if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+      return;
+    }
+    if (existing || !document.body) return;
+    var html = '<div class="vremote" id="vremote" aria-hidden="true">' +
+      '<button class="vtoggle" id="vkToggle" type="button">收起</button>' +
+      '<div class="vpad">' +
+        '<button class="vbtn vup" id="vkUp" type="button">▲</button>' +
+        '<button class="vbtn vleft" id="vkLeft" type="button">◀</button>' +
+        '<button class="vbtn vok" id="vkOk" type="button">OK</button>' +
+        '<button class="vbtn vright" id="vkRight" type="button">▶</button>' +
+        '<button class="vbtn vdown" id="vkDown" type="button">▼</button>' +
+      '</div>' +
+      '<button class="vbtn vq" id="vkQ" type="button">Q</button>' +
+    '</div>';
+    document.body.insertAdjacentHTML('beforeend', html);
+    var vr = document.getElementById('vremote');
+    if (!vr) return;
+    var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    var show = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || coarse
+      || /Mobile/i.test(navigator.userAgent || '');
+    if ((location.search || '').indexOf('remote=1') >= 0) show = true;
+    vr.style.display = show ? 'block' : 'none';
+    if (!show) return;
+    var tg = document.getElementById('vkToggle');
+    function labelToggle() {
+      if (tg) tg.textContent = vr.classList.contains('collapsed') ? '遥控' : '收起';
+    }
+    function press(id, code) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        el.classList.add('down');
+        setTimeout(function () { el.classList.remove('down'); }, 110);
+        if (typeof window.gameKey === 'function') window.gameKey(code);
+      });
+      el.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    }
+    press('vkUp', 'up'); press('vkDown', 'down'); press('vkLeft', 'left'); press('vkRight', 'right');
+    press('vkOk', 'ok'); press('vkQ', 'q');
+    if (tg) {
+      tg.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        vr.classList.toggle('collapsed');
+        labelToggle();
+      });
+    }
+    labelToggle();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupVirtualRemote);
+  else setupVirtualRemote();
 })();
 </script>
 </body></html>
