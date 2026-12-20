@@ -80,11 +80,14 @@ fun MonopolyArcadeScreen(
     val focus = remember { FocusRequester() }
 
     // Everything the page needs to configure itself; read once per round.
-    val configJson = remember(questions) { buildConfig(context, kidId, kidName, grade, questions) }
+    val configJson = remember(questions) { buildConfig(context, kidId, kidName, grade, subject, questions) }
 
     bridge.onStart = {
         val code = "window.startGame(" + JSONObject.quote(configJson) + ");"
         webRef[0]?.evaluateJavascript(code, null)
+    }
+    bridge.onAudio = { part ->
+        webRef[0]?.evaluateJavascript("window.gameAudio($part);", null)
     }
 
     fun sendKey(code: String) {
@@ -108,6 +111,7 @@ fun MonopolyArcadeScreen(
                     KeyEvent.KEYCODE_DPAD_DOWN -> "down"
                     KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER,
                     KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_SPACE -> "ok"
+                    KeyEvent.KEYCODE_Q, KeyEvent.KEYCODE_ESCAPE -> "q"
                     else -> null
                 } ?: return@onPreviewKeyEvent false
                 if (native.repeatCount == 0) sendKey(code)
@@ -166,8 +170,9 @@ internal fun prepareRound(context: Context, kidId: String, grade: Int, subject: 
 }
 
 /** The configuration handed to the page as `window.startGame(cfg)`. */
-internal fun buildConfig(context: Context, kidId: String, kidName: String, grade: Int, questions: List<ArcadeQuestion>): String {
+internal fun buildConfig(context: Context, kidId: String, kidName: String, grade: Int, subject: String?, questions: List<ArcadeQuestion>): String {
     val root = JSONObject()
+    root.put("subject", subject ?: "math")
     root.put("lang", Study.gameLang)
     root.put("sfx", Study.sfxOn)
     root.put("voice", Study.voiceEnglish)
@@ -228,8 +233,19 @@ class MonopolyBridge(
     @Volatile
     var onExit: (() -> Unit)? = null
 
+    /** Called on the main thread with 0/1 while a word/sentence clip starts and 2 when done. */
+    @Volatile
+    var onAudio: ((part: Int) -> Unit)? = null
+
+    /** Clip names bundled under assets/study/monopoly/audio (tile_*.ogg, word_*.ogg, sen_*.ogg). */
+    private val clipFiles: Set<String> = runCatching {
+        app.assets.list("study/monopoly/audio")?.toSet() ?: emptySet()
+    }.getOrDefault(emptySet())
+
     @JavascriptInterface
     fun exitGame() {
+        audio.stopSequence()
+        audio.stopVoice()
         main.post { onExit?.invoke() }
     }
 
@@ -247,6 +263,52 @@ class MonopolyBridge(
     @JavascriptInterface
     fun voice(key: String) {
         audio.voice(key)
+    }
+
+    /**
+     * Plays the bundled English clip(s) for "tile:<idx>" (tile English name, plus word + example
+     * sentence for the five English properties) or "en:<idx>". The sequence owns the speech
+     * channel: announcer clips are paused while it plays and BGM is ducked, so English audio wins.
+     */
+    @JavascriptInterface
+    fun speak(key: String) {
+        if (!Study.voiceEnglish || !Study.sfxOn) {
+            main.post { onAudio?.invoke(2) }
+            return
+        }
+        val parts = key.split(":")
+        val idx = parts.getOrNull(1)?.toIntOrNull()
+        val type = parts.getOrNull(0)
+        val paths = ArrayList<String>()
+        if (idx != null) {
+            fun add(name: String) {
+                if ("$name.ogg" in clipFiles) paths.add("asset:study/monopoly/audio/$name.ogg")
+            }
+            if (type == "tile") {
+                add("tile_$idx")
+                if ("word_$idx.ogg" in clipFiles || "sen_$idx.ogg" in clipFiles) {
+                    add("word_$idx"); add("sen_$idx")
+                }
+            } else if (type == "en") {
+                add("word_$idx"); add("sen_$idx")
+            }
+        }
+        if (paths.isEmpty()) {
+            main.post { onAudio?.invoke(2) }
+            return
+        }
+        audio.playSequence(
+            paths,
+            onPart = { part -> main.post { onAudio?.invoke(part) } },
+            onDone = { main.post { onAudio?.invoke(2) } },
+        )
+    }
+
+    /** Stops any running tile clip / sequence (used when a new turn or round starts). */
+    @JavascriptInterface
+    fun stopSpeech() {
+        audio.stopSequence()
+        audio.stopVoice()
     }
 
     @JavascriptInterface
@@ -308,6 +370,7 @@ class MonopolyBridge(
     /** The page has shown its result screen for the last question. */
     @JavascriptInterface
     fun finishRound() {
+        audio.stopSequence()
         val c = correctCount.get()
         val e = earnedTotal.get()
         val w = wantedTotal.get()
