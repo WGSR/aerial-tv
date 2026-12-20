@@ -91,16 +91,21 @@ object Cards {
 
     private fun key(kid: String, qid: String) = "$kid|$qid"
 
-    /** Records one answer for [qid]; a right answer is "good", a wrong one sends it back soon. */
-    fun record(context: Context, kid: String, qid: String, right: Boolean, nowMs: Long) {
+    /**
+     * Records one answer for [qid]; a right answer is "good", a wrong one sends it back soon.
+     * Returns true when the card had never been seen before (used by Pie Rain for new words).
+     */
+    fun record(context: Context, kid: String, qid: String, right: Boolean, nowMs: Long): Boolean {
         ensure(context)
         val k = key(kid, qid)
-        val state = cards[k]?.first ?: SpacedRep.Card()
+        val old = cards[k]
+        val state = old?.first ?: SpacedRep.Card()
         val step = SpacedRep.grade(state, if (right) 4 else 1, nowMs)
         cards[k] = step.card to step.dueAt
         app?.getSharedPreferences(PREFS, Context.MODE_PRIVATE)?.edit()
             ?.putString(k, "${step.card.reps},${step.card.intervalDays},${step.card.ease},${step.dueAt}")
             ?.apply()
+        return old == null
     }
 
     /** Drops every card of a removed profile, in memory and on disk. */

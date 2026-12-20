@@ -112,6 +112,21 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
 .grid.three .card .stat{font-size:14px;padding:0 12px;height:36px}
 .grid.three .card .tag{height:32px;font-size:14px;padding:0 11px}
 .grid.three .card.focus .ribbon{right:16px;bottom:16px;height:38px;font-size:18px;padding:0 15px}
+.grid.seven{grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(2,minmax(0,1fr));top:252px;bottom:96px;gap:20px 20px}
+.grid.seven .card{grid-column:span 2;padding:20px 22px;border-radius:26px;min-height:0}
+.grid.seven .card:nth-child(5){grid-column:2/span 2}
+.grid.seven .card:nth-child(6){grid-column:4/span 2}
+.grid.seven .card:nth-child(7){grid-column:6/span 2}
+.grid.seven .card h2{margin-top:10px;font-size:38px;letter-spacing:1px}
+.grid.seven .card .desc{margin-top:8px;font-size:19px;line-height:1.35;max-width:236px}
+.grid.seven .card .art{width:172px;height:172px;right:8px;top:56%;margin-top:-88px}
+.grid.seven .card .art .ic3d{font-size:86px}
+.grid.seven .card .tag{height:30px;font-size:13px;padding:0 10px;gap:5px}
+.grid.seven .card .stat{height:34px;font-size:13px;padding:0 11px;gap:5px}
+.grid.seven .card .stat b{font-size:13px}
+.grid.seven .card.focus{transform:translateY(-4px) scale(1.012)}
+.grid.seven .card.focus .ribbon{right:14px;bottom:14px;height:34px;font-size:16px;padding:0 12px}
+.c7{--ac:#FFC857;--ac2:#FF5E8A}
 .grid.one .card{padding:40px 48px}
 .grid.one .card h2{font-size:62px;margin-top:22px}
 .grid.one .card .desc{font-size:27px;max-width:650px}
@@ -191,8 +206,8 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
 </div>
 
 <script>
-/* Arcade Hall (大厅): pick one of the parent-opened cabinets. All six cabinets share this lobby,
- * the points wallet and the 小豆 announcer. Layout adapts to 1..6 open games. */
+/* Arcade Hall (大厅): pick one of the parent-opened cabinets. All seven cabinets share this lobby,
+ * the points wallet and the 小豆 announcer. Layout adapts to 1..7 open games (7 = 4 + 3). */
 (function () {
   'use strict';
   var cfg = null;
@@ -222,6 +237,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
     match: { cls: 'c3', tag: '💎 宝石消除', icon: '💎', desc: '答对题目引爆宝石连锁消除，越快连击分越高', quiz: true },
     cards: { cls: 'c4', tag: '🃏 抽卡收集', icon: '🃏', desc: '答对题目翻卡包，收集动漫伙伴、重复卡升星', quiz: true },
     pet: { cls: 'c5', tag: '🐾 抽蛋养成', icon: '🥚', desc: '答对题目敲蛋孵化，喂养宠物一路进化', quiz: true },
+    pie: { cls: 'c7', tag: '🥧 接饼答题', icon: '🥧', desc: '移动小馋猫接住正确答案，接对读发音例句，错词一键再烤', quiz: true },
     memory: { cls: 'c6', tag: '🧠 脑力翻牌', icon: '🧠', desc: '3D 翻牌配对，读单词和例句、连配加分，不答题也能赚积分', quiz: false }
   };
 
@@ -245,6 +261,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
   function layoutClass(n) {
     if (n <= 1) return { cls: 'one', cols: 1 };
     if (n <= 4) return { cls: 'two', cols: 2 };
+    if (n === 7) return { cls: 'seven', cols: 4 };
     return { cls: 'three', cols: 3 };
   }
 
@@ -262,6 +279,8 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
         if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') petCount = Object.keys(o).length; }
       } catch (e) {}
       stat = '<div class="stat gold">图鉴 <b>' + petCount + ' / 5</b> · 抽蛋 / 养成</div>';
+    } else if (g.id === 'pie') {
+      stat = '<div class="stat gold">题库 <b>' + (g.bankCount != null ? g.bankCount : cfg.bankCount || 0) + '</b> 题 · 80 秒一局 · 错词再烤</div>';
     } else {
       stat = '<div class="stat">答对 <b>' + (g.bankCount != null ? g.bankCount : cfg.bankCount || 0) + '</b> 题 · ' + esc(g.subjectLabel || cfg.subjectLabel || '') + '</div>';
     }
@@ -308,7 +327,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#070418;font-fam
     var count = Q('countChip'); if (count) count.textContent = '🎮 已开放 ' + games.length + ' 款';
     var sub = Q('hallSub');
     if (sub) sub.innerHTML = '家长已为你开放 <b>' + games.length + ' 款</b>街机游戏 · 答题 / 翻牌都能赚积分，攒够积分换看电视时间';
-    var tag = Q('hallTag'); if (tag) tag.textContent = 'PICK A CABINET · ' + games.length + ' OF 6 OPEN';
+    var tag = Q('hallTag'); if (tag) tag.textContent = 'PICK A CABINET · ' + games.length + ' OF 7 OPEN';
   }
 
   function move(code) {

@@ -145,6 +145,11 @@ private fun StudyFlow(pkg: String?, label: String) {
                 subject = subj, term = termNow,
                 onFinished = onFinishedRound, onBack = back,
             )
+            "pie" -> PieArcadeScreen(
+                kidId = who.id, kidName = who.name, grade = who.grade,
+                subject = subj, term = termNow,
+                onFinished = onFinishedRound, onBack = back,
+            )
             else -> MatchArcadeScreen(
                 kidId = who.id, kidName = who.name, grade = who.grade,
                 subject = subj, term = termNow,

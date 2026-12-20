@@ -309,14 +309,19 @@ private fun Settings(onDismiss: () -> Unit, modifier: Modifier) {
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         BasicText(stringResource(R.string.study_set_kid_games), style = Type.Caption, modifier = Modifier.width(62.dp), maxLines = 1)
-                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            for (g in Games.all) {
-                                val on = g.id in kid.games
-                                TinyChip(gameShort(g.id), on) {
-                                    if (Study.toggleKidGame(kid.id, g.id)) {
-                                        kids = Study.kids; tick++; note = kidsHint
-                                    } else {
-                                        note = context.getString(R.string.study_set_kid_games_last)
+                        // Seven cabinets: four on the first line, three on the second, so none clip.
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            for (line in Games.all.chunked(4)) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    for (g in line) {
+                                        val on = g.id in kid.games
+                                        TinyChip(gameShort(g.id), on) {
+                                            if (Study.toggleKidGame(kid.id, g.id)) {
+                                                kids = Study.kids; tick++; note = kidsHint
+                                            } else {
+                                                note = context.getString(R.string.study_set_kid_games_last)
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -510,13 +515,14 @@ private fun TinyChip(label: String, on: Boolean, enabled: Boolean = true, onClic
     }
 }
 
-/** Short game names so all six toggles fit the 480dp settings column. */
+/** Short game names for the seven open-game toggles (laid out four + three in the settings column). */
 private fun gameShort(id: String): String = when (id) {
     "monopoly" -> "大富翁"
     "tower" -> "塔防"
     "match" -> "消消乐"
     "cards" -> "卡牌"
     "pet" -> "宠物"
+    "pie" -> "馅饼"
     "memory" -> "记忆"
     else -> id
 }

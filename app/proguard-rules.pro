@@ -12,3 +12,9 @@
 -keepclassmembers class app.orchard.tv.ui.study.MonopolyBridge {
     @android.webkit.JavascriptInterface <methods>;
 }
+
+# Arcade Pie Rain (fork): same bridge-by-name contract as MonopolyBridge.
+-keep class app.orchard.tv.ui.study.PieBridge { *; }
+-keepclassmembers class app.orchard.tv.ui.study.PieBridge {
+    @android.webkit.JavascriptInterface <methods>;
+}

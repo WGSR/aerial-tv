@@ -123,6 +123,10 @@ class ArcadeAudio(context: Context) {
             ids["vo_memory_match"] = sp.load(app, R.raw.vo_memory_match, 1)
             ids["vo_memory_miss"] = sp.load(app, R.raw.vo_memory_miss, 1)
             ids["vo_memory_finish"] = sp.load(app, R.raw.vo_memory_finish, 1)
+            ids["vo_pie_welcome"] = sp.load(app, R.raw.vo_pie_welcome, 1)
+            ids["vo_pie_correct"] = sp.load(app, R.raw.vo_pie_correct, 1)
+            ids["vo_pie_wrong"] = sp.load(app, R.raw.vo_pie_wrong, 1)
+            ids["vo_pie_finish"] = sp.load(app, R.raw.vo_pie_finish, 1)
         }.onFailure { Log.w(TAG, "sound pool unavailable", it) }
     }
 
@@ -176,6 +180,19 @@ class ArcadeAudio(context: Context) {
             val sp = pool ?: return@post
             runCatching { if (voiceStream != 0) sp.stop(voiceStream) }
             voiceStream = 0
+        }
+    }
+
+    /** Stops a running word/sentence sequence (Pie Rain cuts the answer clip on a wrong catch). */
+    fun stopSequence() {
+        main.post { stopSeqLocked() }
+    }
+
+    /** Stops any running sequence and then plays an announcer clip (Pie Rain's wrong-answer line). */
+    fun voiceInterrupt(key: String) {
+        main.post {
+            stopSeqLocked()
+            voice(key)
         }
     }
 

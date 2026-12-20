@@ -160,8 +160,17 @@ object Study {
         rollDay()
         // Drop a bank the child's grade no longer has (e.g. after moving 六年级 English to 二年级).
         kids = kids.map { sanitize(app, it) }
+        // Pie Rain joins the arcade once: profiles saved before it existed get it opened, then the
+        // parent can still close it again from the settings' game toggles.
+        var addedPie = false
+        if (!p.getBoolean("pie_game_added", false)) {
+            kids = kids.map {
+                if ("pie" in it.games) it else { addedPie = true; it.copy(games = it.games + "pie") }
+            }
+            p.edit().putBoolean("pie_game_added", true).apply()
+        }
         // Keep the one-off minute-to-points migration even when the day did not roll.
-        if (!p.getBoolean("points_migrated", false)) save()
+        if (!p.getBoolean("points_migrated", false) || addedPie) save()
     }
 
     private fun prefs() = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
