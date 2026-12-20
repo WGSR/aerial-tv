@@ -413,11 +413,33 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private var barsListenerInstalled = false
+
     private fun hideSystemBars() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowInsetsControllerCompat(window, window.decorView).apply {
-            hide(WindowInsetsCompat.Type.systemBars())
             systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.systemBars())
+        }
+        @Suppress("DEPRECATION")
+        window.decorView.systemUiVisibility = (
+            View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            )
+        if (!barsListenerInstalled) {
+            barsListenerInstalled = true
+            @Suppress("DEPRECATION")
+            window.decorView.setOnSystemUiVisibilityChangeListener { visibility ->
+                val barsShown = (visibility and View.SYSTEM_UI_FLAG_FULLSCREEN) == 0 ||
+                    (visibility and View.SYSTEM_UI_FLAG_HIDE_NAVIGATION) == 0
+                if (barsShown && realStarted && !locked && hasWindowFocus() && !isFinishing) {
+                    window.decorView.post { if (!isFinishing && hasWindowFocus()) hideSystemBars() }
+                }
+            }
         }
     }
 
@@ -735,6 +757,9 @@ class MainActivity : ComponentActivity() {
         // locked start losing the focus to the firmware's boot screen crashed the process once a
         // boot (Vidda X75 Ultra, MT9653, Android 11, issue #1788, the reporter's stack).
         if (!realStarted) return
+        // Some TV firmwares show the status/navigation bar again when a window regains focus; on a
+        // box that happened on every return and the bars flickered. Re-hide them with the window.
+        if (hasFocus && !locked) hideSystemBars()
         // A window of the TV's over Aerial's screensaver, still resumed beneath it: a key of the
         // firmware's own was pressed. Coocaa C10's hotkey popup sometimes took focus before the
         // key's lift reached Aerial, and the screensaver went on under it (issue #915, the
