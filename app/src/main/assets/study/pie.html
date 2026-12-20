@@ -101,45 +101,61 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
 .blind-box .boxsvg{width:100%;height:100%;display:block;transform:rotate(var(--rot));transform-origin:50% 55%}
 .blind-box .word{position:absolute;left:50%;top:70.3%;transform:translate(-50%,-50%);width:150px;max-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:46px;font-weight:900;letter-spacing:.3px;color:#552208;line-height:1.04;white-space:normal;word-break:break-word;overflow-wrap:anywhere;pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 .blind-box .float-idx{position:absolute;left:16px;top:10px;width:30px;height:30px;border-radius:50%;background:#3D1406;color:#FFE08A;font:900 17px/30px monospace;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.3);opacity:.92}
+.blind-box.selected{z-index:18;filter:drop-shadow(0 16px 18px rgba(0,0,0,.42)) drop-shadow(0 0 24px rgba(255,214,102,.82)) drop-shadow(0 0 46px rgba(255,170,50,.36))}
+.blind-box.selected .boxsvg{animation:boxSelect 0.92s ease-in-out infinite alternate}
+@keyframes boxSelect{0%{transform:rotate(var(--rot)) scale(1)}100%{transform:rotate(var(--rot)) translateY(-4px) scale(1.045)}}
+.blind-box.selected:after{content:"▼";position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:25px;line-height:1;color:#FFE066;text-shadow:0 3px 0 #7A3A00,0 0 14px rgba(255,210,80,.9);animation:pickBob .5s ease-in-out infinite alternate;pointer-events:none;z-index:3}
+@keyframes pickBob{0%{transform:translate(-50%,2px)}100%{transform:translate(-50%,-6px)}}
 .blind-box.poof{transition:transform .18s ease-in,opacity .18s ease-in;opacity:0;z-index:5}
 .blind-box.vanish{transition:transform .18s ease-in,opacity .18s ease-in;opacity:0;transform-origin:50% 50%}
 
 /* ===== open box + random food drop effects ===== */
 .box-fx{position:absolute;inset:0;pointer-events:none;z-index:50}
-.box-fx .open-box-fx{position:absolute;top:16px;width:300px;height:291px;transform:translateX(-50%);filter:drop-shadow(0 18px 24px rgba(0,0,0,.48));animation:boxPop .26s cubic-bezier(.3,1.55,.6,1) both}
+.box-fx .open-box-fx{position:absolute;top:16px;width:300px;height:291px;transform:translateX(-50%);transform-origin:50% 100%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.48));animation:boxOpenPop .34s cubic-bezier(.3,.9,.4,1) both}
 .box-fx .open-box-fx .boxsvg{width:100%;height:100%;display:block;position:relative;z-index:2}
 .box-fx .open-box-fx .rays{position:absolute;left:50%;top:48%;width:430px;height:430px;transform:translate(-50%,-58%);border-radius:50%;z-index:0;pointer-events:none}
-.box-fx .open-box-fx .rays.good{background:radial-gradient(circle,rgba(255,224,128,.62),rgba(255,190,80,.22) 42%,transparent 70%);animation:raysPulse .6s ease-out both}
-.box-fx .open-box-fx .rays.bad{background:radial-gradient(circle,rgba(150,255,120,.46),rgba(130,100,255,.18) 45%,transparent 72%);animation:raysPulse .6s ease-out both}
-@keyframes boxPop{0%{opacity:0;transform:translateX(-50%) translateY(26px) scale(.62)}65%{opacity:1;transform:translateX(-50%) translateY(-6px) scale(1.06)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+.box-fx .open-box-fx .rays.good{background:radial-gradient(circle,rgba(255,224,128,.62),rgba(255,190,80,.22) 42%,transparent 70%);animation:raysPulse .56s ease-out .1s both}
+.box-fx .open-box-fx .rays.bad{background:radial-gradient(circle,rgba(150,255,120,.46),rgba(130,100,255,.18) 45%,transparent 72%);animation:raysPulse .56s ease-out .1s both}
+@keyframes boxOpenPop{
+  0%{opacity:0;transform:translateX(-50%) translateY(12px) scale(.84,.94)}
+  16%{opacity:1;transform:translateX(-50%) translateY(14px) scale(1.07,.86)}
+  40%{opacity:1;transform:translateX(-50%) translateY(-14px) scale(.93,1.12)}
+  60%{opacity:1;transform:translateX(-50%) translateY(4px) scale(1.05,.96)}
+  78%{opacity:1;transform:translateX(-50%) translateY(-3px) scale(.985,1.02)}
+  100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1,1)}
+}
 @keyframes raysPulse{0%{opacity:0;transform:translate(-50%,-58%) scale(.5)}70%{opacity:1;transform:translate(-50%,-58%) scale(1.08)}100%{opacity:.9;transform:translate(-50%,-58%) scale(1)}}
-.box-fx .open-tag{position:absolute;left:calc(100% + 12px);top:102px;padding:7px 17px;border-radius:999px;font-size:20px;font-weight:900;letter-spacing:1px;white-space:nowrap;z-index:4;box-shadow:0 6px 14px rgba(0,0,0,.4);transform:rotate(2deg)}
-.box-fx .open-tag.left{left:auto;right:calc(100% + 12px);transform:rotate(-2deg)}
+.box-fx .open-tag{--tagRot:2deg;position:absolute;left:calc(100% + 12px);top:102px;padding:7px 17px;border-radius:999px;font-size:20px;font-weight:900;letter-spacing:1px;white-space:nowrap;z-index:4;box-shadow:0 6px 14px rgba(0,0,0,.4);transform:rotate(var(--tagRot));animation:tagPop .26s cubic-bezier(.3,1.55,.5,1) .16s both}
+.box-fx .open-tag.left{--tagRot:-2deg;left:auto;right:calc(100% + 12px)}
+@keyframes tagPop{0%{opacity:0;transform:translateY(8px) rotate(var(--tagRot)) scale(.65)}70%{opacity:1;transform:translateY(-2px) rotate(var(--tagRot)) scale(1.06)}100%{opacity:1;transform:translateY(0) rotate(var(--tagRot)) scale(1)}}
 .box-fx .open-tag.good{background:linear-gradient(180deg,#FFF6CF,#FFC84D);color:#6A2400;border:2.5px solid #FFFBE4}
 .box-fx .open-tag.good b{color:#C42A12;font-size:23px;margin-left:5px}
 .box-fx .open-tag.bad{background:linear-gradient(180deg,#245C39,#143A26);color:#DFFFD0;border:2.5px solid #9CFF8A}
 .box-fx .open-tag.bad b{color:#FFE066;font-size:23px;margin-left:5px}
 .box-fx .drop-food{position:absolute;top:300px;width:160px;height:160px;z-index:6;will-change:transform,opacity;filter:drop-shadow(0 16px 16px rgba(0,0,0,.42));transform:rotate(var(--rot))}
-.box-fx .drop-food svg{width:100%;height:100%;display:block}
+.box-fx .drop-food svg{width:100%;height:100%;display:block;transform-origin:50% 50%}
 .box-fx .drop-food .speed{position:absolute;left:50%;top:-52px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;opacity:.85}
 .box-fx .drop-food .speed i{display:block;width:6px;height:22px;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.8))}
 .box-fx .drop-food.bad .speed i{background:linear-gradient(180deg,rgba(180,255,150,0),rgba(180,255,150,.85))}
 .box-fx .drop-food .speed i:nth-child(2){opacity:.55;transform:scaleX(.8)}
 .box-fx .drop-food .speed i:nth-child(3){opacity:.35;transform:scaleX(.6)}
-.box-fx .drop-food.falling{transition:transform .36s cubic-bezier(.42,0,.88,.56);transform:translate3d(0,var(--fallY,226px),0) rotate(var(--rot2,8deg))}
-.box-fx .drop-food.spawn svg{animation:foodSpawn .12s ease-out both}
-@keyframes foodSpawn{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
-.box-fx .drop-food.eaten{transition:transform .13s ease-in,opacity .13s ease-in;opacity:0;transform:translate3d(0,calc(var(--fallY,226px) + 12px),0) rotate(var(--rot2,8deg)) scale(.25)}
-
-.floater{position:absolute;z-index:36;font-family:monospace;font-weight:900;font-size:40px;color:#FFE066;text-shadow:0 3px 0 #7A2E00,0 0 18px rgba(255,190,60,.8);pointer-events:none;white-space:nowrap;animation:floatUp .95s ease-out forwards;transform:translate(-50%,-50%)}
-.floater.bad{color:#FF8FA8;text-shadow:0 3px 0 #5A0E22,0 0 18px rgba(255,90,120,.8)}
-.floater small{display:block;text-align:center;font-family:"Noto Sans CJK SC",sans-serif;font-size:18px;color:#FFF3C4;letter-spacing:1px;margin-top:2px}
+.box-fx .drop-food.spawn{transform:translate3d(0,-10px,0) rotate(var(--rot))}
+.box-fx .drop-food.spawn svg{animation:foodPeek .17s cubic-bezier(.3,1.55,.5,1) both}
+@keyframes foodPeek{0%{opacity:0;transform:scale(.35)}60%{opacity:1;transform:scale(1.1,.9)}100%{opacity:1;transform:scale(.94,1.06)}}
+.box-fx .drop-food.falling{transition:transform var(--fallMs,400ms) cubic-bezier(.46,0,.9,.55);transform:translate3d(var(--driftX,0px),calc(var(--fallY,300px) + 10px),0) rotate(var(--rot2,8deg))}
+.box-fx .drop-food.falling svg{animation:foodStretch var(--fallMs,400ms) cubic-bezier(.46,0,.9,.55) both}
+@keyframes foodStretch{0%{opacity:1;transform:scale(.94,1.06)}55%{transform:scale(.86,1.18)}100%{transform:scale(1.1,.9)}}
+.box-fx .drop-food.eaten{transition:transform .12s ease-in,opacity .12s ease-in;opacity:0;transform:translate3d(var(--driftX,0px),calc(var(--fallY,300px) + 18px),0) rotate(var(--rot2,8deg)) scale(.22)}
 @keyframes floatUp{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-150%) scale(1)}}
 
 /* ===== 2D hungry kitten catcher ===== */
 .catcher{position:absolute;left:960px;bottom:14px;transform:translateX(-50%);width:430px;height:352px;z-index:30;filter:drop-shadow(0 16px 16px rgba(0,0,0,.4));will-change:left}
 .catcher:before{content:"";position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:470px;height:92px;border-radius:50%;background:radial-gradient(ellipse,rgba(90,230,255,.36),rgba(90,190,255,.10) 56%,transparent 74%);filter:blur(4px);z-index:-1}
 .catcher svg.cat{width:100%;height:100%;display:block;transform-origin:50% 68%}
+.catcher.anticipate svg.cat{animation:catAnticipate .5s cubic-bezier(.25,.7,.35,1) both}
+@keyframes catAnticipate{0%{transform:scale(1,1) translateY(0)}32%{transform:scale(1.02,.97) translateY(5px)}100%{transform:scale(.945,1.06) translateY(-7px)}}
+.catcher.anticipate .cat-open-mouth{animation:mouthWiden .5s cubic-bezier(.25,.7,.35,1) both}
+@keyframes mouthWiden{0%{transform:translateY(0)}100%{transform:translateY(4px)}}
 .catcher.chomp svg.cat{animation:catChomp .28s ease}
 @keyframes catChomp{0%{transform:scale(1,1)}38%{transform:scale(1.08,.9)}70%{transform:scale(.97,1.06)}100%{transform:scale(1,1)}}
 .catcher.oops svg.cat{animation:catOops .4s ease}
@@ -673,16 +689,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       </svg></div>
       <div class="ptxt">
         <div class="mode" id="qMode">🥧 准备开烤 · READY</div>
-        <div class="stem" id="qStem">按 <span class="en">OK</span> 开始摆盲盒！</div>
+        <div class="stem" id="qStem">按 <span class="en">OK</span> 开始选盲盒！</div>
       </div>
       <div class="tip">
         <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="sc" id="qSub">← → 移动 · OK 放饼</div>
+        <div class="sc" id="qSub">← → 移动 · 按 OK 开盒</div>
         <small id="qCount">READY</small>
       </div>
     </div>
 
-    <div class="playfield" id="playfield"><div id="pies"></div><div id="boxFx" class="box-fx"></div><div class="drop-hint" id="dropHint"><span>👀 摆好位置啦？按</span><b>OK</b><span>放盲盒！</span></div></div>
+    <div class="playfield" id="playfield"><div id="pies"></div><div id="boxFx" class="box-fx"></div><div class="drop-hint" id="dropHint"><span>👀 站到盲盒下面，按</span><b>OK</b><span>开盒！</span></div></div>
 
     <div class="catcher" id="catcher">
       <div class="side-arrow l">‹</div>
@@ -811,7 +827,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     </div>
 
     <div class="foot">
-      <div class="keys"><span class="kbd">←</span><span class="kbd">→</span>移动小馋猫 <span class="kbd">OK</span>放盒 / 张嘴 <span class="kbd">Q</span>退出</div>
+      <div class="keys"><span class="kbd">←</span><span class="kbd">→</span>移动小馋猫 <span class="kbd">OK</span>开盒 <span class="kbd">Q</span>退出</div>
       <div class="hint">接错或漏掉 <b>扣 1 颗心</b> · 错词自动进入 <b>错词本</b></div>
     </div>
     <div class="scan"></div><div class="vig"></div><div class="frame"></div>
@@ -899,21 +915,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
   'use strict';
   var ROUND_SEC = 80;
   var REPLAY_SEC = 60;
-  var FEEDBACK_OK = 1250;
-  var FEEDBACK_BAD = 1500;
+  var FEEDBACK_OK = 1400;
+  var FEEDBACK_BAD = 1600;
   var MAX_LIVES = 3;
   var MOUTH_Y = 606;          // playfield coordinates of the kitten's mouth centre
-  var CATCH_TOP = 476;        // box centre y where it starts touching the mouth
-  var CATCH_BOTTOM = 694;     // beyond this the correct box is a miss
-  var CATCH_DX = 132;
   var CAT_MIN = 306, CAT_MAX = 1614, CAT_STEP = 170;
-  var HOLD_Y = 141;           // staging row: blind boxes slide in here and wait for OK
+  var HOLD_Y = 141;           // staging row: blind boxes hold here; selected box opens in place
   var ENTER_SEC = 0.46;       // slide-in time from behind the prompt to the staging row
-  var FALL_MIN = 118, FALL_MAX = 128; // slower drop (px/s) after pressing OK
   var BOX_W = 250, BOX_H = 226;
-  var DROP_START_TOP = 300;   // playfield y where the food emerges from the opened box
-  var FEED_DROP_MS = 360;     // food fall time from box opening to mouth
-  var FEED_SPAWN_MS = 30;     // tiny beat so the box pop is visible before the food falls
+  var FEED_ANTICIPATE_MS = 140; // box squash + lid pop + food peeks out of the box mouth
+  var FEED_DROP_MS = 400;       // gravity fall from box mouth to the kitten's mouth
   var TASTY_FOODS = [
     { sym: 'foodApple', name: '苹果派' },
     { sym: 'foodStrawberry', name: '草莓奶油派' },
@@ -932,7 +943,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
 
   var cfg = null;
   var baseQ = [], roundQ = [], qPos = 0, curQ = null, qResolved = false;
-  var phase = 'boot';         // boot | ready | aim | play | feedback | result
+  var phase = 'boot';         // boot | ready | aim | feedback | result
   var aimSettled = false, aimQueued = false;
   var mode = 'normal';        // normal | replay
   var lives = MAX_LIVES, score = 0, combo = 0, maxCombo = 0, bestAnswer = '';
@@ -1014,7 +1025,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
   }
   function setCatMood(mood) {
     var c = Q('catcher'); if (!c) return;
-    c.classList.remove('happy', 'sick', 'chomp', 'oops');
+    c.classList.remove('happy', 'sick', 'chomp', 'oops', 'anticipate');
     if (mood) {
       void c.offsetWidth;
       if (mood === 'sick') {
@@ -1095,7 +1106,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     var tt = Q('timeText'); if (tt) tt.textContent = fmtTime(timeLeft);
     var to = Q('timeTotal'); if (to) to.textContent = '/ ' + fmtTime(roundMax);
     var tf = Q('timeFill'); if (tf) tf.style.width = clamp(roundMax > 0 ? (timeLeft / roundMax) * 100 : 0, 0, 100) + '%';
-    var tm = Q('timeCard'); if (tm) tm.classList.toggle('low', timeLeft <= 10 && phase === 'play');
+    var tm = Q('timeCard'); if (tm) tm.classList.toggle('low', timeLeft <= 10 && phase === 'aim');
   }
   function setBankLabels() {
     var sub = '📚 ' + (cfg.gradeLabel || '') + ' · ' + (cfg.subjectLabel || '') + '（现有题库）';
@@ -1114,22 +1125,22 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     Q('qMode').textContent = '🎁 准备开盲盒 · READY';
     var st = Q('qStem');
     st.className = 'stem';
-    st.innerHTML = '按 <span class="en">OK</span> 开始摆盲盒！';
-    Q('qSub').textContent = '← → 移动 · 摆好再按 OK 放盒';
+    st.innerHTML = '按 <span class="en">OK</span> 开始选盲盒！';
+    Q('qSub').textContent = '← → 移动 · 按 OK 开盒';
     Q('qCount').textContent = 'READY';
   }
   function renderPrompt(q) {
     var stem = (q && q.stem) || '';
     var mr;
-    if (/_{2,}/.test(stem)) mr = '✏️ 句型填空 · 接住正确的词';
-    else if (/是什么意思|表示什么|在问什么|问什么|哪一句/.test(stem)) mr = '📖 读题理解 · 接住正确答案';
-    else mr = '📖 看题作答 · 接住正确答案';
+    if (/_{2,}/.test(stem)) mr = '✏️ 句型填空 · 选出正确的词';
+    else if (/是什么意思|表示什么|在问什么|问什么|哪一句/.test(stem)) mr = '📖 读题理解 · 选出正确答案';
+    else mr = '📖 看题作答 · 选出正确答案';
     Q('qMode').textContent = mr;
     var st = Q('qStem');
     var plen = stem.replace(/_{2,}/g, '___').length;
     st.className = 'stem' + (plen > 56 ? ' xlong' : (plen > 30 ? ' long' : ''));
     st.innerHTML = formatStem(q);
-    Q('qSub').textContent = '← → 移动 · 按 OK 放盲盒';
+    Q('qSub').textContent = '← → 移动 · 按 OK 开盒';
     Q('qCount').textContent = 'QUESTION ' + (qPos + 1) + ' / ' + roundQ.length;
   }
 
@@ -1146,7 +1157,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     c.classList.add(cls);
     setTimeout(function () { if (c) c.classList.remove(cls); }, ms || 380);
   }
-  function landCatMood(kind, food, reason) {
+  function landCatMood(kind, food) {
     if (kind === 'good') {
       setCatMood('happy');
       setSay('哇！是' + food.name + '！');
@@ -1154,11 +1165,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       setTimeout(function () { sfx('correct'); }, 90);
     } else {
       setCatMood('sick');
-      setSay(reason === 'miss' ? ('呕——！漏掉啦，是' + food.name + '！') : ('呕——！' + food.name + '好难吃！'));
+      setSay('呕——！' + food.name + '好难吃！');
       sfx('wrong');
     }
   }
-  function spawnFeedFx(kind, food, onLand) {
+  /* Selected blind box opens in place -> random food peeks out of the box mouth -> drops in a
+   * gravity-accelerated arc into the kitten's mouth. The source box and kitten position are
+   * snapshotted at the moment OK commits the choice (Disney: snapshot inputs at commitment). */
+  function spawnFeedFx(kind, food, src, onLand) {
     if (!food) return;
     feedToken++;
     clearFeedTimers();
@@ -1170,44 +1184,60 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     if (!fx) return;
     var my = feedToken;
     var good = kind === 'good';
+    var boxX = clamp(src ? src.baseX : targetX, 170, 1750);
+    var boxY = src ? src.holdY : HOLD_Y;
+    var openTop = Math.round(boxY - 125);
     var bx = document.createElement('div');
     bx.className = 'open-box-fx';
-    bx.style.left = clamp(catX, 160, 1760) + 'px';
+    bx.style.left = boxX.toFixed(1) + 'px';
+    bx.style.top = openTop + 'px';
     bx.innerHTML = '<div class="rays ' + (good ? 'good' : 'bad') + '"></div>' +
       '<svg class="boxsvg" viewBox="0 0 260 252"><use href="#boxOpenArt"/></svg>' +
-      '<div class="open-tag ' + (good ? 'good' : 'bad') + (catX > 1250 ? ' left' : '') + '">' +
+      '<div class="open-tag ' + (good ? 'good' : 'bad') + (boxX > 1250 ? ' left' : '') + '">' +
       (good ? '开盒：' : '整蛊：') + '<b>' + esc(food.name) + '</b></div>';
     fx.appendChild(bx);
-    var sz = good ? 160 : 144;
+    var c = Q('catcher');
+    if (c) {
+      c.classList.remove('chomp', 'oops');
+      void c.offsetWidth;
+      c.classList.add('anticipate');
+    }
+    // Food peeks out of the opened box mouth, then falls to the mouth below the kitten.
+    var sz = good ? 156 : 140;
+    var dropStartTop = openTop + 96;
+    var fallY = (MOUTH_Y - sz / 2) - dropStartTop;
+    var driftX = clamp(targetX - boxX, -170, 170);
     var drop = document.createElement('div');
     drop.className = 'drop-food ' + (good ? 'good' : 'bad') + ' spawn';
     drop.style.width = sz + 'px';
     drop.style.height = sz + 'px';
-    drop.style.left = (clamp(catX, 160, 1760) - sz / 2).toFixed(1) + 'px';
-    drop.style.top = DROP_START_TOP + 'px';
-    drop.style.setProperty('--rot', good ? '-8deg' : '8deg');
-    drop.style.setProperty('--rot2', good ? '8deg' : '-10deg');
-    var fallY = (MOUTH_Y - sz / 2) - DROP_START_TOP;
+    drop.style.left = (boxX - sz / 2).toFixed(1) + 'px';
+    drop.style.top = dropStartTop.toFixed(1) + 'px';
+    drop.style.setProperty('--rot', good ? '-10deg' : '10deg');
+    drop.style.setProperty('--rot2', good ? '8deg' : '-12deg');
     drop.style.setProperty('--fallY', fallY.toFixed(1) + 'px');
+    drop.style.setProperty('--driftX', driftX.toFixed(1) + 'px');
+    drop.style.setProperty('--fallMs', FEED_DROP_MS + 'ms');
     drop.innerHTML = '<svg viewBox="0 0 200 200"><use href="#' + food.sym + '"/></svg>' +
       '<div class="speed"><i></i><i></i><i></i></div>';
     fx.appendChild(drop);
-    // Open the box, let the random food drop from it, then land in the kitten's mouth.
+    // Box squash/lid-pop anticipation -> food falls -> impacts the mouth.
     feedLater(function () {
       if (my !== feedToken) return;
       drop.classList.remove('spawn');
       drop.classList.add('falling');
-    }, FEED_SPAWN_MS);
+    }, FEED_ANTICIPATE_MS);
     feedLater(function () {
       if (my !== feedToken) return;
       drop.classList.add('eaten');
       if (feedState) feedState.landed = true;
-      landCatMood(kind, food, feedState ? feedState.reason : null);
+      var cat = Q('catcher'); if (cat) cat.classList.remove('anticipate');
+      landCatMood(kind, food);
       if (onLand) onLand();
       feedLater(function () {
         if (drop.parentNode) drop.parentNode.removeChild(drop);
       }, 170);
-    }, FEED_SPAWN_MS + FEED_DROP_MS);
+    }, FEED_ANTICIPATE_MS + FEED_DROP_MS);
   }
   function pulseHearts() {
     var h = Q('hearts'); if (!h) return;
@@ -1230,21 +1260,51 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1000);
   }
 
-  /* ---------- pies ---------- */
+  /* ---------- blind boxes (selection by kitten position) ---------- */
   function clearPiesDom() {
     var root = Q('pies');
     if (root) root.innerHTML = '';
     activePies = [];
   }
+  function easeOutBack(u) {
+    var c1 = 1.15, c3 = c1 + 1;
+    var v = u - 1;
+    return 1 + c3 * v * v * v + c1 * v * v;
+  }
   function updatePieEl(p) {
     p.x = p.baseX + Math.sin(swayT * 1.25 + p.phase) * 6;
-    p.el.style.transform = 'translate3d(' + (p.x - p.w / 2).toFixed(1) + 'px,' + (p.y - p.h / 2).toFixed(1) + 'px,0)';
+    p.el.style.transform = 'translate3d(' + (p.x - p.w / 2).toFixed(1) + 'px,' +
+      (p.y - p.h / 2).toFixed(1) + 'px,0) scale(' + (p.sx || 1).toFixed(3) + ',' + (p.sy || 1).toFixed(3) + ')';
   }
   function poofPie(p) {
     if (!p || !p.alive) return;
     p.alive = false;
+    p.el.classList.remove('selected');
     p.el.classList.add('poof');
-    p.el.style.transform = 'translate3d(' + (p.x - p.w / 2).toFixed(1) + 'px,' + (p.y - p.h / 2).toFixed(1) + 'px,0) scale(.8)';
+    p.el.style.transform = 'translate3d(' + (p.x - p.w / 2).toFixed(1) + 'px,' + (p.y - p.h / 2).toFixed(1) + 'px,0) scale(.82)';
+  }
+  function nearestPie() {
+    var best = null, bestD = 1e9;
+    for (var i = 0; i < activePies.length; i++) {
+      var p = activePies[i];
+      if (!p.alive) continue;
+      // Use the intended targetX so a quick "move + OK" commits the box the child aimed at.
+      var d = Math.abs(p.baseX - targetX);
+      if (d < bestD) { bestD = d; best = p; }
+    }
+    return best;
+  }
+  function updateSelection() {
+    var sel = nearestPie();
+    for (var i = 0; i < activePies.length; i++) {
+      var p = activePies[i];
+      var on = (p === sel && p.alive);
+      if (p.selected !== on) {
+        p.selected = on;
+        if (p.el) p.el.classList.toggle('selected', on);
+      }
+    }
+    return sel;
   }
   function setDropHint(on) {
     var h = Q('dropHint');
@@ -1258,7 +1318,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     flashPrompt(null);
     clearPiesDom();
     swayT = 0;
-    setSay('摆好位置按 OK 放盒！');
+    setSay('站到盲盒下面，按 OK 开盒！');
     setDropHint(true);
     var q = curQ;
     var n = optsOf(q).length;
@@ -1273,11 +1333,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     var spots = shuffle(lanes.slice());
     var root = Q('pies');
     for (var opt = 0; opt < n; opt++) {
-      var x = spots[opt] + (Math.random() * 36 - 18);
+      var x = spots[opt] + (((opt * 7 + qPos * 3) % 13) - 6);
       var startY = -210 - (opt % 2) * 26;
       var holdY = HOLD_Y + (opt % 2) * 8;
-      var speed = FALL_MIN + Math.random() * (FALL_MAX - FALL_MIN);
-      var rot = (Math.random() * 11 - 5.5);
+      var rot = ((opt * 3.7 + qPos * 1.9) % 9) - 4.5;
       var el = document.createElement('div');
       el.className = 'blind-box';
       el.setAttribute('data-opt', String(opt));
@@ -1290,13 +1349,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       w.textContent = optsOf(q)[opt];
       w.style.fontSize = boxFont(w.textContent) + 'px';
       var p = { opt: opt, x: x, baseX: x, y: startY, startY: startY, holdY: holdY, enter: 0,
-        speed: speed, w: BOX_W, h: BOX_H, el: el, alive: true, phase: Math.random() * 6.283 };
+        sx: 1, sy: 1, w: BOX_W, h: BOX_H, el: el, alive: true, selected: false,
+        phase: (opt * 1.73 + qPos * 0.61) % 6.283 };
       updatePieEl(p);
       root.appendChild(el);
       activePies.push(p);
     }
+    updateSelection();
   }
-  /* Staging phase: pies glide into their lanes and wait; OK releases them (startDrop). */
+  /* Aiming/answering phase: boxes settle in their lanes, the selected box breathes/glows above
+   * the kitten; OK opens that box and drops its food. Countdown runs while choosing. */
   function updateAim(dt) {
     swayT += dt;
     var all = activePies.length > 0;
@@ -1305,61 +1367,35 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       if (!p.alive) continue;
       if (p.enter < 1) {
         p.enter = Math.min(1, p.enter + dt / ENTER_SEC);
-        var e = 1 - Math.pow(1 - p.enter, 3);
+        var u = p.enter;
+        var e = easeOutBack(u);
         p.y = p.startY + (p.holdY - p.startY) * e;
-        if (p.enter >= 1) p.y = p.holdY;
+        // Follow-through: small damped squash/stretch wobble as each box lands in its lane.
+        var wob = Math.sin(u * Math.PI * 3) * Math.pow(1 - u, 2);
+        p.sx = 1 - wob * 0.06;
+        p.sy = 1 + wob * 0.06;
+        if (u >= 1) { p.y = p.holdY; p.sx = 1; p.sy = 1; }
       } else {
-        p.y = p.holdY;
+        p.y = p.holdY; p.sx = 1; p.sy = 1;
       }
       if (p.enter < 1) all = false;
       updatePieEl(p);
     }
-    if (all) {
-      if (!aimSettled) {
-        aimSettled = true;
-        updateHUD();
-        if (aimQueued) { aimQueued = false; startDrop(); }
-      }
+    updateSelection();
+    if (all && !aimSettled) {
+      aimSettled = true;
+      updateHUD();
+      if (aimQueued) { aimQueued = false; chooseBox(); }
     }
   }
-  function startDrop() {
-    if (phase !== 'aim' || !aimSettled) return;
-    phase = 'play';
-    setDropHint(false);
-    var pf = Q('playfield'); if (pf) pf.classList.add('front');
-    var sub = Q('qSub');
-    if (sub) sub.textContent = '← → 移动 · 按 OK 张嘴接饼';
-    setSay('开饭啦！');
-    chompLock = 0;
-    sfx('whoosh');
-    updateHUD();
+  function chooseBox() {
+    if (phase !== 'aim' || qResolved || !curQ) return;
+    if (!aimSettled) { aimQueued = true; return; }
+    var sel = nearestPie();
+    if (!sel) return;
+    if (sel.opt === curQ.answer) resolveCorrect(sel);
+    else resolveWrong(sel);
   }
-  function findPie(opt) {
-    for (var i = 0; i < activePies.length; i++) if (activePies[i].alive && activePies[i].opt === opt) return activePies[i];
-    return null;
-  }
-  function updatePies(dt) {
-    swayT += dt;
-    for (var i = 0; i < activePies.length; i++) {
-      var p = activePies[i];
-      if (!p.alive) continue;
-      p.y += p.speed * dt;
-      if (curQ && p.opt === curQ.answer) {
-        if (p.y > CATCH_BOTTOM) {
-          p.alive = false;
-          if (p.el.parentNode) p.el.parentNode.removeChild(p.el);
-          if (!qResolved) { resolveWrong('miss', null); return; }
-          continue;
-        }
-      } else if (p.y > 760) {
-        p.alive = false;
-        if (p.el.parentNode) p.el.parentNode.removeChild(p.el);
-        continue;
-      }
-      updatePieEl(p);
-    }
-  }
-
   /* ---------- announcer / audio sync ---------- */
   function showCorrectAnnounce(q) {
     annSeq++;
@@ -1384,30 +1420,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
   }
 
   /* ---------- answering ---------- */
-  function tryCatch() {
-    if (phase !== 'play' || qResolved || !curQ) return;
-    var now = Date.now();
-    if (now < chompLock) return;
-    var best = null, bestD = 1e9;
-    for (var i = 0; i < activePies.length; i++) {
-      var p = activePies[i];
-      if (!p.alive || p.y < CATCH_TOP || p.y > CATCH_BOTTOM) continue;
-      var dx = Math.abs(p.x - catX);
-      if (dx > CATCH_DX) continue;
-      var d = dx + Math.abs(p.y - MOUTH_Y) * 0.55;
-      if (d < bestD) { bestD = d; best = p; }
-    }
-    if (!best) {
-      chompLock = now + 200;
-      catAnim('chomp', 280);
-      setSay('啊呜～');
-      sfx('click');
-      return;
-    }
-    if (best.opt === curQ.answer) resolveCorrect(best);
-    else resolveWrong('wrong', best);
-  }
-
   function addNewWord(q) {
     for (var i = 0; i < newWords.length; i++) if (newWords[i].origIdx === q.origIdx) return;
     newWords.push(q);
@@ -1441,13 +1453,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     }
     var food = pickFood(TASTY_FOODS, lastTastySym);
     if (food) lastTastySym = food.sym;
-    setSay('接住啦！开盒！');
+    setDropHint(false);
+    setSay('开盒啦！');
     flashPrompt('ok');
     updateHUD();
     sfx('crack');
     showCorrectAnnounce(q);
     var comboAtLand = combo;
-    spawnFeedFx('good', food, function () {
+    spawnFeedFx('good', food, pie, function () {
       pulseCombo();
       floater(catX, 800, '+' + gain + (comboAtLand > 1 ? '<small>连击 ×' + comboAtLand + '</small>' : ''), false);
     });
@@ -1461,7 +1474,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     }, isLast ? 1250 : FEEDBACK_OK);
   }
 
-  function resolveWrong(reason, pie) {
+  function resolveWrong(pie) {
     if (qResolved) return;
     qResolved = true;
     phase = 'feedback';
@@ -1469,15 +1482,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     chompLock = now + 380;
     combo = 0;
     lives = Math.max(0, lives - 1);
+    var reason = 'wrong';
     var found = false;
     for (var wi = 0; wi < wrongList.length; wi++) {
       if (wrongList[wi].origIdx === q.origIdx) { wrongList[wi].reason = reason; found = true; break; }
     }
     if (!found) wrongList.push({ origIdx: q.origIdx, reason: reason, q: q });
 
-    // Record the miss/wrong in spaced repetition too (choice -1 for a missed pie).
+    // Record the wrong choice in spaced repetition too.
     try {
-      var raw = nativeCall('submitAnswer', [q.origIdx, reason === 'wrong' && pie ? pie.opt : -1, cfg.perRight || 10]);
+      var raw = nativeCall('submitAnswer', [q.origIdx, pie ? pie.opt : -1, cfg.perRight || 10]);
       if (raw) JSON.parse(raw);
     } catch (e2) {}
 
@@ -1486,23 +1500,22 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       if (p && p.alive) poofPie(p);
     }
     setDropHint(false);
-    setSay(reason === 'miss' ? '哎呀漏掉啦！' : '咦？开错了！');
+    setSay('咦？开错盒啦…');
     flashPrompt('bad');
     updateHUD();
     sfx('crack');
     var prank = pickFood(PRANK_FOODS, lastPrankSym);
     if (prank) lastPrankSym = prank.sym;
-    spawnFeedFx('bad', prank, function () {
+    spawnFeedFx('bad', prank, pie, function () {
       pulseHearts();
       floater(catX, 800, '−1 ❤', true);
     });
-    if (feedState) feedState.reason = reason;
 
     annSeq++;
     clearAudioHide();
     var aOpt = answerOpt(q), line = answerLine(q), ex = q.explain || '';
-    window.__annEn = 'Oops! The right pie is ' + line + '.';
-    window.__annZh = (reason === 'miss' ? '哎呀，漏掉啦！' : '接错啦！') + '正确答案：' + aOpt + '。' + ex;
+    window.__annEn = 'Oops! The right answer is ' + line + '.';
+    window.__annZh = '选错啦！正确答案：' + aOpt + '。' + ex;
     if (cfg.voice && cfg.sfx) nativeCall('voice', ['pie_wrong']);
     if (window.Announcer) window.Announcer.onVoice('pie_wrong');
 
@@ -1700,8 +1713,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
 
   function welcome() {
     if (!window.Announcer) return;
-    window.__annEn = 'Welcome to Pie Rain! Move the hungry kitten and catch the right pie!';
-    window.__annZh = '欢迎来到天上掉馅饼！移动小馋猫，接住写着正确答案的馅饼！';
+    window.__annEn = 'Welcome to Pie Rain! Move the hungry kitten under the right blind box!';
+    window.__annZh = '欢迎来到天上掉馅饼！移动小馋猫站到正确盲盒下面，按 OK 开盒！';
     if (cfg && cfg.voice && cfg.sfx) nativeCall('voice', ['pie_welcome']);
     window.Announcer.onVoice('pie_welcome');
   }
@@ -1709,6 +1722,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
   /* ---------- input ---------- */
   function moveCat(dir) {
     targetX = clamp(targetX + dir * CAT_STEP, CAT_MIN, CAT_MAX);
+    updateSelection();
   }
   window.startGame = function (json) {
     try { cfg = typeof json === 'string' ? JSON.parse(json) : json; } catch (e) { cfg = {}; }
@@ -1760,17 +1774,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       if (code === 'left') moveCat(-1);
       else if (code === 'right') moveCat(1);
       else if (code === 'ok') {
-        if (aimSettled) startDrop();
-        else aimQueued = true; // buffered: release as soon as the pies have settled into the row
+        if (aimSettled) chooseBox();
+        else aimQueued = true; // buffered: open the aimed box as soon as boxes have settled
       }
       return;
     }
-    if (phase === 'play' || phase === 'feedback') {
-      if (code === 'left') moveCat(-1);
-      else if (code === 'right') moveCat(1);
-      else if (code === 'ok' && phase === 'play') tryCatch();
-      return;
-    }
+    if (phase === 'feedback') return;
     if (phase === 'result') {
       if (code === 'left' || code === 'up') moveResultFocus(-1);
       else if (code === 'right' || code === 'down') moveResultFocus(1);
@@ -1809,7 +1818,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     if (!lastTs) lastTs = ts;
     var dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
     lastTs = ts;
-    if (phase === 'play') {
+    if (phase === 'aim') {
       timeLeft -= dt;
       if (timeLeft <= 0) {
         timeLeft = 0;
@@ -1817,12 +1826,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
         endRound('time');
       } else {
         updateCatSmooth(dt);
-        updatePies(dt);
-        if (phase === 'play') updateHUD();
+        updateAim(dt);
+        if (phase === 'aim') updateHUD();
       }
-    } else if (phase === 'aim') {
-      updateCatSmooth(dt);
-      updateAim(dt);
     } else if (phase === 'ready' || phase === 'feedback' || phase === 'result') {
       updateCatSmooth(dt);
     }
@@ -1840,12 +1846,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       aimSettled: aimSettled,
       dropHint: !!(Q('dropHint') && Q('dropHint').classList.contains('show')),
       front: !!(Q('playfield') && Q('playfield').classList.contains('front')),
+      selectedOpt: (function () { var s = nearestPie(); return s ? s.opt : -1; })(),
       feedKind: feedState ? feedState.kind : null,
       feedFood: feedState ? feedState.food.name : null,
       feedLanded: !!(feedState && feedState.landed),
       catMood: (function () { var c = Q('catcher'); return c && c.classList.contains('happy') ? 'happy' : (c && c.classList.contains('sick') ? 'sick' : ''); })(),
       pies: activePies.filter(function (p) { return p.alive; }).map(function (p) {
-        return { opt: p.opt, x: +p.x.toFixed(1), y: +p.y.toFixed(1), holdY: p.holdY, speed: +p.speed.toFixed(1), correct: !!(curQ && p.opt === curQ.answer) };
+        return { opt: p.opt, x: +p.x.toFixed(1), baseX: +p.baseX.toFixed(1), y: +p.y.toFixed(1), holdY: p.holdY, selected: !!p.selected, correct: !!(curQ && p.opt === curQ.answer) };
       }),
       resultFocus: resultFocus,
       resultButtons: visibleResultButtons().map(function (e) { return e.id; }),
@@ -1858,24 +1865,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     targetX = clamp(+x, CAT_MIN, CAT_MAX);
     catX = targetX;
     updateCatcher(true);
-  };
-  window.__dbgPlace = function (opt, x, y) {
-    var p = findPie(opt);
-    if (!p) return false;
-    p.baseX = +x;
-    p.y = +y;
-    p.phase = 0;
-    swayT = 0;
-    p.x = +x;
-    p.el.style.transform = 'translate3d(' + (p.x - p.w / 2).toFixed(1) + 'px,' + (p.y - p.h / 2).toFixed(1) + 'px,0)';
-    return true;
-  };
-  window.__dbgLetMiss = function () {
-    if (!curQ) return false;
-    var p = findPie(curQ.answer);
-    if (!p) return false;
-    p.y = CATCH_BOTTOM + 12;
-    return true;
+    updateSelection();
   };
   window.__dbgSetTime = function (sec) {
     timeLeft = Math.max(0, +sec);
@@ -1890,8 +1880,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     fitStage();
     var l = document.querySelector('.side-arrow.l');
     var r = document.querySelector('.side-arrow.r');
-    if (l) l.addEventListener('click', function () { if (phase === 'ready' || phase === 'aim' || phase === 'play' || phase === 'feedback') moveCat(-1); });
-    if (r) r.addEventListener('click', function () { if (phase === 'ready' || phase === 'aim' || phase === 'play' || phase === 'feedback') moveCat(1); });
+    if (l) l.addEventListener('click', function () { if (phase === 'ready' || phase === 'aim') moveCat(-1); });
+    if (r) r.addEventListener('click', function () { if (phase === 'ready' || phase === 'aim') moveCat(1); });
     var rep = Q('resReplay');
     if (rep) rep.addEventListener('click', function () {
       if (phase === 'result') { sfx('click'); startReplayWrong(); }
@@ -1908,8 +1898,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
   window.addEventListener('resize', fitStage);
   window.addEventListener('keydown', function (e) {
     var k = e.key;
-    if (k === 'ArrowLeft') { if (phase === 'result') moveResultFocus(-1); else moveCat(-1); e.preventDefault(); }
-    else if (k === 'ArrowRight') { if (phase === 'result') moveResultFocus(1); else moveCat(1); e.preventDefault(); }
+    if (k === 'ArrowLeft') { if (phase === 'result') moveResultFocus(-1); else if (phase === 'ready' || phase === 'aim') moveCat(-1); e.preventDefault(); }
+    else if (k === 'ArrowRight') { if (phase === 'result') moveResultFocus(1); else if (phase === 'ready' || phase === 'aim') moveCat(1); e.preventDefault(); }
     else if (k === 'ArrowUp' && phase === 'result') { moveResultFocus(-1); e.preventDefault(); }
     else if (k === 'ArrowDown' && phase === 'result') { moveResultFocus(1); e.preventDefault(); }
     else if (k === 'Enter' || k === ' ') { if (!e.repeat) window.gameKey('ok'); e.preventDefault(); }
