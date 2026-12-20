@@ -90,6 +90,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
 /* ===== falling pies ===== */
 .playfield{position:absolute;left:0;top:336px;width:1920px;height:744px;z-index:10;overflow:visible;pointer-events:none}
 #pies{position:absolute;inset:0}
+/* staging hint: shown while the pies wait at the top for the player to press OK */
+.drop-hint{position:absolute;left:50%;top:286px;transform:translate(-50%,8px);z-index:24;display:flex;align-items:center;gap:10px;padding:9px 24px;border-radius:999px;background:linear-gradient(180deg,rgba(42,26,114,.95),rgba(21,12,59,.95));border:2px solid rgba(255,209,102,.92);color:#FFF4D0;font-size:22px;font-weight:900;letter-spacing:1px;box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 22px rgba(255,180,50,.32);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.drop-hint b{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 11px;border-radius:10px;background:linear-gradient(145deg,#FFD25C,#FF8A1F);color:#3B1600;font-family:'Pixel','Noto Sans CJK SC',sans-serif;font-size:17px;box-shadow:0 3px 0 #8E3E00}
+.drop-hint.show{opacity:1;transform:translate(-50%,0);animation:dropHintPulse 1.05s ease-in-out infinite alternate}
+@keyframes dropHintPulse{0%{box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 16px rgba(255,180,50,.25)}100%{box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 32px rgba(255,200,90,.62)}}
 .pie{--rot:0deg;position:absolute;left:0;top:0;width:232px;height:232px;will-change:transform;filter:drop-shadow(0 20px 22px rgba(0,0,0,.42))}
 .pie .art{width:100%;height:100%;display:block;transform:rotate(var(--rot));transform-origin:50% 50%}
 .pie .word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:46px;font-weight:900;letter-spacing:.5px;color:#4A1E00;line-height:1.06;white-space:normal;text-align:center;max-width:90%;word-break:normal;overflow-wrap:break-word;isolation:isolate;text-shadow:0 2px 0 rgba(255,244,214,.55);
@@ -367,12 +372,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       </div>
       <div class="tip">
         <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="sc" id="qSub">← → 移动 · OK 张嘴</div>
+        <div class="sc" id="qSub">← → 移动 · OK 放饼</div>
         <small id="qCount">READY</small>
       </div>
     </div>
 
-    <div class="playfield"><div id="pies"></div></div>
+    <div class="playfield"><div id="pies"></div><div class="drop-hint" id="dropHint"><span>👀 摆好位置啦？按</span><b>OK</b><span>放馅饼！</span></div></div>
 
     <div class="catcher" id="catcher">
       <div class="side-arrow l">‹</div>
@@ -448,7 +453,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     </div>
 
     <div class="foot">
-      <div class="keys"><span class="kbd">←</span><span class="kbd">→</span>移动小馋猫 <span class="kbd">OK</span>张嘴接饼 <span class="kbd">Q</span>退出</div>
+      <div class="keys"><span class="kbd">←</span><span class="kbd">→</span>移动小馋猫 <span class="kbd">OK</span>放饼 / 张嘴 <span class="kbd">Q</span>退出</div>
       <div class="hint">接错或漏掉 <b>扣 1 颗心</b> · 错词自动进入 <b>错词本</b></div>
     </div>
     <div class="scan"></div><div class="vig"></div><div class="frame"></div>
@@ -544,10 +549,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
   var CATCH_BOTTOM = 694;     // beyond this the correct pie is a miss
   var CATCH_DX = 132;
   var CAT_MIN = 306, CAT_MAX = 1614, CAT_STEP = 170;
+  var HOLD_Y = 136;           // staging row: pies slide in here and wait for OK before dropping
+  var ENTER_SEC = 0.46;       // slide-in time from behind the prompt to the staging row
+  var FALL_MIN = 118, FALL_MAX = 128; // slower drop (px/s) after pressing OK
 
   var cfg = null;
   var baseQ = [], roundQ = [], qPos = 0, curQ = null, qResolved = false;
-  var phase = 'boot';         // boot | ready | play | feedback | result
+  var phase = 'boot';         // boot | ready | aim | play | feedback | result
+  var aimSettled = false, aimQueued = false;
   var mode = 'normal';        // normal | replay
   var lives = MAX_LIVES, score = 0, combo = 0, maxCombo = 0, bestAnswer = '';
   var correctCount = 0, wrongList = [], newWords = [], earnedRound = 0;
@@ -690,8 +699,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     Q('qMode').textContent = '🥧 准备开烤 · READY';
     var st = Q('qStem');
     st.className = 'stem';
-    st.innerHTML = '按 <span class="en">OK</span> 开始接馅饼！';
-    Q('qSub').textContent = '← → 移动 · OK 张嘴';
+    st.innerHTML = '按 <span class="en">OK</span> 开始摆馅饼！';
+    Q('qSub').textContent = '← → 移动 · 摆好再按 OK 放饼';
     Q('qCount').textContent = 'READY';
   }
   function renderPrompt(q) {
@@ -705,7 +714,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     var plen = stem.replace(/_{2,}/g, '___').length;
     st.className = 'stem' + (plen > 56 ? ' xlong' : (plen > 30 ? ' long' : ''));
     st.innerHTML = formatStem(q);
-    Q('qSub').textContent = hasAudio(q) ? '接对自动读答案 + 例句' : '接对看解析 · 接错进错词本';
+    Q('qSub').textContent = '← → 移动 · 按 OK 放饼';
     Q('qCount').textContent = 'QUESTION ' + (qPos + 1) + ' / ' + roundQ.length;
   }
 
@@ -759,14 +768,19 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     p.el.classList.add('poof');
     p.el.style.transform = 'translate3d(' + (p.x - p.size / 2).toFixed(1) + 'px,' + (p.y - p.size / 2).toFixed(1) + 'px,0) scale(.82)';
   }
+  function setDropHint(on) {
+    var h = Q('dropHint');
+    if (h) h.classList.toggle('show', !!on);
+  }
   function spawnWave() {
-    phase = 'play'; qResolved = false;
+    phase = 'aim'; qResolved = false; aimSettled = false; aimQueued = false;
     curQ = roundQ[qPos];
     renderPrompt(curQ);
     flashPrompt(null);
     clearPiesDom();
     swayT = 0;
-    setSay('请给我一口饭！');
+    setSay('摆好位置按 OK 放饼！');
+    setDropHint(true);
     var q = curQ;
     var n = optsOf(q).length;
     if (!n) { endRound('done'); return; }
@@ -782,8 +796,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     for (var opt = 0; opt < n; opt++) {
       var size = 232;
       var x = spots[opt] + (Math.random() * 44 - 22);
-      var y = -172 - (opt % 2) * 48 - Math.random() * 18;
-      var speed = 194 + Math.random() * 16;
+      var startY = -130 - (opt % 2) * 26;
+      var holdY = HOLD_Y + (opt % 2) * 10;
+      var speed = FALL_MIN + Math.random() * (FALL_MAX - FALL_MIN);
       var rot = (Math.random() * 14 - 7);
       var el = document.createElement('div');
       el.className = 'pie';
@@ -798,11 +813,49 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       w.textContent = optsOf(q)[opt];
       w.style.fontSize = pieFont(w.textContent) + 'px';
       w.style.whiteSpace = textUnits(w.textContent) <= 5.4 ? 'nowrap' : 'normal';
-      var p = { opt: opt, x: x, baseX: x, y: y, speed: speed, size: size, el: el, alive: true, phase: Math.random() * 6.283 };
+      var p = { opt: opt, x: x, baseX: x, y: startY, startY: startY, holdY: holdY, enter: 0,
+        speed: speed, size: size, el: el, alive: true, phase: Math.random() * 6.283 };
       updatePieEl(p);
       root.appendChild(el);
       activePies.push(p);
     }
+  }
+  /* Staging phase: pies glide into their lanes and wait; OK releases them (startDrop). */
+  function updateAim(dt) {
+    swayT += dt;
+    var all = activePies.length > 0;
+    for (var i = 0; i < activePies.length; i++) {
+      var p = activePies[i];
+      if (!p.alive) continue;
+      if (p.enter < 1) {
+        p.enter = Math.min(1, p.enter + dt / ENTER_SEC);
+        var e = 1 - Math.pow(1 - p.enter, 3);
+        p.y = p.startY + (p.holdY - p.startY) * e;
+        if (p.enter >= 1) p.y = p.holdY;
+      } else {
+        p.y = p.holdY;
+      }
+      if (p.enter < 1) all = false;
+      updatePieEl(p);
+    }
+    if (all) {
+      if (!aimSettled) {
+        aimSettled = true;
+        updateHUD();
+        if (aimQueued) { aimQueued = false; startDrop(); }
+      }
+    }
+  }
+  function startDrop() {
+    if (phase !== 'aim' || !aimSettled) return;
+    phase = 'play';
+    setDropHint(false);
+    var sub = Q('qSub');
+    if (sub) sub.textContent = '← → 移动 · 按 OK 张嘴接饼';
+    setSay('开饭啦！');
+    chompLock = 0;
+    sfx('whoosh');
+    updateHUD();
   }
   function findPie(opt) {
     for (var i = 0; i < activePies.length; i++) if (activePies[i].alive && activePies[i].opt === opt) return activePies[i];
@@ -959,6 +1012,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       var p = activePies[i];
       if (p && p.alive) poofPie(p);
     }
+    setDropHint(false);
     catAnim('oops', 420);
     setSay(reason === 'miss' ? '好可惜…' : '呸呸！');
     flashPrompt('bad');
@@ -1111,6 +1165,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     clearRoundTimers();
     clearAudioHide();
     clearPiesDom();
+    setDropHint(false);
     if (window.Announcer && window.Announcer.hide) window.Announcer.hide(0);
     renderResult(reason);
     Q('result').classList.add('show');
@@ -1127,7 +1182,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     lives = MAX_LIVES; score = 0; combo = 0; maxCombo = 0; bestAnswer = '';
     correctCount = 0; wrongList = []; newWords = []; earnedRound = 0;
     roundMax = maxSec; timeLeft = maxSec;
-    qPos = 0; curQ = null; qResolved = false;
+    qPos = 0; curQ = null; qResolved = false; aimSettled = false; aimQueued = false;
+    setDropHint(false);
     catX = 960; targetX = 960; chompLock = 0; swayT = 0;
     updateCatcher(true);
     updateHUD();
@@ -1220,6 +1276,15 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       else if (code === 'ok') startPlayFromReady();
       return;
     }
+    if (phase === 'aim') {
+      if (code === 'left') moveCat(-1);
+      else if (code === 'right') moveCat(1);
+      else if (code === 'ok') {
+        if (aimSettled) startDrop();
+        else aimQueued = true; // buffered: release as soon as the pies have settled into the row
+      }
+      return;
+    }
     if (phase === 'play' || phase === 'feedback') {
       if (code === 'left') moveCat(-1);
       else if (code === 'right') moveCat(1);
@@ -1275,6 +1340,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
         updatePies(dt);
         if (phase === 'play') updateHUD();
       }
+    } else if (phase === 'aim') {
+      updateCatSmooth(dt);
+      updateAim(dt);
     } else if (phase === 'ready' || phase === 'feedback' || phase === 'result') {
       updateCatSmooth(dt);
     }
@@ -1289,8 +1357,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
       score: score, combo: combo, maxCombo: maxCombo, correct: correctCount,
       wrong: wrongList.length, lives: lives, timeLeft: timeLeft, roundMax: roundMax,
       catX: catX, targetX: targetX,
+      aimSettled: aimSettled,
+      dropHint: !!(Q('dropHint') && Q('dropHint').classList.contains('show')),
       pies: activePies.filter(function (p) { return p.alive; }).map(function (p) {
-        return { opt: p.opt, x: +p.x.toFixed(1), y: +p.y.toFixed(1), correct: !!(curQ && p.opt === curQ.answer) };
+        return { opt: p.opt, x: +p.x.toFixed(1), y: +p.y.toFixed(1), holdY: p.holdY, speed: +p.speed.toFixed(1), correct: !!(curQ && p.opt === curQ.answer) };
       }),
       resultFocus: resultFocus,
       resultButtons: visibleResultButtons().map(function (e) { return e.id; }),
@@ -1335,8 +1405,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#050217;font-family:
     fitStage();
     var l = document.querySelector('.side-arrow.l');
     var r = document.querySelector('.side-arrow.r');
-    if (l) l.addEventListener('click', function () { if (phase === 'ready' || phase === 'play' || phase === 'feedback') moveCat(-1); });
-    if (r) r.addEventListener('click', function () { if (phase === 'ready' || phase === 'play' || phase === 'feedback') moveCat(1); });
+    if (l) l.addEventListener('click', function () { if (phase === 'ready' || phase === 'aim' || phase === 'play' || phase === 'feedback') moveCat(-1); });
+    if (r) r.addEventListener('click', function () { if (phase === 'ready' || phase === 'aim' || phase === 'play' || phase === 'feedback') moveCat(1); });
     var rep = Q('resReplay');
     if (rep) rep.addEventListener('click', function () {
       if (phase === 'result') { sfx('click'); startReplayWrong(); }
