@@ -62,7 +62,7 @@ fun MonopolyArcadeScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    val questions = remember(kidId, grade, subject, term) { prepareRound(context, kidId, grade, subject, term) }
+    val questions = remember(kidId, grade, subject, term) { prepareMonopolyRound(context, kidId, grade, subject, term) }
 
     if (questions.isEmpty()) {
         LaunchedEffect(Unit) { onBack() }
@@ -167,6 +167,52 @@ internal fun prepareRound(context: Context, kidId: String, grade: Int, subject: 
             explain = q.explain,
         )
     }
+}
+
+/**
+ * Monopoly-specific round: one question before every roll. For English, half of the round is
+ * built from the five word-tiles on the board (Letter Hill / Word Bay / Sentence Bridge /
+ * Tense Street / Dialogue Bay) so the quiz, the tile bubbles and the spoken clips reinforce the
+ * same vocabulary; the rest comes from the normal (spaced-repetition ordered) subject bank.
+ * Other subjects use the bank as-is since every property tile carries the kid's subject.
+ */
+internal fun prepareMonopolyRound(context: Context, kidId: String, grade: Int, subject: String?, term: String?): List<ArcadeQuestion> {
+    val base = prepareRound(context, kidId, grade, subject, term)
+    if (base.isEmpty() || subject != "english") return base
+    val words = listOf(
+        arrayOf("letter", "字母；信", "Write the letter on the line. 把这个字母写在横线上。"),
+        arrayOf("word", "单词", "Say the new word out loud. 大声读出这个新单词。"),
+        arrayOf("sentence", "句子", "Read the sentence with me. 和我一起读这个句子。"),
+        arrayOf("tense", "时态", "Use the right tense in the sentence. 在句子里用正确的时态。"),
+        arrayOf("dialogue", "对话", "Let us practice this dialogue together. 让我们一起练习这段对话。"),
+    )
+    val out = ArrayList<ArcadeQuestion>()
+    var wi = 0
+    var bi = 0
+    val total = maxOf(base.size, 10)
+    while (out.size < total && (wi < words.size || bi < base.size)) {
+        if (wi < words.size && (out.size % 2 == 0 || bi >= base.size)) {
+            val w = words[wi]
+            val right = w[1]
+            val opts = ArrayList<String>()
+            opts.add(right)
+            for (other in words) if (other[1] != right && opts.size < 4) opts.add(other[1])
+            val shuffled = opts.shuffled()
+            out.add(
+                ArcadeQuestion(
+                    id = "monopoly_word_" + w[0],
+                    stem = "单词 “" + w[0] + "” 是什么意思？",
+                    options = shuffled,
+                    answer = shuffled.indexOf(right).let { if (it < 0) 0 else it },
+                    explain = w[0] + "：" + right + "。例句：" + w[2],
+                )
+            )
+            wi += 1
+        } else if (bi < base.size) {
+            out.add(base[bi]); bi += 1
+        }
+    }
+    return out
 }
 
 /** The configuration handed to the page as `window.startGame(cfg)`. */
